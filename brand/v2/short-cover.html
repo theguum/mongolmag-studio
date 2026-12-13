@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css"><style>body{width:1080px;height:1920px;background:linear-gradient(180deg,#050505 0%,#1A0000 30%,#5A0000 62%,#200000 85%,#050505 100%)}</style></head><body>
+<div class="beam" style="left:640px;top:-200px;width:300px;height:2400px;background:linear-gradient(180deg,rgba(255,40,30,.05),rgba(255,40,30,.65) 45%,rgba(255,40,30,.1));transform:rotate(12deg)"></div>
+<div class="beam" style="left:120px;top:-400px;width:160px;height:2000px;background:linear-gradient(180deg,rgba(255,90,70,.0),rgba(255,90,70,.35),rgba(255,90,70,0));transform:rotate(-28deg)"></div>
+<div style="position:absolute;left:290px;top:460px;width:500px;height:500px"><svg viewBox="0 0 200 200" width="100%" height="100%" style="overflow:visible;filter:drop-shadow(0 0 30px rgba(255,50,30,.9)) drop-shadow(0 0 90px rgba(255,30,20,.6))">
+<defs>
+<linearGradient id="sA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0C8"/><stop offset=".35" stop-color="#FF3A2A"/><stop offset="1" stop-color="#B00000"/></linearGradient>
+<linearGradient id="sB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#FF4A3A"/><stop offset="1" stop-color="#C00000"/></linearGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#gl)">
+<path d="M100 0 Q100 100 200 100 L100 100Z" fill="url(#sB)"/>
+<path d="M200 100 Q100 100 100 200 L100 100Z" fill="#A80000"/>
+<path d="M100 200 Q100 100 0 100 L100 100Z" fill="#6E0000"/>
+<path d="M0 100 Q100 100 100 0 L100 100Z" fill="url(#sA)"/>
+</g></svg>
+</div>
+<div style="position:absolute;left:180px;top:990px;width:720px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,30,30,.6),transparent);filter:blur(14px)"></div>
+<div class="grain"></div>
+<img class="logo" src="logo.jpg" style="position:absolute;left:84px;top:110px;height:96px">
+<div class="meta" style="position:absolute;right:84px;top:142px;font-size:26px">@mongolmag</div>
+<div class="meta" style="position:absolute;left:84px;top:300px;font-size:24px;display:flex;align-items:center;gap:18px"><span>01</span><span style="width:60px;height:1.5px;background:rgba(255,255,255,.6)"></span><span>Яагаад?</span></div>
+<div style="position:absolute;left:84px;top:1150px">
+ <div class="lt" style="font-size:92px;line-height:1">Тэнгэр яагаад</div>
+ <div class="bd" style="font-size:210px;line-height:.92;margin-top:14px">Цэнхэр</div>
+ <div class="bd red" style="font-size:210px;line-height:.92">вэ?</div>
+</div>
+<div class="pill" style="left:84px;top:1660px;padding:20px 36px;font-size:30px">Хариултыг үз <span style="font-size:36px">→</span></div>
+</body></html>
