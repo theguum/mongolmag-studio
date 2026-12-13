@@ -1,29 +1,52 @@
-// Usage: node render.js <episodeDir> [fps] [--preview t1,t2,...]
+// Render an episode Short to MP4.
+// Usage: node render.js <episodeDir> [--fps 30] [--workers 3] [--preview t1,t2,...]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-(async () => {
-  const ep = path.resolve(process.argv[2]); const fps = +(process.argv[3] || 30);
-  const pv = process.argv.indexOf('--preview');
-  const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json')));
-  const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, 'short.html')); await p.evaluate(() => document.fonts.ready);
+
+const args = process.argv.slice(2);
+const ep = path.resolve(args[0]);
+const opt = (name, def) => { const i = args.indexOf('--' + name); return i > 0 ? args[i + 1] : def; };
+const fps = +opt('fps', 30), workers = +opt('workers', 3), preview = opt('preview', null);
+const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json')));
+const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
+
+async function openPage() {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.goto('file://' + path.join(__dirname, 'short.html'));
+  await p.evaluate(() => document.fonts.ready);
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
-  if (pv > 0) {
-    for (const t of process.argv[pv + 1].split(',').map(Number)) {
-      await p.evaluate(t => render(t), t); await p.screenshot({ path: path.join(ep, `preview_${t}.png`) });
+  return { b, p };
+}
+
+(async () => {
+  if (preview) {
+    const { b, p } = await openPage();
+    for (const t of preview.split(',').map(Number)) {
+      await p.evaluate(t => render(t), t);
+      await p.screenshot({ path: path.join(ep, `preview_${t}.png`) });
     }
-    await b.close(); return;
+    await b.close();
+    return;
   }
-  const fdir = path.join(ep, 'frames'); fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir);
+  const fdir = path.join(ep, 'frames');
+  fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir);
   const total = Math.ceil((timing.duration + 0.8) * fps);
-  for (let f = 0; f < total; f++) {
-    await p.evaluate(t => render(t), f / fps);
-    await p.screenshot({ path: path.join(fdir, String(f).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
-  }
-  await b.close();
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(fdir, '%05d.jpg'), '-i', path.join(ep, 'voice.mp3'),
-    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', path.join(ep, 'short.mp4')]);
+  const per = Math.ceil(total / workers);
+  let done = 0; const t0 = Date.now();
+  await Promise.all([...Array(workers).keys()].map(async w => {
+    const { b, p } = await openPage();
+    for (let f = w * per; f < Math.min(total, (w + 1) * per); f++) {
+      await p.evaluate(t => render(t), f / fps);
+      await p.screenshot({ path: path.join(fdir, String(f).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+      if (++done % 100 === 0) console.log(`${done}/${total} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    }
+    await b.close();
+  }));
+  const out = path.join(ep, 'short.mp4');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(fdir, '%05d.jpg'),
+    '-i', path.join(ep, 'voice.mp3'), '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-crf', '18',
+    '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out]);
   fs.rmSync(fdir, { recursive: true, force: true });
-  console.log('done', path.join(ep, 'short.mp4'));
+  console.log('done', out, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
 })();

@@ -1,113 +1,227 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand/v2/v2.css">
 <style>
-:root{--red:#FF1A1A;--blue:#13A8FF;--ink:#000;--paper:#fff;--grey:#9A9A9A}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
-#top{position:absolute;top:90px;left:70px;right:70px;display:flex;align-items:center;gap:22px}
-#top img{width:96px;height:96px;border-radius:50%}
-#top .chip{background:var(--red);color:#fff;font-weight:900;font-size:34px;letter-spacing:2px;padding:10px 24px;border-radius:40px}
-#top .brand{font-weight:800;font-size:40px}
-#bar{position:absolute;top:0;left:0;height:12px;background:var(--red)}
-#stage{position:absolute;top:300px;left:0;width:1080px;height:1000px}
-#cap{position:absolute;top:1380px;left:60px;right:60px;text-align:center;font-weight:900;font-size:84px;line-height:1.12;letter-spacing:-1px}
-#cap span{display:inline-block;margin:0 10px;transition:none}
-#cap .on{color:var(--red);transform:scale(1.06)}
-#foot{position:absolute;bottom:110px;left:0;right:0;text-align:center;color:#555;font-size:30px;font-weight:600}
+html,body{width:1080px;height:1920px}
+body{background:#050505}
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,#160000 26%,#4A0000 58%,#1A0000 84%,#050505 100%)}
+#beams,#stage,#prev{position:absolute;inset:0}
+#hdr img{position:absolute;left:84px;top:140px;height:84px}
+#cap{position:absolute;left:84px;right:84px;top:1150px;font-weight:800;font-size:74px;line-height:1.04;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#cap span{display:inline-block;margin-right:.24em}
+#cap .up{opacity:.32}
+#cap .on{color:#FF1F1F}
+#prog{position:absolute;left:84px;top:272px;display:flex;gap:8px}
+#prog i{display:block;height:7px;width:24px;border-radius:4px;background:rgba(255,255,255,.22)}
+#prog i.done{background:rgba(255,255,255,.7)}
+#prog i.on{width:58px;background:#FF1F1F}
+.a{position:absolute}
+.pg{position:absolute;border-radius:999px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:500;color:rgba(255,255,255,.94);padding:16px 30px;white-space:nowrap}
+.pg i{width:14px;height:14px;border-radius:50%;display:block;background:#FF1F1F;box-shadow:0 0 12px #FF1F1F}
+.sph{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.35) 22%,rgba(255,255,255,.08) 55%,rgba(255,80,60,.18));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 10px 30px rgba(0,0,0,.35)}
 </style></head>
 <body>
-<div id="bar"></div>
-<div id="top"><img src="assets/logo.jpg"><span class="brand">mongolmag</span><span class="chip" id="series"></span></div>
+<div id="bg"></div>
+<div id="beams"></div>
+<div class="dots"></div>
+<div id="prev"></div>
 <div id="stage"></div>
+<div id="hdr"><img class="logo" src="../brand/v2/logo.jpg"><div class="rule" style="left:250px;right:330px;top:182px"></div><div class="meta" id="meta" style="position:absolute;right:84px;top:168px;font-size:24px"></div></div>
+<div id="prog"></div>
 <div id="cap"></div>
-<div id="foot">@mongolmag</div>
+<div class="grain"></div>
 <script>
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const lerp=(a,b,x)=>a+(b-a)*x;
-let S,T,chunks;
+const STAR=(id,glow=1)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" style="overflow:visible;filter:drop-shadow(0 0 ${30*glow}px rgba(255,50,30,.9)) drop-shadow(0 0 ${90*glow}px rgba(255,30,20,.6))"><defs><linearGradient id="a${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0C8"/><stop offset=".35" stop-color="#FF3A2A"/><stop offset="1" stop-color="#B00000"/></linearGradient><linearGradient id="b${id}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#FF4A3A"/><stop offset="1" stop-color="#C00000"/></linearGradient></defs><path d="M100 0 Q100 100 200 100 L100 100Z" fill="url(#b${id})"/><path d="M200 100 Q100 100 100 200 L100 100Z" fill="#A80000"/><path d="M100 200 Q100 100 0 100 L100 100Z" fill="#6E0000"/><path d="M0 100 Q100 100 100 0 L100 100Z" fill="url(#a${id})"/></svg>`;
+// appear: fade + slide up
+const ap=(x,dy=24)=>`opacity:${eo(x)};transform:translateY(${(1-eo(x))*dy}px)`;
+const pill=(x,y,txt,k,dot='#FF1F1F')=>`<div class="lg pg" style="left:${x}px;top:${y}px;${ap(k)}"><i style="background:${dot};box-shadow:0 0 12px ${dot}"></i>${txt}</div>`;
+const SPEC=['#8B2CFF','#3D4BFF','#1F9BFF','#22C76A','#FFD21A','#FF8A00','#FF1F1F'];
+let S,T,chunks,trig;
+// time (relative to scene start) of the n-th word in scene si starting with prefix
+const W=(si,prefix,n=0)=>{const a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));return a.length?a[Math.min(n,a.length-1)].r:0};
+
 window.setup=(script,timing)=>{
-  S=script;T=timing;document.getElementById('series').textContent=S.series.toUpperCase();
+  S=script;T=timing;
+  document.getElementById('meta').textContent=`${S.series.toUpperCase()} · №${S.id.slice(0,3)}`;
+  T.end=T.duration+0.8;
+  trig=T.scenes.map((sc,i)=>{const e=i+1<T.scenes.length?T.scenes[i+1].start:T.end;
+    return T.words.filter(w=>w.s>=sc.start-0.01&&w.s<e).map(w=>({w:w.w,r:w.s-sc.start}))});
   chunks=[];let c=[];
   T.words.forEach((w,i)=>{c.push(i);const len=c.map(j=>T.words[j].w).join(' ').length;
-    const end=/[.?!:,]$/.test(w.w);
-    if(len>16||end||c.length>=3){chunks.push(c);c=[];}});
+    const end=/[.?!:,]$/.test(w.w);const nxt=T.words[i+1];
+    const nlen=nxt?len+1+nxt.w.length:0;
+    if(end||c.length>=3||nlen>17){chunks.push(c);c=[];}});
   if(c.length)chunks.push(c);
 };
-const W=1080,H=1000;
-const ring=(cx,cy,r,rot,col='#13A8FF',sw=14)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="60 34 4 34" transform="rotate(${rot} ${cx} ${cy})"/>`;
-const txt=(x,y,s,size,col='#fff',w=900,anchor='middle',op=1)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" opacity="${op}" font-family="Inter">${s}</text>`;
-const star=(x,y,r,col='#FF1A1A',op=1)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="${col}" opacity="${op}"/>`;
-const SPEC=['#8B00FF','#3B3BFF','#13A8FF','#22D36B','#FFE11A','#FF8A00','#FF1A1A'];
+
 const scenes={
- hook(t,d){const a=eo(t/0.6),b=eo((t-0.5)/0.6),c=eo((t-1.1)/0.5),q=eo((t-2.4)/0.6);
-  return ring(540,560,470,t*20)+star(180,140,40,'#FF1A1A',a)+
-   txt(540,360,'ТЭНГЭР',110,'#fff',900,'middle',a)+txt(540,490,'ЯАГААД',110,'#fff',900,'middle',b)+
-   `<g transform="translate(540 660) scale(${lerp(0.6,1,c)})">${txt(0,0,'ЦЭНХЭР',150,'#13A8FF',900,'middle',c)}</g>`+
-   txt(540,800,'ВЭ?',110,'#FF1A1A',900,'middle',c)+
-   txt(540,1000,'Хариулт нь таны бодсоноос өөр',44,'#9A9A9A',600,'middle',q);},
- prism(t,d){const beam=eo(t/0.8),fan=eo((t-0.8)/1.2);let s='';
-  s+=`<line x1="60" y1="520" x2="${lerp(60,470,beam)}" y2="${lerp(520,500,beam)}" stroke="#fff" stroke-width="22" stroke-linecap="round"/>`;
-  s+=`<polygon points="540,300 700,640 380,640" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" opacity="${eo(t/0.4)}"/>`;
-  SPEC.forEach((c,i)=>{const y2=lerp(330,830,i/6);s+=`<line x1="600" y1="500" x2="${lerp(600,1040,fan)}" y2="${lerp(500,y2,fan)}" stroke="${c}" stroke-width="20" stroke-linecap="round"/>`});
-  s+=txt(540,180,'Цагаан гэрэл =',64,'#fff',800,'middle',eo(t/0.5))+txt(540,940,'7 өнгийн нийлбэр',64,'#FFE11A',900,'middle',fan);
-  return s;},
- scatter(t,d){let s='';const sun=eo(t/0.5);
-  s+=`<circle cx="130" cy="130" r="${80*sun}" fill="#FFE11A"/>`;
-  const mols=[[380,380],[620,300],[820,520],[480,640],[700,760],[300,820],[900,250]];
-  mols.forEach(([x,y],i)=>{const ap=eo((t-0.3-i*0.12)/0.4);
-    s+=`<circle cx="${x}" cy="${y}" r="${26*ap}" fill="#fff"/><circle cx="${x+30}" cy="${y}" r="${26*ap}" fill="#fff"/>`;
-    const k=clamp((t-1.5-i*0.15)/1.2);if(k>0){for(let a=0;a<8;a++){const an=a*Math.PI/4+i;const r=lerp(40,150,eo(k));
-      s+=`<line x1="${x+15+Math.cos(an)*45}" y1="${y+Math.sin(an)*45}" x2="${x+15+Math.cos(an)*r}" y2="${y+Math.sin(an)*r}" stroke="#13A8FF" stroke-width="10" stroke-linecap="round" opacity="${1-k*0.5}"/>`}}});
-  const rp=eo((t-1)/2);s+=`<line x1="180" y1="180" x2="${lerp(180,1060,rp)}" y2="${lerp(180,980,rp)}" stroke="#FF1A1A" stroke-width="12" stroke-dasharray="30 20"/>`;
-  s+=txt(540,60,'N₂ · O₂ молекулууд',56,'#fff',800,'middle',eo((t-0.3)/0.5));
-  s+=txt(1040,995,'улаан → шулуун',44,'#FF1A1A',800,'end',rp)+txt(40,995,'цэнхэр → бүх зүг',44,'#13A8FF',800,'start',eo((t-2)/0.6));
-  return s;},
- ratio(t,d){const g=eo((t-0.4)/2.2),n=(1+4.8*g).toFixed(1);let s='';
-  const base=880,u=110;
-  s+=`<rect x="250" y="${base-u*eo(t/0.5)}" width="200" height="${u*eo(t/0.5)}" rx="16" fill="#FF1A1A"/>`;
-  s+=`<rect x="630" y="${base-u*(1+4.8*g)}" width="200" height="${u*(1+4.8*g)}" rx="16" fill="#13A8FF"/>`;
-  s+=txt(350,base+70,'улаан',48,'#FF1A1A',800)+txt(730,base+70,'цэнхэр',48,'#13A8FF',800);
-  s+=txt(350,base-u-30,'1×',64,'#fff',900,'middle',eo(t/0.5))+txt(730,base-u*(1+4.8*g)-30,`${n}×`,90,'#fff',900);
-  s+=txt(300,140,'Сарнилт',56,'#9A9A9A',700,'middle',eo(t/0.5));
-  return s;},
- violet(t,d){let s='';const a=eo(t/0.6),dim=eo((t-2.5)/1),eye=eo((t-4.5)/0.8);
-  SPEC.forEach((c,i)=>{const op=i==0?lerp(1,0.18,dim):1;s+=`<rect x="${90+i*130}" y="${380-60*a}" width="120" height="260" rx="10" fill="${c}" opacity="${op*a}"/>`});
-  s+=txt(155,260,'НИЛ?',56,'#8B00FF',900,'middle',a);
-  s+=txt(155,720,'нар бага цацруулна',34,'#9A9A9A',700,'start',dim).replace('text-anchor="start"','text-anchor="start"');
-  s+=`<g opacity="${eye}" transform="translate(540 820)"><path d="M-170 0 Q0 -120 170 0 Q0 120 -170 0Z" fill="none" stroke="#fff" stroke-width="12"/><circle r="55" fill="#13A8FF"/><circle r="22" fill="#000"/></g>`;
-  s+=ring(415,450,150,t*30,'#fff',8).replace('stroke-dasharray="60 34 4 34"',`stroke-dasharray="40 20" opacity="${eye}"`);
-  s+=txt(540,980,'нүд цэнхэрт илүү мэдрэмтгий',44,'#fff',800,'middle',eye);
-  return s;},
- sunset(t,d){const k=eo((t-1)/(d-2));
-  const sky=`rgb(${lerp(19,255,k)|0},${lerp(168,110,k)|0},${lerp(255,40,k)|0})`;
-  let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="${sky}"/></linearGradient></defs>`;
-  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#g)" opacity="0.85"/>`;
-  s+=`<path d="M-200 1000 Q540 700 1280 1000Z" fill="#111" stroke="#333" stroke-width="4"/>`;
-  s+=`<path d="M-300 1100 Q540 480 1380 1100" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 14" opacity="0.6"/>`;
-  const sx=lerp(540,980,k),sy=lerp(150,650,k);
-  s+=`<circle cx="${sx}" cy="${sy}" r="70" fill="${k>0.5?'#FF8A00':'#FFE11A'}"/>`;
-  s+=`<line x1="${sx}" y1="${sy}" x2="420" y2="820" stroke="#fff" stroke-width="8" stroke-dasharray="24 16"/>`;
-  s+=`<circle cx="420" cy="822" r="18" fill="#FF1A1A"/>`;
-  s+=txt(60,120,k<0.5?'Үд: богино зам':'Жаргах: урт зам',60,'#fff',900,'start');
-  return s;},
- mars(t,d){let s='';const p=eo(t/0.8),cta=eo((t-(d-3.2))/0.6);
-  s+=`<defs><radialGradient id="m" cx="0.5" cy="0.6"><stop offset="0" stop-color="#6FB8FF"/><stop offset="0.35" stop-color="#C8A27A"/><stop offset="1" stop-color="#5A2A14"/></radialGradient></defs>`;
-  s+=`<g opacity="${1-cta}"><circle cx="540" cy="480" r="${360*p}" fill="url(#m)"/><circle cx="540" cy="560" r="${26*p}" fill="#fff"/>`+
-     txt(540,960,'Ангараг: цэнхэр нар жаргалт',54,'#13A8FF',900,'middle',eo((t-0.8)/0.6))+`</g>`;
-  s+=`<g opacity="${cta}">`+ring(540,420,270,t*25)+`<image href="assets/logo.jpg" x="340" y="220" width="400" height="400" clip-path="circle(190px at 200px 200px)"/>`+
-     `<rect x="290" y="790" width="500" height="120" rx="60" fill="#FF1A1A"/>`+txt(540,872,'ДАГААРАЙ',62,'#fff',900)+`</g>`;
-  return s;}
+hook(t,d,si){
+  const s=440*eo(t/0.8),fl=Math.sin(t*1.6)*8;
+  const t1=W(si,'цэнхэр'),t2=W(si,'вэ'),t3=W(si,'хариулт');
+  return `<div class="a" style="left:${540-s/2}px;top:${600-s/2+fl}px;width:${s}px;height:${s}px">${STAR('h')}</div>
+  <div class="a" style="left:240px;top:850px;width:600px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,30,30,.6),transparent);filter:blur(12px);opacity:${eo(t/0.8)}"></div>
+  <div class="a" style="left:84px;top:900px">
+   <div class="lt" style="font-size:88px;line-height:1;${ap(t/0.5)}">Тэнгэр яагаад</div>
+   <div class="bd" style="font-size:200px;line-height:.92;margin-top:16px;${ap((t-t1+0.15)/0.4,40)}">Цэнхэр</div>
+   <div class="bd red" style="font-size:200px;line-height:.92;${ap((t-t2+0.15)/0.4,40)}">вэ?</div>
+  </div>
+  ${pill(84,1400,'Хариулт нь таны бодсоноос өөр',(t-t3+0.1)/0.5)}`;
+},
+prism(t,d,si){
+  const tb=W(si,'солонгын'),tc=W(si,'бүх');
+  const beam=eo(t/0.9),fan=eio((t-tb+0.2)/1.2);
+  let bands='';
+  SPEC.forEach((c,i)=>{const y2=lerp(560,920,i/6);const x2=lerp(612,1100,fan),yy=lerp(712,y2,fan);
+    bands+=`<line x1="612" y1="712" x2="${x2}" y2="${yy}" stroke="${c}" stroke-width="26" stroke-linecap="round" opacity="${clamp(fan*3)}"/>`});
+  return `<div class="a" style="left:84px;top:330px;${ap(t/0.5)}"><div class="lt" style="font-size:64px;line-height:1">Нарны гэрэл</div></div>
+  <svg class="a" style="left:0;top:0;overflow:visible" width="1080" height="1920">
+   <line x1="-20" y1="740" x2="${lerp(-20,452,beam)}" y2="${lerp(740,714,beam)}" stroke="#fff" stroke-width="20" stroke-linecap="round" style="filter:drop-shadow(0 0 14px rgba(255,255,255,.9))"/>
+   ${bands}
+  </svg>
+  <div class="lg a" style="left:350px;top:500px;width:380px;height:370px;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;${ap(t/0.6,0)}"></div>
+  <svg class="a" style="left:350px;top:500px;overflow:visible;opacity:${eo(t/0.6)}" width="380" height="370"><defs><linearGradient id="pe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="rgba(255,255,255,.15)"/><stop offset="1" stop-color="#FF6A5A"/></linearGradient></defs><polygon points="190,2 378,368 2,368" fill="none" stroke="url(#pe)" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div class="a" style="left:84px;top:960px;${ap((t-tc+0.1)/0.5)}"><span class="lt" style="font-size:64px">Цагаан гэрэл = </span><span class="bd red" style="font-size:110px">7 өнгө</span></div>`;
+},
+scatter(t,d,si){
+  const tm=W(si,'азот'),tb=W(si,'богино'),tr=W(si,'гэрлийг'),ts=W(si,'сарниулдаг');
+  const mols=[[330,560],[640,470],[860,620],[470,760],[760,820],[300,900],[880,930]];
+  let s=`<div class="a" style="left:80px;top:310px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#FFF6D8 0%,#FFE28A 30%,rgba(255,200,80,.35) 52%,transparent 70%);${ap(t/0.5,0)}"></div>`;
+  let svg='';
+  mols.forEach(([x,y],i)=>{
+    const k=eo((t-tm-i*0.12)/0.45);
+    s+=`<div class="sph" style="left:${x-34}px;top:${y-34}px;width:68px;height:68px;opacity:${k};transform:scale(${lerp(.4,1,k)})"></div><div class="sph" style="left:${x+14}px;top:${y-28}px;width:56px;height:56px;opacity:${k};transform:scale(${lerp(.4,1,k)})"></div>`;
+    const p=clamp((t-tb-0.2-i*0.28)/0.5); // photon travel sun->molecule
+    if(p>0&&p<1){const px=lerp(180,x,p),py=lerp(410,y,p);svg+=`<circle cx="${px}" cy="${py}" r="10" fill="#7FD0FF" style="filter:drop-shadow(0 0 10px #1F9BFF)"/>`}
+    const b=clamp((t-tb-0.7-i*0.28)/0.9);
+    if(b>0){for(let a=0;a<8;a++){const an=a*Math.PI/4+i*0.4,r1=46,r2=lerp(50,120,eo(b));
+      svg+=`<line x1="${x+10+Math.cos(an)*r1}" y1="${y+Math.sin(an)*r1}" x2="${x+10+Math.cos(an)*r2}" y2="${y+Math.sin(an)*r2}" stroke="#4FB6FF" stroke-width="9" stroke-linecap="round" opacity="${1-b*0.6}" style="filter:drop-shadow(0 0 8px #1F9BFF)"/>`}}
+  });
+  const rp=eio((t-tr)/1.6);
+  svg+=`<line x1="180" y1="410" x2="${lerp(180,1100,rp)}" y2="${lerp(410,1110,rp)}" stroke="#FF1F1F" stroke-width="12" stroke-dasharray="34 22" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #FF1F1F)"/>`;
+  return s+`<svg class="a" style="left:0;top:0;overflow:visible" width="1080" height="1920">${svg}</svg>`+
+   `<div class="lg pg" style="left:640px;top:330px;font-size:34px;font-weight:700;${ap((t-tm)/0.5)}">N₂ · O₂</div>`+
+   pill(84,1040,'Цэнхэр → бүх зүг',(t-ts+0.6)/0.5,'#1F9BFF')+pill(560,1040,'Улаан → шулуун',(t-ts)/0.5);
+},
+ratio(t,d,si){
+  const tz=W(si,'зургаа'),tt=W(si,'тиймээс'),th=W(si,'хэсгээс'),tn=W(si,'нүдэнд');
+  const A=1-eo((t-tt)/0.5),B=eo((t-tt-0.2)/0.6);
+  const g=eio((t-0.5)/(tz+0.6-0.5)),n=(1+4.9*g).toFixed(1);
+  const TR=380,red=TR/5.9,blue=red*(1+4.9*g);
+  let html='';
+  if(A>0) html+=`<div class="lg a" style="left:84px;top:330px;width:912px;height:760px;border-radius:44px;opacity:${A*eo(t/0.5)};transform:scale(${lerp(.96,1,eo(t/0.5))})">
+    <div style="position:absolute;left:44px;top:40px;display:flex;align-items:center;gap:14px;font-size:30px;color:rgba(255,255,255,.8)"><i style="width:14px;height:14px;border-radius:50%;background:#FF1F1F;box-shadow:0 0 12px #FF1F1F;display:block"></i>Сарнилт</div>
+    <div class="bd" style="position:absolute;left:40px;top:100px;font-size:180px;letter-spacing:-.04em;line-height:1">${n}×</div>
+    <div class="meta" style="position:absolute;left:46px;top:320px;font-size:22px">λ 450 нм ба 700 нм</div>
+    <div style="position:absolute;left:580px;bottom:110px;width:120px;height:${TR}px;border-radius:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.15)"><div style="position:absolute;left:0;right:0;bottom:0;height:${red}px;border-radius:24px;background:linear-gradient(180deg,#FF6A5A,#C00000);box-shadow:0 0 30px rgba(255,31,31,.6)"></div></div>
+    <div style="position:absolute;left:750px;bottom:110px;width:120px;height:${TR}px;border-radius:24px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.15)"><div style="position:absolute;left:0;right:0;bottom:0;height:${blue}px;border-radius:24px;background:linear-gradient(180deg,#8FD4FF,#1F6FFF);box-shadow:0 0 30px rgba(31,155,255,.6)"></div></div>
+    <div class="meta" style="position:absolute;left:565px;width:150px;bottom:56px;text-align:center;font-size:22px">Улаан</div>
+    <div class="meta" style="position:absolute;left:735px;width:150px;bottom:56px;text-align:center;font-size:22px">Цэнхэр</div>
+  </div>`;
+  if(B>0){let arr='';
+    for(let i=0;i<9;i++){const an=Math.PI*(0.94-i*0.11),R=430,x=540+Math.cos(an)*R,y=1040-Math.sin(an)*R;
+      const k=eo((t-th+0.3-i*0.12)/0.7);const ex=lerp(x,540+Math.cos(an)*70,k),ey=lerp(y,1040-Math.sin(an)*70,k);
+      if(k>0)arr+=`<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#4FB6FF" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #1F9BFF)"/><circle cx="${ex}" cy="${ey}" r="9" fill="#BFE6FF"/>`}
+    const glow=eo((t-tn)/0.4);
+    html+=`<div class="a" style="left:0;top:0;opacity:${B}">
+     <div class="lt a" style="left:84px;top:330px;font-size:64px;line-height:1">Тэнгэрийн</div><div class="bd a" style="left:84px;top:400px;font-size:96px;line-height:1">аль ч <span style="color:#4FB6FF">хэсгээс</span></div>
+     <svg class="a" style="left:0;top:0;overflow:visible" width="1080" height="1920"><defs><linearGradient id="dm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(31,155,255,.28)"/><stop offset="1" stop-color="rgba(31,155,255,.02)"/></linearGradient><linearGradient id="ds" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(255,255,255,.15)"/><stop offset=".5" stop-color="rgba(255,255,255,.9)"/><stop offset="1" stop-color="rgba(255,110,90,.7)"/></linearGradient></defs>
+      <path d="M90 1040 A450 450 0 0 1 990 1040 Z" fill="url(#dm)"/><path d="M90 1040 A450 450 0 0 1 990 1040" fill="none" stroke="url(#ds)" stroke-width="3"/>
+      <line x1="60" y1="1040" x2="1020" y2="1040" stroke="rgba(255,255,255,.4)" stroke-width="2"/>${arr}
+      <circle cx="540" cy="1010" r="${22+glow*8}" fill="#fff" style="filter:drop-shadow(0 0 ${glow*30}px #4FB6FF)"/><rect x="522" y="1030" width="36" height="10" rx="5" fill="#fff"/></svg></div>`;}
+  return html;
+},
+violet(t,d,si){
+  const tn=W(si,'нил'),tw=W(si,'вэ'),tl=W(si,'бага'),te=W(si,'нүд');
+  const dim=eo((t-tl)/0.6),eye=eo((t-te)/0.6);
+  let tiles='';
+  SPEC.forEach((c,i)=>{const k=eo((t-0.2-i*0.08)/0.5);let op=1,sc=1,gl='';
+    if(i==0)op=lerp(1,0.18,dim);
+    if(i<=2&&i!=2)op*=lerp(1,0.55,eye);if(i>2)op=lerp(1,0.55,eye);
+    if(i==2){sc=lerp(1,1.1,eye);gl=`box-shadow:0 0 ${60*eye}px rgba(31,155,255,${.8*eye}),inset 0 1.5px 0 rgba(255,255,255,.5);`}
+    tiles+=`<div class="lg a" style="left:${113+i*124}px;top:560px;width:110px;height:260px;border-radius:26px;background:linear-gradient(180deg,${c}EE,${c}88);opacity:${k*op};transform:translateY(${(1-k)*30}px) scale(${sc});${gl}"></div>`});
+  const lab=t<te?`<div class="lg pg" style="left:84px;top:860px;${ap((t-tl)/0.5)}"><i style="background:#8B2CFF;box-shadow:0 0 12px #8B2CFF"></i>Нар нил ягаан бага цацруулна</div>`
+                :`<div class="lg pg" style="left:84px;top:860px;${ap((t-te)/0.5)}"><i style="background:#1F9BFF;box-shadow:0 0 12px #1F9BFF"></i>Нүд цэнхэрт илүү мэдрэмтгий</div>`;
+  return `<div class="a" style="left:84px;top:330px"><div class="lt" style="font-size:64px;line-height:1;${ap((t-tn+0.1)/0.5)}">Нил ягаан</div><div class="bd red" style="font-size:110px;line-height:1;margin-top:8px;${ap((t-tw+0.1)/0.5)}">яагаад биш?</div></div>
+  ${tiles}${lab}
+  <svg class="a" style="left:690px;top:950px;opacity:${eye};transform:scale(${lerp(.8,1,eye)})" width="300" height="140" viewBox="-150 -70 300 140"><path d="M-140 0 Q0 -120 140 0 Q0 120 -140 0Z" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="7"/><circle r="46" fill="#1F9BFF" style="filter:drop-shadow(0 0 20px #1F9BFF)"/><circle r="18" fill="#050505"/><circle cx="-12" cy="-14" r="7" fill="#fff"/></svg>`;
+},
+sunset(t,d,si){
+  const tu=W(si,'урт'),tc=W(si,'цэнхэр'),tr=W(si,'улаан');
+  const k=eio((t-0.6)/(tu+0.8));
+  const top=`rgb(${lerp(18,40,k)|0},${lerp(90,4,k)|0},${lerp(220,8,k)|0})`,mid=`rgb(${lerp(70,255,k)|0},${lerp(160,60,k)|0},${lerp(255,30,k)|0})`,bot=`rgb(${lerp(170,255,k)|0},${lerp(215,170,k)|0},${lerp(255,90,k)|0})`;
+  const sx=lerp(540,900,k),sy=lerp(470,930,k);
+  // path from sun to observer (540,1000); atmosphere boundary circle centre (540,2240) r 1500
+  let dots='';const sc=clamp((t-tc)/2.2);
+  for(let i=0;i<14;i++){const f=(i+0.5)/14,px=lerp(sx,540,f),py=lerp(sy,1000,f),dir=(i%2?1:-1),off=eo(clamp(sc*1.6-f*0.6))*90;
+    if(sc>0&&off>0)dots+=`<circle cx="${px+dir*off*0.6}" cy="${py-off*0.8}" r="7" fill="#7FD0FF" opacity="${clamp(1-off/110)}" style="filter:drop-shadow(0 0 6px #1F9BFF)"/>`}
+  const arrive=eo((t-tr)/0.6);
+  const lbl=t<tu-0.1?'Үд · богино зам':'Жаргах · урт зам';
+  return `<div class="lg a" style="left:84px;top:330px;width:912px;height:760px;border-radius:44px;overflow:hidden;${ap(t/0.5,0)}">
+   <div style="position:absolute;left:0;right:0;top:70px;bottom:0;background:linear-gradient(180deg,${top},${mid} 62%,${bot})"></div>
+   <div style="position:absolute;left:0;right:0;top:0;height:70px;background:rgba(10,10,12,.55);border-bottom:1px solid rgba(255,255,255,.18)"></div>
+   <div style="position:absolute;left:30px;top:26px;display:flex;gap:12px"><i style="width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:block"></i><i style="width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:block"></i><i style="width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:block"></i></div>
+   <div style="position:absolute;right:30px;top:12px;color:#FF1F1F;font-size:40px;font-weight:700">✳</div>
+   <svg style="position:absolute;left:-84px;top:-330px;overflow:visible" width="1080" height="1920">
+    <circle cx="540" cy="2240" r="1500" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="14 12"/>
+    <line x1="${sx}" y1="${sy}" x2="540" y2="1000" stroke="#fff" stroke-width="7" stroke-dasharray="26 16" opacity=".9"/>
+    ${dots}
+    <circle cx="${sx}" cy="${sy}" r="64" fill="${k>.5?'#FF7A2A':'#FFF1B0'}" style="filter:drop-shadow(0 0 40px ${k>.5?'#FF5A1A':'#FFE27A'})"/>
+    <circle cx="540" cy="2240" r="1240" fill="#0B0B0D"/>
+    <circle cx="540" cy="1000" r="${16+arrive*6}" fill="#FF1F1F" style="filter:drop-shadow(0 0 ${8+arrive*30}px #FF3A1A)"/>
+   </svg>
+   <div class="lg pg" style="left:30px;top:100px;font-size:28px;padding:12px 24px"><i></i>${lbl}</div>
+  </div>`;
+},
+mars(t,d,si){
+  const ts=W(si,'нар'),tb=W(si,'цэнхэр'),tm=W(si,'mongolmag'),tn=W(si,'дараагийн');
+  const A=1-eo((t-ts+0.2)/0.5),B=eo((t-ts)/0.6)*(1-eo((t-tm+0.3)/0.5)),C=eo((t-tm)/0.6);
+  let h='';
+  if(A>0)h+=`<div class="a" style="left:0;top:0;opacity:${A}">
+    ${pill(84,330,'Ангараг гараг',t/0.5)}
+    <div class="a" style="left:${540-300}px;top:${430+Math.sin(t*1.2)*6}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#F2B27A 0%,#C8642E 38%,#7A2A12 72%,#2A0A04 100%);box-shadow:0 0 120px rgba(255,90,40,.35),inset -40px -40px 120px rgba(0,0,0,.55);opacity:${eo(t/0.7)};transform:scale(${lerp(.85,1,eo(t/0.9))})">
+     <div style="position:absolute;left:150px;top:200px;width:90px;height:60px;border-radius:50%;background:rgba(90,30,10,.45)"></div><div style="position:absolute;left:330px;top:330px;width:140px;height:80px;border-radius:50%;background:rgba(90,30,10,.35)"></div><div style="position:absolute;left:250px;top:440px;width:60px;height:40px;border-radius:50%;background:rgba(90,30,10,.4)"></div></div></div>`;
+  if(B>0){const glow=eo((t-tb)/0.8);
+    h+=`<div class="lg a" style="left:84px;top:330px;width:912px;height:760px;border-radius:44px;overflow:hidden;opacity:${B}">
+     <div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A1E10,#8A5530 55%,#C99A62)"></div>
+     <div style="position:absolute;left:${456-260}px;top:${470-260}px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(140,200,255,${.95*glow}),rgba(80,150,255,${.55*glow}) 35%,rgba(60,120,255,0) 70%)"></div>
+     <div style="position:absolute;left:432px;top:446px;width:48px;height:48px;border-radius:50%;background:#F4FAFF;box-shadow:0 0 40px #CFE8FF"></div>
+     <svg style="position:absolute;left:0;bottom:0" width="912" height="300" viewBox="0 0 912 300"><path d="M0 170 L120 140 L210 165 L330 120 L450 150 L560 110 L690 150 L800 130 L912 160 L912 300 L0 300Z" fill="#2A140A"/><path d="M0 220 L160 200 L300 225 L470 195 L640 222 L780 205 L912 220 L912 300 L0 300Z" fill="#1A0C06"/></svg>
+     <div class="lg pg" style="left:30px;top:30px;font-size:28px;padding:12px 24px;${ap((t-tb)/0.5)}"><i style="background:#4FB6FF;box-shadow:0 0 12px #4FB6FF"></i>Ангараг · цэнхэр нар жаргалт</div>
+    </div>`;}
+  if(C>0){const s=360*eo((t-tm)/0.8);
+    h+=`<div class="a" style="left:0;top:0;opacity:${C}">
+     <div class="a" style="left:${540-s/2}px;top:${510-s/2}px;width:${s}px;height:${s}px">${STAR('m')}</div>
+     <div class="lg a" style="left:240px;top:740px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm-0.3)/0.5)}">+ ДАГААРАЙ</div>
+     <div class="lg a" style="left:84px;top:900px;width:912px;padding:26px 34px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
+      <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:36px;margin-top:6px;white-space:nowrap">Ангарагийн <b style="font-weight:800">цэнхэр нар жаргалт</b></div></div>
+      <div style="width:84px;height:84px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:36px">→</div></div>
+    </div>`;}
+  return h;
+}
 };
+
 window.render=(t)=>{
   let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
-  const sc=T.scenes[si],end=si+1<T.scenes.length?T.scenes[si+1].start:T.duration+0.6;
+  const sc=T.scenes[si],end=si+1<T.scenes.length?T.scenes[si+1].start:T.end;
   const lt=t-sc.start,d=end-sc.start;
-  const fade=Math.min(eo(lt/0.25),eo((end-t)/0.2+ (si==T.scenes.length-1?1:0)));
-  document.getElementById('stage').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="opacity:${fade}">${scenes[sc.k](lt,d)}</svg>`;
-  document.getElementById('bar').style.width=(clamp(t/T.duration)*1080)+'px';
-  let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.05)wi=i});
-  const ch=chunks.find(c=>c.includes(wi))||[];
-  document.getElementById('cap').innerHTML=ch.map(i=>`<span class="${i==wi?'on':''}">${T.words[i].w}</span>`).join(' ');
+  document.getElementById('stage').innerHTML=scenes[sc.k](lt,d,si);
+  const k=eo(lt/0.35);
+  document.getElementById('stage').style.opacity=si>0?k:1;
+  if(si>0&&lt<0.35){const p=T.scenes[si-1];const pd=sc.start-p.start;
+    document.getElementById('prev').innerHTML=scenes[p.k](pd,pd,si-1);document.getElementById('prev').style.opacity=1-k;}
+  else document.getElementById('prev').innerHTML='';
+  // beams drift
+  const b1=640+Math.sin(t*0.25)*70,b2=120+Math.cos(t*0.2)*60;
+  document.getElementById('beams').innerHTML=`<div class="beam" style="left:${b1}px;top:-200px;width:300px;height:2400px;background:linear-gradient(180deg,rgba(255,40,30,.05),rgba(255,40,30,.55) 45%,rgba(255,40,30,.08));transform:rotate(12deg)"></div><div class="beam" style="left:${b2}px;top:-400px;width:160px;height:2000px;background:linear-gradient(180deg,rgba(255,90,70,0),rgba(255,90,70,.3),rgba(255,90,70,0));transform:rotate(-28deg)"></div>`;
+  // progress
+  document.getElementById('prog').innerHTML=T.scenes.map((_,i)=>`<i class="${i<si?'done':i==si?'on':''}"></i>`).join('');
+  // captions (hidden on hook: the title carries it)
+  let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.04)wi=i});
+  const ch=si==0?[]:(chunks.find(c=>c.includes(wi))||[]);
+  document.getElementById('cap').innerHTML=ch.map(i=>`<span class="${i==wi?'on':i>wi?'up':''}">${T.words[i].w}</span>`).join('');
 };
 </script></body></html>
