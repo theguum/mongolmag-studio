@@ -60,16 +60,17 @@ window.setup=(script,timing)=>{
 
 const scenes={
 hook(t,d,si){
-  const s=440*eo(t/0.8),fl=Math.sin(t*1.6)*8;
-  const t1=W(si,'цэнхэр'),t2=W(si,'вэ'),t3=W(si,'хариулт');
-  return `<div class="a" style="left:${540-s/2}px;top:${600-s/2+fl}px;width:${s}px;height:${s}px">${STAR('h')}</div>
-  <div class="a" style="left:240px;top:850px;width:600px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,30,30,.6),transparent);filter:blur(12px);opacity:${eo(t/0.8)}"></div>
-  <div class="a" style="left:84px;top:900px">
-   <div class="lt" style="font-size:88px;line-height:1;${ap(t/0.5)}">Тэнгэр яагаад</div>
-   <div class="bd" style="font-size:200px;line-height:.92;margin-top:16px;${ap((t-t1+0.15)/0.4,40)}">Цэнхэр</div>
-   <div class="bd red" style="font-size:200px;line-height:.92;${ap((t-t2+0.15)/0.4,40)}">вэ?</div>
+  const s=400*eo(t/0.8),fl=Math.sin(t*1.6)*8;
+  const t1=W(si,'нил'),t2=W(si,'байх'),t3=W(si,'гэтэл'),t4=W(si,'цэнхэр');
+  const VI='background:linear-gradient(90deg,#B46BFF,#7A2CFF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(140,60,255,.45))';
+  return `<div class="a" style="left:${540-s/2}px;top:${520-s/2+fl}px;width:${s}px;height:${s}px">${STAR('h')}</div>
+  <div class="a" style="left:240px;top:740px;width:600px;height:70px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,30,30,.5),transparent);filter:blur(12px);opacity:${eo(t/0.8)}"></div>
+  <div class="a" style="left:84px;top:860px">
+   <div class="lt" style="font-size:84px;line-height:1;${ap(t/0.5)}">Тэнгэр үнэндээ</div>
+   <div class="bd" style="font-size:210px;line-height:.9;margin-top:18px;${VI};${ap((t-t1+0.15)/0.4,40)}">Нил<br>ягаан</div>
+   <div class="lt" style="font-size:84px;line-height:1;margin-top:18px;${ap((t-t2+0.1)/0.4)}">байх ёстой.</div>
   </div>
-  ${pill(84,1400,'Хариулт нь таны бодсоноос өөр',(t-t3+0.1)/0.5)}`;
+  ${pill(84,1540,`Гэтэл бид яагаад <b style="color:#4FB6FF;font-weight:800">&nbsp;цэнхэр&nbsp;</b> хардаг вэ?`,(t-t3+0.1)/0.5,'#4FB6FF').replace('class="lg pg"','class="lg pg" data-x').replace('font-size','x').replace('style="','style="font-size:44px;padding:22px 38px;')}`;
 },
 prism(t,d,si){
   const tb=W(si,'солонгын'),tc=W(si,'бүх');
