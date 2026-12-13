@@ -23,7 +23,7 @@ async function openPage() {
   if (preview) {
     const { b, p } = await openPage();
     for (const t of preview.split(',').map(Number)) {
-      await p.evaluate(t => render(t), t);
+      await p.evaluate(t => { render(t); return Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, t);
       await p.screenshot({ path: path.join(ep, `preview_${t}.png`) });
     }
     await b.close();
@@ -37,7 +37,7 @@ async function openPage() {
   await Promise.all([...Array(workers).keys()].map(async w => {
     const { b, p } = await openPage();
     for (let f = w * per; f < Math.min(total, (w + 1) * per); f++) {
-      await p.evaluate(t => render(t), f / fps);
+      await p.evaluate(t => { render(t); return Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, f / fps);
       await p.screenshot({ path: path.join(fdir, String(f).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
       if (++done % 100 === 0) console.log(`${done}/${total} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }

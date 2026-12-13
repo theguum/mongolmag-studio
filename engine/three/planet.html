@@ -4,9 +4,9 @@
 import * as THREE from 'three';
 const q=new URLSearchParams(location.search);const W=+q.get('w'),H=+q.get('h');
 const px=+(q.get('px')??0.55),py=+(q.get('py')??-0.1),R=+(q.get('r')??1.0),sunx=+(q.get('sx')??1),suny=+(q.get('sy')??0.35);
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);
 r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x020202);
+const scene=new THREE.Scene();if(!q.get('alpha'))scene.background=new THREE.Color(0x020202);
 const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100);cam.position.set(0,0,6);
 const noise=`
 float h(vec3 p){p=fract(p*0.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -14,7 +14,7 @@ float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),
 mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){float v=0.,a=.5;for(int i=0;i<7;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}`;
-const sun=new THREE.Vector3(sunx,suny,-0.55).normalize();
+const sun=new THREE.Vector3(sunx,suny,+(q.get('sz')??-0.55)).normalize();
 // planet
 const pm=new THREE.ShaderMaterial({uniforms:{sun:{value:sun}},vertexShader:`varying vec3 vN,vP,vV;void main(){vN=normalize(mat3(modelMatrix)*normal);vP=position;vec4 w=modelMatrix*vec4(position,1.);vV=normalize(cameraPosition-w.xyz);gl_Position=projectionMatrix*viewMatrix*w;}`,
 fragmentShader:noise+`uniform vec3 sun;varying vec3 vN,vP,vV;void main(){
@@ -35,7 +35,7 @@ fragmentShader:`uniform float R;uniform vec2 sun2;varying vec2 vP;void main(){fl
  vec3 c=vec3(1.,.17,.07)*g*(.04+1.3*side)*step(R*0.9,d);gl_FragColor=vec4(c,1.);}`});
 const atm=new THREE.Mesh(new THREE.PlaneGeometry(R*6,R*6),am);atm.position.copy(planet.position);scene.add(atm);
 // stars
-const N=2600,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);
+const N=q.get('nostars')?0:2600,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),col=new Float32Array(N*3);
 for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=-4-Math.random()*4;const b=Math.pow(Math.random(),5);col[i*3]=b;col[i*3+1]=b*.9;col[i*3+2]=b*.88;}
 g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
 scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.018,vertexColors:true,sizeAttenuation:true})));

@@ -4,7 +4,7 @@
 <style>
 html,body{width:1080px;height:1920px}
 body{background:#050505}
-#bg{position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,#160000 26%,#4A0000 58%,#1A0000 84%,#050505 100%)}
+#bg{position:absolute;inset:0;background:radial-gradient(55% 28% at 50% 33%,rgba(110,0,0,.32),transparent 70%),radial-gradient(70% 22% at 50% 100%,rgba(90,0,0,.22),transparent 70%),#030303 url(assets/bg-short.png) 0 0/1080px 1920px}
 #beams,#stage,#prev{position:absolute;inset:0}
 #hdr img{position:absolute;left:84px;top:140px;height:84px}
 #cap{position:absolute;left:84px;right:84px;top:1150px;font-weight:800;font-size:74px;line-height:1.04;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.55)}
@@ -22,7 +22,7 @@ body{background:#050505}
 </style></head>
 <body>
 <div id="bg"></div>
-<div id="beams"></div>
+<div id="beams" style="display:none"></div>
 <div class="dots"></div>
 <div id="prev"></div>
 <div id="stage"></div>
@@ -35,7 +35,7 @@ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>1-Math.pow(1-clamp(x),3);
 const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const lerp=(a,b,x)=>a+(b-a)*x;
-const STAR=(id,glow=1)=>`<svg viewBox="0 0 200 200" width="100%" height="100%" style="overflow:visible;filter:drop-shadow(0 0 ${30*glow}px rgba(255,50,30,.9)) drop-shadow(0 0 ${90*glow}px rgba(255,30,20,.6))"><defs><linearGradient id="a${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0C8"/><stop offset=".35" stop-color="#FF3A2A"/><stop offset="1" stop-color="#B00000"/></linearGradient><linearGradient id="b${id}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#FF4A3A"/><stop offset="1" stop-color="#C00000"/></linearGradient></defs><path d="M100 0 Q100 100 200 100 L100 100Z" fill="url(#b${id})"/><path d="M200 100 Q100 100 100 200 L100 100Z" fill="#A80000"/><path d="M100 200 Q100 100 0 100 L100 100Z" fill="#6E0000"/><path d="M0 100 Q100 100 100 0 L100 100Z" fill="url(#a${id})"/></svg>`;
+let GT=0;const STAR=(id,glow=1)=>`<img src="assets/star/${String(Math.floor(GT*12)%48).padStart(2,'0')}.png" style="width:118%;height:118%;margin:-9%;filter:drop-shadow(0 0 ${50*glow}px rgba(255,40,20,.35))">`;
 // appear: fade + slide up
 const ap=(x,dy=24)=>`opacity:${eo(x)};transform:translateY(${(1-eo(x))*dy}px)`;
 const pill=(x,y,txt,k,dot='#FF1F1F')=>`<div class="lg pg" style="left:${x}px;top:${y}px;${ap(k)}"><i style="background:${dot};box-shadow:0 0 12px ${dot}"></i>${txt}</div>`;
@@ -182,8 +182,7 @@ mars(t,d,si){
   let h='';
   if(A>0)h+=`<div class="a" style="left:0;top:0;opacity:${A}">
     ${pill(84,330,'Ангараг гараг',t/0.5)}
-    <div class="a" style="left:${540-300}px;top:${430+Math.sin(t*1.2)*6}px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#F2B27A 0%,#C8642E 38%,#7A2A12 72%,#2A0A04 100%);box-shadow:0 0 120px rgba(255,90,40,.35),inset -40px -40px 120px rgba(0,0,0,.55);opacity:${eo(t/0.7)};transform:scale(${lerp(.85,1,eo(t/0.9))})">
-     <div style="position:absolute;left:150px;top:200px;width:90px;height:60px;border-radius:50%;background:rgba(90,30,10,.45)"></div><div style="position:absolute;left:330px;top:330px;width:140px;height:80px;border-radius:50%;background:rgba(90,30,10,.35)"></div><div style="position:absolute;left:250px;top:440px;width:60px;height:40px;border-radius:50%;background:rgba(90,30,10,.4)"></div></div></div>`;
+    <img class="a" src="assets/mars.png" style="left:${540-450}px;top:${280+Math.sin(t*1.2)*6}px;width:900px;height:900px;mix-blend-mode:screen;opacity:${eo(t/0.7)};transform:scale(${lerp(.88,1,eo(t/0.9))}) rotate(${t*1.5}deg)"></div>`;
   if(B>0){const glow=eo((t-tb)/0.8);
     h+=`<div class="lg a" style="left:84px;top:330px;width:912px;height:760px;border-radius:44px;overflow:hidden;opacity:${B}">
      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A1E10,#8A5530 55%,#C99A62)"></div>
@@ -204,7 +203,7 @@ mars(t,d,si){
 }
 };
 
-window.render=(t)=>{
+window.render=(t)=>{GT=t;
   let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
   const sc=T.scenes[si],end=si+1<T.scenes.length?T.scenes[si+1].start:T.end;
   const lt=t-sc.start,d=end-sc.start;
@@ -216,7 +215,7 @@ window.render=(t)=>{
   else document.getElementById('prev').innerHTML='';
   // beams drift
   const b1=640+Math.sin(t*0.25)*70,b2=120+Math.cos(t*0.2)*60;
-  document.getElementById('beams').innerHTML=`<div class="beam" style="left:${b1}px;top:-200px;width:300px;height:2400px;background:linear-gradient(180deg,rgba(255,40,30,.05),rgba(255,40,30,.55) 45%,rgba(255,40,30,.08));transform:rotate(12deg)"></div><div class="beam" style="left:${b2}px;top:-400px;width:160px;height:2000px;background:linear-gradient(180deg,rgba(255,90,70,0),rgba(255,90,70,.3),rgba(255,90,70,0));transform:rotate(-28deg)"></div>`;
+  document.getElementById('beams').innerHTML=`<div class="beam" style="left:${b1}px;top:-200px;width:260px;height:2400px;background:linear-gradient(180deg,rgba(255,40,30,0),rgba(255,40,30,.16) 40%,rgba(255,40,30,0));transform:rotate(12deg)"></div>`;
   // progress
   document.getElementById('prog').innerHTML=T.scenes.map((_,i)=>`<i class="${i<si?'done':i==si?'on':''}"></i>`).join('');
   // captions (hidden on hook: the title carries it)
