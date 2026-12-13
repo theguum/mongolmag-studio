@@ -1,0 +1,190 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+/* Orbital sunrise: a huge dark planet, its limb lit from behind by the mongolmag star.
+   Everything is analytic in one fragment shader, so it stays sharp at any size.
+   Query (all in output pixels, y down):
+     w,h       canvas size
+     cx,cy,r   planet centre and radius
+     sa        position of the sun on the limb, degrees clockwise from the top
+     sc        size scale for glows / stars (default w/2560)
+     lit       depth of the sunlit band below the limb, px
+     sig       how far the glow reaches along the limb, px
+     atm, fl   atmosphere and flare strength          st, nb  stars and nebula strength
+     rh, rv    visible length of the horizontal / vertical flare rays, px (at sc=1)
+     ex        exposure      seed     ss  supersampling (n x n)
+     moon=x,y,r optional small crescent moon                                    */
+const q=new URLSearchParams(location.search);
+const P=(k,d)=>q.has(k)?+q.get(k):d;
+const W=P('w',2560),H=P('h',1440),R=P('r',5200),sc=P('sc',W/2560);
+const c=document.getElementById('c');c.width=W;c.height=H;
+const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false});
+const vs=`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const fs=`#version 300 es
+precision highp float;
+uniform vec2 res,C,moonC;
+uniform float R,sunA,sc,lit,sig,atm,fl,st,nb,ex,seed,moonR,grain,surf,rh,rv;
+uniform int ss,oct;
+out vec4 o;
+
+float h21(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}
+vec2 h22(vec2 p){vec3 p3=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yzx+33.33);return fract((p3.xx+p3.yz)*p3.zy);}
+float h31(vec3 p3){p3=fract(p3*.1031);p3+=dot(p3,p3.zyx+31.32);return fract((p3.x+p3.y)*p3.z);}
+vec3 h33(vec3 p3){p3=fract(p3*vec3(.1031,.1030,.0973));p3+=dot(p3,p3.yxz+33.33);return fract((p3.xxy+p3.yxx)*p3.zyx);}
+
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*f*(f*(f*6.-15.)+10.);
+ return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+            mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+const mat3 ROT=mat3(0.00,0.80,0.60,-0.80,0.36,-0.48,-0.60,-0.48,0.64);
+float fbm(vec3 p,int n){float v=0.,a=.5;for(int i=0;i<n;i++){v+=a*vn(p);p=ROT*p*2.02+vec3(11.3,5.1,7.7);a*=.5;}return v;}
+float ridged(vec3 p,int n){float v=0.,a=.5;for(int i=0;i<n;i++){float t=1.-abs(2.*vn(p)-1.);v+=a*t*t;p=ROT*p*2.07+vec3(3.3,9.1,1.7);a*=.5;}return v;}
+
+// crater field: random spheres cutting the surface
+float craters(vec3 p){vec3 i=floor(p),f=fract(p);float h=0.;
+ for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){
+  vec3 g=vec3(x,y,z),id=i+g;vec3 r3=h33(id+seed);float rr=.14+.34*r3.x*r3.x;
+  if(h31(id+7.7+seed)<.42)continue;
+  float d=length(g+h33(id+3.1+seed)-f)/rr;
+  float bowl=(d<1.)?-(1.-d*d)*.55:0.;
+  float rim=exp(-pow((d-1.)/.16,2.))*.30;
+  h+=(bowl+rim)*rr*2.2;}
+ return h;}
+float height(vec3 p,float fade){
+ float h=1.25*ridged(p*9.,oct)+.55*fbm(p*31.,oct-1);
+ h+=.60*craters(p*26.)+.34*craters(p*67.+4.)+fade*.20*craters(p*171.+9.);
+ return h;}
+
+vec3 stars(vec2 p){vec3 col=vec3(0.);
+ for(int l=0;l<3;l++){float fl_=float(l);float cell=(l==0?23.:(l==1?58.:150.))*sc;vec2 g=p/cell,id=floor(g),f=fract(g);
+  for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){vec2 of=vec2(x,y),k=id+of+fl_*31.7+seed*13.;
+   if(h21(k+5.)<(l==0?.50:(l==1?.45:.62)))continue;
+   vec2 d=(of+h22(k)-f)*cell;float b=pow(h21(k+9.1),l==0?5.:(l==1?2.6:1.3));
+   float rad=(l==0?.62:(l==1?.85:1.25))*sc*(.85+.5*b);
+   vec3 tint=mix(vec3(1.,.80,.68),vec3(.82,.90,1.),h21(k+2.2));
+   float I=b*exp(-dot(d,d)/(rad*rad))*(l==0?.55:(l==1?.95:1.7));
+   if(l==2){I+=b*b*.05/(1.+dot(d,d)/(7.*sc*sc));                       // soft halo
+    float sx=exp(-abs(d.y)/(.7*sc))/(1.+pow(abs(d.x)/(5.*sc),2.)),sy=exp(-abs(d.x)/(.7*sc))/(1.+pow(abs(d.y)/(5.*sc),2.));
+    I+=b*b*.35*(sx+sy);}                                                // tiny 4-point sparkle
+   col+=I*tint;}}
+ return col;}
+
+vec3 scene(vec2 p){
+ vec2 up=vec2(sin(sunA),-cos(sunA));             // direction from planet centre to the sun point
+ vec2 tg=vec2(up.y,-up.x);                        // tangent of the limb there
+ vec2 S=C+R*up;
+ vec2 dC=p-C;float dist=length(dC),hgt=dist-R;   // hgt>0 : above the limb
+ vec2 dir=dC/max(dist,1e-3);
+ float along=R*atan(dot(dir,tg),dot(dir,up));     // arc length from the sun point
+ float A=.045+.955*exp(-pow(abs(along)/(sig*sc),1.55));
+ vec3 col=vec3(0.);
+
+ // ---------- deep space
+ float glowMask=0.;
+ if(hgt>-1.){
+  vec3 stc=stars(p)*st;
+  float n1=fbm(vec3(p/(1050.*sc),seed*.37),5),n2=fbm(vec3(p/(360.*sc)+n1*2.2,seed*.37+3.),6),n3=fbm(vec3(p/(120.*sc)-n2*1.3,seed+8.),5);
+  float neb=smoothstep(.40,.78,n1)*smoothstep(.25,.80,n2)*(.55+.9*n3);
+  vec3 nebc=vec3(.62,.035,.022)*neb*nb*.030;
+  col+=nebc;
+  // atmosphere seen against space
+  float h=max(hgt,0.)/sc;
+  float a1=exp(-h/3.6),a2=exp(-h/26.),a3=exp(-h/120.),a4=exp(-h/420.);
+  vec3 at=vec3(1.,.50,.30)*a1*2.8+vec3(1.,.13,.06)*a2*.62+vec3(1.,.06,.035)*a3*.15+vec3(1.,.04,.03)*a4*.022;
+  at+=vec3(1.,.12,.06)*.16*exp(-pow((h-19.)/2.4,2.));                 // faint second shell (airglow line)
+  col+=at*A*atm;
+  glowMask=clamp((a2*.9+a3*.55+a4*.2)*A*atm,0.,1.);
+  col+=stc*(1.-.92*glowMask)*smoothstep(-1.,1.5,hgt);
+ }
+ // ---------- planet
+ if(hgt<1.){
+  vec2 qd=vec2(dC.x,-dC.y)/R;float z2=1.-dot(qd,qd);float z=sqrt(max(z2,0.));
+  vec3 N=vec3(qd,z);
+  float d0=lit/R;float tb=(1.-d0)/sqrt(max(2.*d0-d0*d0,1e-6));float cb=1./sqrt(1.+tb*tb),sb=tb*cb;
+  vec3 L=vec3(vec2(up.x,-up.y)*cb,-sb);
+  float nl0=dot(N,L);
+  vec3 sur=vec3(0.);
+  if(nl0>-.02&&surf>0.){
+   vec3 Ps=ROT*N+vec3(seed*.13,.0,.0);
+   float fade=smoothstep(.02,.10,z);
+   vec3 T1=normalize(cross(N,vec3(.31,.11,.94))),T2=cross(N,T1);float e=1.2/R;
+   float h0=height(Ps,fade),h1=height(ROT*normalize(N+T1*e)+vec3(seed*.13,0.,0.),fade),h2=height(ROT*normalize(N+T2*e)+vec3(seed*.13,0.,0.),fade);
+   vec3 Nb=normalize(N-(T1*(h1-h0)+T2*(h2-h0))/e*.0034*surf);
+   float nl=max(dot(Nb,L),0.);
+   float term=smoothstep(-.012,.055,nl0);
+   float alb=fbm(Ps*5.5,5);
+   vec3 albc=mix(vec3(.26,.085,.055),vec3(.74,.33,.22),smoothstep(.25,.80,alb))*(.72+.5*h0*.6);
+   sur=albc*vec3(1.,.52,.36)*nl*term*8.5*(.22+.78*A);
+  }
+  // haze over the limb (seen against the planet)
+  float hi=max(-hgt,0.)/sc;
+  vec3 hz=vec3(1.,.50,.30)*exp(-hi/2.4)*2.3+vec3(1.,.13,.06)*exp(-hi/17.)*.34+vec3(1.,.06,.035)*exp(-hi/70.)*.06;
+  vec3 pl=sur+hz*A*atm;
+  float edge=smoothstep(1.,-1.,hgt);
+  col=mix(col,pl,edge);
+ }
+ // ---------- optional moon
+ if(moonR>0.){vec2 dm=p-moonC;float dl=length(dm);
+  if(dl<moonR+1.){vec2 qm=vec2(dm.x,-dm.y)/moonR;float zm=sqrt(max(1.-dot(qm,qm),0.));vec3 Nm=vec3(qm,zm);
+   vec2 toS=normalize(S-moonC);vec3 Lm=normalize(vec3(toS.x,-toS.y,-.55));
+   vec3 Pm=ROT*Nm*1.7+3.;float hm=fbm(Pm*4.,6);
+   vec3 T1=normalize(cross(Nm,vec3(.31,.11,.94))),T2=cross(Nm,T1);float e=.004;
+   float g1=fbm(ROT*normalize(Nm+T1*e)*1.7*4.+12.,6)-hm,g2=fbm(ROT*normalize(Nm+T2*e)*1.7*4.+12.,6)-hm;
+   vec3 Nb=normalize(Nm-(T1*g1+T2*g2)/e*.05);
+   float nl=max(dot(Nb,Lm),0.)*smoothstep(-.02,.10,dot(Nm,Lm));
+   vec3 mc=mix(vec3(.26,.10,.07),vec3(.70,.36,.25),hm)*vec3(1.,.66,.5)*nl*4.2;
+   mc+=vec3(1.,.2,.1)*pow(1.-zm,3.)*.10*max(dot(Nm,Lm)+.3,0.);
+   col=mix(col,mc,smoothstep(1.,-1.,dl-moonR));}}
+ // ---------- the star (sun) rising over the limb: lens flare, drawn over everything
+ vec2 d=p-S;float dx=d.x/sc,dy=-d.y/sc;float len=length(vec2(dx,dy));   // flare is a lens effect: aligned to the frame
+ float inside=smoothstep(2.,-6.,hgt/sc);                          // 1 below the limb
+ float core=9.*exp(-len*len/(2.*7.*7.));                           // white-hot core
+ float halo1=1.3/(1.+pow(len/22.,2.4));                            // tight warm bloom
+ float halo2=.17*exp(-len/105.);                                   // soft red bloom
+ // rays: fade exponentially and end exactly at rh / rv
+ float rayH=exp(-abs(dy)/(.95+.9*exp(-abs(dx)/120.)))*1.7*exp(-abs(dx)/(rh*.30))*(1.-smoothstep(.5*rh,rh,abs(dx)));
+ float rayV=exp(-abs(dx)/(.90+.9*exp(-abs(dy)/70.)))*1.5*exp(-abs(dy)/(rv*.36))*(1.-smoothstep(.5*rv,rv,abs(dy)));
+ float m=pow(pow(abs(dx)/1.6,.5)+pow(abs(dy),.5),2.);              // concave 4-point contours = the logo's sparkle
+ float spark=2.0*exp(-m/62.);
+ float below=inside*step(dy,0.);
+ vec3 flare=vec3(1.,.97,.94)*core+vec3(1.,.62,.46)*halo1+vec3(1.,.10,.05)*halo2
+           +vec3(1.,.44,.29)*rayH+vec3(1.,.48,.32)*rayV*(1.-.72*below)+vec3(1.,.24,.13)*spark*(1.-.35*below);
+ col+=flare*fl*(1.-.40*inside);
+ return col;}
+
+void main(){
+ vec2 fc=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+ vec3 acc=vec3(0.);
+ for(int i=0;i<ss;i++)for(int j=0;j<ss;j++){
+  vec2 of=(vec2(i,j)+.5)/float(ss)-.5;
+  vec3 c=scene(fc+of);
+  acc+=1.-exp(-c*ex);}
+ vec3 col=acc/float(ss*ss);
+ // soft vignette
+ vec2 uv=(fc-res*.5)/res.y;col*=1.-.22*smoothstep(.55,1.35,length(uv));
+ col=pow(col,vec3(1./2.2));
+ float gn=h21(fc+seed*7.3)-.5,gn2=h21(fc*1.7+31.+seed)-.5;
+ col+=(gn+gn2)*grain*(.35+.9*sqrt(max(col.r,.0)));
+ col+=(h21(fc+91.7)-.5)/255.;
+ o=vec4(clamp(col,0.,1.),1.);}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.log('GLSL: '+gl.getShaderInfoLog(x));return x}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.log('LINK: '+gl.getProgramInfoLog(pr));
+gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const la=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(la);gl.vertexAttribPointer(la,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);
+const f1=(n,v)=>gl.uniform1f(U(n),v);
+gl.uniform2f(U('res'),W,H);gl.uniform2f(U('C'),P('cx',W/2),P('cy',H*0.62+R));
+f1('R',R);f1('sunA',P('sa',0)*Math.PI/180);f1('sc',sc);f1('lit',P('lit',120*sc));f1('sig',P('sig',520));
+f1('atm',P('atm',1));f1('fl',P('fl',1));f1('st',P('st',1));f1('nb',P('nb',1));f1('ex',P('ex',1));f1('seed',P('seed',1));f1('grain',P('grain',0.012));f1('rh',P('rh',600));f1('rv',P('rv',270));f1('surf',P('surf',1));
+const moon=(q.get('moon')||'0,0,0').split(',').map(Number);gl.uniform2f(U('moonC'),moon[0],moon[1]);f1('moonR',moon[2]);
+gl.uniform1i(U('ss'),P('ss',2));
+gl.uniform1i(U('oct'),Math.max(3,Math.min(8,Math.floor(Math.log2(R/(3*9)))+1)));
+gl.viewport(0,0,W,H);
+// draw in horizontal tiles so a slow software GPU never hits a watchdog
+const tiles=P('tiles',8);gl.enable(gl.SCISSOR_TEST);
+let t=0;const t0=performance.now();
+(function step(){gl.scissor(0,Math.floor(H*t/tiles),W,Math.ceil(H/tiles)+1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.finish();t++;
+ if(t<tiles)setTimeout(step,0);else{const px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);console.log('rendered in '+Math.round(performance.now()-t0)+' ms');window.done=true;}})();
+</script></body></html>

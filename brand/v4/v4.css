@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:'Inter Display',Inter,sans-serif;overflow:hidden;position:relative;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.a{position:absolute}
+.lt{font-weight:300;text-transform:uppercase;letter-spacing:.035em;white-space:nowrap}
+.bd{font-weight:800;text-transform:uppercase;letter-spacing:-.018em;white-space:nowrap}
+.cap{font-weight:600;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.red{color:#FF1F1F}
+.sh{text-shadow:0 2px 26px rgba(0,0,0,.6)}
