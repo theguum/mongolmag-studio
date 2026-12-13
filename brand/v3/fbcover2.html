@@ -1,9 +1,20 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="v2.css"><style>
 body{width:1640px;height:856px;background:#000 url(bg-fb2.png) 0 0/1640px 856px}
-.t{position:absolute;left:0;width:1640px;text-align:center;font-family:'Inter Display',Inter;font-weight:700;font-size:150px;line-height:1;letter-spacing:-.06em;word-spacing:.02em;color:#FF0F0F;white-space:nowrap}
+.t{position:absolute;left:0;width:1640px;text-align:center;font-family:'Inter Display',Inter;font-weight:800;line-height:1;letter-spacing:-.065em;word-spacing:.02em;color:#FF0F0F;white-space:nowrap}
+.t span{display:inline-block}
 </style></head><body>
 <div class="grain"></div>
-<div class="t" style="top:190px">Curating Curiosity</div>
-<div class="t" style="top:358px">Inspiring Minds.</div>
-<img src="../logo/logo-mark.svg" style="position:absolute;left:784px;top:322px;width:72px">
+<div class="t" id="l1"><span>Curating Curiosity</span></div>
+<div class="t" id="l2"><span>Inspiring Minds.</span></div>
+<img id="lg" src="../logo/logo-mark.svg" style="position:absolute;width:57px">
+<script>
+// layout copied from the reference: line 1 = 65% of width, baselines at 46.6% / 64.7% of height, logo 3.5% wide at (51%, 50%)
+const W=1640,H=856,l1=document.getElementById('l1'),l2=document.getElementById('l2');
+let fs=172;l1.style.fontSize=l2.style.fontSize=fs+'px';
+const w=l1.firstChild.getBoundingClientRect().width;fs=fs*(0.65*W)/w;l1.style.fontSize=l2.style.fontSize=fs+'px';
+// baseline of a line-height:1 box sits at ~0.80em for Inter Display (ascender 0.969, descender 0.242 normalised)
+const asc=0.80;
+l1.style.top=(0.466*H-asc*fs)+'px';l2.style.top=(0.647*H-asc*fs)+'px';
+const lg=document.getElementById('lg');lg.style.left=(0.51*W-28.5)+'px';lg.style.top=(0.50*H-20.5)+'px';
+</script>
 </body></html>
