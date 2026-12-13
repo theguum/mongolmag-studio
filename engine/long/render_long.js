@@ -31,24 +31,29 @@ async function openPage() {
     await b.close();
     return;
   }
-  const fdir = path.join(ep, 'frames');
-  fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir);
+  // each worker pipes JPEG frames straight into its own ffmpeg segment (no frames on disk)
+  const { spawn } = require('child_process');
   const total = Math.ceil((timing.duration + timing.tail) * fps);
   const per = Math.ceil(total / workers);
   let done = 0; const t0 = Date.now();
+  const segs = [...Array(workers).keys()].map(w => path.join(ep, `.seg${w}.mp4`));
   await Promise.all([...Array(workers).keys()].map(async w => {
+    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', segs[w]], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const closed = new Promise(r => ff.on('close', r));
     const { b, p } = await openPage();
     for (let f = w * per; f < Math.min(total, (w + 1) * per); f++) {
       await p.evaluate(t => { render(t); return Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, f / fps);
-      await p.screenshot({ path: path.join(fdir, String(f).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
-      if (++done % 100 === 0) console.log(`${done}/${total} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+      const buf = await p.screenshot({ type: 'jpeg', quality: 92 });
+      if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+      if (++done % 300 === 0) console.log(`${done}/${total} frames, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
-    await b.close();
+    ff.stdin.end(); await closed; await b.close();
   }));
-  const out = path.join(ep, opt('out','youtube.mp4'));
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(fdir, '%05d.jpg'),
-    '-i', path.join(ep, 'voice.mp3'), '-c:v', 'libx264', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-crf', '18',
-    '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out]);
-  fs.rmSync(fdir, { recursive: true, force: true });
+  const list = path.join(ep, '.segs.txt'); fs.writeFileSync(list, segs.map(s => `file '${s}'`).join('\n'));
+  const out = path.join(ep, opt('out', 'youtube.mp4'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', path.join(ep, 'voice.mp3'),
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out]);
+  segs.concat([list]).forEach(f => fs.rmSync(f, { force: true }));
   console.log('done', out, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
 })();
