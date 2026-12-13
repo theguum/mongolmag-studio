@@ -182,7 +182,7 @@ mars(t,d,si){
   let h='';
   if(A>0)h+=`<div class="a" style="left:0;top:0;opacity:${A}">
     ${pill(84,330,'Ангараг гараг',t/0.5)}
-    <img class="a" src="assets/mars.png" style="left:${540-450}px;top:${280+Math.sin(t*1.2)*6}px;width:900px;height:900px;mix-blend-mode:screen;opacity:${eo(t/0.7)};transform:scale(${lerp(.88,1,eo(t/0.9))}) rotate(${t*1.5}deg)"></div>`;
+    <img class="a" src="assets/mars.png" style="left:${540-450}px;top:${280+Math.sin(t*1.2)*6}px;width:900px;height:900px;mix-blend-mode:screen;-webkit-mask:radial-gradient(closest-side,#000 78%,transparent);opacity:${eo(t/0.7)};transform:scale(${lerp(.88,1,eo(t/0.9))})"></div>`;
   if(B>0){const glow=eo((t-tb)/0.8);
     h+=`<div class="lg a" style="left:84px;top:330px;width:912px;height:760px;border-radius:44px;overflow:hidden;opacity:${B}">
      <div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A1E10,#8A5530 55%,#C99A62)"></div>
