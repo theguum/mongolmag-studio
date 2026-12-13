@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--red:#FF1A1A;--blue:#13A8FF;--ink:#000;--paper:#fff;--grey:#9A9A9A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#top{position:absolute;top:90px;left:70px;right:70px;display:flex;align-items:center;gap:22px}
+#top img{width:96px;height:96px;border-radius:50%}
+#top .chip{background:var(--red);color:#fff;font-weight:900;font-size:34px;letter-spacing:2px;padding:10px 24px;border-radius:40px}
+#top .brand{font-weight:800;font-size:40px}
+#bar{position:absolute;top:0;left:0;height:12px;background:var(--red)}
+#stage{position:absolute;top:300px;left:0;width:1080px;height:1000px}
+#cap{position:absolute;top:1380px;left:60px;right:60px;text-align:center;font-weight:900;font-size:84px;line-height:1.12;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 10px;transition:none}
+#cap .on{color:var(--red);transform:scale(1.06)}
+#foot{position:absolute;bottom:110px;left:0;right:0;text-align:center;color:#555;font-size:30px;font-weight:600}
+</style></head>
+<body>
+<div id="bar"></div>
+<div id="top"><img src="assets/logo.jpg"><span class="brand">mongolmag</span><span class="chip" id="series"></span></div>
+<div id="stage"></div>
+<div id="cap"></div>
+<div id="foot">@mongolmag</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const lerp=(a,b,x)=>a+(b-a)*x;
+let S,T,chunks;
+window.setup=(script,timing)=>{
+  S=script;T=timing;document.getElementById('series').textContent=S.series.toUpperCase();
+  chunks=[];let c=[];
+  T.words.forEach((w,i)=>{c.push(i);const len=c.map(j=>T.words[j].w).join(' ').length;
+    const end=/[.?!:,]$/.test(w.w);
+    if(len>16||end||c.length>=3){chunks.push(c);c=[];}});
+  if(c.length)chunks.push(c);
+};
+const W=1080,H=1000;
+const ring=(cx,cy,r,rot,col='#13A8FF',sw=14)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="60 34 4 34" transform="rotate(${rot} ${cx} ${cy})"/>`;
+const txt=(x,y,s,size,col='#fff',w=900,anchor='middle',op=1)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${col}" text-anchor="${anchor}" opacity="${op}" font-family="Inter">${s}</text>`;
+const star=(x,y,r,col='#FF1A1A',op=1)=>`<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="${col}" opacity="${op}"/>`;
+const SPEC=['#8B00FF','#3B3BFF','#13A8FF','#22D36B','#FFE11A','#FF8A00','#FF1A1A'];
+const scenes={
+ hook(t,d){const a=eo(t/0.6),b=eo((t-0.5)/0.6),c=eo((t-1.1)/0.5),q=eo((t-2.4)/0.6);
+  return ring(540,560,470,t*20)+star(180,140,40,'#FF1A1A',a)+
+   txt(540,360,'ТЭНГЭР',110,'#fff',900,'middle',a)+txt(540,490,'ЯАГААД',110,'#fff',900,'middle',b)+
+   `<g transform="translate(540 660) scale(${lerp(0.6,1,c)})">${txt(0,0,'ЦЭНХЭР',150,'#13A8FF',900,'middle',c)}</g>`+
+   txt(540,800,'ВЭ?',110,'#FF1A1A',900,'middle',c)+
+   txt(540,1000,'Хариулт нь таны бодсоноос өөр',44,'#9A9A9A',600,'middle',q);},
+ prism(t,d){const beam=eo(t/0.8),fan=eo((t-0.8)/1.2);let s='';
+  s+=`<line x1="60" y1="520" x2="${lerp(60,470,beam)}" y2="${lerp(520,500,beam)}" stroke="#fff" stroke-width="22" stroke-linecap="round"/>`;
+  s+=`<polygon points="540,300 700,640 380,640" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" opacity="${eo(t/0.4)}"/>`;
+  SPEC.forEach((c,i)=>{const y2=lerp(330,830,i/6);s+=`<line x1="600" y1="500" x2="${lerp(600,1040,fan)}" y2="${lerp(500,y2,fan)}" stroke="${c}" stroke-width="20" stroke-linecap="round"/>`});
+  s+=txt(540,180,'Цагаан гэрэл =',64,'#fff',800,'middle',eo(t/0.5))+txt(540,940,'7 өнгийн нийлбэр',64,'#FFE11A',900,'middle',fan);
+  return s;},
+ scatter(t,d){let s='';const sun=eo(t/0.5);
+  s+=`<circle cx="130" cy="130" r="${80*sun}" fill="#FFE11A"/>`;
+  const mols=[[380,380],[620,300],[820,520],[480,640],[700,760],[300,820],[900,250]];
+  mols.forEach(([x,y],i)=>{const ap=eo((t-0.3-i*0.12)/0.4);
+    s+=`<circle cx="${x}" cy="${y}" r="${26*ap}" fill="#fff"/><circle cx="${x+30}" cy="${y}" r="${26*ap}" fill="#fff"/>`;
+    const k=clamp((t-1.5-i*0.15)/1.2);if(k>0){for(let a=0;a<8;a++){const an=a*Math.PI/4+i;const r=lerp(40,150,eo(k));
+      s+=`<line x1="${x+15+Math.cos(an)*45}" y1="${y+Math.sin(an)*45}" x2="${x+15+Math.cos(an)*r}" y2="${y+Math.sin(an)*r}" stroke="#13A8FF" stroke-width="10" stroke-linecap="round" opacity="${1-k*0.5}"/>`}}});
+  const rp=eo((t-1)/2);s+=`<line x1="180" y1="180" x2="${lerp(180,1060,rp)}" y2="${lerp(180,980,rp)}" stroke="#FF1A1A" stroke-width="12" stroke-dasharray="30 20"/>`;
+  s+=txt(540,60,'N₂ · O₂ молекулууд',56,'#fff',800,'middle',eo((t-0.3)/0.5));
+  s+=txt(1040,995,'улаан → шулуун',44,'#FF1A1A',800,'end',rp)+txt(40,995,'цэнхэр → бүх зүг',44,'#13A8FF',800,'start',eo((t-2)/0.6));
+  return s;},
+ ratio(t,d){const g=eo((t-0.4)/2.2),n=(1+4.8*g).toFixed(1);let s='';
+  const base=880,u=110;
+  s+=`<rect x="250" y="${base-u*eo(t/0.5)}" width="200" height="${u*eo(t/0.5)}" rx="16" fill="#FF1A1A"/>`;
+  s+=`<rect x="630" y="${base-u*(1+4.8*g)}" width="200" height="${u*(1+4.8*g)}" rx="16" fill="#13A8FF"/>`;
+  s+=txt(350,base+70,'улаан',48,'#FF1A1A',800)+txt(730,base+70,'цэнхэр',48,'#13A8FF',800);
+  s+=txt(350,base-u-30,'1×',64,'#fff',900,'middle',eo(t/0.5))+txt(730,base-u*(1+4.8*g)-30,`${n}×`,90,'#fff',900);
+  s+=txt(300,140,'Сарнилт',56,'#9A9A9A',700,'middle',eo(t/0.5));
+  return s;},
+ violet(t,d){let s='';const a=eo(t/0.6),dim=eo((t-2.5)/1),eye=eo((t-4.5)/0.8);
+  SPEC.forEach((c,i)=>{const op=i==0?lerp(1,0.18,dim):1;s+=`<rect x="${90+i*130}" y="${380-60*a}" width="120" height="260" rx="10" fill="${c}" opacity="${op*a}"/>`});
+  s+=txt(155,260,'НИЛ?',56,'#8B00FF',900,'middle',a);
+  s+=txt(155,720,'нар бага цацруулна',34,'#9A9A9A',700,'start',dim).replace('text-anchor="start"','text-anchor="start"');
+  s+=`<g opacity="${eye}" transform="translate(540 820)"><path d="M-170 0 Q0 -120 170 0 Q0 120 -170 0Z" fill="none" stroke="#fff" stroke-width="12"/><circle r="55" fill="#13A8FF"/><circle r="22" fill="#000"/></g>`;
+  s+=ring(415,450,150,t*30,'#fff',8).replace('stroke-dasharray="60 34 4 34"',`stroke-dasharray="40 20" opacity="${eye}"`);
+  s+=txt(540,980,'нүд цэнхэрт илүү мэдрэмтгий',44,'#fff',800,'middle',eye);
+  return s;},
+ sunset(t,d){const k=eo((t-1)/(d-2));
+  const sky=`rgb(${lerp(19,255,k)|0},${lerp(168,110,k)|0},${lerp(255,40,k)|0})`;
+  let s=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="${sky}"/></linearGradient></defs>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#g)" opacity="0.85"/>`;
+  s+=`<path d="M-200 1000 Q540 700 1280 1000Z" fill="#111" stroke="#333" stroke-width="4"/>`;
+  s+=`<path d="M-300 1100 Q540 480 1380 1100" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 14" opacity="0.6"/>`;
+  const sx=lerp(540,980,k),sy=lerp(150,650,k);
+  s+=`<circle cx="${sx}" cy="${sy}" r="70" fill="${k>0.5?'#FF8A00':'#FFE11A'}"/>`;
+  s+=`<line x1="${sx}" y1="${sy}" x2="420" y2="820" stroke="#fff" stroke-width="8" stroke-dasharray="24 16"/>`;
+  s+=`<circle cx="420" cy="822" r="18" fill="#FF1A1A"/>`;
+  s+=txt(60,120,k<0.5?'Үд: богино зам':'Жаргах: урт зам',60,'#fff',900,'start');
+  return s;},
+ mars(t,d){let s='';const p=eo(t/0.8),cta=eo((t-(d-3.2))/0.6);
+  s+=`<defs><radialGradient id="m" cx="0.5" cy="0.6"><stop offset="0" stop-color="#6FB8FF"/><stop offset="0.35" stop-color="#C8A27A"/><stop offset="1" stop-color="#5A2A14"/></radialGradient></defs>`;
+  s+=`<g opacity="${1-cta}"><circle cx="540" cy="480" r="${360*p}" fill="url(#m)"/><circle cx="540" cy="560" r="${26*p}" fill="#fff"/>`+
+     txt(540,960,'Ангараг: цэнхэр нар жаргалт',54,'#13A8FF',900,'middle',eo((t-0.8)/0.6))+`</g>`;
+  s+=`<g opacity="${cta}">`+ring(540,420,270,t*25)+`<image href="assets/logo.jpg" x="340" y="220" width="400" height="400" clip-path="circle(190px at 200px 200px)"/>`+
+     `<rect x="290" y="790" width="500" height="120" rx="60" fill="#FF1A1A"/>`+txt(540,872,'ДАГААРАЙ',62,'#fff',900)+`</g>`;
+  return s;}
+};
+window.render=(t)=>{
+  let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
+  const sc=T.scenes[si],end=si+1<T.scenes.length?T.scenes[si+1].start:T.duration+0.6;
+  const lt=t-sc.start,d=end-sc.start;
+  const fade=Math.min(eo(lt/0.25),eo((end-t)/0.2+ (si==T.scenes.length-1?1:0)));
+  document.getElementById('stage').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="opacity:${fade}">${scenes[sc.k](lt,d)}</svg>`;
+  document.getElementById('bar').style.width=(clamp(t/T.duration)*1080)+'px';
+  let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.05)wi=i});
+  const ch=chunks.find(c=>c.includes(wi))||[];
+  document.getElementById('cap').innerHTML=ch.map(i=>`<span class="${i==wi?'on':''}">${T.words[i].w}</span>`).join(' ');
+};
+</script></body></html>
