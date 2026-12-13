@@ -1,0 +1,42 @@
+# МонголМааг — өдөр тутмын үйлдвэрлэлийн заавар (автомат session-д)
+
+Хэрэглэгчтэй ЗӨВХӨН монгол кириллээр харилц. Бүх видео AI-аар хийгдэнэ. Хуваарь: `SCHEDULE.md`. Пост бичих хэв маяг: `CAPTION_STYLE.md`. Эрх: `RIGHTS.md`. Урт сэдвүүд: `episodes/content-plan-long.md`.
+
+## 0. Орчин бэлдэх (шинэ session бүрт)
+```
+cd engine/long && npm i && node mkgeo.js && cd ../..     # geo.js (gitignored)
+```
+Playwright/Chromium суусан. ffmpeg, python3 бэлэн. ElevenLabs: `api.elevenlabs.io` прокси түлхүүр тавьдаг (`xi-api-key: proxy-injected`).
+Git: `git -c user.name="mongolmag-bot" -c user.email="noreply@anthropic.com" commit` → `git -c push.negotiate=true push -q origin main`. mp4, frames, .tts, sfx.wav, geo.js — gitignored.
+
+## 1. Урт бичлэг (16:9, ~7–9 мин) — `episodes/L0NN-<slug>/`
+1. **Скрипт** `script.md` — L001-ийн бүтцийг дага (`episodes/L001-dalai-garts/script.md`): 8 бүлэг (0 hook … 7 дүгнэлт), `[Дүрс: ...]` тэмдэглэгээ.
+   - Hook-ийн төгсгөлд НЭГ удаа: «Эхлээд нэг хүсэлт: бичлэг таалагдвал лайк дарж, сувгийг маань субскрайб хийгээрэй.»
+   - Төгсгөл: «… Биднийг дагаарай.» («МонголМааг» гэж ХЭЛҮҮЛЭХГҮЙ — TTS буруу дууддаг).
+   - **Баримт бүрийг WebSearch-ээр шалга**; маргаантай/баталгаагүй тоог хасах эсвэл «ойролцоогоор» гэх. Эх сурвалжаа posts.json-д бич.
+   - Тоог үгээр бичих шаардлагагүй — `parse_md.py` NUM орлуулалт хийнэ; шинэ тоо гарвал NUM-д нэм.
+2. `python3 engine/long/parse_md.py <ep>` → script.json; `python3 engine/long/tts_long.py <ep>` → voice.mp3 + timing.json; `python3 engine/long/fix_caps.py <ep>`.
+3. **Дүрс** `scenes.js` — L001-ийнхийг загвар болго (SC={c0b0:…}, helpers MAP/PT/LBL/LINE/POLY, W(si,'үг') = үгийн цаг). c7b1 = CTA (@mongolmag · ДАГААРАЙ товч + лого).
+4. Урьдчилан харах: `cd engine/long && node render_long.js ../../<ep> --preview 10,60,...` → PNG-үүдийг хараад давхцал, тасархай текстийг зас.
+5. `engine/finalize.sh <L0NN-slug>` (≈25–30 мин; render → events → sfx → music → youtube-final.mp4). Хэрэв зөвхөн render хийгээд зогсвол үлдсэнийг гараар: `node engine/events.js <ep> --long --tail 20; python3 engine/sfx.py <ep>; python3 engine/music.py <ep>/youtube.mp4 brand/sound/loop-C.mp3 -21 <ep>/youtube-final.mp4 <ep>/sfx.wav`.
+6. Thumbnail 1280×720: `engine/long/thumb_L001.html`-ийг хуулж текстийг соль → `<ep>/thumbnail.png`.
+7. Шалгах: дуу −15…−16 LUFS, хэдэн кадр нүдээр.
+
+## 2. Товч хувилбар 9:16 (~50 сек) — `episodes/L0NNs-<slug>-9x16/`
+`episodes/L001s-dalai-garts-9x16/` загвар: script.json (hook, 5–6 гол санаа, cta «Бүтэн бичлэгийг Ютюб дээрээс үзээрэй. Биднийг дагаарай.»), `python3 engine/tts.py <ep>`, scenes.js, `CTA(t,si,['Бүтэн N минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар'])`, `engine/finalize.sh <ep>` → short-final.mp4.
+
+## 3. Тусдаа Shorts (~35–45 сек) — `episodes/0NN-<slug>/`
+Скриптүүд 004–008 бэлэн (week1-scripts.md); 009-өөс шинээр бич (Яагаад? цуврал, баримт шалгаж). `python3 engine/tts.py`, scenes.js (003/004/005 загвар), `engine/finalize.sh <ep>`. CTA дараагийн Shorts-ыг заана.
+
+## 4. Buffer (org `6b0af779f4da1c7ddff0ecba`)
+- YouTube `6b1ed69fce80d47a499fdfcb`, Facebook `6b1ed5f6ce80d47a499fd84a`. Цагийн бүс +08:00.
+- `upload_asset` (file name+size) → буцсан URL руу `curl --fail-with-body -X PUT --data-binary @file "<url>"` (uploads.buffer.com зөвшөөрөгдсөн).
+- Shorts: YouTube `{type:short, categoryId:"27", isAiGenerated:true, madeForKids:false}` + Facebook `{type:reel}`.
+- Урт: YouTube `{type:regularVideo, categoryId:"27", isAiGenerated:true}`; тайлбарт бүлгийн цаг (timing.json chapters), эх сурвалж, «👍 лайк, субскрайб», @mongolmag, сувгийн линк.
+- **Урт гарсны дараа** (19:00-ийн дараа): `get_post` → `externalLink` (youtube.com/watch?v=…) → Facebook `{type:post, linkAttachment:{url}}` албан бус тексттэй.
+- Үнэгүй багц 10 хуваарьт пост хязгаартай; create_post хязгаарт тулбал үлдсэнийг дараагийн ажиллагаанд үлдээгээд мэдэгд.
+
+## 5. Хязгаар, аюулгүй байдал
+- ElevenLabs Creator ≈100k тэмдэгт/сар; урт ≈8–9k. Квот дуусвал (401/quota) зогсоод хэрэглэгчид мэдэгд — өөр дуу хоолой/үйлчилгээ бүү ашигла.
+- API түлхүүрийг хэзээ ч чатанд асуухгүй, файлд бичихгүй.
+- Хүний нэр, логог зураг болгон ашиглахгүй; Natural Earth газрын зураг, өөрсдийн хөгжим (loop-C) л.
