@@ -14,6 +14,8 @@ async function openPage() {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.join(__dirname, 'short.html'));
+  const sc = path.join(ep, 'scenes.js');
+  if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });   // episode-specific scenes
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   return { b, p };
