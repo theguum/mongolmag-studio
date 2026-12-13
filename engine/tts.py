@@ -8,6 +8,7 @@ for sc in s["scenes"]:
     bounds.append(len(text)); text += sc["text"]
 body = json.dumps({"text": text, "model_id": s["model_id"],
                    "voice_settings": s.get("voice_settings", {"similarity_boost": 0.75})}).encode()
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import el_usage; el_usage.charge(len(text), ep)
 req = urllib.request.Request(
     f"https://api.elevenlabs.io/v1/text-to-speech/{s['voice_id']}/with-timestamps?output_format=mp3_44100_128",
     data=body, headers={"xi-api-key": os.environ.get("ELEVEN_API_KEY", "proxy-injected"), "Content-Type": "application/json"})

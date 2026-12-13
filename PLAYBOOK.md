@@ -9,7 +9,7 @@ cd engine/long && npm i && node mkgeo.js && cd ../..     # geo.js (gitignored)
 Playwright/Chromium суусан. ffmpeg, python3 бэлэн. ElevenLabs: `api.elevenlabs.io` прокси түлхүүр тавьдаг (`xi-api-key: proxy-injected`).
 Git: `git -c user.name="mongolmag-bot" -c user.email="noreply@anthropic.com" commit` → `git -c push.negotiate=true push -q origin main`. mp4, frames, .tts, sfx.wav, geo.js — gitignored.
 
-## 1. Урт бичлэг (16:9, ~7–9 мин) — `episodes/L0NN-<slug>/`
+## 1. Урт бичлэг (16:9, **~5–6 мин, ≈4 500 тэмдэгт** — ElevenLabs Creator квотод багтаах) — `episodes/L0NN-<slug>/`
 1. **Скрипт** `script.md` — L001-ийн бүтцийг дага (`episodes/L001-dalai-garts/script.md`): 8 бүлэг (0 hook … 7 дүгнэлт), `[Дүрс: ...]` тэмдэглэгээ.
    - Hook-ийн төгсгөлд НЭГ удаа: «Эхлээд нэг хүсэлт: бичлэг таалагдвал лайк дарж, сувгийг маань субскрайб хийгээрэй.»
    - Төгсгөл: «… Биднийг дагаарай.» («МонголМааг» гэж ХЭЛҮҮЛЭХГҮЙ — TTS буруу дууддаг).
@@ -22,8 +22,9 @@ Git: `git -c user.name="mongolmag-bot" -c user.email="noreply@anthropic.com" com
 6. Thumbnail 1280×720: `engine/long/thumb_L001.html`-ийг хуулж текстийг соль → `<ep>/thumbnail.png`.
 7. Шалгах: дуу −15…−16 LUFS, хэдэн кадр нүдээр.
 
-## 2. Товч хувилбар 9:16 (~50 сек) — `episodes/L0NNs-<slug>-9x16/`
-`episodes/L001s-dalai-garts-9x16/` загвар: script.json (hook, 5–6 гол санаа, cta «Бүтэн бичлэгийг Ютюб дээрээс үзээрэй. Биднийг дагаарай.»), `python3 engine/tts.py <ep>`, scenes.js, `CTA(t,si,['Бүтэн N минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар'])`, `engine/finalize.sh <ep>` → short-final.mp4.
+## 2. Товч хувилбар 9:16 (~40–55 сек) — `episodes/L0NNs-<slug>-9x16/` — **ElevenLabs ЗАРЦУУЛАХГҮЙ**
+script.json-ийн scene бүрийн `text` = урт бичлэгийн яриан дахь ДАРААЛСАН үгс (яг хуулж ав; hook + 4–6 гол өгүүлбэр), сүүлийн scene `{"k":"cta"}`.
+`python3 engine/clip_voice.py episodes/L0NN-<slug> <ep>` → урт бичлэгийн дуунаас voice.mp3 + timing.json (CTA «Бүтэн бичлэгийг Ютюб дээрээс үзээрэй. Биднийг дагаарай.» бэлэн клип). TTS бүү дууд. Дараа нь scenes.js, `CTA(t,si,['Бүтэн N минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар'])`, `engine/finalize.sh <ep>` → short-final.mp4.
 
 ## 3. Тусдаа Shorts (~35–45 сек) — `episodes/0NN-<slug>/`
 Скриптүүд 004–008 бэлэн (week1-scripts.md); 009-өөс шинээр бич (Яагаад? цуврал, баримт шалгаж). `python3 engine/tts.py`, scenes.js (003/004/005 загвар), `engine/finalize.sh <ep>`. CTA дараагийн Shorts-ыг заана.
@@ -36,7 +37,9 @@ Git: `git -c user.name="mongolmag-bot" -c user.email="noreply@anthropic.com" com
 - **Урт гарсны дараа** (19:00-ийн дараа): `get_post` → `externalLink` (youtube.com/watch?v=…) → Facebook `{type:post, linkAttachment:{url}}` албан бус тексттэй.
 - Үнэгүй багц 10 хуваарьт пост хязгаартай; create_post хязгаарт тулбал үлдсэнийг дараагийн ажиллагаанд үлдээгээд мэдэгд.
 
-## 5. Хязгаар, аюулгүй байдал
-- ElevenLabs Creator ≈100k тэмдэгт/сар; урт ≈8–9k. Квот дуусвал (401/quota) зогсоод хэрэглэгчид мэдэгд — өөр дуу хоолой/үйлчилгээ бүү ашигла.
+## 5. Үнэгүй/хямд эрхэд багтаах (хэрэглэгчийн шийдвэр)
+- **ElevenLabs Creator ≈100k тэмдэгт/сар.** tts.py / tts_long.py нь `usage/elevenlabs-YYYY-MM.json`-д тоолж, 95 000 давахаар `ELEVENLABS_BUDGET` алдаагаар зогсоно. Өдрийн төсөв ≈5 000: урт ≈4 500 + Shorts ≈500 (товч хувилбар 0). `python3 engine/el_usage.py` — үлдэгдэл. `usage/` фолдерыг заавал commit хий.
+  Квот хүрэлцэхгүй бол: урт бичлэгийг тэр өдөр алгасаад (Shorts-оо гаргаад) хэрэглэгчид мэдэгд; сар шинэчлэгдэхэд үргэлжлүүл. Өөр дуу хоолой/үйлчилгээ бүү ашигла.
+- **Buffer үнэгүй: нэг дор 10 хуваарьт пост.** Нэг ажиллагаанд ЗӨВХӨН нэг өдрийн 5 пост (Shorts YT+FB, урт YT, товч YT+FB) хуваарьла; дараагийн өдрийнхийг файл хэлбэрээр бэлдэж болно, хуваарьлахгүй.
 - API түлхүүрийг хэзээ ч чатанд асуухгүй, файлд бичихгүй.
 - Хүний нэр, логог зураг болгон ашиглахгүй; Natural Earth газрын зураг, өөрсдийн хөгжим (loop-C) л.

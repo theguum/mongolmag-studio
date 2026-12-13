@@ -1,4 +1,5 @@
 """Per-chapter ElevenLabs TTS for long videos -> voice.mp3 + timing.json (beats as scenes)."""
+import sys as _s, os as _o; _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..")); import el_usage
 import json, sys, os, base64, subprocess, urllib.request, tempfile
 ep = sys.argv[1]; s = json.load(open(f"{ep}/script.json"))
 GAP, STING = 0.7, 3.5
@@ -23,6 +24,7 @@ for ci, c in enumerate(s["chapters"]):
         cache = f"{ep}/.tts/{ci}_{run[0]['k']}.json"
         if os.path.exists(cache) and json.load(open(cache)).get("text") == text: r = json.load(open(cache))
         else:
+            el_usage.charge(len(text), ep)
             body = json.dumps({"text": text, "model_id": s["model_id"], "voice_settings": s["voice_settings"], "previous_text": prev[-400:]}).encode()
             req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{s['voice_id']}/with-timestamps?output_format=mp3_44100_128",
                 data=body, headers={"xi-api-key": "proxy-injected", "Content-Type": "application/json"})
