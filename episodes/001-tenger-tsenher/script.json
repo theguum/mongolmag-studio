@@ -3,7 +3,7 @@
   "title": "Тэнгэр яагаад цэнхэр вэ?",
   "series": "Яагаад?",
   "voice_id": "18uJLPsGganM22ae3bs8",
-  "model_id": "eleven_multilingual_v2",
+  "model_id": "eleven_v4",
   "scenes": [
     {
       "k": "hook",
@@ -38,5 +38,8 @@
     "https://www.britannica.com/story/why-is-the-sky-blue",
     "https://science.nasa.gov/mars/facts/ (Mars blue sunsets)",
     "https://www.nasa.gov/image-article/sunset-mars-gale-crater/"
-  ]
+  ],
+  "voice_settings": {
+    "similarity_boost": 0.75
+  }
 }
