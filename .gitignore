@@ -3,3 +3,4 @@ preview_*.png
 *.mp4
 node_modules/
 episodes/*/.tts/
+engine/long/geo.js

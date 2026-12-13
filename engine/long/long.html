@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../brand/v2/v2.css">
+<script src="node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="geo.js"></script>
+<style>
+html,body{width:1920px;height:1080px}
+body{background:#050505}
+#bg{position:absolute;inset:0;background:radial-gradient(45% 55% at 68% 45%,rgba(110,0,0,.22),transparent 70%),radial-gradient(60% 30% at 50% 110%,rgba(90,0,0,.25),transparent 70%),#040404}
+#stage,#prev{position:absolute;inset:0}
+#hdr .logo{position:absolute;left:72px;top:52px;height:58px}
+#chap{position:absolute;right:72px;top:62px;font-size:20px}
+#prog{position:absolute;left:72px;right:72px;top:132px;display:flex;gap:6px}
+#prog i{display:block;height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#prog i b{display:block;height:100%;background:#FF1F1F}
+#prog i.done b{background:rgba(255,255,255,.6)}
+#cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-weight:700;font-size:44px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9)}
+#cap span{display:inline-block;margin:0 .13em}
+#cap .up{opacity:.45}
+#cap .on{color:#FF3B30}
+.a{position:absolute}
+.pg{position:absolute;border-radius:999px;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:500;color:rgba(255,255,255,.94);padding:12px 24px;white-space:nowrap}
+.pg i{width:12px;height:12px;border-radius:50%;display:block;background:#FF1F1F;box-shadow:0 0 12px #FF1F1F}
+.k{font-size:20px}
+svg text{font-family:Inter,sans-serif}
+</style></head>
+<body>
+<div id="bg"></div>
+<div class="dots" style="opacity:.6"></div>
+<div id="prev"></div>
+<div id="stage"></div>
+<div id="hdr"><img class="logo" src="../../brand/v2/logo.jpg"><div class="meta" id="chap"></div><div id="prog"></div></div>
+<div id="cap"></div>
+<div class="grain"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const ap=(x,dy=24)=>`opacity:${eo(x)};transform:translateY(${(1-eo(x))*dy}px)`;
+const pill=(x,y,txt,k,dot='#FF1F1F',fs=26)=>`<div class="lg pg" style="left:${x}px;top:${y}px;font-size:${fs}px;${ap(k)}"><i style="background:${dot};box-shadow:0 0 12px ${dot}"></i>${txt}</div>`;
+const RED='#FF1F1F',BLU='#2F8CFF';
+let GT=0;const STAR=(glow=1)=>`<img src="../assets/star/${String(Math.floor(GT*12)%48).padStart(2,'0')}.png" style="width:118%;height:118%;margin:-9%;filter:drop-shadow(0 0 ${50*glow}px rgba(255,40,20,.35))">`;
+const BLUE='background:linear-gradient(90deg,#8FD3FF,#2F8CFF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(60,150,255,.45))';
+// headline block at left: lines [text, cls, size, extra, at]
+const HEAD=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>`<div class="${c}" style="white-space:nowrap;font-size:${fs}px;line-height:1;margin-top:${c=='bd'?8:4}px;${st||''};${ap((t-(at||0)+0.15)/0.45,24)}">${tx}</div>`).join('')}</div>`;
+const COUNT=(v,dec=0)=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/,/g,' ');
+
+// ---------- maps ----------
+const byId={};C50.forEach(f=>byId[f.id]=f);
+const LAND='rgba(255,255,255,.085)',EDGE='rgba(255,255,255,.22)';
+const bboxF=([[a,b],[c,d]])=>({type:'Feature',geometry:{type:'MultiPoint',coordinates:[[a,b],[c,d],[a,d],[c,b]]}});
+// view: {type:'merc', box:[[lon0,lat0],[lon1,lat1]], rect:[x,y,w,h]} or {type:'globe', lon,lat,scale,cx,cy}
+function proj(v){
+  if(v.type=='globe')return d3.geoOrthographic().rotate([-v.lon,-v.lat]).scale(v.scale).translate([v.cx,v.cy]).clipAngle(90);
+  if(v.type=='world')return d3.geoNaturalEarth1().fitExtent([[v.rect[0],v.rect[1]],[v.rect[0]+v.rect[2],v.rect[1]+v.rect[3]]],{type:'Sphere'});
+  return d3.geoMercator().fitExtent([[v.rect[0],v.rect[1]],[v.rect[0]+v.rect[2],v.rect[1]+v.rect[3]]],bboxF(v.box));
+}
+const lerpBox=(a,b,k)=>[[lerp(a[0][0],b[0][0],k),lerp(a[0][1],b[0][1],k)],[lerp(a[1][0],b[1][0],k),lerp(a[1][1],b[1][1],k)]];
+// MAP: fills {id:{fill,stroke,glow,op}}, extra(svgFn(P,path)) ; res 50|110
+function MAP(v,fills={},extra=null,res=50,opt={}){
+  const P=proj(v),path=d3.geoPath(P);let s='';
+  if(v.type=='globe'){
+    s+=`<defs><radialGradient id="oc" cx="40%" cy="35%"><stop offset="0" stop-color="#10233d"/><stop offset="1" stop-color="#060a12"/></radialGradient></defs>
+    <circle cx="${v.cx}" cy="${v.cy}" r="${v.scale}" fill="url(#oc)" stroke="rgba(120,180,255,.35)" stroke-width="1.5" style="filter:drop-shadow(0 0 40px rgba(47,140,255,.25))"/>`;
+    s+=`<path d="${path(d3.geoGraticule10())}" fill="none" stroke="rgba(255,255,255,.05)"/>`;
+  } else if(opt.sea){ s+=`<path d="${path({type:'Sphere'})}" fill="${opt.sea}"/>`;}
+  if(v.type=='world')s+=`<path d="${path({type:'Sphere'})}" fill="rgba(47,140,255,.05)" stroke="rgba(255,255,255,.12)"/><path d="${path(d3.geoGraticule10())}" fill="none" stroke="rgba(255,255,255,.04)"/>`;
+  const src=res==110?C110:C50;let top='';
+  for(const f of src){const st=fills[f.id];const d=path(f);if(!d)continue;
+    if(st){top+=`<path d="${d}" fill="${st.fill||RED}" fill-opacity="${st.op??1}" stroke="${st.stroke||'rgba(255,255,255,.7)'}" stroke-width="${st.sw||1.5}" style="${st.glow?`filter:drop-shadow(0 0 ${st.glow}px ${st.fill||RED})`:''}"/>`;}
+    else s+=`<path d="${d}" fill="${opt.land||LAND}" stroke="${EDGE}" stroke-width=".7"/>`;}
+  s+=top;
+  if(extra)s+=extra(P,path);
+  return `<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080">${s}</svg>`;
+}
+// helpers for extras
+const PT=(P,ll,r,col,glow=12,op=1)=>{const p=P(ll);return p?`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${col}" opacity="${op}" style="filter:drop-shadow(0 0 ${glow}px ${col})"/>`:''};
+const LBL=(P,ll,txt,dx=14,dy=-14,fs=22,col='#fff',op=1,anchor='start',w=600)=>{const p=P(ll);return p?`<text x="${p[0]+dx}" y="${p[1]+dy}" fill="${col}" opacity="${op}" font-size="${fs}" font-weight="${w}" text-anchor="${anchor}" style="paint-order:stroke;stroke:rgba(0,0,0,.7);stroke-width:5px;letter-spacing:.04em">${txt}</text>`:''};
+// polyline through lon/lat points drawn up to fraction k (great-circle per segment)
+function LINE(path,pts,k,col=RED,w=5,dash=''){
+  if(k<=0)return'';const segs=pts.length-1,u=k*segs,n=Math.floor(u),f=u-n;const c=pts.slice(0,n+1);
+  if(n<segs){const ip=d3.geoInterpolate(pts[n],pts[n+1]);c.push(ip(f))}
+  return `<path d="${path({type:'LineString',coordinates:c})}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash?`stroke-dasharray="${dash}"`:''} style="filter:drop-shadow(0 0 8px ${col})"/>`;
+}
+const POLY=(P,pts,fill,stroke,op=1,sw=2,dash='')=>`<polygon points="${pts.map(ll=>P(ll).join(',')).join(' ')}" fill="${fill}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round"/>`;
+
+const LANDLOCKED=['004','020','051','040','031','112','064','068','072','854','108','140','148','203','748','231','348','398','417','418','426','438','442','454','466','498','496','524','562','807','600','646','674','688','703','728','756','762','795','800','860','336','894','716'];
+const MN='496',CN='156',RU='643';
+const UB=[106.92,47.92],ZU=[111.9,43.72],BJ=[116.4,39.9],TJ=[117.7,38.98];
+
+// ---------- engine ----------
+let S,T,trig,lines;
+const W=(si,prefix,n=0)=>{const a=trig[si].filter(w=>w.w.toLowerCase().replace(/[^а-яөүёa-z0-9]/gi,'').startsWith(prefix.toLowerCase()));return a.length?a[Math.min(n,a.length-1)].r:0};
+window.setup=(script,timing)=>{
+  S=script;T=timing;T.end=T.duration+(T.tail||0.8);
+  trig=T.scenes.map((sc,i)=>{const e=i+1<T.scenes.length?T.scenes[i+1].start:T.end;
+    return T.words.filter(w=>w.s>=sc.start-0.01&&w.s<e).map(w=>({w:w.w,r:w.s-sc.start}))});
+  lines=[];let c=[],len=0;
+  T.words.forEach((w,i)=>{c.push(i);len+=w.w.length+1;const nx=T.words[i+1];
+    const end=/[.?!]$/.test(w.w)||(/[,:;]$/.test(w.w)&&len>28);const gap=nx&&nx.s-w.e>0.5;
+    if(end||gap||!nx||len+(nx?nx.w.length:0)>46){lines.push(c);c=[];len=0}});
+};
+const SC={};   // scene functions, filled by episode file
+window.render=(t)=>{GT=t;
+  let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
+  const end=si+1<T.scenes.length?T.scenes[si+1].start:T.end,sc=T.scenes[si];
+  const lt=t-sc.start,d=end-sc.start;
+  const fn=SC[sc.k]||((t)=>`<div class="a bd" style="left:120px;top:400px;font-size:60px">${sc.k}</div>`);
+  const st=document.getElementById('stage');
+  st.innerHTML=fn(lt,d,si);
+  const k=eo(lt/0.4);st.style.opacity=si>0?k:1;
+  const pv=document.getElementById('prev');
+  if(si>0&&lt<0.4&&!SC[sc.k]?.cont){const p=T.scenes[si-1];const pd=sc.start-p.start;pv.innerHTML=(SC[p.k]||(()=>''))(pd,pd,si-1);pv.style.opacity=1-k;}else pv.innerHTML='';
+  // chapter + progress
+  let ci=0;T.chapters.forEach((c,i)=>{if(t>=c.start-0.01)ci=i});
+  const chEnd=i=>i+1<T.chapters.length?T.chapters[i+1].start:T.duration;
+  const hide=sc.k=='c0b1'||t>T.duration+0.3;
+  document.getElementById('hdr').style.opacity=hide?0:1;
+  document.getElementById('chap').innerHTML=ci==0?'':`${String(ci).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')} &nbsp;·&nbsp; ${T.chapters[ci].title}`;
+  document.getElementById('prog').innerHTML=T.chapters.map((c,i)=>`<i class="${i<ci?'done':''}"><b style="width:${i<ci?100:i==ci?100*clamp((t-c.start)/(chEnd(i)-c.start)):0}%"></b></i>`).join('');
+  // captions
+  let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.04)wi=i});
+  const ln=lines.find(l=>l.includes(wi));const last=wi>=0?T.words[wi]:null;
+  const show=ln&&!hide&&!(SC[sc.k]?.nocap)&&last&&t<last.e+0.6;
+  document.getElementById('cap').innerHTML=show?ln.map(i=>`<span class="${i==wi?'on':i>wi?'up':''}">${T.words[i].w}</span>`).join(''):'';
+};
+</script></body></html>
