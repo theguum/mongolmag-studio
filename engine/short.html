@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../brand/v2/v2.css">
+<script src="long/node_modules/d3-array/dist/d3-array.min.js"></script>
+<script src="long/node_modules/d3-geo/dist/d3-geo.min.js"></script>
+<script src="long/geo.js"></script>
 <style>
 html,body{width:1080px;height:1920px}
 body{background:#050505}
@@ -42,11 +45,11 @@ let GT=0;const STAR=(id,glow=1)=>`<img src="assets/star/${String(Math.floor(GT*1
 const CTA=(t,si,next)=>{
   const tn=W(si,'дараагийн'),tm=W(si,'биднийг'),s=200*eo((t-tm+0.4)/0.8),lk=lerp(.85,1,eo((t-tm+0.3)/0.6));
   return `<div class="lg a" style="left:84px;top:420px;width:912px;padding:30px 36px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
-      <div style="flex:1;min-width:0"><div class="meta" style="font-size:22px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:10px;line-height:1.15;white-space:normal">${next[0]} <b style="font-weight:800">${next[1]}</b></div></div>
+      <div style="flex:1;min-width:0"><div class="meta" style="font-size:22px">${next[2]||"Дараагийн бичлэг"}</div><div class="lt" style="font-size:40px;margin-top:10px;line-height:1.15;white-space:normal">${next[0]} <b style="font-weight:800">${next[1]}</b></div></div>
       <div style="width:88px;height:88px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:38px">→</div></div>
     <div class="a" style="left:${540-s/2}px;top:${700-s/2}px;width:${s}px;height:${s}px">${STAR('c')}</div>
     <img class="a" src="../brand/logo/logo-full.svg" style="left:${540-97*lk}px;top:${885-70*lk}px;height:${140*lk}px;opacity:${eo((t-tm+0.3)/0.5)};filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
-    <div class="lg a" style="left:240px;top:985px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm)/0.5)}">+ ДАГААРАЙ</div>`;
+    <div class="lg a" style="left:130px;top:985px;width:820px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px;letter-spacing:.01em;${ap((t-tm)/0.5)}"><span style="font-weight:500;opacity:.9;text-transform:none">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>`;
 };
 // title block: [[text, cls, size, extraStyle, appearAt], ...]
 const TITLE=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>`<div class="${c}" style="white-space:nowrap;font-size:${fs}px;line-height:.98;margin-top:${c=='bd'?6:0}px;${st||''};${ap((t-(at||0)+0.15)/0.45,30)}">${tx}</div>`).join('')}</div>`;
@@ -213,7 +216,7 @@ mars(t,d,si){
   if(C>0){const s=360*eo((t-tm)/0.8);
     h+=`<div class="a" style="left:0;top:0;opacity:${C}">
      <div class="a" style="left:${540-s*0.32}px;top:${380-s*0.32}px;width:${s*0.64}px;height:${s*0.64}px">${STAR('m')}</div><img class="a" src="../brand/logo/logo-full.svg" style="left:${540-104*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;top:${580-75*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;height:${150*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;opacity:${eo((t-tm+0.3)/0.5)};filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
-     <div class="lg a" style="left:240px;top:740px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm-0.3)/0.5)}">+ ДАГААРАЙ</div>
+     <div class="lg a" style="left:130px;top:740px;width:820px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px;letter-spacing:.01em;${ap((t-tm-0.3)/0.5)}"><span style="font-weight:500;opacity:.9;text-transform:none">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>
      <div class="lg a" style="left:84px;top:900px;width:912px;padding:26px 34px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
       <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:36px;margin-top:6px;white-space:nowrap">Ангарагийн <b style="font-weight:800">цэнхэр нар жаргалт</b></div></div>
       <div style="width:84px;height:84px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:36px">→</div></div>

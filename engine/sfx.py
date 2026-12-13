@@ -47,11 +47,11 @@ def click():
     return bp(rng.standard_normal(n), 1500, 6000)*np.exp(-t*160)*0.5
 W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
 # hook impact
-place(impact(), 0.0, 0.9)
+place(impact(), 0.0, 0.55)
 # scene transitions (skip first), alternating direction/pan
 for i, s in enumerate(E["scenes"][1:]):
     big = s in (E.get("chapters") or [])
-    place(W_up if i % 2 == 0 else W_dn, s - 0.32, 0.75 if big else 0.5, -0.3 if i % 2 else 0.3)
+    place(W_up if i % 2 == 0 else W_dn, s - 0.32, 1.0 if big else 0.75, -0.3 if i % 2 else 0.3)
 # brand sting
 if E.get("sting") is not None: place(shimmer(), E["sting"] - 0.2, 0.8)
 # entrance pops: thin out (min gap 0.22 s), skip ones riding on a scene whoosh
@@ -59,9 +59,9 @@ last = -9; notes = [784, 880, 988, 1175, 1319]
 sc = E["scenes"]
 for j, t in enumerate(sorted(E["pops"])):
     if t - last < 0.22 or any(abs(t - s) < 0.25 for s in sc): continue
-    place(pop(notes[j % 5]), t, 0.45, (j % 3 - 1) * 0.35); last = t
+    place(pop(notes[j % 5]), t, 0.6, (j % 3 - 1) * 0.35); last = t
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8); place(chime(), E["cta"] + 0.05, 0.9)
-peak = np.abs(out).max(); out = out / max(peak, 1e-9) * 0.9
+out = np.tanh(out * 1.1) * 0.9   # fixed gains, soft-limit (no peak normalisation)
 wf.write(f"{ep}/sfx.wav", SR, (out.T * 32767).astype(np.int16))
 print(ep, "sfx ok")

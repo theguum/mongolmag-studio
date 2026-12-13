@@ -25,6 +25,13 @@ c0b0(t,d,si){
      <div class="bd" style="font-size:150px;line-height:1;margin-top:10px;${ap((t-tk-0.6)/0.5,30)}">≈1 700<span class="lt" style="font-size:70px"> км</span></div></div>`;
   h+=HEAD(t,120,250,[['Монгол Улс','lt',64,'',tg+.2],['ДАЛАЙД','bd',140,BLUE,th+.3],['ГАРЦТАЙ','bd',140,'',th+.6],['байсан бол?','lt',64,'',th+1.2]]);
   if(tb)h+=pill(124,780,'Илүү баян байх байсан уу?',(t-tb+.2)/0.5)+pill(124,850,'Улаанбаатар өөр газар байх уу?',(t-tb-1.6)/0.5);
+  const tl=W(si,'лайк'),tsb=W(si,'субскрайб');
+  if(tl){const out=1-eo((t-tl+0.2)/0.4);if(out<0.5)h=h.replace(/<div class="lg pg" style="left:124px;top:(780|850)px[^]*?<\/div>/g,'');
+    const pl=1+0.12*Math.exp(-Math.pow((t-tl-0.25)*7,2)),ps=1+0.12*Math.exp(-Math.pow((t-tsb-0.3)*7,2)),sub=t>tsb+0.3;
+    h+=`<div class="a" style="left:124px;top:790px;display:flex;gap:24px;${ap((t-tl+0.3)/0.4)}">
+      <div class="lg" style="position:relative;border-radius:999px;padding:18px 34px;font-size:34px;font-weight:800;display:flex;gap:14px;align-items:center;transform:scale(${pl});${t>tl+0.25?'background:rgba(255,255,255,.22)':''}">👍 ЛАЙК</div>
+      <div style="position:relative;border-radius:999px;padding:18px 34px;font-size:34px;font-weight:800;display:flex;gap:14px;align-items:center;transform:scale(${ps});background:${sub?'#2a2a2a':'radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%)'};box-shadow:${sub?'inset 0 0 0 1.5px rgba(255,255,255,.4)':'0 0 40px rgba(255,30,20,.55)'}">${sub?'🔔 SUBSCRIBED':'SUBSCRIBE'}</div></div>`;
+    return h;}
   if(to)h+=`<div class="a" style="left:124px;top:930px;display:flex;gap:14px;${ap((t-to)/0.5)}">${['Газрын зураг','Эдийн засаг','Түүх'].map((x,i)=>`<div class="lg pg" style="position:relative;font-size:22px;padding:10px 20px;${ap((t-to-0.6-i*0.5)/0.4)}">${x}</div>`).join('')}</div>`;
   return h;
 },
@@ -350,7 +357,7 @@ c7b1(t,d,si){
       <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:12px;line-height:1.2;white-space:normal">Мөнгө хэвлээд <b style="font-weight:800">ядуурлыг арилгаж</b> болохгүй гэж үү?</div></div>
       <div style="width:84px;height:84px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:36px">→</div></div>
     <div class="a" style="left:${1400-s*0.35}px;top:${330-s*0.35}px;width:${s*0.7}px;height:${s*0.7}px">${STAR()}</div><img class="a" src="../../brand/logo/logo-full.svg" style="left:${1400-97}px;top:450px;height:140px;opacity:${eo((t-tm+0.3)/0.5)};transform:scale(${lerp(.85,1,eo((t-tm+0.3)/0.6))});filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
-    <div class="a" style="left:1150px;top:680px;width:500px;height:110px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;${ap((t-tm)/0.5)}">+ ДАГААРАЙ</div>`;
+    <div class="a" style="left:1060px;top:680px;width:680px;height:110px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;${ap((t-tm)/0.5)}"><span style="font-weight:500;opacity:.9;text-transform:none">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>`;
   // YouTube end screen (elements placed in YouTube Studio over the empty boxes)
   const e=t-END-0.3;
   return `<div class="a" style="inset:0;${ap(e/0.6,0)}">
