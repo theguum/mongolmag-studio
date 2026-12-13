@@ -344,12 +344,12 @@ c7b0(t,d,si){
   return h;
 },
 c7b1(t,d,si){
-  const tm=W(si,'монголмаагийг'),END=T.duration-T.scenes[si].start;
+  const tm=W(si,'биднийг'),END=T.duration-T.scenes[si].start;
   const s=320*eo((t-tm+0.3)/0.8);
   if(t<END+0.3)return `<div class="lg a" style="left:120px;top:300px;width:900px;padding:34px 40px;border-radius:30px;display:flex;align-items:center;gap:26px;${ap(t/0.5)}">
       <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:12px;line-height:1.2;white-space:normal">Мөнгө хэвлээд <b style="font-weight:800">ядуурлыг арилгаж</b> болохгүй гэж үү?</div></div>
       <div style="width:84px;height:84px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:36px">→</div></div>
-    <div class="a" style="left:${1400-s/2}px;top:${430-s/2}px;width:${s}px;height:${s}px">${STAR()}</div>
+    <div class="a" style="left:${1400-s*0.35}px;top:${330-s*0.35}px;width:${s*0.7}px;height:${s*0.7}px">${STAR()}</div><img class="a" src="../../brand/logo/logo-full.svg" style="left:${1400-97}px;top:450px;height:140px;opacity:${eo((t-tm+0.3)/0.5)};transform:scale(${lerp(.85,1,eo((t-tm+0.3)/0.6))});filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
     <div class="a" style="left:1150px;top:680px;width:500px;height:110px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;${ap((t-tm)/0.5)}">+ ДАГААРАЙ</div>`;
   // YouTube end screen (elements placed in YouTube Studio over the empty boxes)
   const e=t-END-0.3;

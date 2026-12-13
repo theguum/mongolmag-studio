@@ -1,0 +1,67 @@
+"""Procedural (royalty-free) sound design: whoosh on scene changes, soft pops on element entrances,
+impact on the hook, shimmer on the brand sting, chime+click on the follow CTA.
+usage: python3 sfx.py <episodeDir>  -> <ep>/sfx.wav (stereo, 44.1k)"""
+import json, sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
+SR = 44100; rng = np.random.default_rng(3)
+ep = sys.argv[1]; E = json.load(open(f"{ep}/sfx_events.json"))
+N = int((E["duration"] + 1) * SR); out = np.zeros((2, N))
+def place(x, t, g=1.0, pan=0.0):
+    i = int(t * SR)
+    if i < 0: x = x[-i:]; i = 0
+    n = min(len(x), N - i)
+    if n <= 0: return
+    out[0, i:i+n] += x[:n] * g * (1 - max(0, pan)); out[1, i:i+n] += x[:n] * g * (1 + min(0, pan))
+def bp(x, lo, hi): return sg.sosfilt(sg.butter(2, [lo/(SR/2), hi/(SR/2)], 'band', output='sos'), x)
+def whoosh(d=0.55, up=True):
+    n = int(d*SR); t = np.arange(n)/SR; y = np.zeros(n); noise = rng.standard_normal(n)
+    # time-varying band sweep via short blocks
+    blk = 512
+    for s in range(0, n, blk):
+        u = s/n; fc = 300 + (4200 if up else 2400) * (u if up else 1-u)**1.5
+        seg = noise[max(0,s-256):s+blk+256]; f = bp(seg, max(60, fc*0.5), min(SR/2.3, fc*1.6))
+        y[s:s+blk] = f[(256 if s else 0):(256 if s else 0)+blk][:len(y[s:s+blk])]
+    env = np.sin(np.pi*np.clip(t/d,0,1))**1.6
+    return y*env/np.abs(y).max()*0.5
+def pop(f=900):
+    n = int(0.12*SR); t = np.arange(n)/SR
+    y = np.sin(2*np.pi*(f*(1+0.6*np.exp(-t*60)))*t)*np.exp(-t*38) + 0.3*np.sin(2*np.pi*2*f*t)*np.exp(-t*70)
+    return y*0.35
+def impact():
+    n = int(1.6*SR); t = np.arange(n)/SR
+    boom = np.sin(2*np.pi*(38+60*np.exp(-t*12))*t)*np.exp(-t*2.8)
+    hit = bp(rng.standard_normal(n), 80, 2500)*np.exp(-t*18)*0.4
+    return (boom + hit)*0.8
+def shimmer(d=2.4):
+    n = int(d*SR); t = np.arange(n)/SR; y = 0
+    for k, f in enumerate([880, 1318.5, 1760, 2637]):
+        y = y + np.sin(2*np.pi*f*t + k)*(0.5+0.5*np.sin(2*np.pi*(5+k)*t))
+    env = np.clip(t/0.9,0,1)*np.exp(-np.clip(t-0.9,0,None)*1.6)
+    w = whoosh(d*0.7); return y/4*env*0.35 + np.pad(w, (0, n-len(w)))*0.6
+def chime():
+    n = int(1.4*SR); t = np.arange(n)/SR; y = 0
+    for f, dl in [(1046.5,0),(1568,0.09),(2093,0.18)]:
+        tt = np.clip(t-dl,0,None); y = y + np.sin(2*np.pi*f*tt)*np.exp(-tt*4.5)*(t>=dl)
+    return y*0.22
+def click():
+    n = int(0.05*SR); t = np.arange(n)/SR
+    return bp(rng.standard_normal(n), 1500, 6000)*np.exp(-t*160)*0.5
+W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
+# hook impact
+place(impact(), 0.0, 0.9)
+# scene transitions (skip first), alternating direction/pan
+for i, s in enumerate(E["scenes"][1:]):
+    big = s in (E.get("chapters") or [])
+    place(W_up if i % 2 == 0 else W_dn, s - 0.32, 0.75 if big else 0.5, -0.3 if i % 2 else 0.3)
+# brand sting
+if E.get("sting") is not None: place(shimmer(), E["sting"] - 0.2, 0.8)
+# entrance pops: thin out (min gap 0.22 s), skip ones riding on a scene whoosh
+last = -9; notes = [784, 880, 988, 1175, 1319]
+sc = E["scenes"]
+for j, t in enumerate(sorted(E["pops"])):
+    if t - last < 0.22 or any(abs(t - s) < 0.25 for s in sc): continue
+    place(pop(notes[j % 5]), t, 0.45, (j % 3 - 1) * 0.35); last = t
+# CTA follow
+if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8); place(chime(), E["cta"] + 0.05, 0.9)
+peak = np.abs(out).max(); out = out / max(peak, 1e-9) * 0.9
+wf.write(f"{ep}/sfx.wav", SR, (out.T * 32767).astype(np.int16))
+print(ep, "sfx ok")

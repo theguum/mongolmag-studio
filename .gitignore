@@ -4,3 +4,4 @@ preview_*.png
 node_modules/
 episodes/*/.tts/
 engine/long/geo.js
+episodes/*/sfx.wav

@@ -57,7 +57,7 @@ subprocess.run(["node", "-e", f"""const {{chromium}}=require('playwright');(asyn
 parts = []
 for i, (a, b) in enumerate(segs):
     d = b - a; out = f"{ep}/.fbseg{i}.mp4"; parts.append(out)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", f"{ep}/youtube.mp4",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-t", str(d), "-i", f"{ep}/{os.environ.get('SRC', 'youtube.mp4')}",
         "-vf", f"crop=1920:940:0:0,scale=1080:-2,fade=in:0:8,fade=out:st={d-0.25}:d=0.25",
         "-af", f"afade=in:d=0.15,afade=out:st={d-0.25}:d=0.25", "-c:v", "libx264", "-crf", "16", "-preset", "fast",
         "-c:a", "aac", "-b:a", "192k", out], check=True)
@@ -65,6 +65,6 @@ lst = f"{ep}/.fbsegs.txt"; open(lst, "w").write("".join(f"file '{os.path.abspath
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-loop", "1", "-i", bg, "-filter_complex",
     f"[1:v][0:v]overlay=0:400:shortest=1,ass={ep}/.fb.ass:fontsdir=/usr/share/fonts/opentype/inter[ov]",
     "-map", "[ov]", "-map", "0:a", "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p", "-r", "30",
-    "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"{ep}/facebook.mp4"], check=True)
+    "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", f"{ep}/" + ("facebook-final.mp4" if os.environ.get("SRC") else "facebook.mp4")], check=True)
 for x in parts + [lst]: os.remove(x)
 print("facebook.mp4", round(off, 1), "s", [(round(a,1), round(b,1)) for a, b in segs])

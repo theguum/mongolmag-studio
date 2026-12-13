@@ -1,0 +1,20 @@
+// Collect sound-effect cue times by stepping the scene renderer (no screenshots).
+// usage: node events.js <episodeDir> [--long] [--tail N]  -> <ep>/sfx_events.json
+const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const args = process.argv.slice(2), ep = path.resolve(args[0]), long = args.includes('--long');
+const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
+(async () => {
+  const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json'))), timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
+  timing.tail = tail;
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: long ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
+  await p.goto('file://' + path.join(__dirname, long ? 'long/long.html' : 'short.html'));
+  const sc = path.join(ep, 'scenes.js'); if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });
+  await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
+  const end = timing.duration + tail, fps = 30;
+  const ev = await p.evaluate(([end, fps]) => { for (let f = 0; f < end * fps; f++) render(f / fps); return window.__ev; }, [end, fps]);
+  await b.close();
+  const out = { pops: ev.map(x => +x.toFixed(3)), scenes: timing.scenes.map(s => s.start), duration: end,
+    cta: ([...timing.words].reverse().find(w => /^биднийг/i.test(w.w)) || {}).s ?? null, chapters: (timing.chapters || []).map(c => c.start), sting: (timing.scenes.find(s => s.k == 'c0b1') || {}).start ?? null };
+  fs.writeFileSync(path.join(ep, 'sfx_events.json'), JSON.stringify(out));
+  console.log(path.basename(ep), 'pops', out.pops.length, 'scenes', out.scenes.length, 'cta', out.cta);
+})();

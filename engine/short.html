@@ -40,19 +40,22 @@ let GT=0;const STAR=(id,glow=1)=>`<img src="assets/star/${String(Math.floor(GT*1
 // ---- shared building blocks for episode scene files ----
 // next-video card + follow button; next = [light part, bold part]
 const CTA=(t,si,next)=>{
-  const tn=W(si,'дараагийн'),tm=W(si,'монголмааг'),s=360*eo((t-tm+0.4)/0.8);
+  const tn=W(si,'дараагийн'),tm=W(si,'биднийг'),s=200*eo((t-tm+0.4)/0.8),lk=lerp(.85,1,eo((t-tm+0.3)/0.6));
   return `<div class="lg a" style="left:84px;top:420px;width:912px;padding:30px 36px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
       <div style="flex:1;min-width:0"><div class="meta" style="font-size:22px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:10px;line-height:1.15;white-space:normal">${next[0]} <b style="font-weight:800">${next[1]}</b></div></div>
       <div style="width:88px;height:88px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:38px">→</div></div>
-    <div class="a" style="left:${540-s/2}px;top:${760-s/2}px;width:${s}px;height:${s}px">${STAR('c')}</div>
-    <div class="lg a" style="left:240px;top:960px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm)/0.5)}">+ ДАГААРАЙ</div>`;
+    <div class="a" style="left:${540-s/2}px;top:${700-s/2}px;width:${s}px;height:${s}px">${STAR('c')}</div>
+    <img class="a" src="../brand/logo/logo-full.svg" style="left:${540-97*lk}px;top:${885-70*lk}px;height:${140*lk}px;opacity:${eo((t-tm+0.3)/0.5)};filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
+    <div class="lg a" style="left:240px;top:985px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm)/0.5)}">+ ДАГААРАЙ</div>`;
 };
 // title block: [[text, cls, size, extraStyle, appearAt], ...]
 const TITLE=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>`<div class="${c}" style="white-space:nowrap;font-size:${fs}px;line-height:.98;margin-top:${c=='bd'?6:0}px;${st||''};${ap((t-(at||0)+0.15)/0.45,30)}">${tx}</div>`).join('')}</div>`;
 const BLUE='background:linear-gradient(90deg,#8FD3FF,#2F8CFF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(60,150,255,.45))';
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 // appear: fade + slide up
-const ap=(x,dy=24)=>`opacity:${eo(x)};transform:translateY(${(1-eo(x))*dy}px)`;
+// sound-event recorder: an ap() element whose progress crosses 0 -> "pop"
+let __K='',__I=0,__rec=true,__prevX={};window.__ev=[];
+const ap=(x,dy=24)=>{if(__rec){const k=__K+__I++;const p=__prevX[k];if(p!==undefined&&p<=0&&x>0)__ev.push(GT);__prevX[k]=x;}return `opacity:${eo(x)};transform:translateY(${(1-eo(x))*dy}px)`};
 const pill=(x,y,txt,k,dot='#FF1F1F')=>`<div class="lg pg" style="left:${x}px;top:${y}px;${ap(k)}"><i style="background:${dot};box-shadow:0 0 12px ${dot}"></i>${txt}</div>`;
 const SPEC=['#8B2CFF','#3D4BFF','#1F9BFF','#22C76A','#FFD21A','#FF8A00','#FF1F1F'];
 let S,T,chunks,trig;
@@ -193,7 +196,7 @@ sunset(t,d,si){
   </div>`;
 },
 mars(t,d,si){
-  const ts=W(si,'нар'),tb=W(si,'цэнхэр'),tm=W(si,'монголмааг'),tn=W(si,'дараагийн');
+  const ts=W(si,'нар'),tb=W(si,'цэнхэр'),tm=W(si,'биднийг'),tn=W(si,'дараагийн');
   const A=1-eo((t-ts+0.2)/0.5),B=eo((t-ts)/0.6)*(1-eo((t-tm+0.3)/0.5)),C=eo((t-tm)/0.6);
   let h='';
   if(A>0)h+=`<div class="a" style="left:0;top:0;opacity:${A}">
@@ -209,7 +212,7 @@ mars(t,d,si){
     </div>`;}
   if(C>0){const s=360*eo((t-tm)/0.8);
     h+=`<div class="a" style="left:0;top:0;opacity:${C}">
-     <div class="a" style="left:${540-s/2}px;top:${510-s/2}px;width:${s}px;height:${s}px">${STAR('m')}</div>
+     <div class="a" style="left:${540-s*0.32}px;top:${380-s*0.32}px;width:${s*0.64}px;height:${s*0.64}px">${STAR('m')}</div><img class="a" src="../brand/logo/logo-full.svg" style="left:${540-104*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;top:${580-75*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;height:${150*lerp(.85,1,eo((t-tm+0.3)/0.6))}px;opacity:${eo((t-tm+0.3)/0.5)};filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
      <div class="lg a" style="left:240px;top:740px;width:600px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;gap:18px;font-weight:800;font-size:54px;letter-spacing:.02em;${ap((t-tm-0.3)/0.5)}">+ ДАГААРАЙ</div>
      <div class="lg a" style="left:84px;top:900px;width:912px;padding:26px 34px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
       <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:36px;margin-top:6px;white-space:nowrap">Ангарагийн <b style="font-weight:800">цэнхэр нар жаргалт</b></div></div>
@@ -223,7 +226,7 @@ window.render=(t)=>{GT=t;
   let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
   const sc=T.scenes[si],end=si+1<T.scenes.length?T.scenes[si+1].start:T.end;
   const lt=t-sc.start,d=end-sc.start;
-  document.getElementById('stage').innerHTML=scenes[sc.k](lt,d,si);
+  __K=sc.k+'|';__I=0;__rec=true;document.getElementById('stage').innerHTML=scenes[sc.k](lt,d,si);__rec=false;
   const k=eo(lt/0.35);
   document.getElementById('stage').style.opacity=si>0?k:1;
   if(si>0&&lt<0.35){const p=T.scenes[si-1];const pd=sc.start-p.start;
