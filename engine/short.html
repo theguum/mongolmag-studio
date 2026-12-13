@@ -40,7 +40,7 @@ let GT=0;const STAR=(id,glow=1)=>`<img src="assets/star/${String(Math.floor(GT*1
 // ---- shared building blocks for episode scene files ----
 // next-video card + follow button; next = [light part, bold part]
 const CTA=(t,si,next)=>{
-  const tn=W(si,'дараагийн'),tm=W(si,'mongolmag'),s=360*eo((t-tm+0.4)/0.8);
+  const tn=W(si,'дараагийн'),tm=W(si,'монголмааг'),s=360*eo((t-tm+0.4)/0.8);
   return `<div class="lg a" style="left:84px;top:420px;width:912px;padding:30px 36px;border-radius:30px;display:flex;align-items:center;gap:24px;${ap((t-tn)/0.5)}">
       <div style="flex:1;min-width:0"><div class="meta" style="font-size:22px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:10px;line-height:1.15;white-space:normal">${next[0]} <b style="font-weight:800">${next[1]}</b></div></div>
       <div style="width:88px;height:88px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:38px">→</div></div>
@@ -193,7 +193,7 @@ sunset(t,d,si){
   </div>`;
 },
 mars(t,d,si){
-  const ts=W(si,'нар'),tb=W(si,'цэнхэр'),tm=W(si,'mongolmag'),tn=W(si,'дараагийн');
+  const ts=W(si,'нар'),tb=W(si,'цэнхэр'),tm=W(si,'монголмааг'),tn=W(si,'дараагийн');
   const A=1-eo((t-ts+0.2)/0.5),B=eo((t-ts)/0.6)*(1-eo((t-tm+0.3)/0.5)),C=eo((t-tm)/0.6);
   let h='';
   if(A>0)h+=`<div class="a" style="left:0;top:0;opacity:${A}">
