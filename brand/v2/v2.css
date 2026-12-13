@@ -1,5 +1,5 @@
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#050505;color:#fff;font-family:'Inter Display',Inter,sans-serif;overflow:hidden;position:relative}
+body{background:#050505;color:#fff;font-family:Inter,sans-serif;overflow:hidden;position:relative}
 .logo{mix-blend-mode:screen}
 .lt{font-weight:300;text-transform:uppercase;letter-spacing:-.01em}
 .bd{font-weight:800;text-transform:uppercase;letter-spacing:-.025em}
