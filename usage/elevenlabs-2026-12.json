@@ -1,5 +1,5 @@
 {
- "chars": 26162,
+ "chars": 29643,
  "log": [
   {
    "date": "2026-12-14",
@@ -85,6 +85,46 @@
    "date": "2026-12-14",
    "chars": 284,
    "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 430,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 402,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 397,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 492,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 424,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 453,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 482,
+   "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 401,
+   "what": "episodes/L004-singapur"
   }
  ]
 }
