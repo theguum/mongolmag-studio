@@ -1,5 +1,5 @@
 {
- "chars": 22518,
+ "chars": 26162,
  "log": [
   {
    "date": "2026-12-14",
@@ -45,6 +45,46 @@
    "date": "2026-12-14",
    "chars": 202,
    "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 458,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 415,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 623,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 439,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 451,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 518,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 456,
+   "what": "episodes/L003-dopamin"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 284,
+   "what": "episodes/L003-dopamin"
   }
  ]
 }
