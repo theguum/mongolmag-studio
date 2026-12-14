@@ -6,3 +6,4 @@ episodes/*/.tts/
 engine/long/geo.js
 episodes/*/sfx.wav
 episodes/*/.fb.ass
+__pycache__/

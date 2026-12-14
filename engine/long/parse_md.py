@@ -14,7 +14,7 @@ def tts(t):
 chapters = []
 for blk in re.split(r"^## ", md, flags=re.M)[1:]:
     head, body = blk.split("\n", 1)
-    ctitle = re.sub(r"\s*\(.*?\)\s*★?\s*$", "", head).split(". ", 1)[-1].strip()
+    ctitle = re.sub(r"\s*\(.*?\)\s*★?\s*$", "", head).split(". ", 1)[-1].strip().replace("★", "").strip()
     fb = "★" in head
     beats = []
     for part in re.split(r"(?=\[Дүрс:)", body):

@@ -1,10 +1,50 @@
 {
- "chars": 20000,
+ "chars": 22518,
  "log": [
   {
    "date": "2026-12-14",
    "chars": 20000,
    "what": "estimate of Dec usage before tracking (001-005, L001, L001s)"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 291,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 231,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 334,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 411,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 380,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 310,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 359,
+   "what": "episodes/L002-mungu-hevleh"
+  },
+  {
+   "date": "2026-12-14",
+   "chars": 202,
+   "what": "episodes/L002-mungu-hevleh"
   }
  ]
 }

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../brand/v2/v2.css">
+<style>html,body{width:1280px;height:720px}body{background:#040404;overflow:hidden}.a{position:absolute}
+.n{position:absolute;width:300px;height:138px;border-radius:12px;background:linear-gradient(135deg,#f3efe6,#cfc6b4);box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 0 6px rgba(160,20,20,.55);display:flex;align-items:center;justify-content:center;color:#9e1010;font-weight:800;font-size:64px;font-family:Inter}</style></head><body>
+<div class="a" style="inset:0;background:radial-gradient(60% 70% at 75% 50%,rgba(170,0,0,.45),transparent 70%)"></div>
+<div id="notes"></div>
+<img class="a logo" src="../../brand/v2/logo.jpg" style="left:50px;top:40px;height:56px">
+<div class="a" style="left:50px;top:150px">
+ <div class="bd" style="font-size:96px;line-height:1.05;letter-spacing:-.02em">МӨНГӨ</div>
+ <div class="bd" style="font-size:150px;line-height:1;padding-top:10px;letter-spacing:-.03em;color:#FF1F1F;filter:drop-shadow(0 0 30px rgba(255,31,31,.5))">ХЭВЛЭЭД</div>
+ <div class="bd" style="font-size:96px;line-height:1.1;letter-spacing:-.02em">БАЯЖИХ УУ?</div>
+ <div class="a lg" style="left:4px;top:380px;border-radius:999px;padding:14px 28px;font-size:30px;font-weight:700;white-space:nowrap;display:flex;gap:12px;align-items:center"><i style="width:14px;height:14px;border-radius:50%;background:#FF1F1F;box-shadow:0 0 12px #FF1F1F;display:block"></i>1$ = 4 200 000 000 000 марк</div>
+</div>
+<script>let s='';const L=[[760,60,-14],[980,140,12],[820,250,6],[1040,330,-10],[760,420,18],[990,520,-6],[1100,20,20],[700,580,-22]];
+L.forEach(([x,y,r],i)=>s+=`<div class="n" style="left:${x}px;top:${y}px;transform:rotate(${r}deg);opacity:${1-i*0.06}">₮</div>`);
+document.getElementById('notes').innerHTML=s;</script></body></html>
