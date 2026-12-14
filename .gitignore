@@ -7,3 +7,4 @@ engine/long/geo.js
 episodes/*/sfx.wav
 episodes/*/.fb.ass
 __pycache__/
+preview/
