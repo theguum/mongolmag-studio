@@ -10,5 +10,10 @@
   "file": "youtube-final.mp4",
   "thumbnail": "thumbnail.png",
   "altered_content": true
+ },
+ "buffer": {
+  "youtube_post": "6b1f44825764005428b08d39",
+  "asset": "6b1f446c199b1d116ca258ad",
+  "scheduled": "2026-12-16T19:00:00+08:00"
  }
 }

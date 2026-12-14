@@ -6,5 +6,10 @@
  "targets": [
   "facebook_reel"
  ],
- "youtube_short": "backlog (after L020)"
+ "youtube_short": "backlog (after L020)",
+ "buffer": {
+  "facebook_reel_post": "6b1f448b409ff95798a39dca",
+  "asset": "6b1f446c2fc1563b904b179f",
+  "scheduled": "2026-12-16T19:30:00+08:00"
+ }
 }
