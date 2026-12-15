@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), OUT = path.join(__dirname, 'assets/emoji'), NM = path.join(__dirname, 'long/node_modules');
 const { EMOJI_RE, emojiKey } = require('./assets/emoji/emoji.js');
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (/node_modules|\.tts|frames|preview/.test(e.name) ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
-const files = [...walk(path.join(ROOT, 'episodes')), ...walk(__dirname)].filter(f => /(scenes\.js|\.html)$/.test(f));
+const files = [...walk(path.join(ROOT, 'episodes')), ...walk(__dirname)].filter(f => /(scenes\.js|thumbs\.js|\.html)$/.test(f));
 const used = new Map();
 for (const f of files) for (const m of fs.readFileSync(f, 'utf8').match(EMOJI_RE) || []) used.set(emojiKey(m), m);
 let bySlug = null; try { bySlug = require(path.join(NM, 'unicode-emoji-json/data-by-emoji.json')); } catch (e) {}

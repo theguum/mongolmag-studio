@@ -1,0 +1,133 @@
+// YouTube thumbnails for the long videos — design v3, drawn with the engine kit on the 1920×1080 grid.
+//   node engine/long/thumb.js episodes/L00N-slug      -> <episode>/thumbnail.png (1280×720)
+// Loaded into long.html after the engine script, so MAP, V.*, _GT, RED … are in scope.  Keys = episode folder names.
+// House rules: ≤ 5 big words (key word in colour), ONE hero object, one fact in the pill, logo top-left,
+// nothing that matters in the bottom-right corner (YouTube prints the duration there).
+// Every word and number must be something the video itself says.
+// Widths: bold caps run ≈ 0.66–0.74 em per letter (Ж, Ш, М, Д are the wide ones) — check the sheet, don't trust the estimate.
+(() => {
+const SHD = 'drop-shadow(0 10px 26px rgba(0,0,0,.75))';
+// display word: gradient ink + soft colour glow + dark shadow, so it holds over any backdrop
+const word = (tx, fs, col) => `<div style="display:flow-root"><div class="bd" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:1;${col ? _GT(col, 0) : _WT};filter:${col ? `drop-shadow(0 0 ${Math.round(fs * .13)}px ${col}70) ` : ''}${SHD}">${tx}</div></div>`;
+// text column: rows [text | [[text,colour],…], size, colour, marginTop]
+const COL = (x, y, rows) => `<div class="a" style="left:${x}px;top:${y}px">${rows.map(([tx, fs, col, mt]) => `<div style="margin-top:${mt || 0}px">${
+  Array.isArray(tx) ? `<div style="display:flex;gap:${fs * .27}px">${tx.map(([a, c]) => word(a, fs, c)).join('')}</div>` : word(tx, fs, col)}</div>`).join('')}</div>`;
+const LOGO = `<img class="a" src="../../brand/logo/logo-mark.svg" style="left:88px;top:58px;height:96px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))">`;
+// glass pill with one fact; side 'right' anchors it to the right edge instead
+const PILL = (x, y, txt, fs = 46, dot = RED, side = 'left') => `<div class="lg pg" style="${side}:${x}px;top:${y}px;font-size:${fs}px;font-weight:600;gap:${fs * .42}px;padding:${fs * .46}px ${fs * .9}px ${fs * .46}px ${fs * .78}px"><i style="width:${fs * .42}px;height:${fs * .42}px;background:${dot};box-shadow:0 0 ${fs * .5}px ${dot}"></i>${txt}</div>`;
+const rimY = x => 6946 - Math.sqrt(6000 * 6000 - (x - 960) * (x - 960));   // planet horizon height at x
+
+window.THUMBS = {
+// ---------------------------------------------------------------- L001  Монгол Улс далайд гарцтай байсан бол?
+// full-bleed map: Mongolia + the imagined corridor in red, the sea in blue, a ship leaving "our" port
+'L001-dalai-garts': { planet: false, html: () => {
+  const v = { type: 'merc', box: [[87.7, 41.6], [119.9, 52.1]], rect: [430, 150, 773, 372] };
+  const COR = [[115.5, 45.5], [118.2, 46.6], [122.3, 41.4], [122.0, 40.9], [120.9, 40.3], [120.0, 40.6], [118.8, 43.6]];
+  const ROUTE = [[121.6, 40.3], [121.1, 38.7], [123.2, 37.3], [124.2, 34.6], [126.3, 32.5], [130, 30.6], [137, 27], [146, 23.2]];
+  const P = proj(v), port = P([121.6, 40.3]), ship = P([123.3, 36.9]);
+  const map = MAP(v, { [MN]: { fill: RED, stroke: '#fff', sw: 3.5, glow: 50 } }, (P, path) =>
+    `<polygon points="${COR.map(ll => P(ll).join(',')).join(' ')}" fill="#FF4A3A" fill-opacity=".78" stroke="#fff" stroke-width="3.5" stroke-dasharray="13 9" stroke-linejoin="round" style="filter:drop-shadow(0 0 22px ${RED})"/>
+     <path d="${path({ type: 'LineString', coordinates: ROUTE })}" fill="none" stroke="#e3f1ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 19" opacity=".95"/>
+     <circle cx="${port[0]}" cy="${port[1]}" r="13" fill="#fff" style="filter:drop-shadow(0 0 14px #9fd0ff)"/>`,
+    50, { land: 'rgba(16,15,20,.93)', sea: 'url(#t1sea)' });
+  return `<svg width="0" height="0" style="position:absolute"><defs><radialGradient id="t1sea" gradientUnits="userSpaceOnUse" cx="${port[0] + 110}" cy="${port[1] + 100}" r="880"><stop offset="0" stop-color="#3a8ff8"/><stop offset=".38" stop-color="#1759c6"/><stop offset="1" stop-color="#071f4d"/></radialGradient></defs></svg>
+   ${map}
+   ${V.emo(ship[0] - 75, ship[1] - 84, 150, '🚢', 1, { bob: 0, glow: 'rgba(170,215,255,.5)' })}
+   ${LOGO}
+   ${COL(88, 590, [['Далайтай', 176, BLU, 0], ['Монгол?', 176, null, 2]])}
+   ${PILL(84, 62, 'Ойрын боомт хүртэл ~1 700 км', 46, BLU, 'right')}`;
+} },
+// ---------------------------------------------------------------- L002  Мөнгө хэвлээд баяжих уу?
+'L002-mungu-hevleh': { mood: ['#FF1F1F', .2, '74% 46%'], flare: 1560, html: () => {
+  const NOTE = (x, y, w, rot, blur = 0, op = 1) => { const h = w * .47; return `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);opacity:${op};${blur ? `filter:blur(${blur}px);` : ''}border-radius:${w * .05}px;background:linear-gradient(140deg,#fffaf0 0%,#efe6d2 45%,#cdbf9f 100%);box-shadow:0 ${w * .06}px ${w * .14}px rgba(0,0,0,.6),0 0 ${w * .2}px rgba(255,40,20,.18),inset 0 0 0 ${w * .012}px rgba(255,255,255,.75),inset 0 0 0 ${w * .03}px rgba(176,24,18,.62);overflow:hidden">
+     <div style="position:absolute;inset:${w * .055}px;border-radius:${w * .028}px;box-shadow:inset 0 0 0 ${Math.max(1.5, w * .006)}px rgba(176,24,18,.35)"></div>
+     <div style="position:absolute;left:50%;top:50%;width:${h * .62}px;height:${h * .62}px;margin:${-h * .31}px 0 0 ${-h * .31}px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff6a55,#d01208 62%,#8f0a05);box-shadow:0 ${w * .01}px ${w * .03}px rgba(90,0,0,.45),inset 0 ${w * .006}px 0 rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:${h * .42}px;line-height:1">₮</div>
+     <div style="position:absolute;left:${w * .085}px;top:${w * .075}px;font-weight:800;font-size:${w * .075}px;line-height:1;color:#a51610;letter-spacing:.02em">20 000</div>
+     <div style="position:absolute;right:${w * .085}px;bottom:${w * .075}px;font-weight:800;font-size:${w * .075}px;line-height:1;color:#a51610;letter-spacing:.02em">20 000</div>
+     <div style="position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 30%,transparent 70%,rgba(120,90,40,.18))"></div></div>`; };
+  return `${NOTE(1196, 196, 170, -24, 3, .8)}${NOTE(1730, 250, 180, 26, 3, .8)}
+   ${NOTE(1470, 372, 250, -8)}
+   ${V.emo(1370, 40, 400, '🖨️', 1, { bob: 0 })}
+   ${NOTE(1300, 474, 290, 14)}${NOTE(1580, 520, 300, -18)}${NOTE(1160, 612, 330, -10)}${NOTE(1690, 668, 300, 24)}
+   ${NOTE(1420, 690, 370, 9)}${NOTE(1080, 806, 380, 16)}${NOTE(1500, 872, 430, -12, 1.2)}
+   ${LOGO}
+   ${COL(88, 214, [['Мөнгө', 196, null, 0], ['хэвлээд', 196, RED, 2], ['баяжих уу?', 128, null, 14]])}
+   ${PILL(92, 806, '1$ = 4 200 000 000 000 марк', 44)}`;
+} },
+// ---------------------------------------------------------------- L003  Допамин чамайг хэрхэн удирддаг вэ?
+'L003-dopamin': { mood: ['#3D9BFF', .2, '76% 44%'], flare: 600, html: () => {
+  const DOPA = '#3D9BFF';
+  const nt = [['❤️', '24 хүн лайк дарлаа'], ['💬', 'Шинэ мессеж (3)'], ['🔥', 'Одоо трэнд боллоо'], ['🎬', 'Чамд таарах видео'], ['📣', 'Шууд дамжуулалт']];
+  const phone = `<div class="a" style="left:1322px;top:74px;width:480px;height:950px;transform:rotate(7deg);border-radius:72px;background:linear-gradient(160deg,#111119,#050507);box-shadow:inset 0 0 0 5px rgba(255,255,255,.36),inset 0 0 0 13px #0d0d12,0 50px 110px rgba(0,0,0,.7),0 0 130px rgba(61,155,255,.38);overflow:hidden">
+    <div style="position:absolute;left:50%;top:30px;width:150px;height:40px;margin-left:-75px;border-radius:22px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></div>
+    <div style="position:absolute;left:0;right:0;top:94px;text-align:center;font-weight:300;font-size:112px;line-height:1;letter-spacing:-.02em">9:41</div>
+    ${nt.map(([ic, tx], i) => `<div style="position:absolute;left:30px;right:30px;top:${252 + i * 134}px;height:116px;border-radius:30px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.17);display:flex;align-items:center;gap:20px;padding:0 24px"><div style="font-size:62px;line-height:1">${ic}</div><div style="font-size:31px;font-weight:700;white-space:nowrap">${tx}</div></div>`).join('')}
+    <div style="position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.1),transparent 34%)"></div></div>`;
+  const badge = `<div class="a" style="left:1722px;top:32px;width:176px;height:176px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#FF8A75,#F01408 58%,#B00A04);box-shadow:0 0 70px rgba(255,30,20,.85),0 14px 30px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:78px;letter-spacing:-.03em">99+</div>`;
+  return `${phone}${badge}
+   ${V.emo(1004, 626, 320, '🧠', 1, { bob: 0, glow: 'rgba(61,155,255,.55)' })}
+   ${LOGO}
+   ${COL(88, 226, [['Чамайг', 124, null, 0], ['Допамин', 208, DOPA, 6], [[['удирддаг', null], ['?', RED]], 124, null, 14]])}
+   ${PILL(92, 800, 'Утсаа өдөрт ~200 удаа шалгадаг', 44)}`;
+} },
+// ---------------------------------------------------------------- L004  Сингапур хэрхэн баян улс болсон бэ?
+'L004-singapur': { mood: ['#FF1F1F', .17, '80% 50%'], flare: 1625, html: () => {
+  const base = 872, bh = 600, bx = 1462, bw = 294, sx = 1206, sw = 168;
+  const win = 'repeating-linear-gradient(0deg,transparent 0 30px,rgba(60,0,0,.16) 30px 36px),repeating-linear-gradient(90deg,transparent 0 43px,rgba(60,0,0,.16) 43px 49px)';
+  const ex = bx - 30, ey = base - bh + 66, dx = 116, dy = -68, dl = Math.hypot(dx, dy), ux = dx / dl, uy = dy / dl;   // arrow end + direction
+  return `<div class="a" style="left:1170px;top:${base}px;width:680px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5) 18%,rgba(255,255,255,.5) 82%,transparent)"></div>
+   <div class="a" style="left:${bx}px;top:${base - bh}px;width:${bw}px;height:${bh}px;border-radius:26px 26px 6px 6px;background:${win},linear-gradient(180deg,color-mix(in srgb,${RED} 62%,#fff),${RED} 42%,color-mix(in srgb,${RED} 60%,#000));box-shadow:0 0 90px rgba(255,31,31,.5),inset 0 3px 0 rgba(255,255,255,.5),inset 0 0 0 2px rgba(255,255,255,.14)"></div>
+   <div class="a" style="left:${sx}px;top:${base - 13}px;width:${sw}px;height:13px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f0f0f4,#9a9aa4);box-shadow:0 0 24px rgba(255,255,255,.35)"></div>
+   <div class="a bd" style="left:${sx - 90}px;width:${sw + 180}px;top:${base - 118}px;text-align:center;font-size:84px;line-height:1;color:#dcdce3;filter:${SHD}">$516</div>
+   <div class="a bd" style="left:${sx - 90}px;width:${sw + 180}px;top:${base + 24}px;text-align:center;font-size:46px;line-height:1;color:rgba(255,255,255,.7)">1965</div>
+   <div class="a bd" style="left:${bx - 90}px;width:${bw + 180}px;top:${base + 24}px;text-align:center;font-size:46px;line-height:1">2024</div>
+   <div class="a" style="left:${bx + bw / 2 - 400}px;width:800px;top:${base - bh - 142}px;display:flex;justify-content:center">${word('$90 700', 118)}</div>
+   <svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><path d="M${sx + sw / 2},${base - 140} C${sx + sw / 2 + 4},${base - 380} ${ex - dx},${ey - dy} ${ex},${ey}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 18" opacity=".88"/>
+     <polygon points="${ex + ux * 34},${ey + uy * 34} ${ex - uy * 21},${ey + ux * 21} ${ex + uy * 21},${ey - ux * 21}" fill="#fff"/></svg>
+   ${LOGO}
+   <div class="a" style="left:90px;top:214px;font-size:108px;line-height:1">🇸🇬</div>
+   ${COL(88, 348, [['Сингапур', 190, null, 0], [[['яаж', null], ['баяжсан?', RED]], 126, null, 10]])}
+   ${PILL(92, 748, 'Ус ч, баялаг ч байгаагүй', 46)}`;
+} },
+// ---------------------------------------------------------------- L005  Монголчууд яагаад цөөхүүлээ вэ?
+'L005-tsuuhun': { mood: ['#FF1F1F', .14, '76% 58%'], flare: 560, html: () => {
+  const cx = 1440, cy = 650, a = 410, b = 210, th = 40;
+  const pT = [cx, cy - b], pR = [cx + a, cy], pB = [cx, cy + b], pL = [cx - a, cy];
+  const at = (u, w) => [pT[0] + u * (pR[0] - pT[0]) + w * (pL[0] - pT[0]), pT[1] + u * (pR[1] - pT[1]) + w * (pL[1] - pT[1])];
+  const pts = arr => arr.map(p => p.join(',')).join(' '), dn = p => [p[0], p[1] + th];
+  let grid = ''; for (let i = 1; i < 10; i++) { const k = i / 10, a1 = at(k, 0), a2 = at(k, 1), b1 = at(0, k), b2 = at(1, k);
+    grid += `<line x1="${a1[0]}" y1="${a1[1]}" x2="${a2[0]}" y2="${a2[1]}"/><line x1="${b1[0]}" y1="${b1[1]}" x2="${b2[0]}" y2="${b2[1]}"/>`; }
+  const plot = `<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><defs>
+     <linearGradient id="t5top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#43160f"/><stop offset=".55" stop-color="#1f0d0b"/><stop offset="1" stop-color="#130909"/></linearGradient>
+     <radialGradient id="t5lit" cx="50%" cy="42%" r="58%"><stop offset="0" stop-color="#ff5a3c" stop-opacity=".34"/><stop offset="1" stop-color="#ff5a3c" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${cx}" cy="${cy + th + 46}" rx="${a * 1.02}" ry="${b * .7}" fill="rgba(255,40,20,.26)" style="filter:blur(46px)"/>
+    <polygon points="${pts([pL, pB, dn(pB), dn(pL)])}" fill="#2c0e0b" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="${pts([pB, pR, dn(pR), dn(pB)])}" fill="#190808" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="${pts([pT, pR, pB, pL])}" fill="url(#t5top)"/><polygon points="${pts([pT, pR, pB, pL])}" fill="url(#t5lit)"/>
+    <g stroke="rgba(255,255,255,.12)" stroke-width="1.5">${grid}</g>
+    <polygon points="${pts([pT, pR, pB, pL])}" fill="none" stroke="rgba(255,255,255,.88)" stroke-width="4" stroke-linejoin="round" style="filter:drop-shadow(0 0 14px rgba(255,90,70,.85))"/></svg>`;
+  const person = (p, e, s) => `<div class="a" style="left:${p[0] - s * .3}px;top:${p[1] - s * .07}px;width:${s * .6}px;height:${s * .14}px;border-radius:50%;background:rgba(0,0,0,.65);filter:blur(7px)"></div><div class="a" style="left:${p[0] - s / 2}px;top:${p[1] - s * .95}px;font-size:${s}px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,255,255,.28))">${e}</div>`;
+  const ang = Math.atan2(b, a) * 180 / Math.PI;
+  const lab = (p, q, r) => `<div class="a meta" style="left:${(p[0] + q[0]) / 2 - 150}px;top:${(p[1] + q[1]) / 2 + th + 16}px;width:300px;text-align:center;font-size:40px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.88);transform:rotate(${r}deg)">1 км</div>`;
+  return `${plot}${lab(pL, pB, ang)}${lab(pB, pR, -ang)}
+   ${person(at(.72, .30), '🧍‍♀️', 204)}${person(at(.30, .68), '🧍‍♂️', 204)}
+   <div class="a" style="right:92px;top:168px;display:flex;flex-direction:column;align-items:flex-end"><div class="lt" style="font-size:62px;line-height:1;white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.85)">1 км²-т ердөө</div><div style="margin-top:6px">${word('2 хүн', 150, RED)}</div></div>
+   ${LOGO}
+   ${COL(88, 228, [['Монголчууд', 140, null, 0], ['яагаад', 112, null, 12], ['цөөн?', 250, RED, 0]])}
+   ${PILL(92, 808, 'Дэлхийн хамгийн сийрэг улс', 46)}`;
+} },
+};
+
+// draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
+window.__thumb = key => { const d = THUMBS[key]; if (!d) return false;
+  GT = d.t ?? 3; _ambient(GT);
+  for (const id of ['hdr', 'cap', 'wipe', 'prev']) document.getElementById(id).style.display = 'none';
+  document.getElementById('planet').style.display = d.planet === false ? 'none' : '';
+  const fl = document.getElementById('flare'), fx = d.flare ?? _FX;
+  fl.style.display = d.planet === false || d.flare === false ? 'none' : '';
+  fl.style.transform = `translate(${fx}px,${rimY(fx)}px) rotate(${Math.asin((fx - 960) / 6000) * 180 / Math.PI}deg)`;
+  const md = document.getElementById('mood');
+  md.style.background = d.mood ? `radial-gradient(70% 78% at ${d.mood[2] || '72% 46%'},${d.mood[0]},transparent 72%)` : 'none'; md.style.opacity = d.mood ? d.mood[1] : 0;
+  const st = document.getElementById('stage'); st.style.opacity = 1; st.style.transform = 'none'; st.innerHTML = _emo(d.html());
+  return true; };
+})();

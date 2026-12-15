@@ -19,7 +19,10 @@ Git: `git -c user.name="mongolmag-bot" -c user.email="noreply@anthropic.com" com
 3. **Дүрс** `scenes.js` — L001-ийнхийг загвар болго (SC={c0b0:…}, helpers MAP/PT/LBL/LINE/POLY, W(si,'үг') = үгийн цаг). c7b1 = CTA (@mongolmag · ДАГААРАЙ товч + лого).
 4. Урьдчилан харах: `cd engine/long && node render_long.js ../../<ep> --preview 10,60,...` → PNG-үүдийг хараад давхцал, тасархай текстийг зас.
 5. `engine/finalize.sh <L0NN-slug>` (≈25–30 мин; render → events → sfx → music → youtube-final.mp4). Хэрэв зөвхөн render хийгээд зогсвол үлдсэнийг гараар: `node engine/events.js <ep> --long --tail 20; python3 engine/sfx.py <ep>; python3 engine/music.py <ep>/youtube.mp4 brand/sound/loop-C.mp3 -21 <ep>/youtube-final.mp4 <ep>/sfx.wav`.
-6. Thumbnail 1280×720: `engine/long/thumb_L001.html`-ийг хуулж текстийг соль → `<ep>/thumbnail.png`.
+6. Thumbnail 1280×720 (дизайн v3): `engine/long/thumbs.js`-д `'<L0NN-slug>': {…}` загвар нэм (L003/L004-ийг жишээ болго) → `node engine/emoji_sync.js && node engine/long/thumb.js episodes/<ep> --sheet preview/thumbs/check.jpg` → `<ep>/thumbnail.png`.
+   - Дүрэм: зүүн талд ≤5 том үг (гол үг өнгөтэй), баруун талд НЭГ гол дүрс, pill-д нэг баримт, лого зүүн дээд буланд; баруун доод буланд чухал зүйл бүү тавь (YouTube хугацааг тэнд бичдэг).
+   - Үг, тоо бүр бичлэгт хэлэгдсэн зүйл байх ёстой. Бичвэр дүрстэй давхцаагүй, 336px өргөнд уншигдаж байгааг нүдээр шалга. Файл 2 MB-аас бага байх ёстой.
+   - Buffer YouTube-ийн thumbnail тавьж чаддаггүй — хэрэглэгч YouTube Studio-д гараар оруулна (файлыг нь илгээ).
 7. Шалгах: дуу −15…−16 LUFS, хэдэн кадр нүдээр.
 
 ## 2. Товч хувилбар 9:16 (~40–55 сек) — `episodes/L0NNs-<slug>-9x16/` — **ElevenLabs ЗАРЦУУЛАХГҮЙ**
