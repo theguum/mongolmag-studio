@@ -45,4 +45,4 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
   - L005s Хүн ам товч — FB+IG, 12/18 19:30
   Цаашид шинэ Shorts/товчийг шууд v3-аар хийнэ (006-аас эхлэн).
 
-- 2026-12-15: L006 «Монгол төгрөг яагаад сулардаг вэ?» (7:01) → YT 12/19 19:00 (post 6b2174ec99fe89bc6e5ea3b6, asset 6b2174d80bc126478ff7f1ad). L006s → FB reel 12/19 19:30 (post 6b2175188bfa8ca86d504e67, asset 6b21750b31eb115fb9711627); IG reel — Buffer 502 алдаа, дахин оролдоно.
+- 2026-12-15: L006 «Монгол төгрөг яагаад сулардаг вэ?» (7:01) → YT 12/19 19:00 (post 6b2174ec99fe89bc6e5ea3b6, asset 6b2174d80bc126478ff7f1ad). L006s → FB reel 12/19 19:30 (post 6b2175188bfa8ca86d504e67, asset 6b21750b31eb115fb9711627); IG reel 12/19 19:30 (post 6b217a9bf2a0aa30ec61d906).
