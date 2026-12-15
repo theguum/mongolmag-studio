@@ -7,7 +7,7 @@ const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
   const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json'))), timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
   timing.tail = tail;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: long ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, long ? 'long/long.html' : 'short.html'));
+  await p.goto('file://' + path.join(__dirname, long ? 'long/long.html' : script.engine === 'v3' ? 'short3.html' : 'short.html'));
   const sc = path.join(ep, 'scenes.js'); if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   const end = timing.duration + tail, fps = 30;

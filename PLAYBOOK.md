@@ -32,6 +32,14 @@ script.json-ийн scene бүрийн `text` = урт бичлэгийн яри�
 ## 3. Тусдаа Shorts (~35–45 сек) — `episodes/0NN-<slug>/`
 Скриптүүд 004–008 бэлэн (week1-scripts.md); 009-өөс шинээр бич (Яагаад? цуврал, баримт шалгаж). `python3 engine/tts.py`, scenes.js (003/004/005 загвар), `engine/finalize.sh <ep>`. CTA дараагийн Shorts-ыг заана.
 
+### 9:16 дизайн v3 (2026-12-15 — туршилт; хэрэглэгч зөвшөөрсний дараа л нийтлэгдэнэ)
+- `engine/short3.html` — урт бичлэгийн v3 харагдацын 9:16 хувилбар: сансрын дэвсгэр + гарагийн хаяа, 3D emoji, градиент гарчиг, шилэн карт, scene бүрээр хуваагдсан progress, шинэ CTA (од + лого зэрэгцээ, том).
+- script.json-д `"engine":"v3"` гэж бичвэл `render.js` / `events.js` энэ engine-ийг авна; бичээгүй бол хуучин `short.html`. `finalize.sh` хэвээр.
+- Scene API хуучинтай ижил (TITLE, CTA, pill, W, ap…), тиймээс хуучин scenes.js өөрчлөлтгүй ажиллана (дэвсгэр, emoji, гарчиг, хадмал, CTA автоматаар шинэчлэгдэнэ). Шинээр бичихдээ `V` багц: `V.card / V.chip / V.emo / V.txt / V.tint`; scene-ийн өнгө `scenes.<k>.mood='#hex'` (+ `.moodOp`), хадмалгүй scene `.nocap=true`.
+- Байрлал (1080×1920): гарчиг y 330–560 · гол дүрс 560–1110 · хадмал 1150–1310 · chip ≈1388. y>1500 болон доод хагасын баруун захын ~150px-д чухал зүйл бүү тавь (платформын товч, тайлбар тэнд гарна). Том гарчгийн өргөн ≤ ~890px. Emoji-г SVG дотор биш HTML div-д тавь (3D зураг болж солигдоно).
+- CTA: `CTA(t,si,[нимгэн мөр, тод мөр, шошго?, teaser emoji?])`.
+- Жишээ: `episodes/003-gijig/scenes.js` (өмнөх загвар нь `scenes-v1.js`). Урьдчилан харах: кадруудыг нүдээр шалгаж, давхцал/тасарсан үгийг зас.
+
 ## 4. Buffer (org `6b0af779f4da1c7ddff0ecba`)
 - YouTube `6b1ed69fce80d47a499fdfcb`, Facebook `6b1ed5f6ce80d47a499fd84a`. Цагийн бүс +08:00.
 - `upload_asset` (file name+size) → буцсан URL руу `curl --fail-with-body -X PUT --data-binary @file "<url>"` (uploads.buffer.com зөвшөөрөгдсөн).

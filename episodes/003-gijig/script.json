@@ -1,6 +1,7 @@
 {
   "id": "003-gijig",
   "series": "Яагаад?",
+  "engine": "v3",
   "title": "Яагаад өөрийгөө гижигдэж чаддаггүй вэ?",
   "voice_id": "18uJLPsGganM22ae3bs8",
   "model_id": "eleven_v4",

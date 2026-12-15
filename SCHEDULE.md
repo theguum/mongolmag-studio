@@ -36,3 +36,4 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 - Thumbnail: L001–L005 бүгд **v3 загвараар** шинэчлэгдсэн (`engine/long/thumbs.js` → `episodes/<ep>/thumbnail.png`; хуучин нь `thumbnail-v1.png`). YouTube Studio-д хэрэглэгч гараар тавина.
 - L002 — анхны хувилбар хэвээр, зөвхөн лого хэсэг (од + лого зэрэгцээ, том) шинэчлэгдсэн.
 - Buffer дээрх бүх товлосон постын id: `episodes/buffer-live.json`.
+- **Shorts/Reels (9:16) — v3 жишээ:** 003 Гижиг шинэ загвараар рендерлэгдсэн (`engine/short3.html`, `"engine":"v3"`; файл `short-final.mp4`, өмнөх нь `short-final-v1.mp4` — хоёулаа git-д ороогүй). **Buffer-т товлогдсон 003 одоогоор ХУУЧИН хувилбар хэвээр** (asset `6b1f22b175ca88f1d01ce454`) — хэрэглэгч зөвшөөрвөл л солино. Бусад богино бичлэг (004, 005, L003s–L005s) хуучин загвартай.
