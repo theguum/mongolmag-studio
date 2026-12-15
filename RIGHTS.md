@@ -1,7 +1,7 @@
 # МонголМааг — Зохиогчийн эрхийн бүртгэл
 
 Бичлэг бүрт ашигласан материал, түүний эрх. Шинэ материал нэмэх бүрт энд бүртгэнэ.
-Шалгасан огноо: 2026-12-14.
+Шалгасан огноо: 2026-12-15.
 
 ## 1. Бичлэгт орж буй бүх зүйл
 
@@ -14,11 +14,13 @@
 | Loop A, B | ElevenLabs sound effects | ElevenLabs-ийн нөхцөл | ⚠️ | Ашиглахгүй (сонгоогүй) |
 | Газрын зураг | Natural Earth (world-atlas npm) | Нийтийн өмч (public domain) | ✅ | — |
 | d3-geo, topojson-client, Playwright | Нээлттэй код | ISC / Apache-2.0 | ✅ | — |
+| Emoji дүрс (3D хэв маяг) | Microsoft Fluent Emoji, "Color" загвар (`fluentui-emoji` npm) | MIT | ✅ | Лицензийн хуулбар: `engine/assets/emoji/LICENSES.md`. Apple/Google/Samsung-ийн emoji зургийг ашиглахгүй |
+| Улсын далбааны дүрс | `flag-icons` npm | MIT | ✅ | Мөн тэнд |
 | Фонт Inter / Inter Display | rsms | SIL OFL 1.1 | ✅ | — |
 | Фонт FreeSans (FB cover) | GNU FreeFont | GPL + font exception | ✅ | Helvetica Neue-г ашиглаагүй (лицензтэй фонт) |
 | Эможи (🐟🏖🛠🚢) | Noto Color Emoji | SIL OFL 1.1 | ✅ | — |
 | Лого, 3D од, бүх график, анимэйшн | Өөрсдөө хийсэн | МонголМааг | ✅ | — |
-| Гадны зураг, видео, хөгжим | **Ашиглаагүй** | — | — | Ирээдүйд зөвхөн нийтийн өмч (NASA, Wikimedia PD/CC0) эсвэл өөрийн бүтээл |
+| Гадны гэрэл зураг, видео, хөгжим | **Ашиглаагүй** | — | — | Ирээдүйд зөвхөн нийтийн өмч (NASA, Wikimedia PD/CC0) эсвэл өөрийн бүтээл |
 
 ## 2. AI агуулгын тодруулга (заавал)
 

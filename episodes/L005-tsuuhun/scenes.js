@@ -1,77 +1,37 @@
-// L005 — Монголчууд яагаад цөөхүүлээ вэ?  (16:9 scenes for engine/long/long.html)
+// L005 — Монголчууд яагаад цөөхүүлээ вэ?  (16:9 scenes for engine/long/long.html — v3 kit: V.*)
 const GREEN='#3BD16F',GOLD='#FFD21A',UK='826',FR='250',DE='276';
-const CARD=(x,y,w,h,k,inner,r=30,extra='')=>`<div class="lg a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;${extra};${ap(k)}">${inner}</div>`;
-const EMO=(x,y,s,e,k=1,extra='')=>`<div class="a" style="left:${x}px;top:${y}px;font-size:${s}px;line-height:1;${extra};${ap(k)}">${e}</div>`;
-const LIKESUB=(t,tl,tsb,x,y)=>{const pl=1+0.12*Math.exp(-Math.pow((t-tl-0.25)*7,2)),ps=1+0.12*Math.exp(-Math.pow((t-tsb-0.3)*7,2)),sub=t>tsb+0.3;
-  return `<div class="a" style="left:${x}px;top:${y}px;display:flex;gap:24px;${ap((t-tl+0.3)/0.4)}">
-   <div class="lg" style="position:relative;border-radius:999px;padding:18px 34px;font-size:34px;font-weight:800;transform:scale(${pl});${t>tl+0.25?'background:rgba(255,255,255,.22)':''}">👍 ЛАЙК</div>
-   <div style="position:relative;border-radius:999px;padding:18px 34px;font-size:34px;font-weight:800;transform:scale(${ps});background:${sub?'#2a2a2a':'radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%)'};box-shadow:${sub?'inset 0 0 0 1.5px rgba(255,255,255,.4)':'0 0 40px rgba(255,30,20,.55)'}">${sub?'🔔 SUBSCRIBED':'SUBSCRIBE'}</div></div>`;};
-// item card: emoji + label + status
-const ITEM=(x,y,e,l,st,stc,k,w=300,h=300)=>CARD(x,y,w,h,k,`<div style="position:absolute;left:0;right:0;top:46px;text-align:center;font-size:110px;line-height:1">${e}</div><div class="bd" style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font-size:36px">${l}</div><div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:26px;font-weight:700;color:${stc}">${st}</div>`,30);
-// horizontal bars: rows [[label,value,display,color,appearAt]]
-function HBARS(t,x,y,w,rows,max,rowH=110){
-  return rows.map(([l,v,disp,col,at],i)=>{const k=eo((t-at)/1.2),bw=Math.max(6,(w-560)*v/max*k);
-    return `<div class="a" style="left:${x}px;top:${y+i*rowH}px;width:${w}px;height:${rowH-24}px;${ap((t-at+0.2)/0.4)}">
-     <div class="bd" style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:300px;font-size:34px;white-space:nowrap">${l}</div>
-     <div style="position:absolute;left:310px;top:8px;bottom:8px;width:${bw}px;border-radius:14px;background:${col};box-shadow:0 0 30px ${col}66"></div>
-     <div class="bd" style="position:absolute;left:${330+bw}px;top:50%;transform:translateY(-50%);font-size:40px;white-space:nowrap">${disp(k)}</div></div>`;}).join('');
-}
-// city skyline of blocks rising
-function BLOCKS(t,x,y,w,h,n,k0,col='rgba(255,255,255,.10)'){
-  let s=`<svg class="a" style="left:${x}px;top:${y}px;overflow:visible" width="${w}" height="${h}">`;const bw=w/n;
-  for(let i=0;i<n;i++){const hh=h*(0.45+0.55*rnd(i+3)),k=eo((t-k0-i*0.06)/0.8),H=hh*k,bx=i*bw+6;
-    s+=`<rect x="${bx}" y="${h-H}" width="${bw-12}" height="${H}" rx="6" fill="${col}" stroke="rgba(255,255,255,.25)"/>`;
-    for(let r=0;r<Math.floor(H/34);r++)for(let c=0;c<3;c++)s+=`<rect x="${bx+10+c*(bw-32)/3}" y="${h-H+14+r*34}" width="${(bw-52)/3}" height="14" rx="2" fill="${rnd(i*50+r*3+c)>0.45?'rgba(255,210,120,.55)':'rgba(255,255,255,.08)'}"/>`;}
-  return s+'</svg>';
-}
-const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const NUM=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
-
-
-
-// population line graph. pts [[year,mil]]; draws up to year yr
-function GRAPH(t,x,y,w,h,pts,yr,y0,y1,maxv,labels){
-  const X=v=>x+(v-y0)/(y1-y0)*w,Y=v=>y+h-v/maxv*h;let d='',last=null;
-  for(let i=0;i<pts.length;i++){const [a,b]=pts[i];if(a>yr){const [pa,pb]=pts[i-1];const f=(yr-pa)/(a-pa);last=[yr,pb+(b-pb)*f];d+=`L${X(yr)},${Y(last[1])}`;break;}d+=(i?'L':'M')+`${X(a)},${Y(b)}`;last=[a,b];}
-  let s=`<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080">`;
-  for(let g=0;g<=maxv;g+=1)s+=`<line x1="${x}" x2="${x+w}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(255,255,255,.08)"/><text x="${x-16}" y="${Y(g)+8}" fill="rgba(255,255,255,.45)" font-size="22" text-anchor="end">${g} сая</text>`;
-  for(const yy of labels)s+=`<text x="${X(yy)}" y="${y+h+40}" fill="rgba(255,255,255,.55)" font-size="24" text-anchor="middle">${yy}</text>`;
-  s+=`<path d="${d}" fill="none" stroke="${RED}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 14px ${RED})"/>`;
-  if(last)s+=`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="12" fill="#fff"/><text x="${X(last[0])-24}" y="${Y(last[1])-28}" fill="#fff" font-size="40" font-weight="800" text-anchor="end">${last[1].toFixed(2)} сая</text>`;
-  return s+'</svg>';
-}
 const POP=[[1918,0.65],[1935,0.74],[1956,0.85],[1969,1.2],[1979,1.6],[1990,2.15],[2000,2.4],[2010,2.65],[2020,3.3],[2024,3.5]];
-// person icon grid
-function PEOPLE(t,x,y,cols,rows,sz,gap,colorFn,k0){
-  let s='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,k=eo((t-k0-i*0.02)/0.3),col=colorFn(i);
-    s+=`<svg class="a" style="left:${x+c*(sz+gap)}px;top:${y+r*(sz*1.6+gap)}px;opacity:${k}" width="${sz}" height="${sz*1.6}" viewBox="0 0 10 16"><circle cx="5" cy="3" r="2.6" fill="${col}"/><path d="M1 16V9a4 4 0 0 1 8 0v7z" fill="${col}"/></svg>`;}
-  return s;
-}
-
-
-function VB(t,x,y,h,rows,max){return rows.map(([l,v,disp,col,at],i)=>{const k=eo((t-at)/1.0),bh=h*v/max*k;
-  return `<div class="a" style="left:${x+i*300}px;top:${y}px;width:220px;height:${h+60}px;${ap((t-at+0.2)/0.4)}"><div class="bd" style="position:absolute;left:-40px;right:-40px;top:${h-bh-60}px;text-align:center;font-size:44px;color:${col=='rgba(255,255,255,.55)'?'#fff':col}">${disp}</div><div style="position:absolute;left:0;right:0;top:${h-bh}px;height:${bh}px;border-radius:16px;background:${col}"></div><div class="bd" style="position:absolute;left:0;right:0;top:${h+14}px;text-align:center;font-size:32px">${l}</div></div>`;}).join('');}
+// rolling-steppe panel (kz 0..1 turns it wintry)
+const STEPPE=(x,y,w,h,k,kz=0)=>`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:36px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);${ap(k)}">
+  <div class="a" style="inset:0;background:linear-gradient(180deg,rgba(${lerp(120,120,kz)},${lerp(190,190,kz)},255,${lerp(.10,.16,kz)}),rgba(${lerp(60,110,kz)},${lerp(190,180,kz)},${lerp(100,255,kz)},${lerp(.24,.30,kz)}))"></div>
+  <svg class="a" style="left:0;top:0" width="${w}" height="${h}" viewBox="0 0 1000 ${h}" preserveAspectRatio="none"><path d="M0 ${h*.44} C170 ${h*.2} 300 ${h*.56} 470 ${h*.36} S800 ${h*.18} 1000 ${h*.42} V${h} H0Z" fill="rgba(${lerp(80,215,kz)},${lerp(200,230,kz)},${lerp(110,255,kz)},.15)"/><path d="M0 ${h*.7} C200 ${h*.52} 400 ${h*.8} 600 ${h*.62} S880 ${h*.55} 1000 ${h*.72} V${h} H0Z" fill="rgba(${lerp(80,225,kz)},${lerp(205,238,kz)},${lerp(110,255,kz)},.18)"/></svg></div>`;
 
 Object.assign(SC,{
 // ---------------- 0. Intro ----------------
 c0b0(t,d,si){
   const tg=W(si,'гэтэл'),tm=W(si,'монголд'),tr=W(si,'ердөө');
-  const v={type:'merc',box:[[-12,32],[125,62]],rect:[60,300,1800,620]};
-  let h=MAP(v,{[UK]:{fill:BLU,op:eo((t-0.3)/0.6),glow:16,stroke:'#fff',sw:1.2},[FR]:{fill:BLU,op:eo((t-0.6)/0.6),glow:16,stroke:'#fff',sw:1.2},[DE]:{fill:BLU,op:eo((t-0.9)/0.6),glow:16,stroke:'#fff',sw:1.2},[MN]:{fill:RED,op:eo((t-tm)/0.6),glow:24,stroke:'#fff',sw:2}},
-    (P)=>LBL(P,[6,39.5],'3 УЛС · ~220 САЯ',0,0,34,BLU,eo((t-2.4)/0.5),'middle',800)+LBL(P,[103,51],'МОНГОЛ · 3.5 САЯ',0,0,40,'#fff',eo((t-tr)/0.5),'middle',800),50,{land:'rgba(255,255,255,.07)'});
-  h+=HEAD(t,120,170,[['Их Британи + Франц + Герман','lt',50,'',0.1],[t<tg?'≈ 220 САЯ ХҮН':'МОНГОЛ НЬ ТЭДНЭЭС ТОМ','bd',80,t<tg?`color:${BLU}`:`color:${RED}`,t<tg?0.5:tg]]);
+  const v={type:'merc',box:[[-12,33],[125,62]],rect:[40,340,1840,590]};
+  let h=MAP(v,{[UK]:{fill:BLU,op:eo((t-0.3)/0.6),glow:18,stroke:'#fff',sw:1.2},[FR]:{fill:BLU,op:eo((t-0.6)/0.6),glow:18,stroke:'#fff',sw:1.2},[DE]:{fill:BLU,op:eo((t-0.9)/0.6),glow:18,stroke:'#fff',sw:1.2},[MN]:{fill:RED,op:eo((t-tm)/0.6),glow:30,stroke:'#fff',sw:2}},
+    (P)=>LBL(P,[-10.5,38.4],'3 УЛС · ~220 САЯ',0,0,46,'#9FD4FF',eo((t-2.4)/0.5),'start',800)+LBL(P,[103,52.4],'МОНГОЛ · 3.5 САЯ',0,0,54,'#fff',eo((t-tr)/0.5),'middle',800),50,{land:'rgba(255,255,255,.07)'});
+  h+=HEAD(t,110,180,[['Их Британи + Франц + Герман','lt',56,'',0.1],[t<tg?'≈ 220 САЯ ХҮН':'МОНГОЛ НЬ ТЭДНЭЭС ТОМ','bd',106,t<tg?`color:${BLU}`:`color:${RED}`,t<tg?0.5:tg]]);
   return h;
 },
 c0b1(t,d,si){
   const th=W(si,'хоёрхон'),ts=W(si,'хамгийн'),tq=W(si,'монголчууд'),tl=W(si,'лайк'),tsb=W(si,'субскрайб');
-  let h=HEAD(t,120,190,[['1 км² газарт','lt',56,'',0]]);
-  h+=`<div class="a bd" style="left:120px;top:300px;font-size:300px;line-height:1;color:${RED};${ap((t-th)/0.5,30)}">2</div><div class="a lt" style="left:330px;top:470px;font-size:56px;${ap((t-th-0.3)/0.5)}">хүн</div>`;
-  // empty square km with two tiny people
-  h+=`<div class="a" style="left:1080px;top:200px;width:640px;height:640px;border-radius:20px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35);background:rgba(255,255,255,.03);${ap((t-0.2)/0.5)}"><div class="meta" style="position:absolute;left:24px;top:20px;font-size:22px">1 КМ × 1 КМ</div></div>`;
-  h+=PEOPLE(t,1300,560,1,1,36,0,()=>'#fff',th)+PEOPLE(t,1490,380,1,1,36,0,()=>'#fff',th+0.2);
-  if(ts&&!tl)h+=pill(124,700,'Дэлхийн хамгийн сийрэг хүн амтай улс',(t-ts)/0.5);
-  if(tq&&!tl)h+=pill(124,780,'Яагаад?',(t-tq)/0.5,GOLD);
-  if(tl)h+=LIKESUB(t,tl,tsb,124,740);
+  let h=HEAD(t,110,186,[['1 км² газарт','lt',64,'',0]]);
+  h+=V.txt(104,262,'2',(t-th)/0.5,{col:RED,fs:420})+`<div class="a lt" style="left:400px;top:548px;font-size:84px;${ap((t-th-0.3)/0.5)}">хүн</div>`;
+  // the (almost) empty square kilometre
+  const bx=1130,by=186,bs=690;
+  h+=`<div class="lg a" style="left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px;border-radius:30px;overflow:hidden;${ap((t-0.2)/0.5)}">
+     <div class="a" style="inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:${bs/10}px ${bs/10}px"></div>
+     <div class="meta" style="position:absolute;left:32px;top:26px;font-size:28px">1 км × 1 км</div></div>`;
+  h+=V.people(t,bx+236,by+400,1,1,58,0,()=>'#fff',th)+V.people(t,bx+446,by+196,1,1,58,0,()=>'#fff',th+0.2);
+  const out=tl?1-eo((t-tl+0.5)/0.3):1;
+  if(out>0.01){h+=`<div class="a" style="inset:0;opacity:${out}">`;
+    if(ts)h+=V.chip(114,712,'Дэлхийн хамгийн сийрэг хүн амтай улс',(t-ts)/0.5,RED,34);
+    if(tq)h+=V.chip(114,800,'Яагаад?',(t-tq)/0.5,GOLD,34);
+    h+='</div>';}
+  if(tl)h+=V.likesub(t,tl,tsb,114,740,44);
   return h;
 },
 c0b2(t,d){return STING(t,d);},
@@ -79,151 +39,140 @@ c0b2(t,d){return STING(t,d);},
 // ---------------- 1. Harsh nature ----------------
 c1b0(t,d,si){
   const tw=W(si,'өвөл'),th=W(si,'хур'),tf=W(si,'тариа');
-  let h=HEAD(t,120,190,[['Далайгаас алс, өндөрлөг дээр','lt',52,'',0],['ХАТУУ','bd',130,'',0.3],['БАЙГАЛЬ','bd',130,`color:${RED}`,0.6]]);
   const k=eo((t-tw)/1.2),temp=Math.round(lerp(0,-40,k));
-  h+=`<div class="a" style="left:1150px;top:190px;width:90px;height:620px;border-radius:45px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);${ap((t-0.3)/0.5)}">
-   <div style="position:absolute;left:22px;right:22px;bottom:22px;height:${lerp(300,60,k)}px;border-radius:30px;background:${BLU};box-shadow:0 0 30px ${BLU}"></div></div>
-   <div class="a bd" style="left:1280px;top:560px;font-size:120px;color:${BLU};${ap((t-tw)/0.4)}">${temp}°</div>`;
-  if(th)h+=CARD(1280,250,520,150,(t-th)/0.4,`<div style="position:absolute;left:30px;top:30px;font-size:80px;line-height:1">🌧️</div><div class="bd" style="position:absolute;left:140px;top:30px;font-size:38px">Хур тунадас</div><div class="lt" style="position:absolute;left:142px;top:86px;font-size:30px;color:${RED}">маш бага</div>`,26);
-  if(tf)h+=pill(124,660,'🌾 Тариалан эрхлэхэд хэцүү',(t-tf)/0.5,GOLD);
+  let h=V.snow(t,64,eo((t-tw+0.4)/1.6)*.85);
+  h+=HEAD(t,110,186,[['Далайгаас алс, өндөрлөг дээр','lt',50,'',0],['ХАТУУ','bd',156,'',0.3],['БАЙГАЛЬ','bd',156,`color:${RED}`,0.6]]);
+  // thermometer
+  h+=`<div class="a" style="left:1080px;top:196px;width:124px;height:660px;${ap((t-0.3)/0.5)}">
+    <div class="lg" style="position:absolute;inset:0;border-radius:62px"></div>
+    ${[0,1,2,3,4,5,6,7,8].map(i=>`<div style="position:absolute;right:20px;width:${i%2?16:28}px;top:${78+i*60}px;height:3px;border-radius:2px;background:rgba(255,255,255,.5)"></div>`).join('')}
+    <div style="position:absolute;left:30px;width:42px;bottom:28px;height:${lerp(470,96,k)}px;border-radius:21px;background:linear-gradient(180deg,#B8E4FF,${BLU});box-shadow:0 0 44px ${BLU}"></div></div>`;
+  h+=V.txt(1262,520,`${temp}°`.replace('-','−'),(t-tw)/0.4,{col:BLU,fs:230});
+  if(th)h+=V.card(1262,206,558,200,(t-th)/0.4,`<div style="position:absolute;left:34px;top:42px;font-size:116px;line-height:1">🌧️</div><div class="bd" style="position:absolute;left:182px;top:50px;font-size:46px;white-space:nowrap">Хур тунадас</div><div class="lt" style="position:absolute;left:184px;top:112px;font-size:40px;color:#FF5A45">маш бага</div>`);
+  if(tf)h+=V.chip(114,716,'🌾 Тариалан эрхлэхэд хэцүү',(t-tf)/0.5,GOLD,36);
   return h;
 },
 c1b1(t,d,si){
   const tn=W(si,'нүүдлийн'),tz=W(si,'зуд'),tc=W(si,'чингис');
-  let h=HEAD(t,120,190,[['Өвөг дээдэс маань','lt',52,'',0],['НҮҮДЭЛЧИН','bd',120,'',0.3]]);
-  // wide steppe band
-  h+=`<div class="a" style="left:0;right:0;top:560px;height:260px;background:linear-gradient(180deg,rgba(255,210,26,.06),rgba(59,209,111,.10));${ap((t-0.2)/0.6)}"></div>`;
-  const herd=t>tz?eo((t-tz)/1.5):0;
-  h+=EMO(160,600,110,'🛖',(t-0.4)/0.4);
-  for(let i=0;i<14;i++){const x=320+i*105+Math.sin(i*3)*20,y=640+Math.cos(i*1.7)*50,dead=i%3!=0&&herd>0.3+i*0.03;
-    h+=EMO(x,y,60,i%4==0?'🐎':'🐑',((t-0.6-i*0.07)/0.3),dead?`opacity:.15;filter:grayscale(1)`:'' );}
-  if(tn)h+=pill(124,470,'Нэг айл = асар их бэлчээр',(t-tn)/0.5,GREEN);
-  if(tz){h+=EMO(1500,250,140,'❄️',(t-tz)/0.4,'filter:drop-shadow(0 0 30px rgba(120,200,255,.7))');h+=pill(1420,430,'ЗУД · мал хорогдоно',(t-tz-0.2)/0.4,BLU);}
-  if(tc)h+=CARD(1100,170,720,230,(t-tc)/0.5,`<div class="meta" style="position:absolute;left:30px;top:24px;font-size:22px">ЧИНГИС ХААНЫ ҮЕД · ТООЦООЛОЛ</div><div class="bd" style="position:absolute;left:30px;top:70px;font-size:110px;line-height:1;color:${RED}">~1 сая</div><div class="lt" style="position:absolute;left:440px;top:110px;font-size:34px">Монгол хүн</div>`,28,'background:rgba(10,10,10,.85)');
+  const kz=t>tz?eo((t-tz)/1.5):0,zo=1-eo((t-tc+0.3)/0.4);
+  let h=HEAD(t,110,186,[['Өвөг дээдэс маань','lt',56,'',0],['НҮҮДЭЛЧИН','bd',140,'',0.3]]);
+  h+=STEPPE(60,566,1800,330,(t-0.2)/0.6,kz);
+  h+=V.emo(140,600,190,'🛖',(t-0.4)/0.4,{bob:0});
+  for(let i=0;i<13;i++){const x=390+i*108+Math.sin(i*3)*22,y=640+Math.cos(i*1.7)*46+(i%2)*34,dead=i%3!=0&&kz>0.3+i*0.03,big=i%4==0;
+    h+=V.emo(x,y-(big?16:0),big?112:88,big?'🐎':'🐑',(t-0.6-i*0.07)/0.3,{bob:dead?0:3,sp:1.4+i*.11,extra:dead?'opacity:.2;filter:grayscale(1) brightness(.8)':''});}
+  if(tn)h+=V.chip(114,452,'Нэг айл = асар их бэлчээр',(t-tn)/0.5,GREEN,34);
+  if(tz&&zo>0.01){h+=`<div class="a" style="inset:0;opacity:${zo}">`+V.snow(t,54,kz*.9)+V.emo(1600,176,180,'❄️',(t-tz)/0.4,{glow:'rgba(120,200,255,.35)'})+V.chip(1180,396,'ЗУД · мал олноороо хорогдоно',(t-tz-0.2)/0.4,BLU,34)+'</div>';}
+  if(tc)h+=V.card(1070,176,750,280,(t-tc)/0.5,`<div class="meta" style="position:absolute;left:38px;top:30px;font-size:25px">Чингис хааны үед · тооцоолол</div><div style="position:absolute;left:38px;top:88px;display:flow-root"><div class="bd" style="font-size:144px;line-height:1;white-space:nowrap;${V.grad(RED)}">~1 сая</div></div><div class="lt" style="position:absolute;right:38px;bottom:44px;font-size:36px;line-height:1.1;text-align:right">Монгол<br>хүн</div>`,34,'background:rgba(12,9,9,.86)');
   return h;
 },
 // ---------------- 2. Monks ----------------
 c2b0(t,d,si){
   const tb=W(si,'буддын'),ta=W(si,'айлууд'),tz=W(si,'зуун'),tg=W(si,'гуравны');
-  let h=HEAD(t,120,190,[['Манж Чин гүрний үе','lt',52,'',0],['ЛАМ','bd',140,`color:${RED}`,tb||0.5],['НАР','bd',140,'',(tb||0.5)+0.3]]);
-  h+=EMO(1500,170,160,'🛕',(t-tb)/0.5,'filter:drop-shadow(0 0 30px rgba(255,180,40,.5))');
+  let h=HEAD(t,110,186,[['Манж Чин гүрний үе','lt',56,'',0],['ЛАМ','bd',164,`color:${RED}`,tb||0.5],['НАР','bd',164,'',(tb||0.5)+0.3]]);
+  h+=V.emo(1570,150,250,'🛕',(t-tb)/0.5,{glow:'rgba(255,180,40,.26)'});
   const hl=t>tg;
-  h+=PEOPLE(t,980,420,15,3,40,18,i=>hl&&i%3==0?RED:'rgba(255,255,255,.75)',ta||1);
-  if(tz)h+=CARD(120,620,640,200,(t-tz)/0.5,`<div class="meta" style="position:absolute;left:30px;top:24px;font-size:22px">ХОРЬДУГААР ЗУУНЫ ЭХЭН</div><div class="bd" style="position:absolute;left:30px;top:66px;font-size:96px;line-height:1">~${NUM(100000*eo((t-tz)/1.2))}</div><div class="lt" style="position:absolute;left:34px;bottom:20px;font-size:28px">лам</div>`,28);
-  if(tg)h+=pill(980,800,'Эрэгтэйчүүдийн ~1/3 нь лам',(t-tg)/0.4);
+  h+=V.people(t,880,448,15,3,48,14,i=>hl&&i%3==0?RED:'rgba(255,255,255,.8)',ta||1);
+  if(tz)h+=V.card(110,606,720,258,(t-tz)/0.5,`<div class="meta" style="position:absolute;left:38px;top:30px;font-size:25px">Хорьдугаар зууны эхэн</div><div class="bd" style="position:absolute;left:36px;top:78px;font-size:128px;line-height:1;white-space:nowrap">~${V.num(100000*eo((t-tz)/1.2))}</div><div class="lt" style="position:absolute;left:42px;bottom:22px;font-size:36px">лам</div>`);
+  if(tg)h+=V.chip(880,790,'Эрэгтэйчүүдийн ~1/3 нь лам',(t-tg)/0.4,RED,36);
   return h;
 },
 c2b1(t,d,si){
   const tb=W(si,'болдоггүй'),tm=W(si,'мянга'),te=W(si,'энэ');
-  let h=HEAD(t,120,190,[['Ихэнх лам','lt',52,'',0],['ГЭР БҮЛ БОЛДОГГҮЙ','bd',96,'',tb||0.4]]);
-  if(tm){h+=`<div class="meta a" style="left:120px;top:440px;font-size:24px;${ap((t-tm)/0.5)}">1918 ОНЫ ТООЛЛОГО</div>`;
-    h+=HBARS(t,120,490,1680,[['Монгол · 1918',647500,k=>NUM(647500*k),RED,tm+0.3],['Улаанбаатар · одоо',1680000,k=>NUM(1680000*k),'rgba(255,255,255,.45)',te||tm+6]],1700000,130);}
-  if(te)h+=pill(124,800,'Өнөөгийн Улаанбаатарын хагасаас ч бага',(t-te-0.6)/0.5,GOLD);
+  let h=HEAD(t,110,186,[['Ихэнх лам','lt',56,'',0],['ГЭР БҮЛ БОЛДОГГҮЙ','bd',120,'',tb||0.4]]);
+  // "no family": family emoji struck through
+  const kx=eo((t-(tb||0.4)-0.35)/0.45);
+  h+=V.emo(1520,170,236,'💍',(t-(tb||0.4))/0.4,{bob:0,extra:`filter:grayscale(${kx*.75}) brightness(${1-kx*.25})`})+`<div class="a" style="left:1500px;top:284px;width:${276*kx}px;height:13px;border-radius:7px;background:linear-gradient(90deg,#FF5A45,${RED});box-shadow:0 0 26px ${RED};transform-origin:138px 50%;transform:translateX(0) rotate(-32deg);transform-origin:0 50%;margin-left:${22}px;margin-top:${74}px"></div>`;
+  if(tm){h+=`<div class="meta a" style="left:114px;top:456px;font-size:28px;${ap((t-tm)/0.5)}">1918 оны тооллого</div>`;
+    h+=V.bars(t,110,516,1710,[['Монгол · 1918',647500,k=>V.num(647500*k),RED,tm+0.3],['Улаанбаатар · одоо',1680000,k=>V.num(1680000*k),'#8f8f99',te||tm+6]],1680000,{lw:400,rh:150,vw:330,lf:40,vf:58,wrap:1});}
+  if(te)h+=V.chip(114,824,'Өнөөгийн Улаанбаатарын хагасаас ч бага',(t-te-0.6)/0.5,GOLD,34);
   return h;
 },
 // ---------------- 3. Disease & purges ----------------
 c3b0(t,d,si){
   const tt=W(si,'тэмбүү'),th=W(si,'хорьдугаар'),tn=W(si,'нялх');
-  let h=HEAD(t,120,190,[['Эмнэлэг бараг байгаагүй','lt',52,'',0],['ӨВЧИН','bd',140,`color:${RED}`,0.4]]);
-  for(let i=0;i<7;i++)h+=EMO(1100+(i%4)*170+(i>3?85:0),200+Math.floor(i/4)*170+Math.sin(t*2+i)*8,110,'🦠',(t-tt-i*0.1)/0.4,'filter:hue-rotate(90deg) drop-shadow(0 0 20px rgba(255,31,31,.5))');
-  if(th){h+=PEOPLE(t,120,520,10,2,40,20,i=>i%2==0?RED:'rgba(255,255,255,.7)',th);h+=pill(124,760,'~Тал хувь нь тэмбүүтэй (тооцоо)',(t-th-0.5)/0.4);}
-  if(tn)h+=CARD(1100,580,700,200,(t-tn)/0.5,`<div style="position:absolute;left:30px;top:40px;font-size:110px;line-height:1">👶</div><div class="bd" style="position:absolute;left:180px;top:52px;font-size:44px">Нялхсын эндэгдэл</div><div class="lt" style="position:absolute;left:182px;top:116px;font-size:32px;color:${RED}">маш өндөр</div>`,28);
+  let h=HEAD(t,110,186,[['Эмнэлэг бараг байгаагүй','lt',56,'',0],['ӨВЧИН','bd',176,`color:${RED}`,0.4]]);
+  for(let i=0;i<7;i++)h+=V.emo(1050+(i%4)*192+(i>3?96:0),170+Math.floor(i/4)*186,156,'🦠',(t-tt-i*0.1)/0.4,{bob:10,sp:1.5+i*.17,glow:'rgba(255,45,40,.2)'});
+  if(th){h+=V.people(t,114,512,10,2,56,22,i=>i%2==0?RED:'rgba(255,255,255,.78)',th);h+=V.chip(114,790,'~Тал хувь нь тэмбүүтэй (тооцоо)',(t-th-0.5)/0.4,RED,34);}
+  if(tn)h+=V.card(1010,606,810,256,(t-tn)/0.5,`<div style="position:absolute;left:36px;top:52px;font-size:152px;line-height:1">👶</div><div class="bd" style="position:absolute;left:222px;top:70px;font-size:50px;white-space:nowrap">Нялхсын эндэгдэл</div><div class="lt" style="position:absolute;left:224px;top:142px;font-size:42px;color:#FF5A45">маш өндөр</div>`);
   return h;
 },
 c3b1(t,d,si){
   const th=W(si,'хэлмэгдүүлэлт'),tx=W(si,'хорин'),tl=W(si,'лам');
-  let h=`<div class="a" style="inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(80,0,0,.35),transparent 70%);${ap(t/0.8)}"></div>`;
-  h+=HEAD(t,120,190,[['1937 – 1939','lt',64,'',0.2],['ИХ ХЭЛМЭГДҮҮЛЭЛТ','bd',110,`color:${RED}`,th||1]]);
-  if(tx){const k=eo((t-tx)/1.4);h+=`<div class="a bd" style="left:120px;top:500px;font-size:150px;line-height:1;${ap((t-tx)/0.4)}">${NUM(20000*k)} – ${NUM(35000*k)}</div><div class="a lt" style="left:124px;top:680px;font-size:44px;${ap((t-tx-0.6)/0.4)}">хүн цаазлагдсан</div>`;}
-  if(tl)h+=pill(124,780,'Олонх нь лам нар',(t-tl)/0.4);
+  let h=HEAD(t,110,186,[['1937 – 1939','lt',72,'',0.2],['ИХ ХЭЛМЭГДҮҮЛЭЛТ','bd',138,`color:${RED}`,th||1]]);
+  if(tx){const k=eo((t-tx)/1.4);h+=V.txt(106,476,`${V.num(20000*k)} – ${V.num(35000*k)}`,(t-tx)/0.4,{fs:196})+`<div class="a lt" style="left:116px;top:692px;font-size:58px;${ap((t-tx-0.6)/0.4)}">хүн цаазлагдсан</div>`;}
+  if(tl)h+=V.chip(114,802,'Олонх нь лам нар',(t-tl)/0.4,RED,36);
   return h;
 },
 // ---------------- 4. Growth ----------------
 c4b0(t,d,si){
-  const tm=W(si,'эмнэлэг'),tn=W(si,'нялхсын'),t9=W(si,'мянга');
-  let h=HEAD(t,120,170,[['Хорьдугаар зууны дунд үе','lt',50,'',0],['ӨСӨЛТ','bd',110,`color:${GREEN}`,0.3]]);
+  const tm=W(si,'эмнэлэг'),tn=W(si,'нялхсын');
+  let h=HEAD(t,110,186,[['Хорьдугаар зууны дунд үе','lt',52,'',0],['ӨСӨЛТ','bd',156,`color:${GREEN}`,0.3]]);
   const yr=lerp(1918,1990,eio(clamp((t-1)/(d-2))));
-  h+=GRAPH(t,800,250,960,520,POP,yr,1918,2024,4,[1918,1956,1990,2024]);
-  if(tm)h+=pill(124,460,'🏥 Эмнэлэг · 💉 Вакцин',(t-tm)/0.4,GREEN);
-  if(tn)h+=pill(124,540,'Нялхсын эндэгдэл ÷2',(t-tn)/0.4,GREEN);
+  h+=V.graph(t,984,300,836,500,POP,yr,1918,2024,4,{unit:'сая',xl:[1918,1956,1990,2024]});
+  if(tm)h+=V.chip(114,486,'🏥 Эмнэлэг · 💉 Вакцин',(t-tm)/0.4,GREEN,36);
+  if(tn)h+=V.chip(114,584,'Нялхсын эндэгдэл ÷2',(t-tn)/0.4,GREEN,36);
   return h;
 },
 c4b1(t,d,si){
   const ta=W(si,'алдарт'),to=W(si,'өнөөдөр'),tt=W(si,'тав');
-  let h=HEAD(t,120,170,[['Төр дэмжсэн','lt',50,'',0],['ОЛОН ХҮҮХЭД','bd',110,'',0.3]]);
+  let h=HEAD(t,110,186,[['Төр дэмжсэн','lt',52,'',0],['ОЛОН ХҮҮХЭД','bd',96,'',0.3]]);
   const yr=lerp(1990,2024,eio(clamp((t-to+0.5)/2.5)));
-  h+=GRAPH(t,800,250,960,520,POP,t<to-0.5?1990:yr,1918,2024,4,[1918,1956,1990,2024]);
-  if(ta)h+=CARD(120,440,580,180,(t-ta)/0.5,`<div style="position:absolute;left:30px;top:36px;font-size:100px;line-height:1">🎖️</div><div class="bd" style="position:absolute;left:160px;top:50px;font-size:46px">«Алдарт эх»</div><div class="lt" style="position:absolute;left:162px;top:112px;font-size:28px">одон</div>`,28);
-  if(tt)h+=`<div class="a bd" style="left:120px;top:660px;font-size:130px;line-height:1;color:${RED};${ap((t-tt)/0.4,30)}">×5</div><div class="a lt" style="left:330px;top:700px;font-size:36px;${ap((t-tt-0.3)/0.4)}">зуу гаруй жилд</div>`;
+  h+=V.graph(t,984,300,836,500,POP,t<to-0.5?1990:yr,1918,2024,4,{unit:'сая',xl:[1918,1956,1990,2024]});
+  if(ta)h+=V.card(110,410,660,216,(t-ta)/0.5,`<div style="position:absolute;left:30px;top:40px;font-size:136px;line-height:1">🎖️</div><div class="bd" style="position:absolute;left:192px;top:56px;font-size:54px;white-space:nowrap">«Алдарт эх»</div><div class="lt" style="position:absolute;left:194px;top:124px;font-size:38px">одон</div>`);
+  if(tt)h+=V.txt(106,662,'×5',(t-tt)/0.4,{col:RED,fs:190})+`<div class="a lt" style="left:400px;top:744px;font-size:48px;line-height:1.1;${ap((t-tt-0.3)/0.4)}">зуу гаруй<br>жилд</div>`;
   return h;
 },
 // ---------------- 5. Mongols beyond the border ----------------
 c5b0(t,d,si){
   const tx=W(si,'хятадын'),tz=W(si,'зургаан'),tb=W(si,'бараг');
-  const v={type:'merc',box:[[73,20],[135,54]],rect:[860,160,980,780]};
-  let h=MAP(v,{[MN]:{fill:RED,op:1,glow:24,stroke:'#fff',sw:2},[CN]:{fill:'#ffffff',op:t>tx?0.16:0.05,stroke:'rgba(255,255,255,.5)',sw:1}},(P)=>LBL(P,[103,47],'МОНГОЛ УЛС',0,0,28,'#fff',1,'middle',800)+LBL(P,[112,41.5],'ӨВӨР МОНГОЛ',0,0,24,GOLD,eo((t-tz)/0.5),'middle',700)+LBL(P,[100,33],'ХЯТАД',0,0,26,'#fff',eo((t-tx)/0.5),'middle',700),50,{land:'rgba(255,255,255,.07)'});
-  h+=HEAD(t,120,190,[['Монголчууд зөвхөн','lt',52,'',0],['МОНГОЛ УЛСАД','bd',90,'',0.3],['БИШ','bd',90,`color:${RED}`,0.6]]);
-  if(tx)h+=HBARS(t,120,560,760,[['Монгол Улс',3.5,k=>(3.5*k).toFixed(1)+' сая',RED,tx+0.2],['Хятадад',6.3,k=>(6.3*k).toFixed(1)+' сая',GOLD,tz||tx+2]],6.5,110);
-  if(tb)h+=pill(124,800,'Бараг 2 дахин их · 2020 оны тооллого',(t-tb)/0.4,GOLD);
+  const v={type:'merc',box:[[73,19],[135,54]],rect:[900,170,960,740]};
+  let h=MAP(v,{[MN]:{fill:RED,op:1,glow:28,stroke:'#fff',sw:2},[CN]:{fill:'#fff',op:t>tx?0.16:0.05,stroke:'rgba(255,255,255,.5)',sw:1}},(P)=>LBL(P,[103,47],'МОНГОЛ УЛС',0,0,32,'#fff',1,'middle',800)+LBL(P,[113.6,39.9],'ӨВӨР МОНГОЛ',0,0,28,GOLD,eo((t-tz)/0.5),'middle',800)+LBL(P,[101,32],'ХЯТАД',0,0,36,'#fff',eo((t-tx)/0.5),'middle',700),50,{land:'rgba(255,255,255,.07)'});
+  h+=HEAD(t,110,186,[['Монголчууд зөвхөн','lt',56,'',0],['МОНГОЛ УЛСАД','bd',94,'',0.3],['БИШ','bd',94,`color:${RED}`,0.6]]);
+  if(tx)h+=V.bars(t,110,548,820,[['Монгол Улс',3.5,k=>(3.5*k).toFixed(1)+' сая',RED,tx+0.2],['Хятадад',6.3,k=>(6.3*k).toFixed(1)+' сая',GOLD,tz||tx+2]],6.3,{lw:300,rh:136,vw:240,lf:38,vf:50});
+  if(tb)h+=V.chip(114,826,'Бараг 2 дахин их · 2020 оны тооллого',(t-tb)/0.4,GOLD,32);
   return h;
 },
 c5b1(t,d,si){
   const to=W(si,'оросод'),tn=W(si,'арав');
-  const v={type:'merc',box:[[38,18],[135,60]],rect:[700,150,1140,760]};
-  let h=MAP(v,{[MN]:{fill:RED,op:1,glow:20,stroke:'#fff',sw:1.5},[CN]:{fill:'#fff',op:0.10,stroke:'rgba(255,255,255,.4)',sw:1},[RU]:{fill:'#fff',op:0.10,stroke:'rgba(255,255,255,.4)',sw:1}},
-    (P)=>PT(P,[109,52.5],12,GOLD,20,eo((t-to)/0.4))+LBL(P,[109,52.5],'БУРИАД',18,-12,26,GOLD,eo((t-to)/0.4),'start',800)+PT(P,[45.5,46.5],12,GOLD,20,eo((t-to-0.5)/0.4))+LBL(P,[45.5,46.5],'ХАЛИМАГ',18,-12,26,GOLD,eo((t-to-0.5)/0.4),'start',800)+PT(P,[112,42],12,GOLD,20,eo((t-to-0.9)/0.4))+LBL(P,[112,42],'ӨВӨР МОНГОЛ',18,24,24,GOLD,eo((t-to-0.9)/0.4),'start',800),50,{land:'rgba(255,255,255,.07)'});
-  h+=HEAD(t,120,190,[['Түүх хилээр хуваасан','lt',52,'',0]]);
-  if(tn)h+=`<div class="a" style="left:120px;top:360px;${ap((t-tn)/0.5,30)}"><div class="meta" style="font-size:24px">ДЭЛХИЙ ДЭЭРХ НИЙТ МОНГОЛЧУУД</div><div class="bd" style="font-size:180px;line-height:1;margin-top:10px;color:${RED}">~10</div><div class="lt" style="font-size:56px">сая</div></div>`;
+  const v={type:'merc',box:[[38,18],[135,60]],rect:[700,150,1160,770]};
+  let h=MAP(v,{[MN]:{fill:RED,op:1,glow:22,stroke:'#fff',sw:1.5},[CN]:{fill:'#fff',op:0.10,stroke:'rgba(255,255,255,.4)',sw:1},[RU]:{fill:'#fff',op:0.10,stroke:'rgba(255,255,255,.4)',sw:1}},
+    (P)=>{const pu=r=>r*(1+.25*Math.sin(t*3));return PT(P,[109,52.5],pu(14),GOLD,22,eo((t-to)/0.4))+LBL(P,[109,52.5],'БУРИАД',22,-14,32,GOLD,eo((t-to)/0.4),'start',800)+PT(P,[45.5,46.5],pu(14),GOLD,22,eo((t-to-0.5)/0.4))+LBL(P,[45.5,46.5],'ХАЛИМАГ',22,-14,32,GOLD,eo((t-to-0.5)/0.4),'start',800)+PT(P,[112,42],pu(14),GOLD,22,eo((t-to-0.9)/0.4))+LBL(P,[112,42],'ӨВӨР МОНГОЛ',22,30,30,GOLD,eo((t-to-0.9)/0.4),'start',800)},50,{land:'rgba(255,255,255,.07)'});
+  h+=HEAD(t,110,186,[['Түүх хилээр хуваасан','lt',56,'',0]]);
+  if(tn)h+=V.stat(110,330,(t-tn)/0.5,{meta:'Дэлхий дээрх нийт Монголчууд',v:'~10',unit:'сая',col:RED,fs:280,ms:27});
   return h;
 },
 // ---------------- 6. Today ----------------
 c6b0(t,d,si){
   const tx=W(si,'хоёроос'),tg=W(si,'гэвч'),ty=W(si,'хоёр');
-  let h=HEAD(t,120,190,[['Нэг эмэгтэй дунджаар','lt',52,'',0],['2–3 ХҮҮХЭД','bd',120,'',tx||0.5]]);
-  if(tx)h+=pill(124,440,'Дэлхийн дунджаас өндөр',(t-tx-0.5)/0.4,GREEN);
-  if(tg){const yy=W(si,'хоёр',1)||ty;h+=`<div class="meta a" style="left:1000px;top:220px;font-size:24px;${ap((t-tg)/0.5)}">ТӨРСӨН ХҮҮХЭД · ЖИЛЭЭР</div>`;
-    h+=VB(t,1000,280,560,[['2024',59600,'~59 600','rgba(255,255,255,.55)',tg+0.2],['2025',56200,'~56 200',RED,yy]],62000);
-    h+=pill(124,540,'2025 онд −5.7%',(t-yy-0.6)/0.4);}
+  let h=HEAD(t,110,186,[['Нэг эмэгтэй дунджаар','lt',56,'',0],['2–3 ХҮҮХЭД','bd',140,'',tx||0.5]]);
+  if(tx)h+=V.chip(114,456,'Дэлхийн дунджаас өндөр',(t-tx-0.5)/0.4,GREEN,36);
+  if(tg){const yy=W(si,'хоёр',1)||ty;h+=`<div class="meta a" style="left:1100px;top:196px;font-size:28px;${ap((t-tg)/0.5)}">Төрсөн хүүхэд · жилээр</div>`;
+    h+=V.vbars(t,1130,318,480,[['2024',59600,'~59 600','rgba(255,255,255,.55)',tg+0.2],['2025',56200,'~56 200',RED,yy]],62000,{bw:250,gap:110});
+    h+=V.chip(114,554,'2025 онд −5.7%',(t-yy-0.6)/0.4,RED,36);}
   return h;
 },
 c6b1(t,d,si){
   const tu=W(si,'улаанбаатарт'),tn=W(si,'нөгөө');
-  let h=BLOCKS(t,90,340,820,520,8,0.3);
-  h+=`<div class="a" style="left:1000px;top:340px;width:820px;height:520px;border-radius:20px;background:linear-gradient(180deg,rgba(143,211,255,.08),rgba(59,209,111,.10));${ap((t-tn)/0.6)}"></div>`+EMO(1360,720,70,'🛖',(t-tn-0.3)/0.4);
-  h+=HEAD(t,120,170,[['Хүн амын тал орчим нь','lt',50,'',0],['НЭГ ХОТОД','bd',100,`color:${RED}`,tu||0.6]]);
-  if(tu)h+=`<div class="a bd" style="left:420px;top:560px;font-size:110px;${ap((t-tu)/0.4)};text-shadow:0 0 30px #000">~50%</div>`;
-  if(tn)h+=`<div class="a bd" style="left:1320px;top:520px;font-size:56px;opacity:.85;${ap((t-tn)/0.4)}">уудам тал</div>`;
+  let h=V.blocks(t,90,386,850,500,8,0.3);
+  h+=STEPPE(1010,386,820,500,(t-tn)/0.6)+V.emo(1350,690,130,'🛖',(t-tn-0.3)/0.4,{bob:0});
+  h+=HEAD(t,110,180,[['Хүн амын тал орчим нь','lt',54,'',0],['НЭГ ХОТОД','bd',120,`color:${RED}`,tu||0.6]]);
+  if(tu)h+=V.txt(300,590,'~50%',(t-tu)/0.4,{fs:170,extra:'filter:drop-shadow(0 0 26px #000) drop-shadow(0 0 10px #000)'});
+  if(tn)h+=`<div class="a bd" style="left:1010px;width:820px;top:470px;text-align:center;font-size:76px;${ap((t-tn)/0.4)}">уудам тал</div>`;
   return h;
 },
 // ---------------- 7. Conclusion ----------------
 c7b0(t,d,si){
   const th=W(si,'хатуу'),tn=W(si,'нүүдлийн'),tl=W(si,'лам'),to=W(si,'өвчин'),tx=W(si,'хэлмэгдүүлэлт'),tg=W(si,'гэвч');
   const A=1-eo((t-tg+0.2)/0.5);let h='';
-  if(A>0.01){h+=`<div class="a" style="inset:0;opacity:${A}">`+HEAD(t,120,190,[['Ганц шалтгаан биш','lt',56,'',0]]);
-    [['🌨️','Хатуу байгаль',th],['🐎','Нүүдлийн амьдрал',tn],['🛕','Лам нар',tl],['🦠','Өвчин',to],['⚖️','Хэлмэгдүүлэлт',tx]].forEach(([e,l,at],i)=>h+=CARD(120+(i%3)*570,330+Math.floor(i/3)*230,540,200,(t-at)/0.4,`<div style="position:absolute;left:30px;top:44px;font-size:100px;line-height:1">${e}</div><div class="bd" style="position:absolute;left:160px;top:72px;font-size:40px">${l}</div>`,28));
+  if(A>0.01){h+=`<div class="a" style="inset:0;opacity:${A}">`+HEAD(t,110,186,[['Ганц шалтгаан биш','lt',64,'',0]]);
+    [['🌨️','Хатуу байгаль',th],['🐎','Нүүдлийн амьдрал',tn],['🛕','Лам нар',tl],['🦠','Өвчин',to],['⚖️','Хэлмэгдүүлэлт',tx]].forEach(([e,l,at],i)=>h+=V.card(110+(i%3)*578,326+Math.floor(i/3)*276,560,246,(t-at)/0.4,`<div style="position:absolute;left:30px;top:60px;font-size:126px;line-height:1">${e}</div><div class="bd" style="position:absolute;left:184px;top:0;bottom:0;right:20px;display:flex;align-items:center;font-size:39px;line-height:1.1">${l}</div>`));
     h+='</div>';}
-  if(t>tg-0.2){const lt=t-tg;h+=HEAD(lt,120,190,[['Гэвч зуу гаруй жилийн дотор','lt',56,'',0]]);
-    h+=`<div class="a bd" style="left:120px;top:330px;font-size:300px;line-height:1;color:${GREEN};${ap((lt-0.5)/0.5,40)};filter:drop-shadow(0 0 40px rgba(59,209,111,.5))">×5</div>`;
-    h+=GRAPH(lt,900,300,860,460,POP,2024,1918,2024,4,[1918,1990,2024]);}
+  if(t>tg-0.2){const lt=t-tg;h+=HEAD(lt,110,186,[['Гэвч зуу гаруй жилийн дотор','lt',60,'',0]]);
+    h+=V.txt(100,330,'×5',(lt-0.5)/0.5,{col:GREEN,fs:400});
+    h+=V.graph(lt,960,296,840,500,POP,lerp(1918,2024,eio(clamp((lt-0.3)/1.6))),1918,2024,4,{unit:'сая',xl:[1918,1990,2024]});}
   return h;
 },
-c7b1(t,d,si){
-  const tm=W(si,'биднийг'),tq=W(si,'цөөхүүлээ'),END=T.duration-T.scenes[si].start;
-  const s=320*eo((t-tm+0.3)/0.8);
-  if(t<END+0.3)return `<div class="a bd" style="left:0;right:0;top:140px;text-align:center;font-size:64px;${ap((t-tq)/0.5)}">Сул тал уу, давуу тал уу? 💬</div>
-    <div class="lg a" style="left:120px;top:300px;width:900px;padding:34px 40px;border-radius:30px;display:flex;align-items:center;gap:26px;${ap((t-W(si,'дараагийн'))/0.5)}">
-      <div style="flex:1"><div class="meta" style="font-size:20px">Дараагийн бичлэг</div><div class="lt" style="font-size:40px;margin-top:12px;line-height:1.2;white-space:normal">Монгол төгрөг яагаад <b style="font-weight:800">сулардаг</b> вэ?</div></div>
-      <div style="width:84px;height:84px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:36px">→</div></div>
-    <div class="a" style="left:${1400-s*0.35}px;top:${330-s*0.35}px;width:${s*0.7}px;height:${s*0.7}px">${STAR()}</div><img class="a" src="../../brand/logo/logo-full.svg" style="left:${1400-97}px;top:450px;height:140px;opacity:${eo((t-tm+0.3)/0.5)};transform:scale(${lerp(.85,1,eo((t-tm+0.3)/0.6))});filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
-    <div class="a" style="left:1060px;top:680px;width:680px;height:110px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:46px;${ap((t-tm)/0.5)}"><span style="font-weight:500;opacity:.9;text-transform:none">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>`;
-  const e=t-END-0.3;
-  return `<div class="a" style="inset:0;${ap(e/0.6,0)}">
-    <img src="../../brand/v2/logo.jpg" class="a logo" style="left:120px;top:110px;height:80px">
-    <div class="bd a" style="left:120px;top:250px;font-size:72px">Үргэлжлүүлэн үзээрэй</div>
-    <div class="a" style="left:120px;top:400px;width:840px;height:472px;border-radius:24px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);background:rgba(255,255,255,.03)"></div>
-    <div class="a" style="left:1060px;top:400px;width:740px;height:416px;border-radius:24px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);background:rgba(255,255,255,.03)"></div>
-    <div class="a" style="left:1330px;top:850px;width:200px;height:200px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,31,31,.6)"></div>
-    <div class="a" style="left:1340px;top:120px;width:300px;height:300px">${STAR(.8)}</div></div>`;
-},
+c7b1(t,d,si){return V.outro(t,si,{q:'Сул тал уу, давуу тал уу? 💬',tq:W(si,'цөөхүүлээ'),next:['Монгол төгрөг яагаад','сулардаг',' вэ?']});},
 });
-SC.c7b1.nocap=false;
+SC.c0b2.sting=true;SC.c7b1.nocap=false;
+SC.c1b0.mood='#2F6FDF';SC.c1b0.moodOp=.2;SC.c3b1.mood='#C00000';SC.c3b1.moodOp=.3;SC.c4b0.mood=SC.c4b1.mood='#1f9a50';SC.c4b0.moodOp=SC.c4b1.moodOp=.1;

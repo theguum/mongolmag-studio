@@ -1,6 +1,7 @@
 #!/bin/bash
 # Render + sound design + music for the given episodes. usage: engine/finalize.sh <ep>...
 set -e; cd "$(dirname "$0")/.."; LOOP=brand/sound/loop-C.mp3
+node engine/emoji_sync.js   # make sure every emoji used in scenes has its 3D image
 for e in "$@"; do
   E=episodes/$e
   if [[ $e =~ ^L[0-9]+- ]]; then   # 16:9 long video (L001s-* = 9:16 summary short)

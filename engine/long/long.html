@@ -4,33 +4,49 @@
 <script src="node_modules/d3-array/dist/d3-array.min.js"></script>
 <script src="node_modules/d3-geo/dist/d3-geo.min.js"></script>
 <script src="geo.js"></script>
+<script src="../assets/emoji/index.js"></script>
+<script src="../assets/emoji/emoji.js"></script>
 <style>
 html,body{width:1920px;height:1080px}
-body{background:#050505}
-#bg{position:absolute;inset:0;background:radial-gradient(45% 55% at 68% 45%,rgba(110,0,0,.22),transparent 70%),radial-gradient(60% 30% at 50% 110%,rgba(90,0,0,.25),transparent 70%),#040404}
-#stage,#prev{position:absolute;inset:0}
-#hdr .logo{position:absolute;left:72px;top:52px;height:58px}
+body{background:#030303}
+/* ---- "orbit" background: space gradient + drifting aurora + stars + planet horizon with rim light ---- */
+#bg,#sky,#planet,#mood,#vig,#wipe{position:absolute;inset:0}
+#planet{background:radial-gradient(circle at 50% 6946px,#040303 5990px,#150605 5996px,#7a1c10 5998.5px,#ffc2a8 6000px,rgba(255,84,48,.78) 6002.5px,rgba(238,30,12,.34) 6016px,rgba(190,12,2,.17) 6070px,rgba(140,4,0,.075) 6190px,rgba(110,0,0,.03) 6380px,transparent 6600px)}
+#flare{position:absolute;left:0;top:0;width:0;height:0}
+#flare i{position:absolute;display:block;border-radius:50%}
+#vig{background:radial-gradient(115% 100% at 50% 44%,transparent 58%,rgba(0,0,0,.5) 100%);pointer-events:none}
+#stage,#prev{position:absolute;inset:0;transform-origin:50% 47%}
+#wipe{overflow:hidden}
+#hdr .logo{position:absolute;left:77px;top:59px;height:48px;mix-blend-mode:normal}
 #chap{position:absolute;right:72px;top:62px;font-size:20px}
 #prog{position:absolute;left:72px;right:72px;top:132px;display:flex;gap:6px}
 #prog i{display:block;height:4px;flex:1;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
-#prog i b{display:block;height:100%;background:#FF1F1F}
-#prog i.done b{background:rgba(255,255,255,.6)}
-#cap{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-weight:700;font-size:44px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9)}
+#prog i b{display:block;height:100%;background:linear-gradient(90deg,#FF1F1F,#FF6A4D);box-shadow:0 0 10px #FF1F1F}
+#prog i.done b{background:rgba(255,255,255,.6);box-shadow:none}
+#cap{position:absolute;left:0;right:0;bottom:36px;text-align:center;font-weight:700;font-size:44px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 3px 20px rgba(0,0,0,.95),0 0 4px rgba(0,0,0,.9)}
 #cap span{display:inline-block;margin:0 .13em}
 #cap .up{opacity:.45}
-#cap .on{color:#FF3B30}
+#cap .on{color:#FF4133;text-shadow:0 0 24px rgba(255,50,35,.5),0 3px 20px rgba(0,0,0,.95)}
 .a{position:absolute}
 .pg{position:absolute;border-radius:999px;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:500;color:rgba(255,255,255,.94);padding:12px 24px;white-space:nowrap}
 .pg i{width:12px;height:12px;border-radius:50%;display:block;background:#FF1F1F;box-shadow:0 0 12px #FF1F1F}
 .k{font-size:20px}
 svg text{font-family:Inter,sans-serif}
+/* emoji are swapped for 3D-style images (see ../assets/emoji/emoji.js) */
+.emo{height:1em;width:1em;display:inline-block;vertical-align:-.14em;object-fit:contain}
+.emo.fl{width:1.34em;border-radius:.17em;vertical-align:-.15em;outline:.035em solid rgba(255,255,255,.3);outline-offset:-.035em;box-shadow:0 .06em .22em rgba(0,0,0,.45)}
 </style></head>
 <body>
 <div id="bg"></div>
-<div class="dots" style="opacity:.6"></div>
+<canvas id="sky" width="1920" height="1080"></canvas>
+<div id="planet"></div>
+<div id="flare"></div>
+<div id="mood"></div>
 <div id="prev"></div>
 <div id="stage"></div>
-<div id="hdr"><img class="logo" src="../../brand/v2/logo.jpg"><div class="meta" id="chap"></div><div id="prog"></div></div>
+<div id="vig"></div>
+<div id="wipe"></div>
+<div id="hdr"><img class="logo" src="../../brand/logo/logo-full.svg"><div class="meta" id="chap"></div><div id="prog"></div></div>
 <div id="cap"></div>
 <div class="grain"></div>
 <script>
@@ -45,14 +61,20 @@ const pill=(x,y,txt,k,dot='#FF1F1F',fs=26)=>`<div class="lg pg" style="left:${x}
 const RED='#FF1F1F',BLU='#2F8CFF';
 let GT=0;const STAR=(glow=1)=>`<img src="../assets/star/${String(Math.floor(GT*12)%48).padStart(2,'0')}.png" style="width:118%;height:118%;margin:-9%;filter:drop-shadow(0 0 ${50*glow}px rgba(255,40,20,.35))">`;
 const BLUE='background:linear-gradient(90deg,#8FD3FF,#2F8CFF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(60,150,255,.45))';
-// headline block at left: lines [text, cls, size, extra, at]
-// brand sting: 3D star + logo side by side, large; header hidden
+// gradient display text (lighter top -> colour -> darker foot) with a soft glow; padding keeps Й/Ц marks inside the clip box
+const _GT=(col,glow=1)=>`background:linear-gradient(180deg,color-mix(in srgb,${col} 58%,#fff) 10%,${col} 52%,color-mix(in srgb,${col} 82%,#000) 94%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .05em .18em;margin:-.14em -.05em -.18em;${glow?`filter:drop-shadow(0 0 ${Math.round(26*glow)}px ${col}59)`:''}`;
+const _WT='background:linear-gradient(180deg,#fff 38%,#c6c6cc 94%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .05em .18em;margin:-.14em -.05em -.18em';
+const _rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+// brand sting: 3D star + logo side by side, large; header hidden.  Mark the scene: SC.<key>.sting=true
 const STING=(t,d)=>{const g=eo(t/0.8),sl=eio(clamp((t-0.5)/0.9)),o=1-eo((t-d+0.5)/0.5),S=lerp(280,520,g),cx=lerp(960,700,sl),lk=eo((t-0.7)/0.8);
   return `<style>#hdr{opacity:${clamp(1-t/0.3)+clamp((t-d+0.4)/0.4)}!important}</style><div class="a" style="inset:0;opacity:${o}">
    <div class="a" style="left:${cx-S/2}px;top:${470-S/2}px;width:${S}px;height:${S}px">${STAR(1.4)}</div>
    <img src="../../brand/logo/logo-full.svg" class="a" style="left:${lerp(1300,1010,lk)}px;top:${470-170}px;height:340px;opacity:${lk};filter:drop-shadow(0 0 40px rgba(255,40,30,.25))">
    <div class="meta a" style="left:0;right:0;top:790px;text-align:center;font-size:30px;letter-spacing:.32em;${ap((t-1.3)/0.6)}">Сониуч занг тэтгэж, оюун ухааныг сэргээнэ</div></div>`;};
-const HEAD=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>`<div class="${c}" style="white-space:nowrap;font-size:${fs}px;line-height:1;margin-top:${c=='bd'?8:4}px;${st||''};${ap((t-(at||0)+0.15)/0.45,24)}">${tx}</div>`).join('')}</div>`;
+// headline block at left: lines [text, cls, size, extra, at].  Bold lines get gradient ink (white, or the colour given in extra)
+const HEAD=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>{st=st||'';let ink=st;
+  if(c=='bd'&&!/background/.test(st)){const m=st.match(/color:\s*(#[0-9a-fA-F]{3,8})/);ink=st.replace(/color:\s*#[0-9a-fA-F]{3,8};?/,'')+';'+(m?_GT(m[1]):_WT);}
+  return `<div style="display:flow-root;margin-top:${c=='bd'?8:4}px;${ap((t-(at||0)+0.15)/0.45,24)}"><div class="${c}" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:1;${ink}">${tx}</div></div>`}).join('')}</div>`;
 const COUNT=(v,dec=0)=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/,/g,' ');
 
 // ---------- maps ----------
@@ -66,22 +88,24 @@ function proj(v){
   return d3.geoMercator().fitExtent([[v.rect[0],v.rect[1]],[v.rect[0]+v.rect[2],v.rect[1]+v.rect[3]]],bboxF(v.box));
 }
 const lerpBox=(a,b,k)=>[[lerp(a[0][0],b[0][0],k),lerp(a[0][1],b[0][1],k)],[lerp(a[1][0],b[1][0],k),lerp(a[1][1],b[1][1],k)]];
-// MAP: fills {id:{fill,stroke,glow,op}}, extra(svgFn(P,path)) ; res 50|110
+// MAP: fills {id:{fill,stroke,glow,op}}, extra(svgFn(P,path)) ; res 50|110.  Highlighted countries get a lit top-to-bottom gradient.
+let _mapN=0;
 function MAP(v,fills={},extra=null,res=50,opt={}){
-  const P=proj(v),path=d3.geoPath(P);let s='';
+  const P=proj(v),path=d3.geoPath(P);let s='',defs='';const gid={};
+  const grad=c=>{if(!/^#[0-9a-fA-F]{6}$/.test(c)||opt.flat)return c;if(!gid[c]){gid[c]='mg'+(_mapN++);defs+=`<linearGradient id="${gid[c]}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,${c} 72%,#fff)"/><stop offset=".55" style="stop-color:${c}"/><stop offset="1" style="stop-color:color-mix(in srgb,${c} 74%,#000)"/></linearGradient>`}return `url(#${gid[c]})`};
   if(v.type=='globe'){
-    s+=`<defs><radialGradient id="oc" cx="40%" cy="35%"><stop offset="0" stop-color="#10233d"/><stop offset="1" stop-color="#060a12"/></radialGradient></defs>
-    <circle cx="${v.cx}" cy="${v.cy}" r="${v.scale}" fill="url(#oc)" stroke="rgba(120,180,255,.35)" stroke-width="1.5" style="filter:drop-shadow(0 0 40px rgba(47,140,255,.25))"/>`;
+    defs+=`<radialGradient id="oc" cx="40%" cy="35%"><stop offset="0" stop-color="#10233d"/><stop offset="1" stop-color="#060a12"/></radialGradient>`;
+    s+=`<circle cx="${v.cx}" cy="${v.cy}" r="${v.scale}" fill="url(#oc)" stroke="rgba(120,180,255,.35)" stroke-width="1.5" style="filter:drop-shadow(0 0 40px rgba(47,140,255,.25))"/>`;
     s+=`<path d="${path(d3.geoGraticule10())}" fill="none" stroke="rgba(255,255,255,.05)"/>`;
   } else if(opt.sea){ s+=`<path d="${path({type:'Sphere'})}" fill="${opt.sea}"/>`;}
   if(v.type=='world')s+=`<path d="${path({type:'Sphere'})}" fill="rgba(47,140,255,.05)" stroke="rgba(255,255,255,.12)"/><path d="${path(d3.geoGraticule10())}" fill="none" stroke="rgba(255,255,255,.04)"/>`;
   const src=res==110?C110:C50;let top='';
   for(const f of src){const st=fills[f.id];const d=path(f);if(!d)continue;
-    if(st){top+=`<path d="${d}" fill="${st.fill||RED}" fill-opacity="${st.op??1}" stroke="${st.stroke||'rgba(255,255,255,.7)'}" stroke-width="${st.sw||1.5}" style="${st.glow?`filter:drop-shadow(0 0 ${st.glow}px ${st.fill||RED})`:''}"/>`;}
+    if(st){top+=`<path d="${d}" fill="${grad(st.fill||RED)}" fill-opacity="${st.op??1}" stroke="${st.stroke||'rgba(255,255,255,.7)'}" stroke-width="${st.sw||1.5}" stroke-linejoin="round" style="${st.glow?`filter:drop-shadow(0 0 ${st.glow}px ${st.fill||RED})`:''}"/>`;}
     else s+=`<path d="${d}" fill="${opt.land||LAND}" stroke="${EDGE}" stroke-width=".7"/>`;}
   s+=top;
   if(extra)s+=extra(P,path);
-  return `<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080">${s}</svg>`;
+  return `<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><defs>${defs}</defs>${s}</svg>`;
 }
 // helpers for extras
 const PT=(P,ll,r,col,glow=12,op=1)=>{const p=P(ll);return p?`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${col}" opacity="${op}" style="filter:drop-shadow(0 0 ${glow}px ${col})"/>`:''};
@@ -98,6 +122,119 @@ const LANDLOCKED=['004','020','051','040','031','112','064','068','072','854','1
 const MN='496',CN='156',RU='643';
 const UB=[106.92,47.92],ZU=[111.9,43.72],BJ=[116.4,39.9],TJ=[117.7,38.98];
 
+// ---------- v3 component kit (namespace V, so episode files can keep their own helper names) ----------
+const V={grad:_GT,white:_WT,rnd:_rnd,
+  num:n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' '),
+  // glass card
+  card:(x,y,w,h,k,inner,r=34,extra='')=>`<div class="lg a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;${extra};${ap(k)}">${inner}</div>`,
+  // big pill label; fs = font size
+  chip:(x,y,txt,k,dot=RED,fs=34)=>`<div class="lg pg" style="left:${x}px;top:${y}px;font-size:${fs}px;font-weight:600;gap:${fs*.42}px;padding:${fs*.46}px ${fs*.9}px ${fs*.46}px ${fs*.78}px;${ap(k)}"><i style="width:${fs*.42}px;height:${fs*.42}px;background:${dot};box-shadow:0 0 ${fs*.5}px ${dot}"></i>${txt}</div>`,
+  // 3D emoji object: soft halo (o.glow colour), gentle hover (o.bob px, 0 = still)
+  emo:(x,y,s,e,k=1,o={})=>{const bob=o.bob===0?0:Math.sin(GT*(o.sp||1.15)+(x*.013+y*.007))*(o.bob||s*.028);
+    return `<div class="a" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;${ap(k,o.dy??30)}"><div class="a" style="inset:0;transform:translateY(${bob.toFixed(2)}px);${o.extra||''}">${o.glow?`<div class="a" style="inset:-28%;border-radius:50%;background:radial-gradient(closest-side,${o.glow},transparent)"></div>`:''}<div class="a" style="inset:0;font-size:${s}px;line-height:1;filter:drop-shadow(0 ${s*.06}px ${s*.1}px rgba(0,0,0,.45))">${e}</div></div></div>`},
+  // big gradient text block (number, word). o: {col, fs, glow, w(weight class)}
+  txt:(x,y,txt,k,o={})=>`<div class="a" style="left:${x}px;top:${y}px;display:flow-root;${ap(k,o.dy??30)}"><div class="${o.cls||'bd'}" style="white-space:nowrap;width:max-content;font-size:${o.fs||160}px;line-height:1;${o.col?_GT(o.col,o.glow??1):_WT};${o.extra||''}">${txt}</div></div>`,
+  // stat block: small caps meta, giant value, light label
+  stat:(x,y,k,o)=>`<div class="a" style="left:${x}px;top:${y}px;${ap(k,30)}">${o.meta?`<div class="meta" style="font-size:${o.ms||26}px;white-space:nowrap">${o.meta}</div>`:''}<div style="display:flex;align-items:baseline;gap:${(o.fs||200)*.12}px;margin-top:${o.meta?14:0}px"><div style="display:flow-root"><div class="bd" style="white-space:nowrap;font-size:${o.fs||200}px;line-height:1;${o.col?_GT(o.col):_WT}">${o.v}</div></div>${o.unit?`<div class="lt" style="font-size:${(o.fs||200)*.3}px;white-space:nowrap">${o.unit}</div>`:''}</div>${o.label?`<div class="lt" style="font-size:${o.ls||40}px;margin-top:10px;white-space:nowrap;opacity:.9">${o.label}</div>`:''}</div>`,
+  // horizontal bars: rows [[label,value,disp(k),colour,appearAt]]; o: {lw label width, rh row height, vw value width}
+  bars:(t,x,y,w,rows,max,o={})=>{const lw=o.lw??320,rh=o.rh||124,vw=o.vw??300,tw=w-lw-vw;
+    return rows.map(([l,v,disp,col,at],i)=>{const k=eo((t-at)/1.2),bw=Math.max(10,tw*v/max*k);
+      return `<div class="a" style="left:${x}px;top:${y+i*rh}px;width:${w}px;height:${rh-30}px;${ap((t-at+0.2)/0.4)}">
+       <div class="bd" style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:${lw-20}px;font-size:${o.lf||36}px;line-height:1.05;white-space:${o.wrap?'normal':'nowrap'}">${l}</div>
+       <div style="position:absolute;left:${lw}px;top:6px;bottom:6px;width:${tw}px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07)"></div>
+       <div style="position:absolute;left:${lw}px;top:6px;bottom:6px;width:${bw}px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,${col} 70%,#fff),${col} 55%,color-mix(in srgb,${col} 78%,#000));box-shadow:0 0 34px ${col}66,inset 0 2px 0 rgba(255,255,255,.35)"></div>
+       <div class="bd" style="position:absolute;left:${lw+bw+22}px;top:50%;transform:translateY(-50%);font-size:${o.vf||48}px;white-space:nowrap">${disp(k)}</div></div>`;}).join('')},
+  // vertical bars: rows [[label,value,display,colour,appearAt]]; o: {bw bar width, gap}
+  vbars:(t,x,y,h,rows,max,o={})=>{const bw=o.bw||240,gap=o.gap??90;return rows.map(([l,v,disp,col,at],i)=>{const k=eo((t-at)/1.0),bh=h*v/max*k,c=/^#/.test(col)?col:'#9a9aa2';
+    return `<div class="a" style="left:${x+i*(bw+gap)}px;top:${y}px;width:${bw}px;height:${h+70}px;${ap((t-at+0.2)/0.4)}"><div class="bd" style="position:absolute;left:-60px;right:-60px;top:${h-bh-70}px;text-align:center;font-size:${o.vf||50}px;white-space:nowrap;color:${/^#/.test(col)?col:'#fff'}">${disp}</div><div style="position:absolute;left:0;right:0;top:${h-bh}px;height:${bh}px;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,color-mix(in srgb,${c} 70%,#fff),${c} 45%,color-mix(in srgb,${c} 62%,#000));box-shadow:0 0 40px ${c}55,inset 0 2px 0 rgba(255,255,255,.4)"></div><div class="bd" style="position:absolute;left:-40px;right:-40px;top:${h+16}px;text-align:center;font-size:${o.lf||36}px;white-space:nowrap">${l}</div></div>`;}).join('')},
+  // line graph with area glow. pts [[x,y]] drawn up to x=upto.  o: {col, unit, dec, xl:[labels], step}
+  graph:(t,x,y,w,h,pts,upto,x0,x1,maxv,o={})=>{const col=o.col||RED,X=v=>x+(v-x0)/(x1-x0)*w,Y=v=>y+h-v/maxv*h;let d='',last=null;
+    for(let i=0;i<pts.length;i++){const [a,b]=pts[i];if(a>upto){const [pa,pb]=pts[i-1];const f=(upto-pa)/(a-pa);last=[upto,pb+(b-pb)*f];d+=`L${X(upto)},${Y(last[1])}`;break;}d+=(i?'L':'M')+`${X(a)},${Y(b)}`;last=[a,b];}
+    const id='gg'+(_mapN++);let s=`<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".38"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
+    for(let g=0;g<=maxv;g+=(o.step||1))s+=`<line x1="${x}" x2="${x+w}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(255,255,255,${g?.08:.22})" stroke-width="${g?1:2}"/><text x="${x-18}" y="${Y(g)+9}" fill="rgba(255,255,255,.5)" font-size="26" text-anchor="end">${g}${o.unit?' '+o.unit:''}</text>`;
+    for(const xx of (o.xl||[]))s+=`<text x="${X(xx)}" y="${y+h+46}" fill="rgba(255,255,255,.6)" font-size="28" font-weight="600" text-anchor="middle">${xx}</text>`;
+    if(last){s+=`<path d="${d}L${X(last[0])},${Y(0)}L${X(pts[0][0])},${Y(0)}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 16px ${col})"/>`;
+      const pu=1+.5*(.5+.5*Math.sin(t*3));s+=`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="${16*pu}" fill="${col}" opacity=".3"/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="12" fill="#fff" style="filter:drop-shadow(0 0 12px ${col})"/><text x="${X(last[0])+(X(last[0])<x+300?26:-26)}" y="${Y(last[1])-30}" fill="#fff" font-size="${o.vf||46}" font-weight="800" text-anchor="${X(last[0])<x+300?'start':'end'}" style="paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:6px">${last[1].toFixed(o.dec??2)}${o.unit?' '+o.unit:''}</text>`;}
+    return s+'</svg>'},
+  // person pictogram grid
+  people:(t,x,y,cols,rows,sz,gap,colorFn,k0,stag=0.02)=>{let s='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,k=eo((t-k0-i*stag)/0.3),col=colorFn(i);
+    s+=`<svg class="a" style="left:${x+c*(sz+gap)}px;top:${y+r*(sz*1.7+gap)}px;opacity:${k};transform:translateY(${(1-k)*14}px);${/^#/.test(col)&&col!='#fff'?`filter:drop-shadow(0 0 ${sz*.2}px ${col}88)`:''}" width="${sz}" height="${sz*1.7}" viewBox="0 0 10 17"><circle cx="5" cy="2.9" r="2.7" fill="${col}"/><path d="M.6 17V10.6a4.4 4.4 0 0 1 8.8 0V17z" fill="${col}"/></svg>`;}
+    return s},
+  // city skyline of blocks rising
+  blocks:(t,x,y,w,h,n,k0,col='rgba(255,255,255,.10)')=>{let s=`<svg class="a" style="left:${x}px;top:${y}px;overflow:visible" width="${w}" height="${h}">`;const bw=w/n;
+    for(let i=0;i<n;i++){const hh=h*(0.45+0.55*_rnd(i+3)),k=eo((t-k0-i*0.06)/0.8),H=hh*k,bx=i*bw+6;
+      s+=`<rect x="${bx}" y="${h-H}" width="${bw-12}" height="${H}" rx="6" fill="${col}" stroke="rgba(255,255,255,.25)"/>`;
+      for(let r=0;r<Math.floor(H/34);r++)for(let c=0;c<3;c++)s+=`<rect x="${bx+10+c*(bw-32)/3}" y="${h-H+14+r*34}" width="${(bw-52)/3}" height="14" rx="2" fill="${_rnd(i*50+r*3+c)>0.45?`rgba(255,210,120,${.4+.25*Math.sin(t*1.3+i*7+r*3+c)})`:'rgba(255,255,255,.08)'}"/>`;}
+    return s+'</svg>'},
+  // like + subscribe row (tl, tsb = cue times)
+  likesub:(t,tl,tsb,x,y,fs=40)=>{const pl=1+0.12*Math.exp(-Math.pow((t-tl-0.25)*7,2)),ps=1+0.12*Math.exp(-Math.pow((t-tsb-0.3)*7,2)),sub=t>tsb+0.3;
+    return `<div class="a" style="left:${x}px;top:${y}px;display:flex;gap:28px;${ap((t-tl+0.3)/0.4)}">
+     <div class="lg" style="position:relative;border-radius:999px;padding:${fs*.5}px ${fs}px;font-size:${fs}px;font-weight:800;white-space:nowrap;transform:scale(${pl});${t>tl+0.25?'background:rgba(255,255,255,.22)':''}">👍 ЛАЙК</div>
+     <div style="position:relative;border-radius:999px;padding:${fs*.5}px ${fs}px;font-size:${fs}px;font-weight:800;white-space:nowrap;transform:scale(${ps});background:${sub?'#2a2a2a':'radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%)'};box-shadow:${sub?'inset 0 0 0 1.5px rgba(255,255,255,.4)':'0 0 40px rgba(255,30,20,.55),inset 0 2px 0 rgba(255,255,255,.4)'}">${sub?'🔔 SUBSCRIBED':'SUBSCRIBE'}</div></div>`},
+  // full-frame colour mood (radial wash) for a scene
+  tint:(col,op=.2,at='60% 42%')=>`<div class="a" style="inset:0;background:radial-gradient(75% 70% at ${at},${col},transparent 72%);opacity:${op}"></div>`,
+  // falling particles (snow): n flakes, deterministic
+  snow:(t,n=70,op=.8)=>{let s='';for(let i=0;i<n;i++){const z=_rnd(i*3+1),sz=3+z*9,x=(_rnd(i*7+2)*2100+Math.sin(t*.6+i)*30+t*18*(z-.3))%2100-90,y=((_rnd(i*11+5)*1200+t*(50+z*130))%1200)-60;
+      s+=`<div class="a" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;opacity:${(.25+z*.6)*op};filter:blur(${(1-z)*2.2}px)"></div>`;}return s},
+  // closing scene: question + next video card + follow button, then the YouTube end screen (tail)
+  outro:(t,si,o)=>{const tm=W(si,'биднийг'),tq=o.tq??0,tn=W(si,'дараагийн'),tc=W(si,'сэтгэгд'),END=T.duration-T.scenes[si].start;
+    if(t<END+0.3){const s=360*eo((t-tm+0.3)/0.8),u=tn?eio((t-tn+0.55)/0.6):0,fit=1700/(o.q.length*.574);   // u: the question starts centre stage, then moves up
+      return `<div class="a bd" style="left:0;right:0;top:${lerp(392,170,u)}px;text-align:center;white-space:nowrap;font-size:${lerp(Math.min(112,fit),Math.min(76,fit),u).toFixed(1)}px;${ap((t-tq)/0.5)}">${o.q}</div>
+      ${tc&&u<.99?`<div class="a" style="left:0;right:0;top:600px;display:flex;justify-content:center;opacity:${1-u}"><div class="lg pg" style="position:relative;font-size:40px;font-weight:600;gap:18px;padding:20px 40px 20px 34px;${ap((t-tc)/0.4)}"><i style="width:17px;height:17px"></i>${o.c||'Сэтгэгдэлдээ бичээрэй'}</div></div>`:''}
+      <div class="lg a" style="left:120px;top:340px;width:960px;padding:40px 46px;border-radius:34px;display:flex;align-items:center;gap:30px;${ap((t-tn)/0.5)}">
+        <div style="flex:1"><div class="meta" style="font-size:24px">Дараагийн бичлэг</div><div class="lt" style="font-size:48px;margin-top:14px;line-height:1.18;white-space:normal">${o.next[0]} <b style="font-weight:800">${o.next[1]}</b>${o.next[2]||''}</div></div>
+        <div style="width:96px;height:96px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:42px">→</div></div>
+      <div class="a" style="left:${1440-s*0.35}px;top:${370-s*0.35}px;width:${s*0.7}px;height:${s*0.7}px">${STAR()}</div><img class="a" src="../../brand/logo/logo-full.svg" style="left:${1440-118}px;top:500px;height:170px;opacity:${eo((t-tm+0.3)/0.5)};transform:scale(${lerp(.85,1,eo((t-tm+0.3)/0.6))});filter:drop-shadow(0 0 30px rgba(255,40,30,.35))">
+      <div class="a" style="left:1080px;top:720px;width:720px;height:120px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 60px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px;${ap((t-tm)/0.5)}"><span style="font-weight:500;opacity:.9;text-transform:none">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>`;}
+    const e=t-END-0.3;return `<div class="a" style="inset:0;${ap(e/0.6,0)}">
+      <img src="../../brand/logo/logo-full.svg" class="a" style="left:127px;top:120px;height:66px">
+      <div class="bd a" style="left:120px;top:250px;font-size:72px;${_WT}">Үргэлжлүүлэн үзээрэй</div>
+      <div class="a" style="left:120px;top:400px;width:840px;height:472px;border-radius:24px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);background:rgba(8,6,6,.72)"></div>
+      <div class="a" style="left:1060px;top:400px;width:740px;height:416px;border-radius:24px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);background:rgba(8,6,6,.72)"></div>
+      <div class="a" style="left:1330px;top:850px;width:200px;height:200px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,31,31,.6);background:rgba(8,6,6,.72)"></div>
+      <div class="a" style="left:1340px;top:120px;width:300px;height:300px">${STAR(.8)}</div></div>`},
+};
+
+// ---------- ambient background (pure function of t) ----------
+const _sky=document.getElementById('sky').getContext('2d');
+const _ST=[...Array(210)].map((_,i)=>({x:_rnd(i*3+1)*2000,y:Math.pow(_rnd(i*3+2),1.2)*960,r:.5+Math.pow(_rnd(i*3+3),3)*1.7,p:_rnd(i*7)*6.283,s:.5+_rnd(i*5)*1.7,a:.2+_rnd(i*11)*.6}));
+const _DU=[...Array(20)].map((_,i)=>({x:_rnd(i*13+5)*1960,y:_rnd(i*17+3)*940,r:6+_rnd(i*19)*16,vx:5+_rnd(i*23)*12,vy:-(3+_rnd(i*37)*9),p:_rnd(i*29)*6.283,a:.05+_rnd(i*31)*.08}));
+const _FX=1668,_FY=988;   // flare sits on the horizon (planet rim), right of the captions
+function _ambient(t,mood){
+  const a=t*0.045,x1=66+8*Math.sin(a*1.3),y1=40+7*Math.cos(a),x2=20+9*Math.cos(a*.8+1),y2=70+7*Math.sin(a*1.1+2);
+  document.getElementById('bg').style.background=`radial-gradient(40% 50% at ${x1}% ${y1}%,rgba(150,10,8,.26),transparent 70%),radial-gradient(34% 42% at ${x2}% ${y2}%,rgba(120,0,24,.17),transparent 70%),radial-gradient(46% 38% at 6% -6%,rgba(46,84,200,.11),transparent 70%),radial-gradient(120% 95% at 50% 38%,#0c090a,#040303 72%)`;
+  const c=_sky;c.clearRect(0,0,1920,1080);c.fillStyle='#fff';
+  for(const s of _ST){const tw=.6+.4*Math.sin(t*s.s+s.p),x=(s.x+t*1.1)%2000-40;c.globalAlpha=s.a*tw*(1-Math.pow(s.y/1000,2));c.beginPath();c.arc(x,s.y,s.r,0,6.2832);c.fill();
+    if(s.r>1.55){c.globalAlpha*=.5;c.fillRect(x-s.r*4,s.y-.4,s.r*8,.8);c.fillRect(x-.4,s.y-s.r*4,.8,s.r*8);}}
+  c.globalAlpha=1;
+  for(const d of _DU){const x=((d.x+d.vx*t)%1960+1960)%1960-20,y=((d.y+d.vy*t)%940+940)%940;const g=c.createRadialGradient(x,y,0,x,y,d.r);g.addColorStop(0,`rgba(255,170,150,${d.a*(.6+.4*Math.sin(t*.7+d.p))})`);g.addColorStop(1,'rgba(255,110,90,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,d.r,0,6.2832);c.fill();}
+  // horizon flare: hot core + halo + 4-point star spikes (breathing)
+  const b=1+.07*Math.sin(t*.9)+.03*Math.sin(t*2.3),fl=document.getElementById('flare');
+  fl.style.transform=`translate(${_FX}px,${_FY}px) rotate(6.8deg)`;
+  fl.innerHTML=`<i style="left:${-360*b}px;top:${-360*b}px;width:${720*b}px;height:${720*b}px;background:radial-gradient(closest-side,rgba(255,70,36,.30),rgba(255,40,16,.10) 45%,transparent)"></i>
+   <i style="left:${-620*b}px;top:-2px;width:${1240*b}px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,120,90,.5) 35%,#fff 50%,rgba(255,120,90,.5) 65%,transparent)"></i>
+   <i style="left:-1.5px;top:${-190*b}px;width:3px;height:${190*b}px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(255,150,120,.55) 70%,#fff)"></i>
+   <i style="left:${-46*b}px;top:${-46*b}px;width:${92*b}px;height:${92*b}px;background:radial-gradient(closest-side,#fff,rgba(255,214,190,.95) 22%,rgba(255,96,60,.55) 48%,transparent)"></i>`;
+}
+// ---------- chapter wipe: skewed dark panel with number + title sweeps across at each chapter start ----------
+function _wipe(t){let h='';
+  for(let i=1;i<T.chapters.length;i++){const u=t-T.chapters[i].start;if(u<-0.32||u>1.2)continue;
+    const a=eio((u+0.32)/0.34),b=eio((u-0.72)/0.42),xr=lerp(-16,116,a),xl=lerp(-16,116,b),ti=T.chapters[i].title;
+    let L=[ti];if(ti.length>15&&ti.includes(' ')){const w=ti.split(' ');let best=1,bd=1e9;for(let j=1;j<w.length;j++){const dd=Math.abs(w.slice(0,j).join(' ').length-ti.length/2);if(dd<bd){bd=dd;best=j}}L=[w.slice(0,best).join(' '),w.slice(best).join(' ')];}
+    const fs=Math.min(150,1040/(Math.max(...L.map(x=>x.length))*.72));
+    const poly=(d)=>`clip-path:polygon(${xl-d}% 0,${xr+14+d}% 0,${xr+d}% 100%,${xl-14-d}% 100%)`;
+    const k1=eo((u+0.22)/0.4),k2=eo((u+0.12)/0.4),ko=1-eo((u-0.66)/0.25);
+    h+=`<div class="a" style="inset:0;background:linear-gradient(100deg,#FF5A45,#FF1F1F 40%,#B00A0A);${poly(.5)}"></div>
+     <div class="a" style="inset:0;background:radial-gradient(60% 80% at 30% 50%,#2a0706,#0a0505 62%,#050404);${poly(0)}">
+      <div class="a bd" style="left:120px;top:270px;font-size:440px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,70,48,.7);opacity:${k1*ko};transform:translateX(${(1-k1)*-70}px)">${String(i).padStart(2,'0')}</div>
+      <div class="a" style="left:740px;top:0;height:990px;display:flex;flex-direction:column;justify-content:center;opacity:${ko}">
+       <div class="meta" style="font-size:30px;letter-spacing:.3em;white-space:nowrap;opacity:${k1};transform:translateY(${(1-k1)*20}px)"><span style="color:#FF4133">✦</span>&nbsp; Бүлэг ${String(i).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')}</div>
+       <div style="display:flow-root;margin-top:24px;opacity:${k2};transform:translateY(${(1-k2)*40}px)">${L.map(x=>`<div class="bd" style="font-size:${fs}px;line-height:1.04;white-space:nowrap;width:max-content;${_WT}">${x}</div>`).join('')}</div>
+       <div style="margin-top:36px;height:8px;width:${260*k2}px;border-radius:4px;background:linear-gradient(90deg,#FF1F1F,#FF7A59);box-shadow:0 0 24px #FF1F1F"></div>
+      </div></div>`;}
+  document.getElementById('wipe').innerHTML=h;
+}
+
 // ---------- engine ----------
 let S,T,trig,lines;
 const W=(si,prefix,n=0)=>{const a=trig[si].filter(w=>w.w.toLowerCase().replace(/[^а-яөүёa-z0-9]/gi,'').startsWith(prefix.toLowerCase()));return a.length?a[Math.min(n,a.length-1)].r:0};
@@ -111,23 +248,35 @@ window.setup=(script,timing)=>{
     if(end||gap||!nx||len+(nx?nx.w.length:0)>46){lines.push(c);c=[];len=0}});
 };
 const SC={};   // scene functions, filled by episode file
+const _TR=0.45;  // scene transition length
+// the brand-sting scene: flagged with SC.<key>.sting=true (older episodes: c0b1)
+const _isSting=k=>!!(SC[k]&&SC[k].sting)||(k=='c0b1'&&!Object.values(SC).some(f=>f.sting));
+window.__stingKey=()=>Object.keys(SC).find(k=>SC[k].sting)||'c0b1';
+const _emo=h=>EMOJIFY(h,'../assets/emoji/');
 window.render=(t)=>{GT=t;
   let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});
   const end=si+1<T.scenes.length?T.scenes[si+1].start:T.end,sc=T.scenes[si];
   const lt=t-sc.start,d=end-sc.start;
+  _ambient(t);
   const fn=SC[sc.k]||((t)=>`<div class="a bd" style="left:120px;top:400px;font-size:60px">${sc.k}</div>`);
   const st=document.getElementById('stage');
-  __K=sc.k+'|';__I=0;__rec=true;st.innerHTML=fn(lt,d,si);__rec=false;
-  const k=eo(lt/0.4);st.style.opacity=si>0?k:1;
+  __K=sc.k+'|';__I=0;__rec=true;st.innerHTML=_emo(fn(lt,d,si));__rec=false;
+  const tr=si>0&&!SC[sc.k]?.cont,k=eo(lt/_TR);
+  st.style.opacity=tr?k:1;st.style.transform=tr&&lt<_TR?`scale(${lerp(.965,1,k)})`:'none';
   const pv=document.getElementById('prev');
-  if(si>0&&lt<0.4&&!SC[sc.k]?.cont){const p=T.scenes[si-1];const pd=sc.start-p.start;pv.innerHTML=(SC[p.k]||(()=>''))(pd,pd,si-1);pv.style.opacity=1-k;}else pv.innerHTML='';
+  if(tr&&lt<_TR){const p=T.scenes[si-1];const pd=sc.start-p.start;pv.innerHTML=_emo((SC[p.k]||(()=>''))(pd,pd,si-1));pv.style.opacity=1-k;pv.style.transform=`scale(${lerp(1,1.045,k)})`;pv.style.filter=`blur(${(7*k).toFixed(2)}px)`;}
+  else if(pv.innerHTML){pv.innerHTML='';pv.style.filter='none';}
+  // scene colour mood (SC.<key>.mood='#hex'): soft wash behind the stage
+  const mood=SC[sc.k]?.mood,md=document.getElementById('mood');
+  md.style.background=mood?`radial-gradient(80% 70% at 58% 42%,${mood},transparent 72%)`:'none';md.style.opacity=mood?(SC[sc.k].moodOp||.16)*eo(lt/0.6)*(1-eo((lt-d+0.35)/0.35)):0;
   // chapter + progress
   let ci=0;T.chapters.forEach((c,i)=>{if(t>=c.start-0.01)ci=i});
   const chEnd=i=>i+1<T.chapters.length?T.chapters[i+1].start:T.duration;
-  const hide=sc.k=='c0b1'||t>T.duration+0.3;
+  const hide=_isSting(sc.k)||t>T.duration+0.3;
   document.getElementById('hdr').style.opacity=hide?0:1;
   document.getElementById('chap').innerHTML=ci==0?'':`${String(ci).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')} &nbsp;·&nbsp; ${T.chapters[ci].title}`;
   document.getElementById('prog').innerHTML=T.chapters.map((c,i)=>`<i class="${i<ci?'done':''}"><b style="width:${i<ci?100:i==ci?100*clamp((t-c.start)/(chEnd(i)-c.start)):0}%"></b></i>`).join('');
+  _wipe(t);
   // captions
   let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.04)wi=i});
   const ln=lines.find(l=>l.includes(wi));const last=wi>=0?T.words[wi]:null;
