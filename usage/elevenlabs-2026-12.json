@@ -1,5 +1,5 @@
 {
- "chars": 39931,
+ "chars": 45623,
  "log": [
   {
    "date": "2026-12-14",
@@ -230,6 +230,56 @@
    "date": "2026-12-15",
    "chars": 541,
    "what": "episodes/006-dalai-davs"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 595,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 398,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 487,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 531,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 599,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 579,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 543,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 613,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 862,
+   "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 485,
+   "what": "episodes/L007-hoishluulah"
   }
  ]
 }

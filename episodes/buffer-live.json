@@ -162,6 +162,13 @@
    "facebook": "6b2175188bfa8ca86d504e67",
    "instagram": "6b217a9bf2a0aa30ec61d906",
    "design": "v3"
+  },
+  {
+   "due": "2026-12-20T11:00Z",
+   "episode": "L007-hoishluulah",
+   "asset": "6b21c14e1312a8bce37c5f86",
+   "youtube": "6b21c16971a67a0ed8d265a7",
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)"
   }
  ]
 }

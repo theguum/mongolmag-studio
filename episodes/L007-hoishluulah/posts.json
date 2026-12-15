@@ -1,0 +1,20 @@
+{
+ "dueAt": "2026-12-20T19:00:00+08:00",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰\n\n0:00 Эхлэл\n0:41 Эртний зовлон\n1:09 Залхуурал биш\n1:44 Сэтгэл хөдлөлийн асуудал\n2:21 Тархин дахь ул мөр\n3:02 Одоогийн би, ирээдүйн би\n3:41 Хойшлуулалтын үнэ\n4:19 Гюгогийн арга\n5:00 Яаж болих вэ\n5:58 Дүгнэлт\n\nЭх сурвалж: Steel (2007) · Sirois & Pychyl (2013) · Schlüter нар (2018) · Gustavson нар (2014) · Ersner-Hershfield нар (2009) · Tice & Baumeister (1997) · Johansson нар (2023) · Gollwitzer & Sheeran (2006) · Wohl нар (2010)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "buffer": {
+  "youtube_post": "6b21c16971a67a0ed8d265a7",
+  "asset": "6b21c14e1312a8bce37c5f86",
+  "file": "youtube-buffer.mp4",
+  "scheduled": "2026-12-20T19:00:00+08:00"
+ }
+}

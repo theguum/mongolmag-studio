@@ -4,7 +4,8 @@ sys.path.insert(0, __file__.rsplit('/',1)[0])
 ep = sys.argv[1]; t = json.load(open(f"{ep}/timing.json"))
 src = open(__file__.rsplit('/',1)[0] + '/parse_md.py').read()
 NUM = eval(re.search(r"NUM = (\[.*?\])\n", src, re.S).group(1))
-NUM += [("1 700 орчим", "мянга долоон зуун орчим"), ("1 700 орчим", "мянга долоон зуу орчим")]
+# longer phrases first, so "хоёр мянга долоон зуу орчим" is not half-merged into "хоёр 1 700 орчим"
+NUM = [("2 700 орчим", "хоёр мянга долоон зуу орчим")] + NUM + [("1 700 орчим", "мянга долоон зуун орчим"), ("1 700 орчим", "мянга долоон зуу орчим")]
 norm = lambda w: re.sub(r"[^\wөүё]", "", w.lower())
 W = t["words"]; n = 0
 for disp, spoken in NUM:

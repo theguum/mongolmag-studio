@@ -135,6 +135,15 @@ window.THUMBS = {
    ${COL(88, 220, [['Төгрөг', 190, null, 0], ['яагаад', 112, null, 8], ['сулардаг?', 150, RED, 6]])}
    ${PILL(92, 790, '1 доллар: 40₮ → 3 545₮', 46)}`;
 } },
+// ---------------------------------------------------------------- L007  Хүн яагаад ажлаа хойшлуулдаг вэ?
+// the answer the video gives ("not laziness") + the clock that keeps getting pushed to "tomorrow"
+'L007-hoishluulah': { mood: ['#FF1F1F', .17, '76% 44%'], flare: 560, html: () => {
+  const stamp = `<div class="a bd" style="left:1146px;top:590px;padding:22px 50px 28px;border-radius:30px;font-size:104px;line-height:1;white-space:nowrap;transform:rotate(-8deg);background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 90px rgba(255,30,20,.75),0 24px 50px rgba(0,0,0,.55),inset 0 3px 0 rgba(255,255,255,.45)">Маргааш…</div>`;
+  return `${V.emo(1210, 96, 580, '⏰', 1, { bob: 0, glow: 'rgba(255,60,40,.45)', extra: 'transform:rotate(10deg)' })}${stamp}
+   ${LOGO}
+   ${COL(88, 236, [['Залхуурал', 170, null, 0], ['биш', 300, RED, 0]])}
+   ${PILL(92, 812, 'Оюутнуудын 80–95% хойшлуулдаг', 44)}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
