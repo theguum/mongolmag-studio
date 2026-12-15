@@ -6,6 +6,10 @@
   const key = s => [...s].map(c => c.codePointAt(0)).filter(c => c != 0xfe0f).map(c => c.toString(16)).join('-');
   g.EMOJI_RE = RE; g.emojiKey = key;
   // replace emoji characters in an HTML string by <img class="emo"> when an asset exists (else leave the glyph)
-  g.EMOJIFY = (html, base) => html.replace(RE, m => { const f = (g.EMOJI || {})[key(m)];
+  const rep = (html, base) => html.replace(RE, m => { const f = (g.EMOJI || {})[key(m)];
     return f ? `<img class="emo${f.startsWith('flag-') ? ' fl' : ''}" src="${base || g.EMOJI_BASE || ''}${f}" alt="">` : m; });
+  // <svg>…</svg> blocks are left alone: an <img> inside SVG breaks the markup (emoji there keep the system font)
+  g.EMOJIFY = (html, base) => { let out = '', i = 0, m; const svg = /<svg[\s>][\s\S]*?<\/svg>/g;
+    while ((m = svg.exec(html))) { out += rep(html.slice(i, m.index), base) + m[0]; i = m.index + m[0].length; }
+    return out + rep(html.slice(i), base); };
 })(typeof window != 'undefined' ? window : module.exports);

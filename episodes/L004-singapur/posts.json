@@ -13,7 +13,9 @@
  },
  "buffer": {
   "youtube_post": "6b206c6848a3319c5500582d",
-  "asset": "6b20a3f4ba1b13016dac787e",
-  "scheduled": "2026-12-17T19:00:00+08:00"
+  "asset": "6b20b13fba1b13016dac8321",
+  "scheduled": "2026-12-17T19:00:00+08:00",
+  "asset_prev": "6b20a3f4ba1b13016dac787e",
+  "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
  }
 }
