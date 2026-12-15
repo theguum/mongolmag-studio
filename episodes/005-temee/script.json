@@ -1,6 +1,7 @@
 {
   "id": "005-temee",
   "series": "Яагаад?",
+  "engine": "v3",
   "title": "Тэмээний бөхөнд юу байдаг вэ?",
   "voice_id": "18uJLPsGganM22ae3bs8",
   "model_id": "eleven_v4",

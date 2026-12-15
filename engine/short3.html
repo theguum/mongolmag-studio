@@ -68,9 +68,10 @@ const ap=(x,dy=24)=>{if(__rec){const k=__K+__I++;const p=__prevX[k];if(p!==undef
 const pill=(x,y,txt,k,dot='#FF1F1F')=>`<div class="lg pg" style="left:${x}px;top:${y}px;${ap(k)}"><i style="background:${dot};box-shadow:0 0 12px ${dot}"></i>${txt}</div>`;
 const SPEC=['#8B2CFF','#3D4BFF','#1F9BFF','#22C76A','#FFD21A','#FF8A00','#FF1F1F'];
 // title block: [[text, cls, size, extraStyle, appearAt], ...].  Bold lines get gradient ink (white, or the colour in extraStyle)
-const TITLE=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>{st=st||'';let ink=st;
+const TITLE=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at],li)=>{st=st||'';let ink=st;
+  const mt=c=='bd'?6+(li&&/[йёЙЁ]/.test(tx)?Math.round(fs*.1):0):0;   // Й/Ё marks need air below the previous line
   if(c=='bd'&&!/background|text-decoration/.test(st)){const m=st.match(/color:\s*(#[0-9a-fA-F]{3,8})/);ink=st.replace(/color:\s*#[0-9a-fA-F]{3,8};?/,'')+';'+(m?_GT(m[1]):_WT);}
-  return `<div style="display:flow-root;margin-top:${c=='bd'?6:0}px;${ap((t-(at||0)+0.15)/0.45,30)}"><div class="${c}" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:.98;${ink}">${tx}</div></div>`}).join('')}</div>`;
+  return `<div style="display:flow-root;margin-top:${mt}px;${ap((t-(at||0)+0.15)/0.45,30)}"><div class="${c}" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:.98;${ink}">${tx}</div></div>`}).join('')}</div>`;
 // closing scene: next-video card, (teaser emoji), then star + logo side by side and the follow button.
 // next = [light part, bold part, label?, teaser emoji?]
 const CTA=(t,si,next)=>{
