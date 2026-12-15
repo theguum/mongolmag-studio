@@ -32,6 +32,6 @@
 L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 
 ## Дизайны төлөв (2026-12-15)
-- L004, L005 — **дизайн v3** (сансрын дэвсгэр, том scene, 3D emoji). Buffer-ийн видео солигдсон; өмнөх хувилбарын asset id нь `posts.json`-ийн `asset_prev`-д.
+- L003, L004, L005 — **дизайн v3** (сансрын дэвсгэр, том scene, 3D emoji). Buffer-ийн видео солигдсон; өмнөх хувилбарын asset id нь `posts.json`-ийн `asset_prev`-д (L003-ын анхны файл: `youtube-final-v1.mp4`, git-д ороогүй).
 - L002 — анхны хувилбар хэвээр, зөвхөн лого хэсэг (од + лого зэрэгцээ, том) шинэчлэгдсэн.
 - Buffer дээрх бүх товлосон постын id: `episodes/buffer-live.json`.
