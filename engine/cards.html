@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 4:5 fact cards (1080x1350 image carousel for Facebook / Instagram), design v3 look.
+     Slides come from <episode>/cards.js:  const CARDS={label:'ДОПАМИН',slides:[{mood:'#hex',html:()=>'...'},...]};
+     Render: node engine/cards.js episodes/<ep>  ->  <ep>/cards/01.jpg ... -->
+<link rel="stylesheet" href="../brand/v2/v2.css">
+<script src="assets/emoji/index.js"></script>
+<script src="assets/emoji/emoji.js"></script>
+<style>
+html,body{width:1080px;height:1350px}
+body{background:#030303}
+#bg,#sky,#planet,#mood,#vig,#stage{position:absolute;inset:0}
+/* planet circle: centre (540,3640) radius 2400 -> horizon top at y=1240 */
+#planet{background:radial-gradient(circle at 50% 3640px,#040303 2390px,#150605 2396px,#7a1c10 2398.5px,#ffc2a8 2400px,rgba(255,84,48,.78) 2402.5px,rgba(238,30,12,.34) 2416px,rgba(190,12,2,.17) 2470px,rgba(140,4,0,.075) 2590px,rgba(110,0,0,.03) 2780px,transparent 3000px)}
+#flare{position:absolute;left:0;top:0;width:0;height:0}
+#flare i{position:absolute;display:block;border-radius:50%}
+#vig{background:radial-gradient(125% 92% at 50% 42%,transparent 56%,rgba(0,0,0,.5) 100%);pointer-events:none}
+#hdr .logo{position:absolute;left:84px;top:66px;height:78px;mix-blend-mode:normal}
+#meta{position:absolute;right:84px;top:94px;font-size:23px}
+#prog{position:absolute;left:84px;right:84px;top:176px;display:flex;gap:8px}
+#prog i{display:block;height:6px;flex:1;border-radius:3px;background:rgba(255,255,255,.16)}
+#prog i.on{background:linear-gradient(90deg,#FF1F1F,#FF6A4D);box-shadow:0 0 12px #FF1F1F}
+#prog i.done{background:rgba(255,255,255,.62)}
+#foot{position:absolute;left:84px;right:84px;top:1276px;display:flex;justify-content:space-between;align-items:center;font-size:25px;font-weight:600;color:rgba(255,255,255,.86)}
+#foot .sw{display:flex;align-items:center;gap:14px;letter-spacing:.14em;text-transform:uppercase;font-size:22px}
+#foot .sw b{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);font-size:24px;font-weight:500}
+.a{position:absolute}
+.pg{position:absolute;border-radius:999px;display:flex;align-items:center;white-space:nowrap;color:rgba(255,255,255,.94)}
+.pg i{border-radius:50%;display:block}
+.tx b{font-weight:800;color:#fff}
+.tx .g{font-weight:800;color:#FFD23F}
+/* emoji are swapped for 3D-style images (see assets/emoji/emoji.js) */
+.emo{height:1em;width:1em;display:inline-block;vertical-align:-.14em;object-fit:contain}
+.emo.fl{width:1.34em;border-radius:.17em;vertical-align:-.15em;outline:.035em solid rgba(255,255,255,.3);outline-offset:-.035em;box-shadow:0 .06em .22em rgba(0,0,0,.45)}
+</style></head>
+<body>
+<div id="bg"></div>
+<canvas id="sky" width="1080" height="1350"></canvas>
+<div id="planet"></div>
+<div id="flare"></div>
+<div id="mood"></div>
+<div id="stage"></div>
+<div id="vig"></div>
+<div id="hdr"><img class="logo" src="../brand/logo/logo-mark.svg"><div class="meta" id="meta"></div><div id="prog"></div></div>
+<div id="foot"></div>
+<div class="grain"></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const RED='#FF1F1F',GOLD='#FFD23F',BLU='#4FB6FF',GREEN='#3BD16F',ICE='#DCEBFF';
+// gradient display ink (same as the video engines)
+const _GT=(col,glow=1)=>`background:linear-gradient(180deg,color-mix(in srgb,${col} 58%,#fff) 10%,${col} 52%,color-mix(in srgb,${col} 82%,#000) 94%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .05em .18em;margin:-.14em -.05em -.18em;${glow?`filter:drop-shadow(0 0 ${Math.round(30*glow)}px ${col}59)`:''}`;
+const _WT='background:linear-gradient(180deg,#fff 38%,#c6c6cc 94%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .05em .18em;margin:-.14em -.05em -.18em';
+const STAR=(glow=1)=>`<img src="assets/star/06.png" style="width:118%;height:118%;margin:-9%;filter:drop-shadow(0 0 ${50*glow}px rgba(255,40,20,.35))">`;
+// ---------- card kit (static) ----------
+const C={grad:_GT,white:_WT,
+  // title block: [[text, 'lt'|'bd', size, colour?], ...]
+  title:(y,lines,x=84)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,col],li)=>{
+    const mt=c=='bd'?8+(li&&/[йёЙЁ]/.test(tx)?Math.round(fs*.1):0):0,ink=c=='bd'?(col?_GT(col):_WT):(col?`color:${col}`:'');
+    return `<div style="display:flow-root;margin-top:${mt}px"><div class="${c}" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:.98;${ink}">${tx}</div></div>`}).join('')}</div>`,
+  // body text (use <b> for white bold, <span class="g"> for gold)
+  p:(x,y,w,html,fs=42,extra='')=>`<div class="a tx" style="left:${x}px;top:${y}px;width:${w}px;font-size:${fs}px;line-height:1.36;font-weight:400;color:rgba(255,255,255,.88);${extra}">${html}</div>`,
+  card:(x,y,w,h,inner,r=40,extra='')=>`<div class="lg a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;${extra}">${inner}</div>`,
+  chip:(x,y,txt,dot=RED,fs=34)=>`<div class="lg pg" style="left:${x}px;top:${y}px;font-size:${fs}px;font-weight:600;gap:${fs*.42}px;padding:${fs*.46}px ${fs*.9}px ${fs*.46}px ${fs*.78}px">${dot?`<i style="width:${fs*.42}px;height:${fs*.42}px;background:${dot};box-shadow:0 0 ${fs*.5}px ${dot}"></i>`:''}${txt}</div>`,
+  emo:(x,y,s,e,glow='',extra='')=>`<div class="a" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;${extra}">${glow?`<div class="a" style="inset:-30%;border-radius:50%;background:radial-gradient(closest-side,${glow},transparent)"></div>`:''}<div class="a" style="inset:0;font-size:${s}px;line-height:1;filter:drop-shadow(0 ${s*.06}px ${s*.1}px rgba(0,0,0,.45))">${e}</div></div>`,
+  txt:(x,y,txt,o={})=>`<div class="a" style="left:${x}px;top:${y}px;display:flow-root"><div class="${o.cls||'bd'}" style="white-space:nowrap;width:max-content;font-size:${o.fs||150}px;line-height:1;${o.col?_GT(o.col,o.glow??1):_WT};${o.extra||''}">${txt}</div></div>`,
+  // small label in the meta style
+  meta:(x,y,txt,fs=23,extra='')=>`<div class="a meta" style="left:${x}px;top:${y}px;font-size:${fs}px;${extra}">${txt}</div>`,
+  badge:(x,y,col,ch,s=76)=>`<div class="a" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:${col};display:flex;align-items:center;justify-content:center;font-size:${s*.58}px;font-weight:800;box-shadow:0 0 26px ${col}88">${ch}</div>`,
+  // closing slide: "full video" card, star + logo, follow button.  o={kicker,title,sub,src}
+  end:o=>`<div class="lg a" style="left:84px;top:236px;width:912px;padding:34px 40px;border-radius:36px;display:flex;align-items:center;gap:26px">
+      <div style="flex:1;min-width:0"><div class="meta" style="font-size:23px">${o.kicker||'Бүтэн бичлэг'}</div><div class="bd" style="font-size:50px;margin-top:14px;line-height:1.1;white-space:normal;text-transform:none;letter-spacing:-.02em">${o.title}</div><div class="lt" style="font-size:34px;margin-top:14px;text-transform:none;font-weight:400;color:rgba(255,255,255,.86)">${o.sub||''}</div></div>
+      <div style="width:96px;height:96px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:42px">→</div></div>
+    <div class="a" style="left:204px;top:612px;width:300px;height:300px">${STAR(1.3)}</div>
+    <img class="a" src="../brand/logo/logo-full.svg" style="left:528px;top:640px;height:250px;filter:drop-shadow(0 0 34px rgba(255,40,30,.32))">
+    <div class="a" style="left:130px;top:980px;width:820px;height:124px;border-radius:999px;background:radial-gradient(circle at 30% 20%,#FF7A66,#E00000 70%);box-shadow:0 0 70px rgba(255,30,20,.6),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:50px;letter-spacing:.01em"><span style="font-weight:500;opacity:.9">@mongolmag</span>&nbsp;·&nbsp;ДАГААРАЙ</div>
+    ${o.src?`<div class="a meta" style="left:84px;width:912px;top:1132px;text-align:center;font-size:19px;letter-spacing:.08em;line-height:1.5;white-space:normal;color:rgba(255,255,255,.6)">${o.src}</div>`:''}`,
+};
+// ---------- background (static) ----------
+(function(){
+  document.getElementById('bg').style.background=`radial-gradient(64% 34% at 66% 26%,rgba(150,10,8,.27),transparent 70%),radial-gradient(56% 28% at 22% 60%,rgba(120,0,24,.18),transparent 70%),radial-gradient(70% 26% at 4% -4%,rgba(46,84,200,.12),transparent 70%),radial-gradient(150% 70% at 50% 36%,#0c090a,#040303 72%)`;
+  const c=document.getElementById('sky').getContext('2d');c.fillStyle='#fff';
+  for(let i=0;i<190;i++){const x=rnd(i*3+1)*1080,y=Math.pow(rnd(i*3+2),1.15)*1230,r=.6+Math.pow(rnd(i*3+3),3)*1.9;
+    c.globalAlpha=(.2+rnd(i*11)*.6)*(1-Math.pow(y/1260,2));c.beginPath();c.arc(x,y,r,0,6.2832);c.fill();
+    if(r>1.7){c.globalAlpha*=.5;c.fillRect(x-r*4,y-.4,r*8,.8);c.fillRect(x-.4,y-r*4,.8,r*8);}}
+  const PR=2400,PY=3640,FX=806,fy=PY-Math.sqrt(PR*PR-(FX-540)*(FX-540)),fl=document.getElementById('flare');
+  fl.style.transform=`translate(${FX}px,${fy}px) rotate(${(Math.asin((FX-540)/PR)*180/Math.PI).toFixed(2)}deg)`;
+  fl.innerHTML=`<i style="left:-300px;top:-300px;width:600px;height:600px;background:radial-gradient(closest-side,rgba(255,70,36,.30),rgba(255,40,16,.10) 45%,transparent)"></i>
+   <i style="left:-480px;top:-2px;width:960px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,120,90,.5) 35%,#fff 50%,rgba(255,120,90,.5) 65%,transparent)"></i>
+   <i style="left:-1.5px;top:-190px;width:3px;height:190px;border-radius:2px;background:linear-gradient(180deg,transparent,rgba(255,150,120,.55) 70%,#fff)"></i>
+   <i style="left:-42px;top:-42px;width:84px;height:84px;background:radial-gradient(closest-side,#fff,rgba(255,214,190,.95) 22%,rgba(255,96,60,.55) 48%,transparent)"></i>`;
+})();
+// ---------- engine ----------
+window.renderCard=i=>{
+  const S=CARDS.slides,s=S[i],n=S.length;
+  document.getElementById('stage').innerHTML=EMOJIFY(s.html(),'assets/emoji/');
+  document.getElementById('meta').textContent=`${CARDS.label} · ${i+1}/${n}`;
+  document.getElementById('prog').innerHTML=S.map((_,j)=>`<i class="${j<i?'done':j==i?'on':''}"></i>`).join('');
+  const md=document.getElementById('mood');
+  md.style.background=s.mood?`radial-gradient(95% 48% at 50% 36%,${s.mood},transparent 72%)`:'none';md.style.opacity=s.mood?(s.moodOp||.16):0;
+  document.getElementById('foot').innerHTML=`<span>@mongolmag</span>${i<n-1?`<span class="sw">${i?'Цааш':'Гүйлгээд үз'} <b>→</b></span>`:''}`;
+};
+</script></body></html>

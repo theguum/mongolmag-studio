@@ -8,3 +8,5 @@ episodes/*/sfx.wav
 episodes/*/.fb.ass
 __pycache__/
 preview/
+episodes/*/cards/
+episodes/*/cards-*/

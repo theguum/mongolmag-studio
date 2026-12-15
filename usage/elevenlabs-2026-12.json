@@ -1,5 +1,5 @@
 {
- "chars": 39390,
+ "chars": 39931,
  "log": [
   {
    "date": "2026-12-14",
@@ -225,6 +225,11 @@
    "date": "2026-12-15",
    "chars": 368,
    "what": "episodes/L006-tugrug"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 541,
+   "what": "episodes/006-dalai-davs"
   }
  ]
 }

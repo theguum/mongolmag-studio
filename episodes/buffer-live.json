@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-15 09:50 UTC (org 6b0af779f4da1c7ddff0ecba). Times UTC; Ulaanbaatar = UTC+8. Swap a video: upload_asset -> edit_post(postId, assets=[{video:{id}}]) without mode/dueAt.",
+ "_note": "Live Buffer posts as of 2026-12-15 21:50 UTC = 12/16 05:50 Ulaanbaatar (org 6b0af779f4da1c7ddff0ecba). Times UTC; Ulaanbaatar = UTC+8. FB and IG queues are both 10/10 (free-plan cap) until the 12/16 09:00 post goes out. Swap a video: upload_asset -> edit_post(postId, assets=[{video:{id}}]) without mode/dueAt.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -30,6 +30,21 @@
    "instagram": "6b1ff7d8fbcd0651a0c0d753"
   },
   {
+   "due": "2026-12-16T01:00Z",
+   "episode": "L003-dopamin/cards",
+   "kind": "carousel (6 images)",
+   "assets": [
+    "6b21b3ed8afdd2e15fc2343d",
+    "6b21b3ee71a87acf26403300",
+    "6b21b3ee8afdd2e15fc2343f",
+    "6b21b3ef1bccbc61b4005c04",
+    "6b21b3efd62c4484bf48623e",
+    "6b21b3efa3c05fd8d4cdd83b"
+   ],
+   "facebook": "6b21b41c14db818070108d6e",
+   "instagram": "6b21b41c4ab589fa965e451b"
+  },
+  {
    "due": "2026-12-16T04:00Z",
    "episode": "003-gijig",
    "asset": "6b210d13a02ee1349f45a093",
@@ -37,7 +52,8 @@
    "facebook": "6b1ff7f30341c2c04f345527",
    "instagram": "6b1ff8060341c2c04f3462cf",
    "asset_prev": "6b1f22b175ca88f1d01ce454",
-   "design": "v3"
+   "design": "v3",
+   "youtube_status": "draft (2026-12-15: Shorts go to FB+IG only; YT asset not swapped)"
   },
   {
    "due": "2026-12-16T11:00Z",
@@ -49,17 +65,45 @@
   {
    "due": "2026-12-16T11:30Z",
    "episode": "L003s-dopamin-9x16",
-   "asset": "6b1f446c2fc1563b904b179f",
+   "asset": "6b216d47d60dd065a7d0a25d",
    "facebook": "6b1ff80efbcd0651a0c0e88b",
-   "instagram": "6b1ff8150341c2c04f346d7e"
+   "instagram": "6b1ff8150341c2c04f346d7e",
+   "asset_prev": "6b1f446c2fc1563b904b179f",
+   "design": "v3"
+  },
+  {
+   "due": "2026-12-16T13:30Z",
+   "episode": "L003c-harh-9x16",
+   "kind": "clip reel",
+   "asset": "6b21b5e568ea0eb87db464f5",
+   "facebook": "6b21b60148472f52fb8cbb5c",
+   "instagram": "6b21b601ebcb59f2d878a95a"
+  },
+  {
+   "due": "2026-12-17T01:00Z",
+   "episode": "L004-singapur/cards",
+   "kind": "carousel (6 images)",
+   "assets": [
+    "6b21b53868ea0eb87db4644a",
+    "6b21b538c4f6fb0302f77080",
+    "6b21b5391312a8bce37c51db",
+    "6b21b5398afdd2e15fc235a3",
+    "6b21b53968ea0eb87db4644b",
+    "6b21b53a1312a8bce37c51df"
+   ],
+   "facebook": "6b21b55cc41b29785c58ca91",
+   "instagram": "6b21b55d7e872e8eb91b335e"
   },
   {
    "due": "2026-12-17T04:00Z",
    "episode": "004-songino",
-   "asset": "6b1ff818f4b3cbdbae46c39e",
+   "asset": "6b216d484a64cb109b8892db",
    "youtube": "6b1ff8369a207f290291a286",
    "facebook": "6b1ff8370341c2c04f3476d7",
-   "instagram": "6b1ff837fbcd0651a0c0feb0"
+   "instagram": "6b1ff837fbcd0651a0c0feb0",
+   "asset_prev": "6b1ff818f4b3cbdbae46c39e",
+   "design": "v3",
+   "youtube_status": "draft (2026-12-15: Shorts go to FB+IG only; YT asset not swapped)"
   },
   {
    "due": "2026-12-17T11:00Z",
@@ -71,17 +115,22 @@
   {
    "due": "2026-12-17T11:30Z",
    "episode": "L004s-singapur-9x16",
-   "asset": "6b206cb0fcde31740d8d4dd7",
+   "asset": "6b216d48e75933079816792f",
    "facebook": "6b206cbbcc9637228433908e",
-   "instagram": "6b206cbcac21d036a8c11b64"
+   "instagram": "6b206cbcac21d036a8c11b64",
+   "asset_prev": "6b206cb0fcde31740d8d4dd7",
+   "design": "v3"
   },
   {
    "due": "2026-12-18T04:00Z",
    "episode": "005-temee",
-   "asset": "6b1ff819197bb50e134bb71e",
+   "asset": "6b216d490bc126478ff7e666",
    "youtube": "6b1ff8380341c2c04f347715",
    "facebook": "6b1ff838fbcd0651a0c0feb4",
-   "instagram": "6b1ff839b3c0d1a241291497"
+   "instagram": "6b1ff839b3c0d1a241291497",
+   "asset_prev": "6b1ff819197bb50e134bb71e",
+   "design": "v3",
+   "youtube_status": "draft (2026-12-15: Shorts go to FB+IG only; YT asset not swapped)"
   },
   {
    "due": "2026-12-18T11:00Z",
@@ -93,9 +142,26 @@
   {
    "due": "2026-12-18T11:30Z",
    "episode": "L005s-tsuuhun-9x16",
-   "asset": "6b209e5a5d25bee84e6514f0",
+   "asset": "6b216d4949f831f550dd4bd0",
    "facebook": "6b209e66f00666398b9e20d4",
-   "instagram": "6b209e66ac21d036a8cf265d"
+   "instagram": "6b209e66ac21d036a8cf265d",
+   "asset_prev": "6b209e5a5d25bee84e6514f0",
+   "design": "v3"
+  },
+  {
+   "due": "2026-12-19T11:00Z",
+   "episode": "L006-tugrug",
+   "asset": "6b2174d80bc126478ff7f1ad",
+   "youtube": "6b2174ec99fe89bc6e5ea3b6",
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 59 MB; Buffer upload cap 100 MB)"
+  },
+  {
+   "due": "2026-12-19T11:30Z",
+   "episode": "L006s-tugrug-9x16",
+   "asset": "6b21750b31eb115fb9711627",
+   "facebook": "6b2175188bfa8ca86d504e67",
+   "instagram": "6b217a9bf2a0aa30ec61d906",
+   "design": "v3"
   }
  ]
 }

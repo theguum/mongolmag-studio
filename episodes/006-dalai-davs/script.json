@@ -1,6 +1,7 @@
 {
   "id": "006-dalai-davs",
   "series": "Яагаад?",
+  "engine": "v3",
   "title": "Далай яагаад давстай вэ?",
   "voice_id": "18uJLPsGganM22ae3bs8",
   "model_id": "eleven_v4",
