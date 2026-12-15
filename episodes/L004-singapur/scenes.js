@@ -52,12 +52,7 @@ c0b1(t,d,si){
   if(tl)h+=LIKESUB(t,tl,tsb,124,810);
   return h;
 },
-c0b2(t,d){ // brand sting
-  const s=lerp(200,520,eo(t/1.2)),o=1-eo((t-d+0.5)/0.5);
-  return `<div class="a" style="inset:0;opacity:${o}"><div class="a" style="left:${960-s/2}px;top:${470-s/2}px;width:${s}px;height:${s}px">${STAR(1.3)}</div>
-   <img src="../../brand/v2/logo.jpg" class="a logo" style="left:${960-150}px;top:760px;height:110px;${ap((t-0.6)/0.6)}">
-   <div class="meta a" style="left:0;right:0;top:900px;text-align:center;font-size:22px;${ap((t-1.1)/0.6)}">Сониуч занг тэтгэж, оюун ухааныг сэргээнэ</div></div>`;
-},
+c0b2(t,d){return STING(t,d);},
 // ---------------- 1. Abandoned island ----------------
 c1b0(t,d,si){
   const th=W(si,'харин'),tg=W(si,'газар');

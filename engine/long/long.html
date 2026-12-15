@@ -46,6 +46,12 @@ const RED='#FF1F1F',BLU='#2F8CFF';
 let GT=0;const STAR=(glow=1)=>`<img src="../assets/star/${String(Math.floor(GT*12)%48).padStart(2,'0')}.png" style="width:118%;height:118%;margin:-9%;filter:drop-shadow(0 0 ${50*glow}px rgba(255,40,20,.35))">`;
 const BLUE='background:linear-gradient(90deg,#8FD3FF,#2F8CFF);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(60,150,255,.45))';
 // headline block at left: lines [text, cls, size, extra, at]
+// brand sting: 3D star + logo side by side, large; header hidden
+const STING=(t,d)=>{const g=eo(t/0.8),sl=eio(clamp((t-0.5)/0.9)),o=1-eo((t-d+0.5)/0.5),S=lerp(280,520,g),cx=lerp(960,700,sl),lk=eo((t-0.7)/0.8);
+  return `<style>#hdr{opacity:${clamp(1-t/0.3)+clamp((t-d+0.4)/0.4)}!important}</style><div class="a" style="inset:0;opacity:${o}">
+   <div class="a" style="left:${cx-S/2}px;top:${470-S/2}px;width:${S}px;height:${S}px">${STAR(1.4)}</div>
+   <img src="../../brand/logo/logo-full.svg" class="a" style="left:${lerp(1300,1010,lk)}px;top:${470-170}px;height:340px;opacity:${lk};filter:drop-shadow(0 0 40px rgba(255,40,30,.25))">
+   <div class="meta a" style="left:0;right:0;top:790px;text-align:center;font-size:30px;letter-spacing:.32em;${ap((t-1.3)/0.6)}">Сониуч занг тэтгэж, оюун ухааныг сэргээнэ</div></div>`;};
 const HEAD=(t,x,y,lines)=>`<div class="a" style="left:${x}px;top:${y}px">${lines.map(([tx,c,fs,st,at])=>`<div class="${c}" style="white-space:nowrap;font-size:${fs}px;line-height:1;margin-top:${c=='bd'?8:4}px;${st||''};${ap((t-(at||0)+0.15)/0.45,24)}">${tx}</div>`).join('')}</div>`;
 const COUNT=(v,dec=0)=>v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}).replace(/,/g,' ');
 
