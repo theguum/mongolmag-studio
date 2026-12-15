@@ -1,0 +1,10 @@
+{
+ "dueAt": "2026-12-19T09:00:00+08:00",
+ "text": "Төгрөг яагаад сулардаг вэ? 4 шалтгаан 💸\n\nБүтэн бичлэг өнөө орой 19:00 YouTube-д · @mongolmag\n\n#mongolmag #төгрөг #эдийнзасаг",
+ "files": "cards/01.jpg … 06.jpg (node engine/cards.js episodes/L006-tugrug)",
+ "targets": [
+  "facebook_post",
+  "instagram_post"
+ ],
+ "status": "not scheduled yet"
+}
