@@ -1,4 +1,4 @@
-// L003s — 9:16 summary of "Допамин чамайг хэрхэн удирддаг вэ?"
+// L003s — 9:16 summary of "Допамин чамайг хэрхэн удирддаг вэ?"  — design v3 (engine/short3.html; "engine":"v3" in script.json)
 {const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const CARD=(x,y,w,h,k,inner,r=30,extra='')=>`<div class="lg a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;${extra};${ap(k)}">${inner}</div>`;
@@ -121,7 +121,8 @@ expect(t,d,si){
   const th=W(si,'хүлээлт');
   let h=TITLE(t,84,350,[['Тархи ажилладаг:','lt',58,'',0.1],['ШАГНАЛ БИШ','bd',100,'opacity:.5',0.5],['ХҮЛЭЭЛТ','bd',130,`color:${RED}`,th]]);
   const A={c:[[0.62,1]],col:'#fff',op:lerp(1,.3,eo((t-th-0.4)/0.5)),k:eo(t/1.2),seed:1},B={c:[[0.25,1.05]],col:RED,op:1,k:eo((t-th)/1.0),seed:2};
-  h+=GRAPH(84,660,912,470,[A,B],[[0.25,'💡'],[0.62,'🧃']],t/0.4);
+  h+=GRAPH(84,660,912,450,[A,B],[[0.25,''],[0.62,'']],t/0.4);
+  h+=EMO(84+.25*912-30,1046,60,'💡',(t-0.2)/0.4)+EMO(84+.62*912-30,1046,60,'🧃',(t-0.4)/0.4);   // cue, then reward
   h+=pill(84,1390,'Шагнал ирэхээс өмнө л допамин өсдөг',(t-th-0.3)/0.4,BLU);
   return h;
 },
@@ -143,14 +144,18 @@ hook2(t,d,si){
   return h;
 },
 engine(t,d,si){
-  const tm=W(si,'хөдөлгүүр'),tq=W(si,'хаашаа'),sw=Math.sin((t-tq)*2.2)*38*eo((t-tq)/0.5);
+  const tm=W(si,'хөдөлгүүр'),tq=W(si,'асуулт'),tw=W(si,'хаашаа'),g=eio((t-tq+0.1)/0.7);
+  // from the question on, the gear becomes the hub of a needle: up -> phone -> goal (it rests on the goal as the scene closes)
+  const sw=-Math.sin(clamp((t-tw+0.2)/(d-tw+0.2))*4.712)*50;
   let h=TITLE(t,84,350,[['Допамин бол','lt',62,'',0.1],['ТААШААЛ БИШ','bd',100,'opacity:.5;text-decoration:line-through;text-decoration-thickness:6px',1.0],['ХӨДӨЛГҮҮР','bd',130,BLUE,tm]]);
-  h+=GEAR(540,880,170,t*40,(t-tm)/0.6)+EMO(500,840,80,'🧠',(t-tm-0.2)/0.4);
-  const px=540,py=1720,Ln=230,a=sw*Math.PI/180;
-  h+=`<svg class="a" style="left:0;top:0;overflow:visible;${ap((t-tq)/0.4,0)}" width="1080" height="1920"><path d="M${px-300},${py} A300,300 0 0,1 ${px+300},${py}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4" stroke-dasharray="6 14"/><line x1="${px}" y1="${py}" x2="${(px+Ln*Math.sin(a)).toFixed(1)}" y2="${(py-Ln*Math.cos(a)).toFixed(1)}" stroke="${RED}" stroke-width="12" stroke-linecap="round" style="filter:drop-shadow(0 0 14px ${RED})"/><circle cx="${px}" cy="${py}" r="18" fill="#fff"/></svg>`;
-  h+=`<div class="a" style="left:110px;top:1430px;width:240px;text-align:center;${ap((t-tq-0.1)/0.4)}"><div style="font-size:96px;line-height:1">📱</div><div class="bd" style="font-size:34px;margin-top:10px;opacity:.8">УТАС</div></div>`;
-  h+=`<div class="a" style="left:730px;top:1430px;width:240px;text-align:center;${ap((t-tq-0.2)/0.4)}"><div style="font-size:96px;line-height:1">🎯</div><div class="bd" style="font-size:34px;margin-top:10px;color:${RED}">ЗОРИЛГО</div></div>`;
+  const cx=540,cy=lerp(880,1000,g),R=lerp(170,100,g),Ln=310,a=sw*Math.PI/180,nx=cx+Ln*Math.sin(a),ny=cy-Ln*Math.cos(a);
+  if(g>0)h+=`<svg class="a" style="left:0;top:0;overflow:visible;opacity:${g}" width="1080" height="1920"><path d="M${cx-300},${cy} A300,300 0 0,1 ${cx+300},${cy}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="4" stroke-dasharray="6 14"/>
+    <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${RED}" stroke-width="14" stroke-linecap="round" style="filter:drop-shadow(0 0 16px ${RED})"/><circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="17" fill="#fff" style="filter:drop-shadow(0 0 12px #fff)"/></svg>`;
+  h+=GEAR(cx,cy,R,t*40,(t-tm)/0.6)+EMO(cx-R*.26,cy-R*.26,R*.52,'🧠',(t-tm-0.2)/0.4);
+  const lab=(x,e,tx,col,k,on)=>`<div class="a" style="left:${x-130}px;top:770px;width:260px;text-align:center;${ap(k)}"><div style="font-size:104px;line-height:1;transform:scale(${(1+.16*on).toFixed(3)});filter:drop-shadow(0 0 ${(40*on).toFixed(0)}px ${col})">${e}</div><div class="bd" style="font-size:34px;margin-top:12px;color:${col};opacity:${(.6+.4*on).toFixed(2)}">${tx}</div></div>`;
+  h+=lab(190,'📱','УТАС','#fff',(t-tq-0.2)/0.4,clamp(-sw/50))+lab(890,'🎯','ЗОРИЛГО',RED,(t-tq-0.35)/0.4,clamp(sw/50));
   return h;
 },
 cta(t,d,si){return CTA(t,si,['Бүтэн 4 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);}
 });
+scenes.hook.mood='#FF2A1A';scenes.mol.mood='#2F8CFF';scenes.mol.moodOp=.13;scenes.want.mood='#FF2A1A';scenes.rat.mood='#FF2A1A';scenes.rat.moodOp=.12;scenes.expect.mood='#FF2A1A';scenes.slot.mood='#FFB02E';scenes.slot.moodOp=.1;scenes.hook2.mood='#FF2A1A';scenes.engine.mood='#2F8CFF';scenes.engine.moodOp=.13;

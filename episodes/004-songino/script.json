@@ -1,6 +1,7 @@
 {
   "id": "004-songino",
   "series": "Яагаад?",
+  "engine": "v3",
   "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ?",
   "voice_id": "18uJLPsGganM22ae3bs8",
   "model_id": "eleven_v4",
