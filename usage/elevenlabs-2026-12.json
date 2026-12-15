@@ -1,5 +1,5 @@
 {
- "chars": 29643,
+ "chars": 32693,
  "log": [
   {
    "date": "2026-12-14",
@@ -125,6 +125,46 @@
    "date": "2026-12-14",
    "chars": 401,
    "what": "episodes/L004-singapur"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 390,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 415,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 441,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 462,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 350,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 337,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 323,
+   "what": "episodes/L005-tsuuhun"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 332,
+   "what": "episodes/L005-tsuuhun"
   }
  ]
 }
