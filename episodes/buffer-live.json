@@ -1,5 +1,5 @@
 {
-  "_note": "Live Buffer posts as of 2026-12-15 03:20 UTC (org 6b0af779f4da1c7ddff0ecba). Times UTC; Ulaanbaatar = UTC+8. Swap a video: upload_asset -> edit_post(postId, assets=[{video:{id}}]) without mode/dueAt.",
+  "_note": "Live Buffer posts as of 2026-12-15 09:50 UTC (org 6b0af779f4da1c7ddff0ecba). Times UTC; Ulaanbaatar = UTC+8. Swap a video: upload_asset -> edit_post(postId, assets=[{video:{id}}]) without mode/dueAt.",
   "channels": {
     "youtube": "6b1ed69fce80d47a499fdfcb",
     "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -31,10 +31,12 @@
     {
       "due": "2026-12-16T04:00Z",
       "episode": "003-gijig",
-      "asset": "6b1f22b175ca88f1d01ce454",
+      "asset": "6b210d13a02ee1349f45a093",
       "youtube": "6b1ff7f19a207f2902917302",
       "facebook": "6b1ff7f30341c2c04f345527",
-      "instagram": "6b1ff8060341c2c04f3462cf"
+      "instagram": "6b1ff8060341c2c04f3462cf",
+      "asset_prev": "6b1f22b175ca88f1d01ce454",
+      "design": "v3"
     },
     {
       "due": "2026-12-16T11:00Z",
