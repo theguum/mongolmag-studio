@@ -1,5 +1,5 @@
 {
- "chars": 45623,
+ "chars": 46169,
  "log": [
   {
    "date": "2026-12-14",
@@ -280,6 +280,11 @@
    "date": "2026-12-15",
    "chars": 485,
    "what": "episodes/L007-hoishluulah"
+  },
+  {
+   "date": "2026-12-15",
+   "chars": 546,
+   "what": "episodes/007-muuriin-nud"
   }
  ]
 }

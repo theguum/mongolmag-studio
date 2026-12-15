@@ -1,0 +1,19 @@
+{
+ "dueAt": "2026-12-20T09:00:00+08:00",
+ "text": "Хойшлуулахаа болих 4 арга ⏰\n\nБүтэн бичлэг өнөө орой 19:00 YouTube-д · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
+ "files": [
+  "cards/01.jpg",
+  "cards/02.jpg",
+  "cards/03.jpg",
+  "cards/04.jpg",
+  "cards/05.jpg",
+  "cards/06.jpg"
+ ],
+ "targets": [
+  "facebook_post",
+  "instagram_post"
+ ],
+ "buffer": {
+  "status": "NOT scheduled yet (FB/IG queues 10/10 on 12/16 morning) — upload + schedule when slots free"
+ }
+}

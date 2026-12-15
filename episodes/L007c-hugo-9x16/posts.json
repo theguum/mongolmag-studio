@@ -1,0 +1,13 @@
+{
+ "dueAt": "2026-12-20T21:30:00+08:00",
+ "text": "Гюго яагаад хувцсаа цоожилсон бэ? 🔒\n\nБүтэн бичлэг YouTube-д · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
+ "file": "short-final.mp4",
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "source": "L007-hoishluulah, бүлэг 7 «Гюгогийн арга» (clip_voice, 0 ElevenLabs тэмдэгт)",
+ "buffer": {
+  "status": "NOT scheduled yet (FB/IG queues 10/10 on 12/16 morning) — upload + schedule when slots free"
+ }
+}

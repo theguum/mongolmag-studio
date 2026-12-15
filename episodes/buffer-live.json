@@ -7,6 +7,25 @@
  },
  "posts": [
   {
+   "due": "2026-12-13T23:00Z",
+   "episode": "L001-dalai-garts",
+   "youtube": "6b1f22fd5764005428a64860"
+  },
+  {
+   "due": "2026-12-13T23:00Z",
+   "episode": "L001s-dalai-garts-9x16",
+   "youtube": "6b1f23025764005428a64864",
+   "facebook": "6b1f23055764005428a64966",
+   "instagram": "6b1ff5e4da1c959f6a30f5d0",
+   "note": "12/14: YouTube Shorts-д ч орсон (богино бичлэг YouTube-д орохгүй гэсэн 12/15-ны шийдвэрээс өмнө)"
+  },
+  {
+   "due": "2026-12-14T11:00Z",
+   "episode": "001-tenger-tsenher",
+   "facebook": "6b1f22ebbee0e9daae0ac6b2",
+   "note": "зөвхөн Facebook (Instagram 12/14-нд холбогдоогүй байсан)"
+  },
+  {
    "due": "2026-12-15T04:00Z",
    "episode": "002-angarag-nar-jargalt",
    "asset": "6b1f22b1199b1d116ca23e2f",
@@ -20,7 +39,8 @@
    "asset": "6b20b0f4c905d8c3939c7cdd",
    "asset_prev": "6b1f35838181bcd746190647",
    "youtube": "6b1ff7d50341c2c04f344dad",
-   "status": "error: Buffer free-plan YouTube daily limit (2 posts / 24 h); not published via Buffer 2026-12-15 19:00/19:03"
+   "status": "error: Buffer free-plan YouTube daily limit (2 posts / 24 h); not published via Buffer 2026-12-15 19:00/19:03",
+   "note_mn": "Buffer-ийн үнэгүй багцын YouTube-ийн өдрийн хязгаарт тулж гарсангүй. YouTube Studio-д гараар оруулна (Buffer дээр Retry дарахгүй)."
   },
   {
    "due": "2026-12-15T11:30Z",

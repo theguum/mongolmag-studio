@@ -1,0 +1,448 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.mm{container:mm/inline-size;display:grid;gap:var(--cds-gap-lg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
+.mm *{box-sizing:border-box}
+.mm [hidden]{display:none!important}
+.mm-title{margin:0;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.15}
+.mm-lede{margin:var(--cds-gap-sm) 0 0;max-width:64ch}
+.mm-mode{margin:var(--cds-gap-xs) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mm-fail{color:var(--color-bad)}
+.mm-h{margin:0;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.mm-sub{margin:.2rem 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mm-card{min-width:0;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.mm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:var(--cds-gap-md)}
+.mm-label{margin:0;font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
+.mm-big{margin:.15rem 0 .55rem;font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.1rem;line-height:1.1}
+.mm-of{font-size:var(--cds-font-size-heading);color:var(--color-fg-muted)}
+.mm-meter{height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mm-series,var(--color-fg)) 16%,transparent)}
+.mm-meter>i{display:block;height:100%;border-radius:3px;background:var(--mm-series,var(--color-fg))}
+.mm-meters{list-style:none;margin:.5rem 0 .55rem;padding:0;display:grid;gap:.6rem;min-height:6.2rem}
+.mm-meter-top{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.25rem;font-size:var(--cds-font-size-caption)}
+.mm-val{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-fg-muted)}
+.mm-legend{list-style:none;margin:.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem 1.4rem}
+.mm-legend li{display:flex;align-items:center;gap:.4rem}
+.mm-legend b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.mm-dot{display:inline-block;flex:none;width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--mm-ink,var(--color-fg-muted));background:conic-gradient(var(--mm-ink,var(--color-fg-muted)) var(--mm-fill,0turn),transparent 0)}
+.mm-s-planned{--mm-ink:var(--color-fg-muted);--mm-fill:0turn}
+.mm-s-wip{--mm-ink:var(--color-fg-muted);--mm-fill:.25turn}
+.mm-s-ready{--mm-ink:var(--color-warn);--mm-fill:.5turn}
+.mm-s-scheduled{--mm-ink:var(--color-fg);--mm-fill:.75turn}
+.mm-s-published{--mm-ink:var(--color-ok);--mm-fill:1turn}
+.mm-s-error{--mm-ink:var(--color-bad);--mm-fill:1turn}
+.mm-s-error .mm-dot{border-radius:2px;transform:rotate(45deg) scale(.82)}
+.mm-needs{margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem}
+.mm-errs{margin:.25rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
+.mm-days{margin-top:.75rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(19rem,100%),1fr));gap:var(--cds-gap-md);min-height:12rem}
+.mm-day{min-width:0;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.mm-day--today{border-color:var(--color-fg)}
+.mm-day-h{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .6rem;font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.mm-day-wd{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted)}
+.mm-day--today .mm-day-wd::after{content:" · өнөөдөр";color:var(--color-fg)}
+.mm-items{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.mm-item{display:grid;grid-template-columns:2.9rem minmax(0,1fr) auto;column-gap:.5rem;row-gap:.05rem;align-items:baseline}
+.mm-time{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.mm-slot{font-weight:var(--cds-font-weight-medium)}
+.mm-code{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mm-st{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--cds-font-size-caption);white-space:nowrap}
+.mm-name,.mm-note{grid-column:2/-1;font-size:var(--cds-font-size-caption);overflow-wrap:anywhere}
+.mm-name{color:var(--color-fg-muted)}
+.mm-grid{margin-top:.75rem}
+.mm-rows{position:relative;min-height:12rem}
+.mm-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,2.9rem);column-gap:.25rem;align-items:center;padding:.3rem 0;border-top:1px solid var(--color-border-line)}
+.mm-row--head{padding-top:0;border-top:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mm-row--head>:not(.mm-c-day),.mm-cellbox{display:flex;justify-content:center;text-align:center}
+.mm-c-day{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem}
+.mm-d{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.mm-wd,.mm-lt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mm-lt{flex:1 1 13rem;min-width:0;overflow-wrap:anywhere}
+.mm-row--today .mm-wd::after{content:" · өнөөдөр";color:var(--color-fg)}
+.mm-cell{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:1.75rem;padding:0;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:1.1rem;cursor:pointer}
+.mm-cell:hover{background:color-mix(in srgb,var(--color-fg) 8%,transparent)}
+.mm-cell:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.mm-none{color:var(--color-fg-muted)}
+.mm-tip{position:absolute;z-index:2;display:grid;gap:.15rem;width:max-content;max-width:min(18rem,100%);padding:.5rem .65rem;border:1px solid var(--cds-border);border-radius:var(--cds-radius);background:var(--cds-surface-popover);box-shadow:var(--cds-shadow-popover);font-size:var(--cds-font-size-caption);pointer-events:none}
+.mm-tip span{color:var(--cds-text-secondary)}
+.mm-notes summary{cursor:pointer;color:var(--color-fg-muted)}
+.mm-notes dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1rem;margin:.75rem 0}
+.mm-notes dt{font-weight:var(--cds-font-weight-medium)}
+.mm-notes dd{margin:0;color:var(--color-fg-muted)}
+.mm-notes p{margin:0;max-width:64ch;color:var(--color-fg-muted)}
+@container mm (max-width:36rem){
+.mm-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mm-row>.mm-c-day{grid-column:1/-1}
+.mm-notes dl{grid-template-columns:minmax(0,1fr)}
+.mm-notes dd{margin-bottom:.35rem}
+}
+</style>
+<div class="mm">
+<header id="mm-top">
+<h1 class="mm-title">МонголМааг — контентын самбар</h1>
+<p class="mm-lede">Өнөөдөр (<b data-draw="today">—</b>) гарах <b data-draw="t-total" class="dash-skeleton">—</b> постоос <b data-draw="t-pub" class="dash-skeleton">—</b> нь нийтлэгдсэн, <b data-draw="t-sch" class="dash-skeleton">—</b> нь товлогдсон байна. <span data-view="today-open" hidden>Үлдсэн <b data-draw="t-open">—</b> нь товлогдоогүй эсвэл алдаатай. </span><span data-view="err-some" hidden>Нийт <b data-draw="n-errors">—</b> алдааг шийдэх хэрэгтэй.</span><span data-view="err-none" hidden>Алдаа алга.</span></p>
+<p class="mm-mode" data-view="mode-wait" hidden>Buffer-ээс одоогийн төлөвийг уншиж байна. Түр зуур сүүлд хадгалсан төлөвийг үзүүлж байна.</p>
+<p class="mm-mode" data-view="mode-live" hidden>Товлосон, нийтлэгдсэн, алдаатай эсэхийг Buffer-ээс шууд уншсан.</p>
+<p class="mm-mode" data-view="mode-saved" hidden>Buffer-ээс шууд уншиж чадаагүй тул сүүлд хадгалсан төлөвийг үзүүлж байна.</p>
+<p class="mm-mode mm-fail" data-view="fail" hidden>Контентын төлөвлөгөөг ачаалж чадсангүй.</p>
+</header>
+<section class="mm-tiles" aria-label="Гол үзүүлэлт">
+<article class="mm-card" id="tile-long" data-embeddable>
+<h2 class="mm-label">Урт бичлэг</h2>
+<p class="mm-big"><span data-draw="long-made" class="dash-skeleton">—</span><span class="mm-of"> / <span data-draw="long-total">—</span></span></p>
+<div class="mm-meter" role="img" data-draw="long-meter"></div>
+<p class="mm-sub">бэлэн болсон. Үүнээс <b data-draw="long-pub">—</b> нь YouTube-д гарсан.</p>
+</article>
+<article class="mm-card" id="tile-queue" data-embeddable>
+<h2 class="mm-label">Buffer-т товлосон пост</h2>
+<ul class="mm-meters dash-skeleton" data-draw="queue"></ul>
+<p class="mm-sub">Үнэгүй багцад суваг бүрд нэг дор <span data-draw="queue-limit">—</span> пост товлож болно.</p>
+</article>
+<article class="mm-card" id="tile-voice" data-embeddable>
+<h2 class="mm-label">ElevenLabs дуу, <span data-draw="el-month" data-source="usage" data-field="month_name" data-row="0">—</span></h2>
+<p class="mm-big"><span data-draw="el-used" data-source="usage" data-field="used" data-row="0" class="dash-skeleton">—</span><span class="mm-of"> / <span data-draw="el-limit" data-source="usage" data-field="limit" data-row="0">—</span></span></p>
+<div class="mm-meter" role="img" data-draw="el-meter"></div>
+<p class="mm-sub">тэмдэгт зарцуулсан. Сарын төсвөөс <b data-draw="el-left" data-source="usage" data-field="left" data-row="0">—</b> үлдсэн.</p>
+</article>
+</section>
+<section class="mm-card" id="status" data-embeddable>
+<h2 class="mm-h">Бүх контент төлөвөөрөө</h2>
+<ul class="mm-legend">
+<li class="mm-s-published"><i class="mm-dot"></i>Нийтлэгдсэн <b data-draw="n-published" class="dash-skeleton">—</b></li>
+<li class="mm-s-scheduled"><i class="mm-dot"></i>Товлосон <b data-draw="n-scheduled" class="dash-skeleton">—</b></li>
+<li class="mm-s-ready"><i class="mm-dot"></i>Бэлэн, товлоогүй <b data-draw="n-ready" class="dash-skeleton">—</b></li>
+<li class="mm-s-wip"><i class="mm-dot"></i>Хийгдэж байна <b data-draw="n-wip" class="dash-skeleton">—</b></li>
+<li class="mm-s-planned"><i class="mm-dot"></i>Төлөвлөсөн <b data-draw="n-planned" class="dash-skeleton">—</b></li>
+<li class="mm-s-error"><i class="mm-dot"></i>Алдаа <b data-draw="n-errors" class="dash-skeleton">—</b></li>
+</ul>
+</section>
+<section class="mm-card" id="needs">
+<h2 class="mm-h">Чамаас хэрэгтэй зүйлс</h2>
+<ul class="mm-needs">
+<li data-view="need-err" hidden>Алдаатай постыг шийднэ:<ul class="mm-errs" data-draw="errors"></ul></li>
+<li data-view="need-ready" hidden><b data-draw="n-ready">—</b> пост бэлэн боловч товлогдоогүй байна. Buffer-ийн дараалалд зай гарсны дараа чатад бичвэл товлогдоно.</li>
+<li>Урт бичлэг YouTube-д гарсны дараа YouTube Studio-д thumbnail болон төгсгөлийн дэлгэцийг нь тавина.</li>
+</ul>
+</section>
+<section id="days" data-embeddable>
+<h2 class="mm-h">Ойрын өдрүүд</h2>
+<p class="mm-sub">Өчигдрөөс эхлээд дараагийн дөрвөн өдөр. Цагийг Улаанбаатарын цагаар бичсэн.</p>
+<div class="mm-days dash-skeleton" data-draw="days"></div>
+</section>
+<section class="mm-card" id="schedule" data-embeddable>
+<h2 class="mm-h">Бүх хуваарь</h2>
+<p class="mm-sub"><span data-draw="long-total">—</span> урт бичлэгт хүрэх хүртэлх өдөр бүрийн пост. Дугуй дүүрэх тусам ажил урагшилсан гэсэн үг. Дугуй дээр дарвал дэлгэрэнгүй нь гарна.</p>
+<div class="mm-grid" role="table" aria-label="Өдөр бүрийн постын төлөв">
+<div class="mm-row mm-row--head" role="row"><span class="mm-c-day" role="columnheader">Өдөр, урт бичлэг</span><span role="columnheader">Карт</span><span role="columnheader">Shorts</span><span role="columnheader">Урт</span><span role="columnheader">Товч</span><span role="columnheader">Клип</span></div>
+<div class="mm-rows dash-skeleton" data-draw="matrix"></div>
+</div>
+</section>
+<details class="mm-notes" id="notes">
+<summary>Төлөв бүр юу гэсэн үг вэ, өгөгдөл хаанаас ирдэг вэ</summary>
+<dl>
+<dt>Төлөвлөсөн</dt><dd>Сэдэв нь хуваарьт орсон, ажил эхлээгүй.</dd>
+<dt>Хийгдэж байна</dt><dd>Скрипт, дуу, зураглалын аль нэг нь хийгдэж байгаа.</dd>
+<dt>Бэлэн, товлоогүй</dt><dd>Файл нь бэлэн. Buffer-ийн дараалалд зай гарахыг хүлээж байгаа.</dd>
+<dt>Товлосон</dt><dd>Buffer-т гарах цаг нь товлогдсон.</dd>
+<dt>Нийтлэгдсэн</dt><dd>Сувагтаа гарсан.</dd>
+<dt>Алдаа</dt><dd>Buffer нийтэлж чадаагүй.</dd>
+</dl>
+<p>Товлосон, нийтлэгдсэн, алдаатай эсэхийг хуудсыг нээх бүрд Buffer-ээс уншина. Төлөвлөсөн, хийгдэж байгаа, бэлэн болсон эсэх нь чатаар ажил хийх бүрд шинэчлэгддэг файлаас ирнэ.</p>
+</details>
+</div>
+<script>
+const SLOTS = ['card', 'short', 'long', 'summary', 'clip'];
+const STATES = ['planned', 'wip', 'ready', 'scheduled', 'published', 'error'];
+const num = d3.format(',');
+const todayUB = () => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
+const shift = (iso, days) => new Date(Date.parse(iso + 'T00:00:00Z') + days * 864e5).toISOString().slice(0, 10);
+const md = (iso) => String(iso).slice(5).replace('-', '/');
+const h = (tag, cls, text) => {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text != null) el.textContent = text;
+  return el;
+};
+const mark = (el, source, field, where) => {
+  el.dataset.source = source;
+  el.dataset.field = field;
+  if (where) el.dataset.where = where; else el.dataset.row = '0';
+  return el;
+};
+const stateClass = (status) => 'mm-s-' + (STATES.includes(status) ? status : 'planned');
+
+dash.loader('buffer', {
+  description: 'Buffer-ийн хариуг мөр болгоно: пост бүрийн дугаар, суваг, төлөв, товлосон ба гарсан цаг, бичвэрийн эхний мөр.',
+  fn: ({answer, items}) => {
+    const pieces = [].concat(items && items.length ? items : [answer]).flat();
+    const page = pieces.find((piece) => piece && Array.isArray(piece.edges));
+    if (!page) throw new Error('Buffer-ийн хариунд постын жагсаалт алга.');
+    const rows = page.edges.map(({node}) => ({
+      id: node.id,
+      channel: node.channelService,
+      status: node.status,
+      dueAt: node.dueAt || '',
+      sentAt: node.sentAt || '',
+      title: String(node.text || '').split('\n')[0],
+      media: (node.assets || []).length ? (node.assets[0].type === 'video' ? 'видео' : node.assets.length + ' зураг') : '',
+      fault: node.error && node.error.message ? node.error.message : '',
+    }));
+    return {columns: ['id', 'channel', 'status', 'dueAt', 'sentAt', 'title', 'media', 'fault'], rows};
+  },
+});
+
+const boardFn = (plan, buffer) => {
+  const live = new Map((buffer || []).map((post) => [post.id, post]));
+  const word = {sent: 'published', scheduled: 'scheduled', sending: 'scheduled', error: 'error', draft: 'ready', needs_approval: 'ready'};
+  const label = {planned: 'Төлөвлөсөн', wip: 'Хийгдэж байна', ready: 'Бэлэн, товлоогүй', scheduled: 'Товлосон', published: 'Нийтлэгдсэн', error: 'Алдаа'};
+  return plan.map((item) => {
+    const posts = [['fb', 'Facebook'], ['ig', 'Instagram'], ['yt', 'YouTube']].filter(([col]) => item[col]).map(([col, name]) => {
+      const post = live.get(item[col]);
+      return {name, status: word[post ? post.status : item[col + '_status']] || 'scheduled', fault: post ? post.fault : ''};
+    });
+    let status = item.stage;
+    if (posts.length) {
+      status = posts.some((post) => post.status === 'error') ? 'error'
+        : posts.every((post) => post.status === 'published') ? 'published'
+        : posts.some((post) => post.status === 'scheduled' || post.status === 'published') ? 'scheduled' : 'ready';
+    }
+    const faults = posts.filter((post) => post.status === 'error').map((post) => post.name + ': ' + (post.fault || 'нийтлэгдсэнгүй')).join(' · ');
+    return {
+      key: item.key, date: item.date, weekday: item.weekday, time: item.time, slot: item.slot, slot_name: item.slot_name,
+      code: item.code, title: item.title, nets: item.nets, status, label: label[status] || status,
+      note: status === 'error' ? (item.note || faults) : status === 'wip' ? item.note : '',
+    };
+  });
+};
+dash.calc('board', {inputs: ['plan', 'buffer'], fn: boardFn, title: 'Контент бүрийн төлөв', description: 'Төлөвлөгөөний мөр бүрийг Buffer-ийн постуудтай дугаараар нь тулгаж, одоогийн төлөвийг гаргана. Buffer-ийн сүүлийн 60 постод багтаагүй хуучин постод файлд хадгалсан төлөвийг хэрэглэнэ.'});
+dash.calc('board_saved', {inputs: ['plan'], fn: boardFn, title: 'Контент бүрийн төлөв (хадгалсан)', description: 'Buffer уншигдаагүй үед: төлөвлөгөөний файлд сүүлд хадгалсан төлөв.'});
+
+const totalsFn = (board) => {
+  const today = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
+  const count = (rows, status) => rows.filter((row) => row.status === status).length;
+  const long = board.filter((row) => row.slot === 'long');
+  const day = board.filter((row) => row.date === today);
+  return [{
+    today,
+    today_total: day.length,
+    today_published: count(day, 'published'),
+    today_scheduled: count(day, 'scheduled'),
+    today_open: day.length - count(day, 'published') - count(day, 'scheduled'),
+    long_total: long.length,
+    long_made: long.length - count(long, 'planned') - count(long, 'wip'),
+    long_published: count(long, 'published'),
+    published: count(board, 'published'),
+    scheduled: count(board, 'scheduled'),
+    ready: count(board, 'ready'),
+    wip: count(board, 'wip'),
+    planned: count(board, 'planned'),
+    errors: count(board, 'error'),
+  }];
+};
+dash.calc('totals', {inputs: ['board'], fn: totalsFn, title: 'Нийлбэр тоонууд', description: 'Контентыг төлөвөөр нь тоолно: өнөөдрийн (Улаанбаатарын цагаар) пост, урт бичлэг, нийт.'});
+dash.calc('totals_saved', {inputs: ['board_saved'], fn: totalsFn, title: 'Нийлбэр тоонууд (хадгалсан)', description: 'Buffer уншигдаагүй үед: хадгалсан төлөвөөр тоолсон нийлбэр.'});
+
+const queueFn = (plan, buffer) => {
+  const limit = 10; // Buffer-ийн үнэгүй багц: суваг бүрд нэг дор 10 товлосон пост
+  return [['facebook', 'fb', 'Facebook'], ['instagram', 'ig', 'Instagram'], ['youtube', 'yt', 'YouTube']].map(([channel, col, name]) => {
+    const scheduled = buffer
+      ? buffer.filter((post) => post.channel === channel && post.status === 'scheduled').length
+      : plan.filter((item) => item[col] && item[col + '_status'] === 'scheduled').length;
+    return {channel, name, scheduled, limit, state: scheduled >= limit ? 'дүүрэн' : ''};
+  });
+};
+dash.calc('queue', {inputs: ['plan', 'buffer'], fn: queueFn, title: 'Buffer-ийн дараалал', description: 'Суваг бүрд одоо товлогдсон байгаа постын тоо, үнэгүй багцын хязгаартай нь.'});
+dash.calc('queue_saved', {inputs: ['plan'], fn: queueFn, title: 'Buffer-ийн дараалал (хадгалсан)', description: 'Buffer уншигдаагүй үед: файлд хадгалсан төлөвөөр тоолсон товлосон пост.'});
+
+const pick = () => {
+  const live = dash.data('board').status === 'ok';
+  const tag = live ? '' : '_saved';
+  return {live, tag, board: dash.data('board' + tag), totals: dash.data('totals' + tag), queue: dash.data('queue' + tag)};
+};
+const view = (name, on) => document.querySelectorAll('[data-view="' + name + '"]').forEach((el) => { el.hidden = !on; });
+
+document.querySelectorAll('.mm').forEach((el) => el.style.setProperty('--mm-series', dash.colors[0]));
+
+dash.onData(() => {
+  const {live, board, totals} = pick();
+  const waiting = !live && dash.data('board').status === 'loading';
+  const row = totals.status === 'ok' && totals.data.length ? totals.data[0] : null;
+  view('mode-live', live);
+  view('mode-wait', waiting && board.status === 'ok');
+  view('mode-saved', !live && !waiting && board.status === 'ok');
+  view('fail', board.status === 'error');
+  view('today-open', Boolean(row) && row.today_open > 0);
+  view('err-some', Boolean(row) && row.errors > 0);
+  view('err-none', Boolean(row) && row.errors === 0);
+  view('need-err', Boolean(row) && row.errors > 0);
+  view('need-ready', Boolean(row) && row.ready > 0);
+});
+
+dash.draw('today', (el) => { el.textContent = md(todayUB()); });
+
+[['t-total', 'today_total'], ['t-pub', 'today_published'], ['t-sch', 'today_scheduled'], ['t-open', 'today_open'],
+  ['long-made', 'long_made'], ['long-total', 'long_total'], ['long-pub', 'long_published'],
+  ['n-published', 'published'], ['n-scheduled', 'scheduled'], ['n-ready', 'ready'], ['n-wip', 'wip'], ['n-planned', 'planned'], ['n-errors', 'errors'],
+].forEach(([name, field]) => dash.draw(name, (el) => {
+  const {tag, totals} = pick();
+  const row = totals.status === 'ok' && totals.data.length ? totals.data[0] : null;
+  el.classList.toggle('dash-skeleton', totals.status === 'loading');
+  if (!row) { el.textContent = '—'; return; }
+  el.replaceChildren(mark(h('span', '', num(row[field])), 'totals' + tag, field));
+}));
+
+dash.draw('long-meter', (el) => {
+  const {tag, totals} = pick();
+  const row = totals.status === 'ok' && totals.data.length ? totals.data[0] : null;
+  if (!row || !row.long_total) { el.replaceChildren(); return; }
+  const bar = mark(h('i'), 'totals' + tag, 'long_made');
+  bar.style.width = 100 * row.long_made / row.long_total + '%';
+  el.replaceChildren(bar);
+  el.setAttribute('aria-label', row.long_total + ' урт бичлэгээс ' + row.long_made + ' нь бэлэн болсон');
+});
+
+dash.draw('queue', (el) => {
+  const {tag, queue} = pick();
+  el.classList.toggle('dash-skeleton', queue.status === 'loading');
+  if (queue.status !== 'ok') { el.replaceChildren(); return; }
+  el.replaceChildren(...queue.data.map((row) => {
+    const source = 'queue' + tag;
+    const where = 'channel=' + row.channel;
+    const value = h('span', 'mm-val');
+    value.append(mark(h('span', '', num(row.scheduled)), source, 'scheduled', where), ' / ', mark(h('span', '', num(row.limit)), source, 'limit', where));
+    if (row.state) value.append(' · ', mark(h('span', '', row.state), source, 'state', where));
+    const top = h('div', 'mm-meter-top');
+    top.append(mark(h('span', '', row.name), source, 'name', where), value);
+    const meter = h('div', 'mm-meter');
+    meter.setAttribute('role', 'img');
+    meter.setAttribute('aria-label', row.name + ': ' + row.limit + ' постоос ' + row.scheduled + ' нь товлогдсон');
+    const bar = h('i');
+    bar.style.width = Math.min(100, 100 * row.scheduled / row.limit) + '%';
+    meter.append(bar);
+    const item = h('li');
+    item.append(top, meter);
+    return item;
+  }));
+});
+
+dash.draw('queue-limit', (el) => {
+  const {tag, queue} = pick();
+  const row = queue.status === 'ok' && queue.data.length ? queue.data[0] : null;
+  if (!row) { el.textContent = '—'; return; }
+  el.replaceChildren(mark(h('span', '', num(row.limit)), 'queue' + tag, 'limit', 'channel=' + row.channel));
+});
+
+[['el-month', 'month_name', String], ['el-used', 'used', num], ['el-limit', 'limit', num], ['el-left', 'left', num]].forEach(([name, field, show]) => dash.draw(name, (el) => {
+  const usage = dash.data('usage');
+  el.classList.toggle('dash-skeleton', usage.status === 'loading');
+  el.textContent = usage.status === 'ok' && usage.data.length ? show(usage.data[0][field]) : '—';
+}));
+
+dash.draw('el-meter', (el) => {
+  const usage = dash.data('usage');
+  const row = usage.status === 'ok' && usage.data.length ? usage.data[0] : null;
+  if (!row || !row.limit) { el.replaceChildren(); return; }
+  const bar = mark(h('i'), 'usage', 'used');
+  bar.style.width = Math.min(100, 100 * row.used / row.limit) + '%';
+  el.replaceChildren(bar);
+  el.setAttribute('aria-label', 'Сарын ' + num(row.limit) + ' тэмдэгтээс ' + num(row.used) + ' нь зарцуулагдсан');
+});
+
+dash.draw('errors', (el) => {
+  const {tag, board} = pick();
+  if (board.status !== 'ok') { el.replaceChildren(); return; }
+  const source = 'board' + tag;
+  el.replaceChildren(...board.data.filter((row) => row.status === 'error').map((row) => {
+    const where = 'key=' + row.key;
+    const item = h('li');
+    item.append(mark(h('b', '', row.code), source, 'code', where), ' ', mark(h('span', '', row.title), source, 'title', where),
+      ' (', mark(h('span', '', md(row.date)), source, 'date', where), '). ', mark(h('span', '', row.note), source, 'note', where));
+    return item;
+  }));
+});
+
+dash.draw('days', (el) => {
+  const {tag, board} = pick();
+  el.classList.toggle('dash-skeleton', board.status === 'loading');
+  if (board.status !== 'ok') { el.replaceChildren(); return; }
+  const source = 'board' + tag;
+  const today = todayUB();
+  const dates = [...new Set(board.data.map((row) => row.date))].sort();
+  let shown = dates.filter((date) => date >= shift(today, -1) && date <= shift(today, 4));
+  if (!shown.length) shown = dates.slice(-3);
+  el.replaceChildren(...shown.map((date) => {
+    const items = board.data.filter((row) => row.date === date)
+      .sort((a, b) => d3.ascending(a.time, b.time) || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
+    const head = h('h3', 'mm-day-h');
+    head.append(mark(h('span', '', md(date)), source, 'date', 'key=' + items[0].key), mark(h('span', 'mm-day-wd', items[0].weekday), source, 'weekday', 'key=' + items[0].key));
+    const list = h('ul', 'mm-items');
+    list.append(...items.map((row) => {
+      const where = 'key=' + row.key;
+      const what = h('span');
+      what.append(mark(h('span', 'mm-slot', row.slot_name), source, 'slot_name', where), ' ', mark(h('span', 'mm-code', row.code), source, 'code', where));
+      const state = h('span', 'mm-st');
+      state.append(h('i', 'mm-dot'), mark(h('span', '', row.label), source, 'label', where));
+      const item = h('li', 'mm-item ' + stateClass(row.status));
+      item.append(mark(h('span', 'mm-time', row.time), source, 'time', where), what, state, mark(h('span', 'mm-name', row.title), source, 'title', where));
+      if (row.note) item.append(mark(h('span', 'mm-note', row.note), source, 'note', where));
+      return item;
+    }));
+    const card = h('article', 'mm-day' + (date === today ? ' mm-day--today' : ''));
+    card.append(head, list);
+    return card;
+  }));
+});
+
+dash.draw('matrix', (el) => {
+  const {tag, board} = pick();
+  el.classList.toggle('dash-skeleton', board.status === 'loading');
+  if (board.status !== 'ok') { el.replaceChildren(); return; }
+  const source = 'board' + tag;
+  const today = todayUB();
+  const tip = h('div', 'mm-tip');
+  tip.hidden = true;
+  tip.setAttribute('role', 'tooltip');
+  const hide = () => { tip.hidden = true; };
+  const show = (button, row) => {
+    tip.replaceChildren(h('b', '', row.slot_name + ' · ' + row.code), h('span', '', row.title), h('span', '', row.label + ' · ' + md(row.date) + ' ' + row.time + ' · ' + row.nets));
+    if (row.note) tip.append(h('span', '', row.note));
+    tip.hidden = false;
+    const box = el.getBoundingClientRect();
+    const at = button.getBoundingClientRect();
+    const left = Math.max(0, Math.min(at.left - box.left + at.width / 2 - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth));
+    const below = at.bottom - box.top + 6;
+    const above = at.top - box.top - tip.offsetHeight - 6;
+    tip.style.left = left + 'px';
+    tip.style.top = (below + tip.offsetHeight > el.clientHeight && above >= 0 ? above : below) + 'px';
+  };
+  const rows = d3.groups(board.data, (row) => row.date).sort((a, b) => d3.ascending(a[0], b[0])).map(([date, items]) => {
+    const long = items.find((row) => row.slot === 'long') || items[0];
+    const where = 'key=' + long.key;
+    const topic = h('span', 'mm-lt');
+    topic.append(mark(h('span', '', long.code), source, 'code', where), ' · ', mark(h('span', '', long.title), source, 'title', where));
+    const day = h('span', 'mm-c-day');
+    day.setAttribute('role', 'rowheader');
+    day.append(mark(h('span', 'mm-d', md(date)), source, 'date', where), mark(h('span', 'mm-wd', long.weekday), source, 'weekday', where), topic);
+    const line = h('div', 'mm-row' + (date === today ? ' mm-row--today' : ''));
+    line.setAttribute('role', 'row');
+    line.append(day, ...SLOTS.map((slot) => {
+      const cell = h('span', 'mm-cellbox');
+      cell.setAttribute('role', 'cell');
+      const row = items.find((item) => item.slot === slot);
+      if (!row) { cell.append(h('span', 'mm-none', '–')); return cell; }
+      const button = mark(h('button', 'mm-cell ' + stateClass(row.status)), source, 'label', 'key=' + row.key);
+      button.type = 'button';
+      button.setAttribute('aria-label', md(date) + ' ' + row.slot_name + ' ' + row.code + ': ' + row.label);
+      button.append(h('i', 'mm-dot'));
+      button.addEventListener('pointerenter', () => show(button, row));
+      button.addEventListener('focus', () => show(button, row));
+      button.addEventListener('click', () => show(button, row));
+      button.addEventListener('pointerleave', hide);
+      button.addEventListener('blur', hide);
+      cell.append(button);
+      return cell;
+    }));
+    return line;
+  });
+  el.replaceChildren(...rows, tip);
+  el.onpointerdown = (event) => { if (!event.target.closest('.mm-cell')) hide(); };
+});
+</script>

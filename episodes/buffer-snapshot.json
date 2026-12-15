@@ -1,0 +1,406 @@
+{
+ "takenAt": "2026-12-16T07:14:15+08:00",
+ "hasNextPage": false,
+ "posts": [
+  {
+   "id": "6b1f23055764005428a64966",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-13T23:00:18.736Z",
+   "sentAt": "2026-12-13T23:00:33.243Z",
+   "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1f23025764005428a64864",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-13T23:00:21.253Z",
+   "sentAt": "2026-12-13T23:00:32.518Z",
+   "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1f22fd5764005428a64860",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-13T23:00:41.475Z",
+   "sentAt": "2026-12-13T23:00:43.952Z",
+   "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? Газрын зураг, эдийн засаг, түүхээр хариулъя. 🌊",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff5e4da1c959f6a30f5d0",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-13T23:08:41.000Z",
+   "sentAt": "2026-12-13T23:08:41.000Z",
+   "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1f2912409ff957989bfb96",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-13T23:24:02.993Z",
+   "sentAt": "2026-12-13T23:24:09.715Z",
+   "title": "🎬 Шинэ урт бичлэг YouTube-д гарлаа!",
+   "media": "",
+   "fault": ""
+  },
+  {
+   "id": "6b1f22ebbee0e9daae0ac6b2",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-14T11:00:00.000Z",
+   "sentAt": "2026-12-14T11:01:58.584Z",
+   "title": "Тэнгэр угтаа нил ягаан байх ёстой юм байна лээ 😳 Тэгвэл бид яагаад цэнхэр хараад байгаа юм бэ? 45 секундэд ойлгочихно 👀",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7ca561a124411770659",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-15T04:00:00.000Z",
+   "sentAt": "2026-12-15T04:01:41.140Z",
+   "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7c9561a124411770654",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-15T04:00:00.000Z",
+   "sentAt": "2026-12-15T04:01:02.359Z",
+   "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7c7561a1244117705cd",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-15T04:00:00.000Z",
+   "sentAt": "2026-12-15T04:00:51.821Z",
+   "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7d50341c2c04f344dad",
+   "channel": "youtube",
+   "status": "error",
+   "dueAt": "2026-12-15T11:03:02.508Z",
+   "sentAt": null,
+   "title": "Хүн бүрт сая төгрөг хэвлээд өгвөл баяжих уу? 💸",
+   "media": "video",
+   "fault": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later."
+  },
+  {
+   "id": "6b1ff7d8fbcd0651a0c0d753",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-15T11:30:00.000Z",
+   "sentAt": "2026-12-15T11:33:10.768Z",
+   "title": "Мөнгө хэвлээд баяжиж болох уу? 💸",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7d7561a124411770a02",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-15T11:30:00.000Z",
+   "sentAt": "2026-12-15T11:31:15.246Z",
+   "title": "Мөнгө хэвлээд баяжиж болох уу? 💸",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b21b41c4ab589fa965e451b",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Допамины тухай 4 баримт 🧠",
+   "media": "6 зураг",
+   "fault": ""
+  },
+  {
+   "id": "6b21b41c14db818070108d6e",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Допамины тухай 4 баримт 🧠",
+   "media": "6 зураг",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff8060341c2c04f3462cf",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7f30341c2c04f345527",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff7f19a207f2902917302",
+   "channel": "youtube",
+   "status": "draft",
+   "dueAt": "2026-12-16T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff808fbcd0651a0c0e75a",
+   "channel": "youtube",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T11:00:00.000Z",
+   "sentAt": null,
+   "title": "Утсаа өдөрт 200 удаа шалгадаг уу? Цаана нь допамин бий 🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff8150341c2c04f346d7e",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Допамин чамайг хэрхэн удирддаг вэ? 📱🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff80efbcd0651a0c0e88b",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Допамин чамайг хэрхэн удирддаг вэ? 📱🧠",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b21b601ebcb59f2d878a95a",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T13:30:00.000Z",
+   "sentAt": null,
+   "title": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b21b60148472f52fb8cbb5c",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-16T13:30:00.000Z",
+   "sentAt": null,
+   "title": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b21b55d7e872e8eb91b335e",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Сингапур баяжсан 4 шалтгаан 🇸🇬",
+   "media": "6 зураг",
+   "fault": ""
+  },
+  {
+   "id": "6b21b55cc41b29785c58ca91",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Сингапур баяжсан 4 шалтгаан 🇸🇬",
+   "media": "6 зураг",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff837fbcd0651a0c0feb0",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff8370341c2c04f3476d7",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff8369a207f290291a286",
+   "channel": "youtube",
+   "status": "draft",
+   "dueAt": "2026-12-17T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b206c6848a3319c5500582d",
+   "channel": "youtube",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T11:00:00.000Z",
+   "sentAt": null,
+   "title": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b206cbcac21d036a8c11b64",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Ус ч, баялаг ч байгаагүй арал хэрхэн баяжсан бэ? 🇸🇬",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b206cbbcc9637228433908e",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-17T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Ус ч, баялаг ч байгаагүй арал хэрхэн баяжсан бэ? 🇸🇬",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff839b3c0d1a241291497",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff838fbcd0651a0c0feb4",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b1ff8380341c2c04f347715",
+   "channel": "youtube",
+   "status": "draft",
+   "dueAt": "2026-12-18T04:00:00.000Z",
+   "sentAt": null,
+   "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b209e2a48a3319c550efede",
+   "channel": "youtube",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T11:00:00.000Z",
+   "sentAt": null,
+   "title": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b209e66f00666398b9e20d4",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b209e66ac21d036a8cf265d",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2174ec99fe89bc6e5ea3b6",
+   "channel": "youtube",
+   "status": "scheduled",
+   "dueAt": "2026-12-19T11:00:00.000Z",
+   "sentAt": null,
+   "title": "1992 онд 1 доллар 40 төгрөг байсан. Өнөөдөр 3 500 гаруй. Яагаад? 💵",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b217a9bf2a0aa30ec61d906",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-19T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Төгрөг яагаад сулардаг вэ? 💵",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2175188bfa8ca86d504e67",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-19T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Төгрөг яагаад сулардаг вэ? 💵",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b21c16971a67a0ed8d265a7",
+   "channel": "youtube",
+   "status": "scheduled",
+   "dueAt": "2026-12-20T11:00:00.000Z",
+   "sentAt": null,
+   "title": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰",
+   "media": "video",
+   "fault": ""
+  }
+ ]
+}
