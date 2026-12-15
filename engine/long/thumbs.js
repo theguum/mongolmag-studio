@@ -116,6 +116,25 @@ window.THUMBS = {
    ${COL(88, 228, [['Монголчууд', 140, null, 0], ['яагаад', 112, null, 12], ['цөөн?', 250, RED, 0]])}
    ${PILL(92, 808, 'Дэлхийн хамгийн сийрэг улс', 46)}`;
 } },
+// ---------------------------------------------------------------- L006  Монгол төгрөг яагаад сулардаг вэ?
+// the dollar's price in tögrög climbing from 40 to 3 545 — a glowing red line, a banknote at the start
+'L006-tugrug': { mood: ['#FF1F1F', .16, '74% 46%'], flare: 560, html: () => {
+  const R = [[1992, 40], [1994, 420], [1997, 794], [2008, 1166], [2009, 1437], [2013, 1818], [2014, 1970], [2017, 2378], [2025, 3545]];
+  const X = y => 1010 + (y - 1992) / 33 * 700, Y = v => 840 - v / 3545 * 560;
+  const d = R.map(([y, v], i) => `${i ? 'L' : 'M'}${X(y).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  const ex = X(2025), ey = Y(3545);
+  return `<svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><defs><linearGradient id="t6a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${RED}" stop-opacity=".42"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></linearGradient></defs>
+     <line x1="990" x2="1760" y1="840" y2="840" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+     <path d="${d}L${ex},840L${X(1992)},840Z" fill="url(#t6a)"/>
+     <path d="${d}" fill="none" stroke="${RED}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 26px ${RED})"/>
+     <circle cx="${ex}" cy="${ey}" r="34" fill="${RED}" opacity=".35"/><circle cx="${ex}" cy="${ey}" r="20" fill="#fff" style="filter:drop-shadow(0 0 18px ${RED})"/></svg>
+   <div class="a" style="right:120px;top:130px">${word('3 545₮', 132, RED)}</div>
+   <div class="a bd" style="left:990px;top:760px;font-size:60px;line-height:1;color:#e8e8ee;filter:${SHD}">40₮</div>
+   <div class="a" style="left:1040px;top:250px;font-size:220px;line-height:1;transform:rotate(-12deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))">💵</div>
+   ${LOGO}
+   ${COL(88, 220, [['Төгрөг', 190, null, 0], ['яагаад', 112, null, 8], ['сулардаг?', 150, RED, 6]])}
+   ${PILL(92, 790, '1 доллар: 40₮ → 3 545₮', 46)}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
