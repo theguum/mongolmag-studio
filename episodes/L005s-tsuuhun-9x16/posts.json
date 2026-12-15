@@ -5,5 +5,11 @@
  "targets": [
   "facebook_reel",
   "instagram_reel"
- ]
+ ],
+ "buffer": {
+  "facebook_reel_post": "6b209e66f00666398b9e20d4",
+  "instagram_reel_post": "6b209e66ac21d036a8cf265d",
+  "asset": "6b209e5a5d25bee84e6514f0",
+  "scheduled": "2026-12-18T19:30:00+08:00"
+ }
 }
