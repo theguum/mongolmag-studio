@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-16 05:43 UTC = 12/16 13:43 Ulaanbaatar (org 6b0af779f4da1c7ddff0ecba). Times UTC; Ulaanbaatar = UTC+8. FB and IG queues are both 10/10 again after the 12/16 top-up (L004c 12/17 21:30, L005 cards 12/18 09:00); the next slots open after the 12/16 19:30 and 21:30 posts go out (then: L005c 12/18 21:30, L006 cards 12/19 09:00, 006 12/19 12:00, L006c 12/19 21:30, L007 cards / 007 / L007s / L007c 12/20). Swap a video: upload_asset -> edit_post(postId, assets=[{video:{id}}]) without mode/dueAt.",
+ "_note": "Live Buffer posts as of 2026-12-16 05:58 UTC. FB/IG 10/10. User 12/16: NO carousels/images on FB+IG, videos only; L004/L005 carousel posts deleted; 006 -> 12/17 09:00, 007 -> 12/18 09:00. Times UTC.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -103,18 +103,11 @@
   },
   {
    "due": "2026-12-17T01:00Z",
-   "episode": "L004-singapur/cards",
-   "kind": "carousel (6 images)",
-   "assets": [
-    "6b21b53868ea0eb87db4644a",
-    "6b21b538c4f6fb0302f77080",
-    "6b21b5391312a8bce37c51db",
-    "6b21b5398afdd2e15fc235a3",
-    "6b21b53968ea0eb87db4644b",
-    "6b21b53a1312a8bce37c51df"
-   ],
-   "facebook": "6b21b55cc41b29785c58ca91",
-   "instagram": "6b21b55d7e872e8eb91b335e"
+   "episode": "006-dalai-davs",
+   "asset": "6b2228473d3567208949996c",
+   "facebook": "6b22285f3bd148c2c9b046c2",
+   "instagram": "6b22286039263067904547c1",
+   "note": "moved forward from 12/19 12:00 (user 12/16: no carousels, fill gaps with ready videos)"
   },
   {
    "due": "2026-12-17T04:00Z",
@@ -153,18 +146,11 @@
   },
   {
    "due": "2026-12-18T01:00Z",
-   "episode": "L005-tsuuhun/cards",
-   "kind": "carousel (6 images)",
-   "assets": [
-    "6b222499050c50a4e49ebbee",
-    "6b222499f1d901741d9b57c8",
-    "6b22249a5e33605139d3234c",
-    "6b22249acf7ca8bfdadb68e9",
-    "6b22249a050c50a4e49ebbef",
-    "6b22249bf1d901741d9b57ca"
-   ],
-   "facebook": "6b2224d23926306790446d54",
-   "instagram": "6b2224d23926306790446d55"
+   "episode": "007-muuriin-nud",
+   "asset": "6b222847cf7ca8bfdadb6b8b",
+   "facebook": "6b22286039263067904547c2",
+   "instagram": "6b222861ff6a692064717101",
+   "note": "moved forward from 12/20 12:00"
   },
   {
    "due": "2026-12-18T04:00Z",

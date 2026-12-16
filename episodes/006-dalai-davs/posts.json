@@ -1,5 +1,5 @@
 {
- "dueAt": "2026-12-19T12:00:00+08:00",
+ "dueAt": "2026-12-17T09:00:00+08:00",
  "text": "Далай яагаад давстай вэ? 🌊\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #далай #мэдлэг",
  "file": "short-final.mp4",
  "targets": [
@@ -7,6 +7,8 @@
   "instagram_reel"
  ],
  "buffer": {
-  "status": "NOT scheduled yet (FB/IG queues 10/10 on 12/16 morning) — upload + schedule when slots free"
+  "status": "scheduled 2026-12-16",
+  "facebook": "6b22285f3bd148c2c9b046c2",
+  "instagram": "6b22286039263067904547c1"
  }
 }
