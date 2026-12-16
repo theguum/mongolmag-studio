@@ -87,7 +87,7 @@
   {
    "due": "2026-12-16T11:30Z",
    "episode": "L003s-dopamin-9x16",
-   "asset": "6b216d47d60dd065a7d0a25d",
+   "asset": "6b222b96cf7ca8bfdadb6e1d",
    "facebook": "6b1ff80efbcd0651a0c0e88b",
    "instagram": "6b1ff8150341c2c04f346d7e",
    "asset_prev": "6b1f446c2fc1563b904b179f",
@@ -97,17 +97,16 @@
    "due": "2026-12-16T13:30Z",
    "episode": "L003c-harh-9x16",
    "kind": "clip reel",
-   "asset": "6b21b5e568ea0eb87db464f5",
+   "asset": "6b222b9706756dc2227499da",
    "facebook": "6b21b60148472f52fb8cbb5c",
    "instagram": "6b21b601ebcb59f2d878a95a"
   },
   {
-   "due": "2026-12-17T00:00Z",
+   "due": "2026-12-17T11:00Z",
    "episode": "L004-singapur",
    "asset": "6b20b13fba1b13016dac8321",
    "asset_prev": "6b20a3f4ba1b13016dac787e",
-   "youtube": "6b206c6848a3319c5500582d",
-   "note_time": "moved 19:00 -> 08:00 (user 12/16: viewers must be able to watch right away)"
+   "youtube": "6b206c6848a3319c5500582d"
   },
   {
    "due": "2026-12-17T01:00Z",
@@ -146,12 +145,11 @@
    "instagram": "6b2224d1ff6a69206470ab60"
   },
   {
-   "due": "2026-12-18T00:00Z",
+   "due": "2026-12-18T11:00Z",
    "episode": "L005-tsuuhun",
    "asset": "6b20ae385d25bee84e6521a1",
    "asset_prev": "6b20a3f41dd9daae801af0e5",
-   "youtube": "6b209e2a48a3319c550efede",
-   "note_time": "moved 19:00 -> 08:00 (user 12/16: viewers must be able to watch right away)"
+   "youtube": "6b209e2a48a3319c550efede"
   },
   {
    "due": "2026-12-18T01:00Z",
@@ -182,12 +180,11 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-19T00:00Z",
+   "due": "2026-12-19T11:00Z",
    "episode": "L006-tugrug",
    "asset": "6b2174d80bc126478ff7f1ad",
    "youtube": "6b2174ec99fe89bc6e5ea3b6",
-   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 59 MB; Buffer upload cap 100 MB)",
-   "note_time": "moved 19:00 -> 08:00 (user 12/16: viewers must be able to watch right away)"
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 59 MB; Buffer upload cap 100 MB)"
   },
   {
    "due": "2026-12-19T11:30Z",
@@ -198,12 +195,11 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-20T00:00Z",
+   "due": "2026-12-20T11:00Z",
    "episode": "L007-hoishluulah",
    "asset": "6b21c14e1312a8bce37c5f86",
    "youtube": "6b21c16971a67a0ed8d265a7",
-   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)",
-   "note_time": "moved 19:00 -> 08:00 (user 12/16: viewers must be able to watch right away)"
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)"
   }
  ]
 }

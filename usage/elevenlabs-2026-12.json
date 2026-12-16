@@ -1,5 +1,5 @@
 {
- "chars": 46169,
+ "chars": 46675,
  "log": [
   {
    "date": "2026-12-14",
@@ -285,6 +285,11 @@
    "date": "2026-12-15",
    "chars": 546,
    "what": "episodes/007-muuriin-nud"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 506,
+   "what": "episodes/008-hel-tumur"
   }
  ]
 }

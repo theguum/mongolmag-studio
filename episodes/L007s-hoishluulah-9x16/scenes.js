@@ -1,5 +1,5 @@
 // L007s — 9:16 summary of «Хүн яагаад ажлаа хойшлуулдаг вэ?»  — design v3 (engine/short3.html; "engine":"v3" in script.json)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF',PINK='#FF6FA8';
 // sound cue: a pop when k crosses 0 (uses the ap() recorder), draws nothing
 const POP=k=>(ap(k,0),'');
@@ -85,6 +85,6 @@ five(t,d,si){
   h+=V.chip(84,1388,'Хойшлуулаад байгаа тэр ажлаа',(t-th+0.1)/0.4,GOLD,40);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 7 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);},
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);},
 });
 scenes.hook.mood='#C00000';scenes.hook.moodOp=.16;scenes.lazy.mood='#1E5BFF';scenes.lazy.moodOp=.12;scenes.emo.mood='#C00000';scenes.emo.moodOp=.14;scenes.loop.mood='#7B4DFF';scenes.loop.moodOp=.12;scenes.fix.mood='#1f9a50';scenes.fix.moodOp=.12;scenes.five.mood='#B8860B';scenes.five.moodOp=.14;

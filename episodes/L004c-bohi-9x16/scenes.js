@@ -1,5 +1,5 @@
 // L004c — «Бохь хориотой улс»: 9:16 clip cut from the long video L004 (Сингапур)  — design v3 (engine/short3.html)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='КЛИП · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const POP=k=>(ap(k,0),'');
 const LBL=tx=>`<div class="meta" style="position:absolute;left:40px;top:28px;font-size:22px">${tx}</div>`;
@@ -85,6 +85,6 @@ s4(t,d,si){
   h+=V.chip(84,1388,'Амжилт үнэгүй ирээгүй',(t-tu+0.1)/0.4,GOLD,42);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 4 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);},
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);},
 });
 scenes.hook.mood='#FF2A1A';scenes.hook.moodOp=.13;scenes.s2.mood='#FFB02E';scenes.s2.moodOp=.12;scenes.s3.mood='#FF2A1A';scenes.s3.moodOp=.13;scenes.s4.mood='#FFB02E';scenes.s4.moodOp=.12;

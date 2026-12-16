@@ -1,6 +1,6 @@
 {
  "dueAt": "2026-12-16T21:30:00+08:00",
- "text": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀\n\nБүтэн бичлэг YouTube-д · @mongolmag\n\n#mongolmag #допамин #тархи",
+ "text": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #допамин #тархи",
  "file": "short-final.mp4",
  "targets": [
   "facebook_reel",
@@ -8,7 +8,7 @@
  ],
  "source": "L003-dopamin, бүлэг 2 «Харх ба товчлуур» (clip_voice, 0 ElevenLabs тэмдэгт)",
  "buffer": {
-  "asset": "6b21b5e568ea0eb87db464f5",
+  "asset": "6b222b9706756dc2227499da",
   "facebook_reel_post": "6b21b60148472f52fb8cbb5c",
   "instagram_reel_post": "6b21b601ebcb59f2d878a95a",
   "scheduled": "2026-12-16T21:30:00+08:00"

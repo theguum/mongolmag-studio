@@ -1,5 +1,5 @@
 // L003s — 9:16 summary of "Допамин чамайг хэрхэн удирддаг вэ?"  — design v3 (engine/short3.html; "engine":"v3" in script.json)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const CARD=(x,y,w,h,k,inner,r=30,extra='')=>`<div class="lg a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px;${extra};${ap(k)}">${inner}</div>`;
 const EMO=(x,y,s,e,k=1,extra='')=>`<div class="a" style="left:${x}px;top:${y}px;font-size:${s}px;line-height:1;${extra};${ap(k)}">${e}</div>`;
@@ -156,6 +156,6 @@ engine(t,d,si){
   h+=lab(190,'📱','УТАС','#fff',(t-tq-0.2)/0.4,clamp(-sw/50))+lab(890,'🎯','ЗОРИЛГО',RED,(t-tq-0.35)/0.4,clamp(sw/50));
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 4 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);}
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);}
 });
 scenes.hook.mood='#FF2A1A';scenes.mol.mood='#2F8CFF';scenes.mol.moodOp=.13;scenes.want.mood='#FF2A1A';scenes.rat.mood='#FF2A1A';scenes.rat.moodOp=.12;scenes.expect.mood='#FF2A1A';scenes.slot.mood='#FFB02E';scenes.slot.moodOp=.1;scenes.hook2.mood='#FF2A1A';scenes.engine.mood='#2F8CFF';scenes.engine.moodOp=.13;

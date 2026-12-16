@@ -1,5 +1,5 @@
 // L005c — «Дэлхий дээр хэдэн Монгол бий вэ?»: 9:16 clip cut from the long video L005 (Цөөхүүлээ)  — design v3 (engine/short3.html)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='КЛИП · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const POP=k=>(ap(k,0),'');
 const FADE=(op,inner)=>`<div class="a" style="left:0;top:0;width:1080px;height:1920px;opacity:${clamp(op).toFixed(3)}">${inner}</div>`;
@@ -72,6 +72,6 @@ s4(t,d,si){
   h+=V.chip(84,1388,'3.5 + 6.3 + … ≈ 10 сая',(t-ta-0.3)/0.4,GOLD,42);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 3.5 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);},
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);},
 });
 scenes.hook.mood='#2F8CFF';scenes.hook.moodOp=.12;scenes.s1.mood='#FF2A1A';scenes.s1.moodOp=.14;scenes.s2.mood='#FFB02E';scenes.s2.moodOp=.12;scenes.s3.mood='#2F8CFF';scenes.s3.moodOp=.13;scenes.s4.mood='#FF2A1A';scenes.s4.moodOp=.14;

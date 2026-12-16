@@ -1,5 +1,5 @@
 // L005s — 9:16 summary of "Монголчууд яагаад цөөхүүлээ вэ?"  — design v3 (engine/short3.html; "engine":"v3" in script.json)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 // sound cue: a pop when k crosses 0 (uses the ap() recorder), draws nothing
 const POP=k=>(ap(k,0),'');
@@ -129,7 +129,7 @@ q(t,d,si){
   h+=V.chip(84,1388,'Сэтгэгдэлдээ бичээрэй',(t-tc+0.1)/0.4,BLU,38);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 3.5 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);}
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);}
 });
 scenes.hook.mood='#2F8CFF';scenes.hook.moodOp=.12;scenes.monks.mood='#FF2A1A';scenes.monks.moodOp=.13;scenes.census.mood='#FFB02E';scenes.census.moodOp=.1;scenes.disease.mood='#FF2A1A';scenes.purge.mood='#FF2A1A';scenes.purge.moodOp=.22;scenes.growth.mood='#3BD16F';scenes.growth.moodOp=.11;scenes.china.mood='#FFB02E';scenes.china.moodOp=.12;scenes.q.mood='#2F8CFF';scenes.q.moodOp=.12;
 

@@ -1,5 +1,5 @@
 // L004s — 9:16 summary of "Сингапур хэрхэн баян улс болсон бэ?"  — design v3 (engine/short3.html; "engine":"v3" in script.json)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 // sound cue: a pop when k crosses 0 (uses the ap() recorder), draws nothing
 const POP=k=>(ap(k,0),'');
@@ -120,6 +120,6 @@ mn(t,d,si){
   h+=V.chip(84,1388,'Бид 13 дахин хоцорч байна',(t-th+0.1)/0.4,RED,38);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 4 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);}
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);}
 });
 scenes.hook.mood='#FFB02E';scenes.hook.moodOp=.12;scenes.poor.mood='#FF2A1A';scenes.rich.mood='#FFB02E';scenes.rich.moodOp=.1;scenes.port.mood='#2F8CFF';scenes.port.moodOp=.13;scenes.invite.mood='#FFB02E';scenes.invite.moodOp=.1;scenes.clean.mood='#2F8CFF';scenes.clean.moodOp=.12;scenes.key.mood='#FFB02E';scenes.key.moodOp=.1;scenes.mn.mood='#FF2A1A';

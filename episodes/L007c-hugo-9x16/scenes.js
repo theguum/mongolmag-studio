@@ -1,5 +1,5 @@
 // L007c — «Гюго хувцсаа яагаад цоожилсон бэ?»: 9:16 clip cut from the long video L007 (Хойшлуулах, бүлэг 7)  — design v3 (engine/short3.html)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='КЛИП · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const POP=k=>(ap(k,0),'');
 const LBL=tx=>`<div class="meta" style="position:absolute;left:40px;top:28px;font-size:22px">${tx}</div>`;
@@ -90,6 +90,6 @@ moral(t,d,si){
   h+=V.chip(84,1388,'Хүсэл зоригоо шавхах хэрэггүй',(t-ts+0.1)/0.4,GREEN,42);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 7 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);},
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);},
 });
 scenes.hook.mood='#B8860B';scenes.hook.moodOp=.16;scenes.fine.mood='#FF2A1A';scenes.fine.moodOp=.14;scenes.lock.mood='#B8860B';scenes.lock.moodOp=.16;scenes.home.mood='#B8860B';scenes.home.moodOp=.14;scenes.book.mood='#B8860B';scenes.book.moodOp=.16;scenes.moral.mood='#3BD16F';scenes.moral.moodOp=.11;

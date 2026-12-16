@@ -1,5 +1,5 @@
 // L006s — 9:16 summary of "Монгол төгрөг яагаад сулардаг вэ?"  — design v3 (engine/short3.html; "engine":"v3" in script.json)
-{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='ТОВЧ · БҮТНЭЭР YOUTUBE-Д';};}
+{const _s=window.setup;window.setup=(a,b)=>{_s(a,b);document.getElementById('meta').textContent='МЭДЛЭГ · МОНГОЛМААГ';};}
 const RED='#FF1F1F',GREEN='#3BD16F',GOLD='#FFD21A',BLU='#4FB6FF';
 const POP=k=>(ap(k,0),'');
 // ring chart inside a card: frac filled, colour, centre emoji
@@ -65,6 +65,6 @@ mirror(t,d,si){
   h+=POP((t-tt+0.4)/0.5);
   return h;
 },
-cta(t,d,si){return CTA(t,si,['Бүтэн 7 минутын бичлэг','YouTube-д · МонголМааг','Бүтэн хувилбар']);}
+cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ мэдлэг','МонголМааг','💡']);}
 });
 scenes.hook.mood='#3BD16F';scenes.hook.moodOp=.1;scenes.export.mood='#B8860B';scenes.export.moodOp=.12;scenes.crisis.mood='#C00000';scenes.crisis.moodOp=.2;scenes.mirror.mood='#FFB02E';scenes.mirror.moodOp=.12;
