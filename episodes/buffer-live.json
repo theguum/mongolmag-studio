@@ -208,6 +208,20 @@
    "asset": "6b20bae3371f040c84f90bfa",
    "sent": "2026-12-16T06:25Z",
    "note": "16:9 бүтэн бичлэг FB-д шууд (хэрэглэгчийн хүсэлтээр)"
+  },
+  {
+   "episode": "L001-dalai-garts",
+   "kind": "yt-link-fb",
+   "facebook": "6b222fe1ff6a69206474178d",
+   "url": "https://www.youtube.com/watch?v=a82JnZSm00g",
+   "sent": "2026-12-16T06:30Z"
+  },
+  {
+   "episode": "L002-mungu-hevleh",
+   "kind": "yt-link-fb",
+   "facebook": "6b222fe67015302f33224bbc",
+   "url": "https://www.youtube.com/watch?v=n_YX-QUHgmU",
+   "sent": "2026-12-16T06:30Z"
   }
  ]
 }
