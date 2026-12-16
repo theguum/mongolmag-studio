@@ -200,6 +200,14 @@
    "asset": "6b21c14e1312a8bce37c5f86",
    "youtube": "6b21c16971a67a0ed8d265a7",
    "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)"
+  },
+  {
+   "episode": "L003-dopamin",
+   "kind": "long-fb",
+   "facebook": "6b222eca7015302f3322128c",
+   "asset": "6b20bae3371f040c84f90bfa",
+   "sent": "2026-12-16T06:25Z",
+   "note": "16:9 бүтэн бичлэг FB-д шууд (хэрэглэгчийн хүсэлтээр)"
   }
  ]
 }
