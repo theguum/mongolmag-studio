@@ -1,0 +1,14 @@
+{
+ "dueAt": "2026-12-20T12:00:00+08:00",
+ "text": "Муурын нүд харанхуйд яагаад гэрэлтдэг вэ? 🐱\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #муур #мэдлэг",
+ "file": "short-final.mp4",
+ "size": 18836653,
+ "duration_s": 38.5,
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "buffer": {
+  "status": "NOT scheduled yet (FB/IG queues 10/10 on 12/16) — upload + schedule when slots free"
+ }
+}

@@ -2,6 +2,12 @@
  "dueAt": "2026-12-17T21:30:00+08:00",
  "text": "Сингапурын амжилтын үнэ 🚫\n\nБүтэн бичлэг YouTube-д · @mongolmag\n\n#mongolmag #сингапур #эдийнзасаг",
  "file": "short-final.mp4",
- "targets": ["facebook_reel", "instagram_reel"],
- "status": "not scheduled yet"
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "status": "scheduled 2026-12-16",
+ "asset": "6b2224999bcbd76a046b6d10",
+ "facebook": "6b2224d13bd148c2c9af6f30",
+ "instagram": "6b2224d1ff6a69206470ab60"
 }
