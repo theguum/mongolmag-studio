@@ -1,5 +1,5 @@
 {
- "chars": 46675,
+ "chars": 53868,
  "log": [
   {
    "date": "2026-12-14",
@@ -290,6 +290,76 @@
    "date": "2026-12-16",
    "chars": 506,
    "what": "episodes/008-hel-tumur"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 664,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 519,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 464,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 461,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 418,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 309,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 758,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 340,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 1023,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 508,
+   "what": "episodes/L008-tugjrel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 430,
+   "what": "episodes/009-gobi-uleg-gurvel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 414,
+   "what": "episodes/010-ger-dugui"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 441,
+   "what": "episodes/011-huiten-niislel"
+  },
+  {
+   "date": "2026-12-16",
+   "chars": 444,
+   "what": "episodes/012-hoomii"
   }
  ]
 }

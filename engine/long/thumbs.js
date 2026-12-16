@@ -144,6 +144,19 @@ window.THUMBS = {
    ${COL(88, 236, [['Залхуурал', 170, null, 0], ['биш', 300, RED, 0]])}
    ${PILL(92, 812, 'Оюутнуудын 80–95% хойшлуулдаг', 44)}`;
 } },
+// ---------------------------------------------------------------- L008  Улаанбаатар яагаад ийм түгжрэлтэй болсон бэ?
+// the number the video opens with (9 km/h at rush hour) over a packed jam of cars
+'L008-tugjrel': { mood: ['#FF1F1F', .17, '74% 50%'], flare: 560, html: () => {
+  const CARS = [['🚙', '🚕', '🚌', '🚗'], ['🚗', '🚐', '🚙', '🚕'], ['🚌', '🚗', '🚕', '🚙']];
+  let jam = '';
+  CARS.forEach((row, r) => row.forEach((e, i) => { const s = 150 + r * 26, x = 1090 + i * (s + 14) - r * 46 + (r == 1 ? 50 : 0), y = 400 + r * 138;
+    jam += `<div class="a" style="left:${x}px;top:${y + s * .78}px;width:${s}px;height:${s * .16}px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(8px)"></div><div class="a" style="left:${x}px;top:${y}px;font-size:${s}px;line-height:1;filter:drop-shadow(0 0 20px rgba(255,60,40,.35))">${e}</div>`; }));
+  return `${jam}
+   <div class="a" style="right:92px;top:128px;display:flex;flex-direction:column;align-items:flex-end"><div class="lt" style="font-size:54px;line-height:1;white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.85)">Оргил цагийн хурд</div><div style="margin-top:8px">${word('9 км/цаг', 150, RED)}</div></div>
+   ${LOGO}
+   ${COL(88, 228, [['Улаанбаатар', 124, null, 0], ['яагаад', 112, null, 10], ['түгжирдэг?', 136, RED, 6]])}
+   ${PILL(92, 808, 'Гүйж яваа хүний хурдтай тэнцүү', 44)}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)

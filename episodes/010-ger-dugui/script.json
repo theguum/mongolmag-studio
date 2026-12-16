@@ -1,0 +1,42 @@
+{
+  "id": "010-ger-dugui",
+  "series": "Яагаад?",
+  "engine": "v3",
+  "title": "Монгол гэр яагаад дугуй вэ?",
+  "voice_id": "18uJLPsGganM22ae3bs8",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "k": "hook",
+      "text": "Монгол гэр яагаад дөрвөлжин биш, дугуй байдаг вэ? Гурван шалтгаантай."
+    },
+    {
+      "k": "s1",
+      "text": "Нэгдүгээрт, салхи. Дугуй хананд салхи тулж зогсдоггүй, тойроод урсдаг."
+    },
+    {
+      "k": "s2",
+      "text": "Хоёрдугаарт, дулаан. Ижил талбайтай дөрвөлжин байшингаас гэрийн гадна хана бага тул дулаан бага алддаг."
+    },
+    {
+      "k": "s3",
+      "text": "Гуравдугаарт, зуух яг голд нь байдаг тул дулаан бүх тал руу жигд тардаг."
+    },
+    {
+      "k": "s4",
+      "text": "Дээр нь гэрийг цаг орчмын дотор буулгаад нүүж болно."
+    },
+    {
+      "k": "cta",
+      "text": "Өдөр бүр нэг шинэ мэдлэг. Биднийг дагаарай."
+    }
+  ],
+  "sources": [
+    "National Geographic Encyclopedia: Yurt (wind flows around the round shape)",
+    "New World Encyclopedia: Yurt (less surface area, low wind resistance)",
+    "WWF: The home and life of Mongolian nomadic herders (taken down in about an hour)"
+  ]
+}

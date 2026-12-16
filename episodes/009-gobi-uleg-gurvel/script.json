@@ -1,0 +1,41 @@
+{
+  "id": "009-gobi-uleg-gurvel",
+  "series": "Яагаад?",
+  "engine": "v3",
+  "title": "Зодолдож байгаад чулуужсан хоёр үлэг гүрвэл",
+  "voice_id": "18uJLPsGganM22ae3bs8",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "similarity_boost": 0.75
+  },
+  "scenes": [
+    {
+      "k": "hook",
+      "text": "Наян сая жилийн өмнө зодолдож байсан хоёр үлэг гүрвэл яг тэр чигээрээ чулуужжээ."
+    },
+    {
+      "k": "s1",
+      "text": "Тэднийг мянга есөн зуун далан нэгэн онд Монголын говиос олсон."
+    },
+    {
+      "k": "s2",
+      "text": "Велоцираптор хурц хумсаа протоцератопсын хүзүүнд зоож, нөгөөх нь түүний гарыг хазсан хэвээрээ байв."
+    },
+    {
+      "k": "s3",
+      "text": "Элсэн манхан нурж, эсвэл хүчтэй шуурга болж, хоёуланг нь хормын дотор булсан гэж эрдэмтэд үздэг."
+    },
+    {
+      "k": "s4",
+      "text": "Говийн хуурай элс ясыг сая сая жил хадгалдаг."
+    },
+    {
+      "k": "cta",
+      "text": "Өдөр бүр нэг шинэ мэдлэг. Биднийг дагаарай."
+    }
+  ],
+  "sources": [
+    "Wikipedia: Fighting Dinosaurs (Djadokhta Formation, 1971, Polish–Mongolian expedition)",
+    "AMNH: Fighting Dinos exhibition (~80 million years; sand dune collapse / sandstorm)"
+  ]
+}
