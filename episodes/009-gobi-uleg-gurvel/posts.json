@@ -1,3 +1,16 @@
 {
- "caption": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖\nМонголын говиос олдсон.\n\nЧи энэ олдворын тухай сонсож байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #говь #үлэггүрвэл"
+ "caption": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖\nМонголын говиос олдсон.\n\nЧи энэ олдворын тухай сонсож байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #говь #үлэггүрвэл",
+ "buffer": {
+  "asset": "6b22fbe38a591877bccb6bf2",
+  "planned_dueAt": "2026-12-19T12:00:00+08:00",
+  "status": "asset uploaded 12/17 05:00 (+08); FB+IG queue was 10/10 — schedule when a slot frees"
+ },
+ "facebook": {
+  "type": "reel"
+ },
+ "instagram": {
+  "type": "reel",
+  "shouldShareToFeed": true,
+  "isAiGenerated": true
+ }
 }

@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-16 05:58 UTC. FB/IG 10/10. User 12/16: NO carousels/images on FB+IG, videos only; L004/L005 carousel posts deleted; 006 -> 12/17 09:00, 007 -> 12/18 09:00. Times UTC.",
+ "_note": "Live Buffer posts as of 2026-12-16 21:05 UTC (12/17 05:05 +08). YT 5 scheduled (L004 12/17 … L008 12/21, 08:00 +08). FB/IG 10/10 until 12/17 09:00 +08. Videos only on FB/IG. Times UTC.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -173,7 +173,7 @@
   {
    "due": "2026-12-18T11:30Z",
    "episode": "L005s-tsuuhun-9x16",
-   "asset": "6b216d4949f831f550dd4bd0",
+   "asset": "6b22efdb7ad028d1caee46c2",
    "facebook": "6b209e66f00666398b9e20d4",
    "instagram": "6b209e66ac21d036a8cf265d",
    "asset_prev": "6b209e5a5d25bee84e6514f0",
@@ -189,7 +189,7 @@
   {
    "due": "2026-12-19T11:30Z",
    "episode": "L006s-tugrug-9x16",
-   "asset": "6b21750b31eb115fb9711627",
+   "asset": "6b22efdcff12ba8e2b1ee70a",
    "facebook": "6b2175188bfa8ca86d504e67",
    "instagram": "6b217a9bf2a0aa30ec61d906",
    "design": "v3"
@@ -222,6 +222,69 @@
    "facebook": "6b222fe67015302f33224bbc",
    "url": "https://www.youtube.com/watch?v=n_YX-QUHgmU",
    "sent": "2026-12-16T06:30Z"
+  },
+  {
+   "due": "2026-12-18T13:30Z",
+   "episode": "L005c-10saya-9x16",
+   "asset": "6b22efdd71449f6d16e6e47c",
+   "facebook": "6b22f010c1701d6494a3ec99",
+   "instagram": "6b22f010c1701d6494a3ed89",
+   "design": "v3"
+  },
+  {
+   "due": "2026-12-19T01:00Z",
+   "episode": "008-hel-tumur",
+   "asset": "6b22efddfb3a5ce4dbf2da4e",
+   "facebook": "6b22f01173b7df8d08981e88",
+   "instagram": "6b22f0125ee1b74468d67544",
+   "design": "v3"
+  },
+  {
+   "due": "2026-12-21T00:00Z",
+   "episode": "L008-tugjrel",
+   "asset": "6b22fc006912c81496d1319c",
+   "youtube": "6b22fc128a10d733170aec8e",
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 55 MB; Buffer upload cap 100 MB)"
+  },
+  {
+   "episode": "009-gobi-uleg-gurvel",
+   "asset": "6b22fbe38a591877bccb6bf2",
+   "planned_due": "2026-12-19T12:00:00+08:00",
+   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "design": "v3"
+  },
+  {
+   "episode": "010-ger-dugui",
+   "asset": "6b22fbe36912c81496d13171",
+   "planned_due": "2026-12-20T09:00:00+08:00",
+   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "design": "v3"
+  },
+  {
+   "episode": "011-huiten-niislel",
+   "asset": "6b22fbe344e14d301567dd72",
+   "planned_due": "2026-12-20T12:00:00+08:00",
+   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "design": "v3"
+  },
+  {
+   "episode": "012-hoomii",
+   "asset": "6b22fbe4852f7e46f1fa4a8d",
+   "planned_due": "2026-12-21T09:00:00+08:00",
+   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "design": "v3"
   }
- ]
+ ],
+ "pending_fill_order": [
+  "12/19 12:00 009",
+  "12/19 21:30 L006c",
+  "12/20 09:00 010",
+  "12/20 12:00 011",
+  "12/20 19:30 L007s",
+  "12/20 21:30 L007c",
+  "12/21 09:00 012",
+  "12/21 19:30 L008s (to make)",
+  "12/21 21:30 L008c (to make)"
+ ],
+ "youtube_shorts_buffer": "3 YouTube Shorts posts deleted from Buffer on 12/17 — Shorts are uploaded by hand, 1 per day (youtube-shorts/README.md)"
 }

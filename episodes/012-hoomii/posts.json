@@ -1,3 +1,16 @@
 {
- "caption": "Нэг хүн нэгэн зэрэг хоёр өөр дуу гаргаж чадах уу? Монгол хөөмийч чадна 🎶\n\nЧи хөөмий амьдаар сонсож үзсэн үү? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хөөмий #монголсоёл"
+ "caption": "Нэг хүн нэгэн зэрэг хоёр өөр дуу гаргаж чадах уу? Монгол хөөмийч чадна 🎶\n\nЧи хөөмий амьдаар сонсож үзсэн үү? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хөөмий #монголсоёл",
+ "buffer": {
+  "asset": "6b22fbe4852f7e46f1fa4a8d",
+  "planned_dueAt": "2026-12-21T09:00:00+08:00",
+  "status": "asset uploaded 12/17 05:00 (+08); FB+IG queue was 10/10 — schedule when a slot frees"
+ },
+ "facebook": {
+  "type": "reel"
+ },
+ "instagram": {
+  "type": "reel",
+  "shouldShareToFeed": true,
+  "isAiGenerated": true
+ }
 }
