@@ -10,3 +10,4 @@ __pycache__/
 preview/
 episodes/*/cards/
 episodes/*/cards-*/
+youtube-shorts/*.mp4
