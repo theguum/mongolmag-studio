@@ -21,10 +21,10 @@ hook(t,d,si){
   let h=TITLE(t+0.4,84,330,[['−30°C-д төмөр долоовол','lt',58,'',0.05]]);
   h+=`<div class="a" style="left:0;top:0;opacity:${A.toFixed(3)}">${TITLE(t+0.4,84,398,[['Хэл наалдана','bd',100,`color:${ICE}`,0.2]])}</div>`;
   h+=TITLE(t-tg-0.12,84,402,[['Модонд — үгүй','bd',96,`color:${GOLD}`,0]]);
-  const kp=eo((t-tt+0.2)/0.4),kn=(t-tn+0.1)/0.3,kw=eo((t-tm+0.25)/0.4);
+  const kp=eo((t+0.5)/0.4),kn=(t-tn+0.1)/0.3,kw=eo((t-tm+0.25)/0.4);
   let a=LBL('Төмөр')+POLE(250,60,96,360,kp)+EMO('🥶',150,70,170,`opacity:${kp.toFixed(3)}`)+MARK(300,300,92,false,kn);
   let b=LBL('Мод')+WOOD(230,60,110,360)+EMO('😋',150,50,170,`opacity:${kw.toFixed(3)}`)+MARK(280,300,92,true,(t-tm-0.3)/0.3);
-  h+=V.card(84,600,440,480,(t+0.15)/0.5,a,40,'overflow:hidden')+V.card(556,600,440,480,(t-tg+0.2)/0.45,b,40,'overflow:hidden');
+  h+=V.card(84,600,440,480,(t+0.6)/0.5,a,40,'overflow:hidden')+V.card(556,600,440,480,(t-tg+0.2)/0.45,b,40,'overflow:hidden');
   h+=POP(kn)+POP((t-tm-0.3)/0.3)+V.chip(84,1176,'Яагаад?',(t-ty+0.1)/0.35,GOLD,44);
   return h;
 },
