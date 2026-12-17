@@ -1,5 +1,5 @@
 {
- "takenAt": "2026-12-17T20:56:32+08:00",
+ "takenAt": "2026-12-17T21:32:23+08:00",
  "hasNextPage": false,
  "posts": [
   {
@@ -528,7 +528,7 @@
   {
    "id": "6b2224d1ff6a69206470ab60",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sending",
    "dueAt": "2026-12-17T13:30:00.000Z",
    "sentAt": null,
    "title": "Сингапурын амжилтын үнэ 🚫",
@@ -538,9 +538,9 @@
   {
    "id": "6b2224d13bd148c2c9af6f30",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-17T13:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-17T13:31:18.797Z",
    "title": "Сингапурын амжилтын үнэ 🚫",
    "media": "video",
    "fault": ""
@@ -588,9 +588,49 @@
    "carried": true
   },
   {
-   "id": "6b2381564de1011d2900d723",
+   "id": "6b217a9bf2a0aa30ec61d906",
    "channel": "instagram",
    "status": "scheduled",
+   "dueAt": "2026-12-18T02:30:00.000Z",
+   "sentAt": null,
+   "title": "Төгрөг яагаад сулардаг вэ? 💵",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2175188bfa8ca86d504e67",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T02:30:00.000Z",
+   "sentAt": null,
+   "title": "Төгрөг яагаад сулардаг вэ? 💵",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e4491f313d071a47a682",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T03:30:00.000Z",
+   "sentAt": null,
+   "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? Залхуурал биш ⏰",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e4308d934d231936de1c",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T03:30:00.000Z",
+   "sentAt": null,
+   "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? Залхуурал биш ⏰",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2381564de1011d2900d723",
+   "channel": "instagram",
+   "status": "draft",
    "dueAt": "2026-12-18T04:00:00.000Z",
    "sentAt": null,
    "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
@@ -600,7 +640,7 @@
   {
    "id": "6b2381554de1011d2900d722",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T04:00:00.000Z",
    "sentAt": null,
    "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
@@ -628,9 +668,49 @@
    "fault": ""
   },
   {
-   "id": "6b2388c7df101201b0dd47a6",
+   "id": "6b238164df101201b0dabcee",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T05:00:00.000Z",
+   "sentAt": null,
+   "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2381649e2b71323a1dc097",
    "channel": "instagram",
    "status": "scheduled",
+   "dueAt": "2026-12-18T05:00:00.000Z",
+   "sentAt": null,
+   "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e44a8d934d231936e97c",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T07:00:00.000Z",
+   "sentAt": null,
+   "title": "Виктор Гюго роман бичихийн тулд хувцсаа цоожилсон 🔒",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e4311f313d071a47a4cd",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T07:00:00.000Z",
+   "sentAt": null,
+   "title": "Виктор Гюго роман бичихийн тулд хувцсаа цоожилсон 🔒",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b2388c7df101201b0dd47a6",
+   "channel": "instagram",
+   "status": "draft",
    "dueAt": "2026-12-18T07:00:00.000Z",
    "sentAt": null,
    "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
@@ -640,7 +720,7 @@
   {
    "id": "6b2388c6f2e4ce8c6e684130",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T07:00:00.000Z",
    "sentAt": null,
    "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
@@ -650,7 +730,7 @@
   {
    "id": "6b23cdcf03594a9e02eb5898",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T10:00:00.000Z",
    "sentAt": null,
    "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
@@ -660,10 +740,30 @@
   {
    "id": "6b23cdce03594a9e02eb5893",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T10:00:00.000Z",
    "sentAt": null,
    "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e44aab927ad6009837ec",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T10:30:00.000Z",
+   "sentAt": null,
+   "title": "Оргил цагаар Улаанбаатарт машин гүйж яваа хүнтэй адил хурдтай явдаг 🚗",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e431ab927ad600982b4e",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T10:30:00.000Z",
+   "sentAt": null,
+   "title": "Оргил цагаар Улаанбаатарт машин гүйж яваа хүнтэй адил хурдтай явдаг 🚗",
    "media": "video",
    "fault": ""
   },
@@ -679,9 +779,29 @@
    "carried": true
   },
   {
-   "id": "6b209e66f00666398b9e20d4",
+   "id": "6b23e44b9589d1069e5ffc60",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T11:30:00.000Z",
+   "sentAt": null,
+   "title": "26 эгнээтэй болгосон зам яагаад улам түгжирсэн бэ? 🛣️",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e432ab927ad600982d7e",
    "channel": "facebook",
    "status": "scheduled",
+   "dueAt": "2026-12-18T11:30:00.000Z",
+   "sentAt": null,
+   "title": "26 эгнээтэй болгосон зам яагаад улам түгжирсэн бэ? 🛣️",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b209e66f00666398b9e20d4",
+   "channel": "facebook",
+   "status": "draft",
    "dueAt": "2026-12-18T11:30:00.000Z",
    "sentAt": null,
    "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
@@ -691,7 +811,7 @@
   {
    "id": "6b209e66ac21d036a8cf265d",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T11:30:00.000Z",
    "sentAt": null,
    "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
@@ -699,9 +819,49 @@
    "fault": ""
   },
   {
-   "id": "6b22f010c1701d6494a3ed89",
+   "id": "6b23e44caee3458837695095",
    "channel": "instagram",
    "status": "scheduled",
+   "dueAt": "2026-12-18T12:30:00.000Z",
+   "sentAt": null,
+   "title": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e433650b0ae55ccd913a",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T12:30:00.000Z",
+   "sentAt": null,
+   "title": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e44c9589d1069e5ffc65",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T13:30:00.000Z",
+   "sentAt": null,
+   "title": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b23e4339589d1069e5fefbb",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-18T13:30:00.000Z",
+   "sentAt": null,
+   "title": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎",
+   "media": "video",
+   "fault": ""
+  },
+  {
+   "id": "6b22f010c1701d6494a3ed89",
+   "channel": "instagram",
+   "status": "draft",
    "dueAt": "2026-12-18T13:30:00.000Z",
    "sentAt": null,
    "title": "Дэлхий дээр хэдэн Монгол хүн байдаг вэ? 🌏",
@@ -711,7 +871,7 @@
   {
    "id": "6b22f010c1701d6494a3ec99",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "draft",
    "dueAt": "2026-12-18T13:30:00.000Z",
    "sentAt": null,
    "title": "Дэлхий дээр хэдэн Монгол хүн байдаг вэ? 🌏",
@@ -735,46 +895,6 @@
    "dueAt": "2026-12-19T01:00:00.000Z",
    "sentAt": null,
    "title": "Нэг хүн нэгэн зэрэг хоёр өөр дуу гаргаж чадах уу? Монгол хөөмийч чадна 🎶",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b217a9bf2a0aa30ec61d906",
-   "channel": "instagram",
-   "status": "scheduled",
-   "dueAt": "2026-12-19T11:30:00.000Z",
-   "sentAt": null,
-   "title": "Төгрөг яагаад сулардаг вэ? 💵",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b2175188bfa8ca86d504e67",
-   "channel": "facebook",
-   "status": "scheduled",
-   "dueAt": "2026-12-19T11:30:00.000Z",
-   "sentAt": null,
-   "title": "Төгрөг яагаад сулардаг вэ? 💵",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b238164df101201b0dabcee",
-   "channel": "facebook",
-   "status": "scheduled",
-   "dueAt": "2026-12-19T13:30:00.000Z",
-   "sentAt": null,
-   "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b2381649e2b71323a1dc097",
-   "channel": "instagram",
-   "status": "scheduled",
-   "dueAt": "2026-12-19T13:30:00.000Z",
-   "sentAt": null,
-   "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
    "media": "video",
    "fault": ""
   },

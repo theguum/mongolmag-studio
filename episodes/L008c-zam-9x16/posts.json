@@ -5,10 +5,13 @@
   "instagram_reel"
  ],
  "text": "26 эгнээтэй болгосон зам яагаад улам түгжирсэн бэ? 🛣️\n\nЗам нэмбэл түгжрэл арилна гэж бодож байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #түгжрэл #хот",
- "dueAt": "2026-12-19T15:00:00+08:00",
- "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "dueAt": "2026-12-18T19:30:00+08:00",
+ "status": "scheduled",
  "source": "L008-tugjrel (clip_voice, 0 ElevenLabs тэмдэгт)",
  "buffer": {
-  "asset": "6b23877d7b9b6b6731b7792d"
- }
+  "asset": "6b23877d7b9b6b6731b7792d",
+  "facebook": "6b23e432ab927ad600982d7e",
+  "instagram": "6b23e44b9589d1069e5ffc60"
+ },
+ "promo_line": "🎬 Бүтэн бичлэг … YouTube-д: @mongolmag (асуултын дараа нэмсэн)"
 }

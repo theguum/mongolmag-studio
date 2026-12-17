@@ -5,10 +5,13 @@
   "instagram_reel"
  ],
  "text": "Оргил цагаар Улаанбаатарт машин гүйж яваа хүнтэй адил хурдтай явдаг 🚗\n\nЧи өдөрт хэдэн цагийг түгжрэлд өнгөрөөдөг вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #улаанбаатар #түгжрэл",
- "dueAt": "2026-12-21T19:30:00+08:00",
- "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "dueAt": "2026-12-18T18:30:00+08:00",
+ "status": "scheduled",
  "source": "L008-tugjrel (clip_voice, 0 ElevenLabs тэмдэгт)",
  "buffer": {
-  "asset": "6b23877c33370e5eb9cdd914"
- }
+  "asset": "6b23877c33370e5eb9cdd914",
+  "facebook": "6b23e431ab927ad600982b4e",
+  "instagram": "6b23e44aab927ad6009837ec"
+ },
+ "promo_line": "🎬 Бүтэн бичлэг … YouTube-д: @mongolmag (асуултын дараа нэмсэн)"
 }

@@ -1,5 +1,5 @@
 {
- "dueAt": "2026-12-19T12:00:00+08:00",
+ "dueAt": "2026-12-18T15:00:00+08:00",
  "text": "Виктор Гюго роман бичихийн тулд хувцсаа цоожилсон 🔒\n\nЧи ажилдаа төвлөрөхийн тулд юугаа холдуулдаг вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
  "file": "short-final.mp4",
  "targets": [
@@ -8,7 +8,10 @@
  ],
  "source": "L007-hoishluulah, бүлэг 7 «Гюгогийн арга» (clip_voice, 0 ElevenLabs тэмдэгт)",
  "buffer": {
-  "asset": "6b238420a3b84fb78d7216ff"
+  "asset": "6b238420a3b84fb78d7216ff",
+  "facebook": "6b23e4311f313d071a47a4cd",
+  "instagram": "6b23e44a8d934d231936e97c"
  },
- "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)"
+ "status": "scheduled",
+ "promo_line": "🎬 Бүтэн бичлэг … YouTube-д: @mongolmag (асуултын дараа нэмсэн)"
 }

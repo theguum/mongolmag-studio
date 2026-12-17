@@ -5,10 +5,13 @@
   "instagram_reel"
  ],
  "text": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎\n\nМонгол аль замаар явах ёстой вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #баялаг #эдийнзасаг",
- "dueAt": "2026-12-20T12:00:00+08:00",
- "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "dueAt": "2026-12-18T21:30:00+08:00",
+ "status": "scheduled",
  "source": "L009-baylag (clip_voice, 0 ElevenLabs тэмдэгт)",
  "buffer": {
-  "asset": "6b2394f7a3b84fb78d7225ec"
- }
+  "asset": "6b2394f7a3b84fb78d7225ec",
+  "facebook": "6b23e4339589d1069e5fefbb",
+  "instagram": "6b23e44c9589d1069e5ffc65"
+ },
+ "promo_line": "🎬 Бүтэн бичлэг … YouTube-д: @mongolmag (асуултын дараа нэмсэн)"
 }
