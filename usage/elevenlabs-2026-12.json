@@ -1,5 +1,5 @@
 {
- "chars": 59643,
+ "chars": 69929,
  "log": [
   {
    "date": "2026-12-14",
@@ -410,6 +410,106 @@
    "date": "2026-12-17",
    "chars": 428,
    "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 488,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 475,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 480,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 531,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 684,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 541,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 540,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 522,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 422,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 400,
+   "what": "episodes/L010-2050"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 460,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 500,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 455,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 589,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 469,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 776,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 409,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 504,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 550,
+   "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 491,
+   "what": "episodes/L011-ezent-guren"
   }
  ]
 }

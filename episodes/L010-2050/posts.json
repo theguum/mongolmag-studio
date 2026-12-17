@@ -1,0 +1,24 @@
+{
+ "dueAt": "2026-12-20T12:03:00+08:00 (Buffer; replaces the L007 fallback once L007 is hand-uploaded)",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? Хүн ам, хот, уур амьсгал, эдийн засаг — дөрвөн талаас нь харъя 🇲🇳\n\n0:00 Эхлэл\n0:36 Хэдүүлээ болох вэ?\n1:08 Залуу улс хөгширнө\n1:38 Улаанбаатар хэр том болох вэ?\n2:14 Илүү халуун, илүү хуурай\n3:01 Нүүрс үү, зэс үү?\n3:39 Говийн нар, салхи\n4:16 Алсын хараа 2050\n4:53 Хоёр Монгол\n5:22 Дүгнэлт\n\nЭх сурвалж: НҮБ World Population Prospects 2024 · ҮСХ · UNICEF · IRENA (2016) · Rio Tinto · USGS · «Алсын хараа-2050» (2020)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #2050",
+  "tags": "mongolmag, монгол, 2050, Алсын хараа 2050, хүн ам, уур амьсгал, эдийн засаг, Mongolia 2050",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? 🇲🇳\n\nЧи 2050 онд Монголд амьдарч байх уу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #2050",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "dueAt": "2026-12-20T12:00:00+08:00 (ХЭРЭГЛЭГЧ ГАРААР — сондгой дугаар; файлыг 12/19 орой өгнө)",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Номхон далайгаас Европ хүртэл — түүхэн дэх хамгийн том, нэг дор үргэлжилсэн эзэнт гүрэн. Гадны дайсан ялаагүй, өөрсдөө хуваагдсан. Яагаад? Гурван гол шалтгааныг ярья 🏹\n\n0:00 Эхлэл\n0:35 Хэр том байсан бэ?\n1:08 Чингис хааны өв\n1:41 Хэн хаан болох вэ?\n2:23 Мөнх хааны үхэл\n2:57 Ах дүүгийн дайн\n3:52 Дөрвөн улс\n4:22 Хол зай, өөр соёл\n4:55 Төгсгөл\n5:33 Дүгнэлт\n\nЭх сурвалж: Morgan D. «The Mongols» (2007) · Jackson P. «The Mongols and the West» (2005) · Atwood C. «Encyclopedia of Mongolia and the Mongol Empire» (2004) · Taagepera R. (1997)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "tags": "mongolmag, монгол, түүх, Монголын эзэнт гүрэн, Чингис хаан, Хубилай хаан, Аригбөх, Алтан орд, Юань улс, Mongol Empire",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "Түүхэн дэх хамгийн том эзэнт гүрнийг гадны дайсан ялаагүй. Өөрсдөө хуваагдсан. Яагаад? 🏹\n\nЗадраагүй бол өнөөдөр дэлхий ямар байх байсан бэ? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
