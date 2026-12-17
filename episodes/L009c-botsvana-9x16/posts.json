@@ -1,0 +1,14 @@
+{
+ "file": "short-final.mp4",
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "text": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎\n\nМонгол аль замаар явах ёстой вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #баялаг #эдийнзасаг",
+ "dueAt": "2026-12-20T12:00:00+08:00",
+ "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "source": "L009-baylag (clip_voice, 0 ElevenLabs тэмдэгт)",
+ "buffer": {
+  "asset": "6b2394f7a3b84fb78d7225ec"
+ }
+}

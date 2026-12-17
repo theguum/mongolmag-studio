@@ -102,6 +102,8 @@
 
 L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 
+## (8) 12/17: L004, L005 FB линк пост гарсан · L009 гараар оруулах файл өгсөн (12/19) · L009s (12/21 12:00), L009c (12/20 12:00) Buffer asset бэлэн, FB/IG сул зай гармагц оруулна
+
 ## Дизайны төлөв (2026-12-15)
 - L003, L004, L005 — **дизайн v3** (сансрын дэвсгэр, том scene, 3D emoji). Buffer-ийн видео солигдсон; өмнөх хувилбарын asset id нь `posts.json`-ийн `asset_prev`-д (L003-ын анхны файл: `youtube-final-v1.mp4`, git-д ороогүй).
 - Thumbnail: L001–L005 бүгд **v3 загвараар** шинэчлэгдсэн (`engine/long/thumbs.js` → `episodes/<ep>/thumbnail.png`; хуучин нь `thumbnail-v1.png`). YouTube Studio-д хэрэглэгч гараар тавина.

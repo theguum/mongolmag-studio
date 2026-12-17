@@ -39,7 +39,7 @@ giant(t,d,si){
   let h=TITLE(t+0.25,84,330,[['Өмнийн говьд','lt',60,'',0.05],['Оюу толгой','bd',130,`color:${CU}`,0.2]]);
   const pu=1+0.05*Math.sin(t*2.4),gl=eo((t-tz+0.2)/0.6);
   let c=LBL('Дэлхийн хамгийн том зэсийн ордуудын нэг')
-    +`<div style="position:absolute;left:0;right:0;top:120px;height:3px;background:rgba(255,200,140,.6)"></div>`+EMO('🏜️',90,40,28)+EMO('⛏️',90,780,28)
+    +`<div style="position:absolute;left:0;right:0;top:120px;height:3px;background:rgba(255,200,140,.6)"></div>`+EMO('🏜️',90,40,200)+EMO('⛏️',90,780,200)
     +`<div style="position:absolute;left:${(456-220*pu).toFixed(1)}px;top:${(250-80*pu).toFixed(1)}px;width:${(440*pu).toFixed(1)}px;height:${(160*pu).toFixed(1)}px;border-radius:50%;background:radial-gradient(closest-side,#FFE7A8,${CU} 45%,rgba(255,120,50,0));opacity:${gl.toFixed(3)};box-shadow:0 0 80px ${CU}"></div>`
     +`<div class="bd" style="position:absolute;left:0;right:0;top:390px;text-align:center;font-size:40px;opacity:${gl.toFixed(3)}">🟠 Зэс · 🟡 Алт</div>`;
   h+=V.card(84,600,912,470,(t+0.1)/0.4,c,44)+POP((t-tz+0.2)/0.4);
@@ -74,7 +74,7 @@ boom(t,d,si){
 },
 key(t,d,si){
   const tb=W(si,'баяжуулдаггүй'),th=W(si,'хуримтлуулж'),tz=W(si,'зарцуулах'),ti=W(si,'ирээдүйг');
-  let h=TITLE(t+0.25,84,330,[['Баялаг өөрөө','lt',60,'',0.05],['Баяжуулдаггүй','bd',118,`color:${RED}`,0.2]]);
+  let h=TITLE(t+0.25,84,330,[['Баялаг өөрөө','lt',60,'',0.05],['Баяжуулдаггүй','bd',96,`color:${RED}`,0.2]]);
   h+=HALF(84,'🏦','Хуримтлуулах',(t+0.1)/0.4,(t-th+0.15)/0.35,GREEN)+POP((t-th+0.15)/0.35);
   h+=HALF(576,'🎯','Ухаалаг<br>зарцуулах',(t-0.1)/0.4,(t-tz+0.15)/0.35,GOLD)+POP((t-tz+0.15)/0.35);
   h+=V.chip(84,1388,'→ Ирээдүйг шийднэ',(t-ti+0.1)/0.4,GREEN,46);
@@ -82,7 +82,7 @@ key(t,d,si){
 },
 q(t,d,si){
   const tz=W(si,'зарцуулах'),ts=W(si,'сэтгэгдэлдээ');
-  let h=TITLE(t+0.25,84,330,[['Чиний бодлоор','lt',58,'',0.05],['Юунд зарцуулах вэ?','bd',100,`color:${GOLD}`,0.2]]);
+  let h=TITLE(t+0.25,84,330,[['Чиний бодлоор','lt',58,'',0.05],['Юунд зарцуулах вэ?','bd',72,`color:${GOLD}`,0.2]]);
   const OPT=(x,e,tx,k)=>{const g=eo(k);return `<div style="position:absolute;left:${x}px;top:150px;width:262px;height:260px;border-radius:32px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);opacity:${g.toFixed(3)};transform:scale(${lerp(.8,1,g).toFixed(3)})">${EMO(e,110,76,30)}<div class="bd" style="position:absolute;left:0;right:0;top:170px;text-align:center;font-size:36px;line-height:1.1">${tx}</div></div>`};
   let c=LBL('Асуулт')+OPT(48,'🏫','Боловсрол',(t-tz+0.1)/0.3)+OPT(325,'🏥','Эрүүл мэнд',(t-tz-0.1)/0.3)+OPT(602,'🏦','Хадгалах',(t-tz-0.3)/0.3);
   h+=V.card(84,600,912,470,(t+0.1)/0.4,c,44)+POP((t-tz+0.1)/0.3)+POP((t-tz-0.1)/0.3)+POP((t-tz-0.3)/0.3);

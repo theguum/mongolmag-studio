@@ -1,0 +1,14 @@
+{
+ "file": "short-final.mp4",
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "text": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️\n\nМонголын баялгийг юунд зарцуулах ёстой вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #уулуурхай",
+ "dueAt": "2026-12-21T12:00:00+08:00",
+ "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "source": "L009-baylag (clip_voice, 0 ElevenLabs тэмдэгт)",
+ "buffer": {
+  "asset": "6b2394bc0b879de6f180560d"
+ }
+}
