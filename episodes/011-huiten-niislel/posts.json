@@ -3,7 +3,10 @@
  "buffer": {
   "asset": "6b22fbe344e14d301567dd72",
   "planned_dueAt": "2026-12-20T12:00:00+08:00",
-  "status": "asset uploaded 12/17 05:00 (+08); FB+IG queue was 10/10 — schedule when a slot frees"
+  "status": "scheduled",
+  "dueAt": "2026-12-18T18:00:00+08:00",
+  "facebook_post": "6b23cdce03594a9e02eb5893",
+  "instagram_post": "6b23cdcf03594a9e02eb5898"
  },
  "facebook": {
   "type": "reel"
