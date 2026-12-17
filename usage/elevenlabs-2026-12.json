@@ -1,5 +1,5 @@
 {
- "chars": 69929,
+ "chars": 80859,
  "log": [
   {
    "date": "2026-12-14",
@@ -510,6 +510,106 @@
    "date": "2026-12-17",
    "chars": 491,
    "what": "episodes/L011-ezent-guren"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 315,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 520,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 781,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 526,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 377,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 665,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 674,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 386,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 827,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 447,
+   "what": "episodes/L012-chingis-bulsh"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 288,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 567,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 526,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 505,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 679,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 560,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 673,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 557,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 664,
+   "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 393,
+   "what": "episodes/L013-govi-uleg"
   }
  ]
 }

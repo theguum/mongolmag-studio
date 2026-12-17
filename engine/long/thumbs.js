@@ -190,6 +190,21 @@ window.THUMBS = {
    ${COL(88, 236, [['Эзэнт гүрэн', 112, null, 0], ['яагаад', 200, '#FFD21A', 4], ['задарсан бэ?', 112, null, 10]])}
    ${PILL(92, 812, '24 сая км² → дөрвөн улс', 44, '#E5484D')}`;
 } },
+'L012-chingis-bulsh': { mood: ['#FFD21A', .16, '72% 46%'], flare: 560, html: () => {
+  const v = { type: 'merc', box: [[87.7, 41.6], [119.9, 52.1]], rect: [960, 270, 880, 470] };
+  const map = MAP(v, { [MN]: { fill: '#2F6BFF', stroke: '#fff', sw: 3.5, glow: 46 } }, (P) => PT(P, [109, 48.75], 120, '#FFD21A', 40, .4), 50);
+  return `${map}
+   <div class="a" style="left:1330px;top:215px;width:400px;text-align:center"><div style="display:inline-block">${word('?', 330, '#FFD21A')}</div></div>
+   ${LOGO}
+   ${COL(88, 236, [['Чингис хааны', 108, null, 0], ['булш', 230, '#FFD21A', 4], ['хаана вэ?', 130, null, 10]])}
+   ${PILL(92, 812, '800 жил · хиймэл дагуул ч олоогүй', 42, '#E5484D')}`;
+} },
+'L013-govi-uleg': { mood: ['#FF8A3D', .2, '72% 46%'], flare: 560, html: () => {
+  return `${V.emo(1300, 220, 540, '🦖', 1, { bob: 0, glow: 'rgba(255,138,61,.3)' })}${V.emo(1130, 640, 200, '🥚', 1, { bob: 0 })}
+   ${LOGO}
+   ${COL(88, 236, [['Монголын говь', 104, null, 0], ['үлэг гүрвэл', 158, '#FFD21A', 4], ['яагаад олон бэ?', 100, null, 10]])}
+   ${PILL(92, 812, 'Анхны өндөг · Велоцираптор · Аварга гар', 40, '#FF8A3D')}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)

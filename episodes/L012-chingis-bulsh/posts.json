@@ -1,0 +1,24 @@
+{
+ "dueAt": "ХЭРЭГЛЭГЧ ГАРААР — YouTube Studio-д өөрөө товлоно",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Дэлхийн талыг эзэлсэн хүний булш хаана байдгийг 800 жилийн дараа ч хэн ч мэдэхгүй. Хиймэл дагуул, радар ч олоогүй. Яагаад? Гурван шалтгааныг ярья 🤫\n\n0:00 Эхлэл\n0:25 1227 он\n1:01 Нууц оршуулга\n1:53 Их хориг\n2:28 Бурхан Халдун\n2:55 Хайсан хүмүүс\n3:42 Сансраас хайсан нь\n4:30 Ордос дахь онгон\n4:57 Гурван шалтгаан\n5:55 Дүгнэлт\n\nЭх сурвалж: «Монголын нууц товчоо» · Atwood C. «Encyclopedia of Mongolia and the Mongol Empire» (2004) · ЮНЕСКО (2015) · Lin A. нар, PLOS ONE (2014) · Weatherford J. (2004)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "tags": "mongolmag, монгол, түүх, Чингис хаан, Чингис хааны булш, Бурхан Халдун, Их хориг, Хэнтий, Genghis Khan tomb",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "Хиймэл дагуул, радар, дрон бүгдийг ашигласан. Гэвч Чингис хааны булш 800 жил олдоогүй хэвээр. Яагаад? 🤫\n\nБулшийг хайх ёстой юу, эсвэл амар тайван нь орхих уу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}

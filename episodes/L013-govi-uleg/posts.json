@@ -1,0 +1,24 @@
+{
+ "dueAt": "ХЭРЭГЛЭГЧ ГАРААР — YouTube Studio-д өөрөө товлоно",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Дэлхийд анх олдсон үлэг гүрвэлийн өндөг, алдарт Велоцираптор, 50 жил нууц байсан аварга гар — гурвуулаа Монголын говиос олдсон. Яагаад яг энд ийм их олддог вэ? 🦖\n\n0:00 Эхлэл\n0:25 Машин, тэмээтэй экспедиц\n1:04 Баянзаг\n1:41 Велоцираптор\n2:16 Буруу нэртэй үлэг гүрвэл\n3:04 Тулалдаж буй хоёр\n3:44 Аварга гарын нууц\n4:29 Хулгайлагдсан аварга\n5:05 Яагаад яг говь вэ?\n5:56 Дүгнэлт\n\nЭх сурвалж: American Museum of Natural History · Osborn H. F. (1924) · Turner A. нар, Science (2007) · Norell M. нар (1994, 1995) · Lee Y.-N. нар, Nature (2014)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #үлэггүрвэл",
+  "tags": "mongolmag, монгол, үлэг гүрвэл, говь, Баянзаг, Велоцираптор, Тарбозавр, Овираптор, Дейнохейрус, Gobi dinosaurs",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "Анхны өндөг, Велоцираптор, аварга гар — гурвуулаа Монголын говиос олдсон. Яагаад яг говь вэ? 🦖\n\nЧи аль үлэг гүрвэлийг хамгийн их сонирхдог вэ? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #үлэггүрвэл",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
