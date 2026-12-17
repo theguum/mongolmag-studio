@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-17 06:30 UTC (14:30 +08). YouTube via Buffer = 1 post per ROLLING 24h (not per calendar day): L004 failed at 12/17 08:00 (+08) because L003 went out 12/16 14:21; re-sent 14:27. Chain moved: L005 12/18 14:45, L006 12/19 15:00, L007 12/20 15:15, L008 12/21 15:30 (+08). FB/IG 10/10. Times UTC.",
+ "_note": "Live Buffer posts as of 2026-12-17 06:55 UTC (14:55 +08). YouTube via Buffer = 1 post per ROLLING 24h (Buffer free plan, not YouTube): L004 sent 12/17 14:27 (+08). YouTube long videos go out ONLY via Buffer, in order, at a fixed ~19:00 (+08) with +5 min per day: L005 12/18 14:35 (user asked \"now\"; Buffer refused until 24h after L004) · L006 12/19 19:05 · L007 12/20 19:10 · L008 12/21 19:15. User 12/17: 'Дарааллаар нь оруул buffer-аар шууд оруул' — no hand upload of long videos. FB/IG: 6 slots/day (09:00 12:00 15:00 18:00 short · 19:30 summary · 21:30 clip), 10/10 queued. Times UTC.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -148,11 +148,12 @@
    "instagram": "6b2224d1ff6a69206470ab60"
   },
   {
-   "due": "2026-12-18T06:45Z",
+   "due": "2026-12-18T06:35Z",
    "episode": "L005-tsuuhun",
    "asset": "6b20ae385d25bee84e6521a1",
    "asset_prev": "6b20a3f41dd9daae801af0e5",
-   "youtube": "6b209e2a48a3319c550efede"
+   "youtube": "6b209e2a48a3319c550efede",
+   "note_1217": "shareNow at 12/17 14:54 refused (daily posting limit; L004 sent 14:27) → set to earliest 12/18 14:35 (+08). Hand-upload file sent to user; if they upload by hand, delete this Buffer post."
   },
   {
    "due": "2026-12-18T01:00Z",
@@ -163,7 +164,7 @@
    "note": "moved forward from 12/20 12:00"
   },
   {
-   "due": "2026-12-18T04:00Z",
+   "due": "2026-12-17T10:00Z",
    "episode": "005-temee",
    "asset": "6b216d490bc126478ff7e666",
    "youtube": "6b1ff8380341c2c04f347715",
@@ -183,7 +184,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-19T07:00Z",
+   "due": "2026-12-19T11:05Z",
    "episode": "L006-tugrug",
    "asset": "6b2174d80bc126478ff7f1ad",
    "youtube": "6b2174ec99fe89bc6e5ea3b6",
@@ -198,7 +199,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-20T07:15Z",
+   "due": "2026-12-20T11:10Z",
    "episode": "L007-hoishluulah",
    "asset": "6b21c14e1312a8bce37c5f86",
    "youtube": "6b21c16971a67a0ed8d265a7",
@@ -235,7 +236,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-19T01:00Z",
+   "due": "2026-12-18T01:00Z",
    "episode": "008-hel-tumur",
    "asset": "6b22efddfb3a5ce4dbf2da4e",
    "facebook": "6b22f01173b7df8d08981e88",
@@ -243,7 +244,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-21T07:30Z",
+   "due": "2026-12-21T11:15Z",
    "episode": "L008-tugjrel",
    "asset": "6b22fc006912c81496d1319c",
    "youtube": "6b22fc128a10d733170aec8e",
@@ -253,29 +254,26 @@
    "episode": "009-gobi-uleg-gurvel",
    "asset": "6b22fbe38a591877bccb6bf2",
    "design": "v3",
-   "due": "2026-12-19T04:00Z",
+   "due": "2026-12-18T04:00Z",
    "facebook": "6b2381554de1011d2900d722",
    "instagram": "6b2381564de1011d2900d723"
   },
   {
    "episode": "010-ger-dugui",
    "asset": "6b22fbe36912c81496d13171",
-   "planned_due": "2026-12-20T09:00:00+08:00",
-   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "status": "NOT scheduled yet — see pending_fill_order",
    "design": "v3"
   },
   {
    "episode": "011-huiten-niislel",
    "asset": "6b22fbe344e14d301567dd72",
-   "planned_due": "2026-12-20T12:00:00+08:00",
-   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "status": "NOT scheduled yet — see pending_fill_order",
    "design": "v3"
   },
   {
    "episode": "012-hoomii",
    "asset": "6b22fbe4852f7e46f1fa4a8d",
-   "planned_due": "2026-12-21T09:00:00+08:00",
-   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
+   "status": "NOT scheduled yet — see pending_fill_order",
    "design": "v3"
   },
   {
@@ -285,16 +283,41 @@
    "facebook": "6b238164df101201b0dabcee",
    "instagram": "6b2381649e2b71323a1dc097",
    "design": "v3"
+  },
+  {
+   "episode": "L007s-hoishluulah-9x16",
+   "asset": "6b23841fa4a1a0822c685d02",
+   "design": "v3",
+   "status": "NOT scheduled yet — see pending_fill_order"
+  },
+  {
+   "episode": "L007c-hugo-9x16",
+   "asset": "6b238420a3b84fb78d7216ff",
+   "design": "v3",
+   "status": "NOT scheduled yet — see pending_fill_order"
+  },
+  {
+   "episode": "L008s-tugjrel-9x16",
+   "asset": "6b23877c33370e5eb9cdd914",
+   "design": "v3",
+   "status": "NOT scheduled yet — see pending_fill_order"
+  },
+  {
+   "episode": "L008c-zam-9x16",
+   "asset": "6b23877d7b9b6b6731b7792d",
+   "design": "v3",
+   "status": "NOT scheduled yet — see pending_fill_order"
   }
  ],
  "pending_fill_order": [
-  "12/20 09:00 010",
-  "12/20 12:00 011",
+  "12/18 15:00 010",
+  "12/18 18:00 011",
+  "12/19 09:00 012",
+  "12/19 12:00 L007c",
+  "12/19 15:00 L008c",
   "12/20 19:30 L007s",
-  "12/20 21:30 L007c",
-  "12/21 09:00 012",
-  "12/21 19:30 L008s (to make)",
-  "12/21 21:30 L008c (to make)"
+  "12/21 19:30 L008s",
+  "then NEW shorts needed: 12/19 18:00 · 12/20 09:00 12:00 15:00 18:00 21:30 · 12/21 09:00 12:00 15:00 18:00 21:30"
  ],
  "youtube_shorts_buffer": "3 YouTube Shorts posts deleted from Buffer on 12/17 — Shorts are uploaded by hand, 1 per day (youtube-shorts/README.md)"
 }

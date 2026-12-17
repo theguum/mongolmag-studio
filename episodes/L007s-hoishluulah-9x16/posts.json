@@ -1,10 +1,13 @@
 {
  "dueAt": "2026-12-20T19:30:00+08:00",
- "text": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
+ "text": "Хүн яагаад ажлаа хойшлуулдаг вэ? Залхуурал биш ⏰\n\nЧи ямар ажлаа хамгийн их хойшлуулдаг вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
  "file": "short-final.mp4",
  "targets": [
   "facebook_reel",
   "instagram_reel"
  ],
- "status": "not scheduled yet"
+ "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "buffer": {
+  "asset": "6b23841fa4a1a0822c685d02"
+ }
 }
