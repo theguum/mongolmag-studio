@@ -17,12 +17,13 @@
   "file": "youtube-buffer.mp4 (crf 23, 55 MB)",
   "scheduled": "2026-12-19T19:05:00+08:00"
  },
- "facebook_full": {
+ "facebook_link": {
   "type": "post",
-  "dueAt": "2026-12-19T20:30:00+08:00",
-  "asset": "6b22fc006912c81496d1319c",
+  "dueAt": "shareNow as soon as the YouTube video is live",
   "text": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр явдаг. Жолооч нар муудаа юу, зам цөөндөө юу? 🚗\n\nТүгжрэлийг юу шийдэх вэ гэж бодож байна? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #улаанбаатар #түгжрэл",
-  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)",
-  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк. {YOUTUBE_LINK}-ийг https://youtu.be/<id>-ээр солиод metadata.facebook.linkAttachment.url-д бас тавина. FB only."
  }
 }

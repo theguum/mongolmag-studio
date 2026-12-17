@@ -12,11 +12,13 @@
   "file": "youtube-final.mp4",
   "thumbnail": "thumbnail.png"
  },
- "facebook_full": {
+ "facebook_link": {
   "type": "post",
-  "dueAt": "shareNow right after the hand upload is live",
+  "dueAt": "shareNow as soon as the YouTube video is live",
   "text": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️\n\nМонголын баялгийг юунд зарцуулах ёстой гэж бодож байна? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #уулуурхай",
-  "rule": "post only after the YouTube video is live; FB only (IG gets the 9:16 summary)",
-  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк. {YOUTUBE_LINK}-ийг https://youtu.be/<id>-ээр солиод metadata.facebook.linkAttachment.url-д бас тавина. FB only."
  }
 }

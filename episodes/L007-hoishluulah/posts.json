@@ -17,12 +17,13 @@
   "file": "youtube-buffer.mp4",
   "scheduled": "hand upload 2026-12-18 (Buffer fallback 2026-12-20T19:10+08:00)"
  },
- "facebook_full": {
+ "facebook_link": {
   "type": "post",
-  "dueAt": "shareNow right after the hand upload is live",
-  "asset": "6b21c14e1312a8bce37c5f86",
+  "dueAt": "shareNow as soon as the YouTube video is live",
   "text": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰\n\nЧи хамгийн сүүлд ямар ажлаа хойшлуулсан бэ? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
-  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)",
-  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк. {YOUTUBE_LINK}-ийг https://youtu.be/<id>-ээр солиод metadata.facebook.linkAttachment.url-д бас тавина. FB only."
  }
 }

@@ -11,12 +11,13 @@
   "file": "youtube-final.mp4",
   "thumbnail": "thumbnail.png"
  },
- "facebook_full": {
+ "facebook_link": {
   "type": "post",
-  "dueAt": "2026-12-18T20:30:00+08:00",
-  "asset": "6b2174d80bc126478ff7f1ad",
+  "dueAt": "shareNow as soon as the YouTube video is live",
   "text": "1992 онд 1 доллар 40 төгрөг байсан. Өнөөдөр 3 500 гаруй. Яагаад? 💵\n\nТөгрөг чангарахын тулд юу хийх хэрэгтэй гэж бодож байна? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #төгрөг #эдийнзасаг",
-  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)",
-  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк. {YOUTUBE_LINK}-ийг https://youtu.be/<id>-ээр солиод metadata.facebook.linkAttachment.url-д бас тавина. FB only."
  }
 }
