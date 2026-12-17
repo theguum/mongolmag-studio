@@ -261,8 +261,10 @@
   {
    "episode": "010-ger-dugui",
    "asset": "6b22fbe36912c81496d13171",
-   "status": "NOT scheduled yet — see pending_fill_order",
-   "design": "v3"
+   "design": "v3",
+   "due": "2026-12-18T07:00Z",
+   "facebook": "6b2388c6f2e4ce8c6e684130",
+   "instagram": "6b2388c7df101201b0dd47a6"
   },
   {
    "episode": "011-huiten-niislel",
@@ -310,7 +312,6 @@
   }
  ],
  "pending_fill_order": [
-  "12/18 15:00 010",
   "12/18 18:00 011",
   "12/19 09:00 012",
   "12/19 12:00 L007c",

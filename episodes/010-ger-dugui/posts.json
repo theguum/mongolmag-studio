@@ -2,8 +2,9 @@
  "caption": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.\n\nЧи гэрт амьдарч үзсэн үү? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монголгэр #мэдлэг",
  "buffer": {
   "asset": "6b22fbe36912c81496d13171",
-  "planned_dueAt": "2026-12-20T09:00:00+08:00",
-  "status": "asset uploaded 12/17 05:00 (+08); FB+IG queue was 10/10 — schedule when a slot frees"
+  "facebook": "6b2388c6f2e4ce8c6e684130",
+  "instagram": "6b2388c7df101201b0dd47a6",
+  "scheduled": "2026-12-18T15:00:00+08:00"
  },
  "facebook": {
   "type": "reel"
