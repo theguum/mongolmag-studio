@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-17 06:55 UTC (14:55 +08). YouTube via Buffer = 1 post per ROLLING 24h (Buffer free plan, not YouTube): L004 sent 12/17 14:27 (+08). YouTube long videos go out ONLY via Buffer, in order, at a fixed ~19:00 (+08) with +5 min per day: L005 12/18 14:35 (user asked \"now\"; Buffer refused until 24h after L004) · L006 12/19 19:05 · L007 12/20 19:10 · L008 12/21 19:15. User 12/17: 'Дарааллаар нь оруул buffer-аар шууд оруул' — no hand upload of long videos. FB/IG: 6 slots/day (09:00 12:00 15:00 18:00 short · 19:30 summary · 21:30 clip), 10/10 queued. Times UTC. RULE 12/17: every L video that is SENT on YouTube also goes to Facebook as the full 16:9 video (type post, same Buffer asset, caption in episodes/<ep>/posts.json facebook_full) — FB only.",
+ "_note": "Live as of 2026-12-17 07:08 UTC. USER 12/17: 2 long (L) videos per day = 1 via Buffer (YouTube allows Buffer free 1 per rolling 24h AND Buffer refuses 2 YouTube posts scheduled on the same calendar day) + 1 uploaded BY HAND by the user (I send mp4 + thumbnail + title/description). Buffer YouTube: L006 12/18 19:00 · L008 12/19 19:05 · L007 12/20 19:10 (FALLBACK — user hand-uploads L007 on 12/18; delete this Buffer post once it shows as via:network) · L005 12/22 19:20 (FALLBACK — user hand-uploading L005 on 12/17; delete once it shows). Hand uploads: 12/17 L005 · 12/18 L007 · 12/19 L009 (to make) · then L011, L013 … Buffer: 12/20 L010 · 12/21 L012 … (to make). RULE: every L video SENT on YouTube also goes to Facebook as the full 16:9 video (type post, same asset, caption posts.json facebook_full) — FB only; shareNow works even when the FB queue is 10/10. FB/IG: 6 slots/day (09 12 15 18 · 19:30 summary · 21:30 clip). Times UTC.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -148,12 +148,13 @@
    "instagram": "6b2224d1ff6a69206470ab60"
   },
   {
-   "due": "2026-12-18T06:35Z",
+   "due": "2026-12-22T11:20Z",
    "episode": "L005-tsuuhun",
    "asset": "6b20ae385d25bee84e6521a1",
    "asset_prev": "6b20a3f41dd9daae801af0e5",
    "youtube": "6b209e2a48a3319c550efede",
-   "note_1217": "shareNow at 12/17 14:54 refused (daily posting limit; L004 sent 14:27) → set to earliest 12/18 14:35 (+08). Hand-upload file sent to user; if they upload by hand, delete this Buffer post."
+   "note_1217": "shareNow at 12/17 14:54 refused (daily posting limit; L004 sent 14:27) → set to earliest 12/18 14:35 (+08). Hand-upload file sent to user; if they upload by hand, delete this Buffer post.",
+   "fallback": "user hand-uploads 12/17; delete Buffer post when it appears"
   },
   {
    "due": "2026-12-18T01:00Z",
@@ -184,7 +185,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-19T11:05Z",
+   "due": "2026-12-18T11:00Z",
    "episode": "L006-tugrug",
    "asset": "6b2174d80bc126478ff7f1ad",
    "youtube": "6b2174ec99fe89bc6e5ea3b6",
@@ -203,7 +204,8 @@
    "episode": "L007-hoishluulah",
    "asset": "6b21c14e1312a8bce37c5f86",
    "youtube": "6b21c16971a67a0ed8d265a7",
-   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)"
+   "note": "uploaded file = youtube-buffer.mp4 (crf 23 re-encode, 60 MB; Buffer upload cap 100 MB)",
+   "fallback": "user hand-uploads 12/18; delete Buffer post when it appears"
   },
   {
    "episode": "L003-dopamin",
@@ -244,7 +246,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-21T11:15Z",
+   "due": "2026-12-19T11:05Z",
    "episode": "L008-tugjrel",
    "asset": "6b22fc006912c81496d1319c",
    "youtube": "6b22fc128a10d733170aec8e",
@@ -320,17 +322,17 @@
   }
  ],
  "pending_fill_order": [
-  "12/18 14:55 L005 full → FB only (after YouTube 14:35 is sent)",
+  "L005 full → FB only: shareNow as soon as the user's hand upload is on YouTube (12/17)",
   "12/18 18:00 011",
+  "12/18 20:30 L006 full → FB only (after YouTube 19:00 sent)",
+  "L007 full → FB only: after the user's hand upload (12/18)",
   "12/19 09:00 012",
   "12/19 12:00 L007c",
   "12/19 15:00 L008c",
-  "12/19 20:30 L006 full → FB only",
+  "12/19 20:30 L008 full → FB only",
   "12/20 19:30 L007s",
-  "12/20 20:30 L007 full → FB only",
   "12/21 19:30 L008s",
-  "12/21 20:30 L008 full → FB only",
-  "then NEW shorts needed: 12/19 18:00 · 12/20 09:00 12:00 15:00 18:00 21:30 · 12/21 09:00 12:00 15:00 18:00 21:30"
+  "then: L009+ summaries/clips and NEW shorts for empty slots"
  ],
  "youtube_shorts_buffer": "3 YouTube Shorts posts deleted from Buffer on 12/17 — Shorts are uploaded by hand, 1 per day (youtube-shorts/README.md)"
 }

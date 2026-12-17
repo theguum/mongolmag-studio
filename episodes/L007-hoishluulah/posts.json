@@ -1,5 +1,5 @@
 {
- "dueAt": "2026-12-20T19:10:00+08:00",
+ "dueAt": "hand upload 2026-12-18 (Buffer fallback 2026-12-20T19:10+08:00)",
  "youtube": {
   "type": "regularVideo",
   "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
@@ -15,11 +15,11 @@
   "youtube_post": "6b21c16971a67a0ed8d265a7",
   "asset": "6b21c14e1312a8bce37c5f86",
   "file": "youtube-buffer.mp4",
-  "scheduled": "2026-12-20T19:10:00+08:00"
+  "scheduled": "hand upload 2026-12-18 (Buffer fallback 2026-12-20T19:10+08:00)"
  },
  "facebook_full": {
   "type": "post",
-  "dueAt": "2026-12-20T20:30:00+08:00",
+  "dueAt": "shareNow right after the hand upload is live",
   "asset": "6b21c14e1312a8bce37c5f86",
   "text": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰\n\nЧи хамгийн сүүлд ямар ажлаа хойшлуулсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
   "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)"
