@@ -1,0 +1,6 @@
+/* Постерын фонтууд — бүгд SIL Open Font License 1.1 (Google Fonts-ийн latin subset). Лицензийн хуулбар: licenses/ · бүртгэл: RIGHTS.md */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url(archivo.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url(archivo-italic.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(bebas-neue.woff2) format('woff2')}
+@font-face{font-family:'Antonio';font-style:normal;font-weight:100 700;font-display:block;src:url(antonio.woff2) format('woff2')}
+@font-face{font-family:'Whisper';font-style:normal;font-weight:400;font-display:block;src:url(whisper.woff2) format('woff2')}

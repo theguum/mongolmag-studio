@@ -1,0 +1,16 @@
+{
+  "defaults": { "height": 1600, "fade": 0.22, "fade_at": 0.76 },
+  "people": {
+    "g1": { "gamma": 0.9 },
+    "g2": {},
+    "g3": { "gamma": 0.75, "flat": 0.9 },
+    "g4": { "gamma": 0.8, "flat": 0.6 },
+    "g5": { "gamma": 0.55, "thr": 0.44, "flat": 1.2, "local": 0.7 },
+    "g6": { "gamma": 0.85, "flat": 0.6 }
+  },
+  "logos": {
+    "venue": { "src": "src/logo-venue.png", "mode": "luma", "lo": 0.075, "hi": 0.22, "close": 4 },
+    "sponsor1": { "src": "src/logo-sponsor1.png", "mode": "luma-flat", "lo": 0.42, "hi": 0.52 },
+    "sponsor2": { "src": "src/logo-sponsor2.jpg", "mode": "dark-flat", "lo": 0.1, "hi": 0.55 }
+  }
+}

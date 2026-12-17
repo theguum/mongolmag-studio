@@ -11,3 +11,5 @@ preview/
 episodes/*/cards/
 episodes/*/cards-*/
 youtube-shorts/*.mp4
+# эвентийн постер: захиалагчийн зураг, лого, бэлэн постер — нийтийн репод орохгүй (engine/poster/README.md)
+posters/

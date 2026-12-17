@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Эвентийн постер (клубын flyer хэв маяг: улаан/хар эсвэл хар-цагаан, үрэлтэй «тамга» хүний дүрс,
+     том налуу гарчиг + гарын үсгэн бичиг). Заавар: engine/poster/README.md · загвар: engine/poster/example/
+     Агуулга, байрлал: <posterDir>/poster.js  ->  const POSTER={name,content,heads,variants}
+     Рендер: node engine/poster/render.js <posterDir> [variant ...]   ->  <posterDir>/out/[<name>-]<variant>.jpg -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+html,body{margin:0;background:#000}
+#stage{position:relative;overflow:hidden;background:#000;color:#fff;-webkit-font-smoothing:antialiased}
+.a{position:absolute}
+.fill{position:absolute;inset:0}
+img.a{display:block;max-width:none}
+.wide{font-family:'Archivo';font-stretch:125%}
+.bebas{font-family:'Bebas Neue';line-height:.9}
+.thin{font-family:'Antonio';font-weight:300}
+.nw{white-space:nowrap}
+</style></head>
+<body><div id="stage"></div>
+<script>
+let DIR='';                       // file:// хаяг (render.js тавина)
+const S={w:1080,h:1350,scale:2,post:[]};
+const RED='#e3121a';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const css=o=>Object.entries(o).filter(([,v])=>v!==undefined&&v!==null&&v!=='').map(([k,v])=>`${k}:${typeof v==='number'&&!/opacity|z-index|font-weight|line-height|flex/.test(k)?v+'px':v}`).join(';');
+const box=(o,inner='',cls='')=>`<div class="a ${cls}" style="${css(o)}">${inner}</div>`;
+
+/* ---------- дэвсгэр ---------- */
+const BG={
+  red:(o={})=>`<div class="fill" style="background:radial-gradient(${o.rx||115}% ${o.ry||78}% at ${o.cx||50}% ${o.cy||30}%,#ff2029 0%,#e9141c 22%,#c40c13 46%,#8f060b 68%,#520205 88%,#2a0002 100%)"></div>`,
+  mono:(o={})=>`<div class="fill" style="background:radial-gradient(${o.rx||120}% ${o.ry||80}% at ${o.cx||50}% ${o.cy||30}%,#fbfaf8 0%,#efeeeb 30%,#d9d8d5 60%,#b9b8b6 85%,#9c9b99 100%)"></div>`,
+  black:()=>`<div class="fill" style="background:radial-gradient(120% 80% at 50% 25%,#2a0407 0%,#140203 45%,#050001 100%)"></div>`,
+};
+/* цэгэн растр (halftone): хаана харагдахыг mask-аар заана */
+const HALFTONE=(o={})=>`<div class="fill" style="background-image:radial-gradient(circle,${o.color||'rgba(0,0,0,.30)'} ${o.dot||1.7}px,transparent ${(o.dot||1.7)+.6}px);background-size:${o.size||9}px ${o.size||9}px;transform:rotate(${o.rot||0}deg) scale(1.5);-webkit-mask-image:${o.mask||'radial-gradient(70% 55% at 85% 12%,#000 0%,transparent 100%)'};mask-image:${o.mask||'radial-gradient(70% 55% at 85% 12%,#000 0%,transparent 100%)'};mix-blend-mode:${o.blend||'multiply'};opacity:${o.op??1}"></div>`;
+/* хальсны үрэл: бүх зураг дээр overlay */
+const GRAIN=(o={})=>{const id='gr'+S.post.length;S.post.push(()=>{const c=document.getElementById(id),w=c.width=S.w*S.scale,h=c.height=S.h*S.scale,x=c.getContext('2d'),d=x.createImageData(w,h),p=d.data,r=mulberry(o.seed||7),k=o.amp||34;
+  for(let i=0;i<p.length;i+=4){const g=128+(r()+r()+r()-1.5)*k*1.63;p[i]=p[i+1]=p[i+2]=g;p[i+3]=255}x.putImageData(d,0,0)});
+  return `<canvas id="${id}" class="fill" style="width:100%;height:100%;mix-blend-mode:${o.blend||'overlay'};opacity:${o.op??.5};pointer-events:none"></canvas>`};
+/* зөөлөн хар толбо: гарчгийн ар талыг харлуулж уншигдахуйц болгоно. o: {x,y (төв),w,h,op,mid,core} */
+const SHADE=o=>box({left:o.x-o.w/2,top:o.y-o.h/2,width:o.w,height:o.h,'pointer-events':'none',
+  background:`radial-gradient(closest-side,rgba(0,0,0,${o.op??.4}) 0%,rgba(0,0,0,${(o.op??.4)*(o.mid??.62)}) ${o.core??45}%,transparent 100%)`});
+const FADE=(stops,o={})=>`<div class="fill" style="background:linear-gradient(${o.dir||180}deg,${stops});pointer-events:none"></div>`;
+
+/* ---------- хүмүүс ---------- */
+/* p: {id,x (төв),y (дээд),h (өндөр),rot,flip,b (тод),sh (сүүдэр px),op} — зураг: layers/<id>-<tone>.png */
+const PERSON=(p,tone)=>`<img class="a" src="${DIR}/layers/${p.id}-${p.tone||tone}.png" style="${css({left:p.x,top:p.y,height:p.h,opacity:p.op,
+  transform:`translateX(-50%) rotate(${p.rot||0}deg)${p.flip?' scaleX(-1)':''}`,'transform-origin':'50% 30%',
+  filter:`${p.sh===0?'':`drop-shadow(0 0 ${p.sh||34}px rgba(0,0,0,${p.sha??.62}))`} brightness(${p.b||1})`})}">`;
+/* өнгөт гол дүр: cut/<id>.png */
+const HERO=p=>`<img class="a" src="${DIR}/cut/${p.id||'hero'}.png" style="${css({left:p.x,top:p.y,height:p.h,
+  transform:`translateX(-50%) rotate(${p.rot||0}deg)`,'transform-origin':'50% 30%',
+  filter:`drop-shadow(0 ${p.shy??14}px ${p.sh??40}px rgba(0,0,0,${p.sha??.62})) contrast(${p.c||1.06}) saturate(${p.s||1.08}) brightness(${p.b||1.02})`})}">`;
+const LOGO=(name,o)=>`<img class="a" src="${DIR}/layers/logo-${name}.png" style="${css({left:o.x,top:o.y,height:o.h,opacity:o.op,transform:o.center?'translateX(-50%)':'',filter:o.filter})}">`;
+
+/* Толгойгоор нь байрлуулах: POSTER.heads[id]={x,y,h} — толгойн төв (зургийн өргөн/өндрийн хувь), толгойн өндрийн хувь.
+   HEADCSS(id,cx,cy,hh): толгойн төв (cx,cy) цэгт, толгойн өндөр hh px байхаар */
+const HEADCSS=(id,cx,cy,hh)=>{const k=POSTER.heads[id];return {left:cx,top:cy,height:hh/k.h,transform:`translate(${-k.x*100}%,${-k.y*100}%)`}};
+
+/* ---------- бичвэр ---------- */
+/* data-fit="W": фонтын хэмжээг өргөн нь W болтол тааруулна; data-just="W": үсэг хоорондын зайгаар W хүртэл тэлнэ */
+const fitAll=()=>{document.querySelectorAll('[data-fit]').forEach(e=>{const W=+e.dataset.fit,fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=fs*W/e.getBoundingClientRect().width+'px'});
+  document.querySelectorAll('[data-just]').forEach(e=>{const W=+e.dataset.just,n=[...e.textContent].length;e.style.letterSpacing='0px';const w0=e.getBoundingClientRect().width;e.style.letterSpacing=(W-w0)/(n-1)+'px';e.style.marginRight=-(W-w0)/(n-1)+'px'})};
+const WHITE_INK='background:linear-gradient(180deg,#fff 46%,#dfe0e3 78%,#c9cacf 100%);-webkit-background-clip:text;background-clip:text;color:transparent';
+
+/* Гарчгийн блок: том налуу гарчиг + улаан гарын үсэг + дэд гарчиг.
+   o: {x (төв),y,w, script:{font,size,dx,dy,rot,stroke}, sub:{size,dy,track,font}, color} */
+const LOCKUP=(c,o)=>{const sc=o.script||{},sb=o.sub||{},ink=o.ink||WHITE_INK;
+  return `<div class="a" style="${css({left:o.x,top:o.y,width:0,height:0})}">
+  <div class="a nw wide" data-fit="${o.w}" style="left:0;top:0;transform:translateX(-50%);font-style:italic;font-weight:900;font-size:120px;line-height:.86;letter-spacing:${o.track||'-.012em'};word-spacing:${o.ws||'-.05em'};padding:.06em .08em .1em;${ink};filter:drop-shadow(0 ${o.shy??8}px ${o.sh??18}px rgba(0,0,0,${o.sha??.5}))">${c.title}</div>
+  ${c.sub?`<div class="a nw ${sb.font||'bebas'}" style="${css({left:sb.dx||0,top:sb.dy??o.w*.205,'font-size':sb.size||o.w*.098,'letter-spacing':sb.track||'.012em','font-weight':sb.weight,transform:'translateX(-50%)',padding:'.05em .06em',filter:'drop-shadow(0 4px 10px rgba(0,0,0,.45))'})};${sb.ink||ink}">${c.sub}</div>`:''}
+  ${c.script?`<div class="a nw" style="${css({left:sc.dx||0,top:sc.dy??o.w*.028,'font-family':`'${sc.font||'Whisper'}'`,'font-size':sc.size||o.w*.25,'line-height':1,color:sc.color||RED,'-webkit-text-stroke':`${sc.stroke??1.1}px ${sc.color||RED}`,transform:`translateX(-50%) rotate(${sc.rot??-7}deg)`,padding:'.3em .4em',margin:'-.3em 0',filter:`drop-shadow(0 3px 4px rgba(0,0,0,${sc.sha??.38}))`})}">${c.script}</div>`:''}
+  </div>`};
+
+/* Зочдын жагсаалт: жижиг улаан шошго + нэрс (cols баганаар) */
+const GUESTS=(c,o)=>box({left:o.x,top:o.y,width:o.w},
+  `<div class="wide nw" style="font-weight:700;font-size:${o.ls||11.5}px;letter-spacing:.66em;color:${o.lc||RED};margin-bottom:${o.gap||16}px">${c.guestsLabel}</div>
+   <div class="bebas" style="display:grid;grid-template-columns:repeat(${o.cols||3},auto);justify-content:space-between;column-gap:${o.cg||22}px;row-gap:${o.rg||9}px;font-size:${o.size||41}px;letter-spacing:.012em;${WHITE_INK}">${c.guests.map((g,i)=>`<span class="nw" style="text-align:${(o.align||[])[i%(o.cols||3)]||'left'}">${g}</span>`).join('')}</div>`);
+
+/* Огноо: том өдөр + улаан сар (хоёулаа ижил өргөнтэй) */
+const DATE=(c,o)=>box({left:o.x,top:o.y,width:o.w},
+  `<div class="bebas nw" data-fit="${o.w}" style="font-size:80px;line-height:.84;${WHITE_INK};display:inline-block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))">${c.dateBig}</div>
+   <div class="wide nw" data-just="${o.w-2}" style="font-weight:800;font-size:${o.ms||33}px;line-height:1;margin-top:${o.gap||12}px;color:${o.mc||RED};display:inline-block;padding-left:2px">${c.dateSmall}</div>`);
+
+/* Хөл: захиалга | хаяг */
+const INFO=(c,o)=>{const L=(t)=>`<div class="thin nw" style="font-size:${o.ls||19}px;letter-spacing:.02em;line-height:1;margin-bottom:${o.lg||7}px;opacity:.92">${t}</div>`,
+  V=(a)=>a.map(t=>`<div class="wide nw" style="font-weight:800;font-size:${o.vs||13.5}px;line-height:1.32;letter-spacing:.01em">${t}</div>`).join('');
+  return box({left:o.x,top:o.y,display:'flex','align-items':'stretch',background:o.bg,padding:o.pad},
+  `<div>${L(c.resLabel)}${V(c.phones)}</div><div style="width:1.5px;background:rgba(255,255,255,.85);margin:0 ${o.dg||13}px"></div><div>${L(c.addrLabel)}${V(c.address)}</div>`)};
+
+/* ---------- загварууд ---------- */
+const T={};
+/* collage: голд өнгөт гол дүр, эргэн тойронд «тамга» зочид, доор гарчиг + мэдээлэл */
+T.collage=(c,v)=>[
+  BG[v.tone](v.bg),
+  ...(v.under||[]),
+  ...(v.halftone||[]).map(HALFTONE),
+  ...v.people.map(p=>PERSON(p,v.tone)),
+  ...(v.mid||[]),
+  HERO(v.hero),
+  FADE(v.fade),
+  GRAIN(v.grain),
+  ...(v.shade||[]).map(SHADE),
+  ...(v.over||[]),
+  LOCKUP(c,v.lock),
+  GUESTS(c,v.guests),DATE(c,v.date),INFO(c,v.info),
+  ...v.logos.map(l=>LOGO(l.name,l)),
+].join('');
+
+/* strips: налуу зурвасуудад эгнүүлсэн бүрэлдэхүүн (зочид «тамга», гол дүр өнгөтэй), дээр гарчиг, доор мэдээлэл
+   v.strip: {x0,y,h,gap,slant,head (толгойн өндөр),hy (толгойн төвийн y),items:[{id,w,hero,dy,dh,dx,head,hy,bg,tone}]} */
+T.strips=(c,v)=>{const s=v.strip;let x=s.x0,out='';
+  for(const it of s.items){const w=it.w,k=s.slant,h=s.h+(it.dh||0),y=s.y+(it.dy||0),kk=k*h/s.h,
+      hy=it.hy??s.hy,pos=HEADCSS(it.id,w/2+kk*(1-hy/h)+(it.dx||0),hy,it.head||s.head),   // зурвасын тэр өндөр дэх голд толгойг тавина
+      src=it.hero?`${DIR}/cut/${it.id}.png`:`${DIR}/layers/${it.id}-${it.tone||v.tone}.png`;
+    out+=`<div class="a" style="${css({left:x,top:y,width:w+kk,height:h,'clip-path':`polygon(${kk}px 0,${w+kk}px 0,${w}px 100%,0 100%)`,background:it.bg||(it.hero?s.heroBg:s.bg)||'#080102'})}">
+      <img class="a" src="${src}" style="${css({...pos,filter:it.hero?`contrast(1.06) saturate(1.1) drop-shadow(0 0 22px rgba(0,0,0,.55))`:`brightness(${it.b||1})`})}">
+      <div class="fill" style="background:linear-gradient(180deg,rgba(0,0,0,${it.hero?0:.28}) 0%,transparent 22%,transparent ${it.hero?66:58}%,rgba(0,0,0,${it.hero?.72:.9}) 100%)"></div>
+    </div>`;
+    x+=w+s.gap}
+  return out};
+T.lineup=(c,v)=>[
+  BG[v.tone](v.bg),
+  ...(v.halftone||[]).map(HALFTONE),
+  ...(v.under||[]),
+  T.strips(c,v),
+  FADE(v.fade),
+  GRAIN(v.grain),
+  ...(v.shade||[]).map(SHADE),
+  ...(v.over||[]),
+  LOCKUP(c,v.lock),
+  GUESTS(c,v.guests),DATE(c,v.date),INFO(c,v.info),
+  ...v.logos.map(l=>LOGO(l.name,l)),
+].join('');
+
+async function render(name){
+  const v=POSTER.variants[name],st=document.getElementById('stage');
+  S.w=v.w;S.h=v.h;S.post=[];st.style.width=v.w+'px';st.style.height=v.h+'px';
+  st.innerHTML=T[v.template](POSTER.content,v);
+  await document.fonts.ready;
+  await Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})));
+  fitAll();S.post.forEach(f=>f());
+  await Promise.all([...document.images].map(im=>im.decode().catch(e=>console.log('img?',im.src))));
+  return [v.w,v.h];
+}
+</script></body></html>
