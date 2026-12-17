@@ -1,5 +1,5 @@
 {
- "dueAt": "hand upload 2026-12-17 (Buffer fallback 2026-12-22T19:20+08:00)",
+ "dueAt": "hand upload 2026-12-17 15:12 (live)",
  "youtube": {
   "type": "regularVideo",
   "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
@@ -9,20 +9,22 @@
   "isAiGenerated": true,
   "text": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳\n\n0:00 Эхлэл\n0:30 Хатуу байгаль\n0:58 Лам нар\n1:28 Өвчин ба хэлмэгдүүлэлт\n1:59 Өсөлтийн үе\n2:23 Хилийн цаадах Монголчууд\n2:45 Өнөөдрийн асуудал\n3:07 Дүгнэлт\n\nЭх сурвалж: ҮСХ · НҮБ World Population Prospects · 1918 оны тооллого · Хятадын 2020 оны тооллого · Montsame\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
   "file": "youtube-final.mp4",
-  "thumbnail": "thumbnail.png"
+  "thumbnail": "thumbnail.png",
+  "url": "https://youtu.be/sCZ7Xtg2U0s"
  },
  "buffer": {
-  "youtube_post": "6b209e2a48a3319c550efede",
+  "youtube_post": "deleted 2026-12-17 (hand upload live; Buffer post 6b238bb56243c0beaaf2f534 via network)",
   "asset": "6b20ae385d25bee84e6521a1",
-  "scheduled": "hand upload 2026-12-17 (Buffer fallback 2026-12-22T19:20+08:00)",
+  "scheduled": "hand upload 2026-12-17 15:12",
   "asset_prev": "6b20a3f41dd9daae801af0e5",
   "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
  },
  "facebook_full": {
   "type": "post",
-  "dueAt": "shareNow right after the hand upload is live",
+  "dueAt": "sent 2026-12-17 15:26",
   "asset": "6b20ae385d25bee84e6521a1",
-  "text": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө Монгол яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳\n\nМонголын хүн ам хэдэн сая байвал зүгээр гэж бодож байна? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
-  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)"
+  "text": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө Монгол яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳\n\nМонголын хүн ам хэдэн сая байвал зүгээр гэж бодож байна? 👇\n\n▶️ YouTube: https://youtu.be/sCZ7Xtg2U0s\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)",
+  "post": "6b238e917f34d5a51fe2d55b"
  }
 }

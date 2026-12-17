@@ -21,7 +21,8 @@
   "type": "post",
   "dueAt": "2026-12-19T20:30:00+08:00",
   "asset": "6b22fc006912c81496d1319c",
-  "text": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр явдаг. Жолооч нар муудаа юу, зам цөөндөө юу? 🚗\n\nТүгжрэлийг юу шийдэх вэ гэж бодож байна? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #улаанбаатар #түгжрэл",
-  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)"
+  "text": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр явдаг. Жолооч нар муудаа юу, зам цөөндөө юу? 🚗\n\nТүгжрэлийг юу шийдэх вэ гэж бодож байна? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #улаанбаатар #түгжрэл",
+  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)",
+  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
  }
 }
