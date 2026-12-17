@@ -1,5 +1,5 @@
 {
- "chars": 53868,
+ "chars": 59643,
  "log": [
   {
    "date": "2026-12-14",
@@ -360,6 +360,56 @@
    "date": "2026-12-16",
    "chars": 444,
    "what": "episodes/012-hoomii"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 560,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 451,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 872,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 536,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 510,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 540,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 681,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 660,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 537,
+   "what": "episodes/L009-baylag"
+  },
+  {
+   "date": "2026-12-17",
+   "chars": 428,
+   "what": "episodes/L009-baylag"
   }
  ]
 }

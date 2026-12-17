@@ -1,0 +1,22 @@
+{
+ "dueAt": "hand upload 2026-12-19 (сондгой → хэрэглэгч гараар)",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Дэлхийн хамгийн том зэс, нүүрсний ордуудын хоёр нь манайд. Тэгвэл яагаад баян биш байна вэ? ⛏️\n\n0:00 Эхлэл\n0:40 Газар доорх газрын зураг\n1:14 Оюу толгой\n2:14 Тавантолгой\n2:50 Алт, уран, ховор элемент\n3:26 Хэр их вэ\n4:03 Яагаад баян биш вэ\n4:49 Бусад улс юу хийсэн бэ\n5:32 Монгол юу хийж байна\n6:06 Дүгнэлт\n\nЭх сурвалж: USGS Minerals Yearbook, Mineral Commodity Summaries 2025 · Rio Tinto (Оюу толгой) · Эрдэнэс Тавантолгой · Гаалийн ерөнхий газар · Orano, Монцамэ · Дэлхийн банк · ОУВС (2017) · Norges Bank Investment Management · Ирээдүйн өв сангийн тухай хууль (2016), Үндэсний баялгийн сангийн тухай хууль (2024)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #уулуурхай",
+  "tags": "mongolmag, монгол, уул уурхай, Оюу толгой, Тавантолгой, баялаг, Mongolia mining",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_full": {
+  "type": "post",
+  "dueAt": "shareNow right after the hand upload is live",
+  "text": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️\n\nМонголын баялгийг юунд зарцуулах ёстой гэж бодож байна? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #уулуурхай",
+  "rule": "post only after the YouTube video is live; FB only (IG gets the 9:16 summary)",
+  "link_rule": "{YOUTUBE_LINK} = the video's youtu.be link once it is live"
+ }
+}

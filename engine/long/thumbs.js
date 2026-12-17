@@ -157,6 +157,18 @@ window.THUMBS = {
    ${COL(88, 228, [['Улаанбаатар', 124, null, 0], ['яагаад', 112, null, 10], ['түгжирдэг?', 136, RED, 6]])}
    ${PILL(92, 808, 'Гүйж яваа хүний хурдтай тэнцүү', 44)}`;
 } },
+// ---------------------------------------------------------------- L009  Монголын газар доорх баялаг хэр их вэ?
+// Mongolia lit in gold, sparkling mineral points under it; the two giant deposits named
+'L009-baylag': { mood: ['#FFB020', .16, '72% 46%'], flare: 560, html: () => {
+  const v = { type: 'merc', box: [[87.7, 41.6], [119.9, 52.1]], rect: [960, 250, 880, 470] };
+  const PTS = [[[106.86, 43.0], '#FF8A4C', 'ОЮУ ТОЛГОЙ', -26, 52, 'end'], [[105.5, 43.6], '#E6E6F0', 'ТАВАНТОЛГОЙ', -30, -30, 'end'], [[104.07, 49.03], '#FF8A4C', '', 0, 0], [[106.2, 48.75], '#FFD21A', '', 0, 0], [[114.3, 48.4], '#5BE36A', '', 0, 0], [[110.3, 43.9], '#5BE36A', '', 0, 0], [[98.5, 47.2], '#FFD21A', '', 0, 0], [[92.5, 48.6], '#A77BFF', '', 0, 0]];
+  const map = MAP(v, { [MN]: { fill: '#F2A516', stroke: '#fff', sw: 3.5, glow: 46 } }, (P) => PTS.map(([ll, c, l, dx, dy, an], i) => {
+    const big = i < 2; return PT(P, ll, big ? 40 : 22, c, 30, .45) + PT(P, ll, big ? 17 : 10, '#fff', 18) + (l ? LBL(P, ll, l, dx, dy, 40, '#fff', 1, an, 800) : ''); }).join(''), 50);
+  return `${map}
+   ${LOGO}
+   ${COL(88, 236, [['Монголын', 112, null, 0], ['баялаг', 200, '#FFC21A', 4], ['хэр их вэ?', 118, null, 10]])}
+   ${PILL(92, 812, '≈80 төрлийн ашигт малтмал', 44, '#FFC21A')}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
