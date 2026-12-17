@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Контентын самбарын өгөгдөл.
 
-SCHEDULE.md-ийн хуваарь, Buffer-т товлосон постын бичлэг (episodes/buffer-live.json),
-Buffer-ийн сүүлд авсан төлөв (episodes/buffer-snapshot.json) болон episode хавтас дахь
-файлуудаас контент бүрийн мөрийг үүсгэнэ. Гараар бичсэн мөр байхгүй.
+Мөр бүр нэг пост. Гурван эх сурвалжаас үүснэ:
+  1. episodes/buffer-snapshot.json — Buffer-т байгаа (товлосон, гарсан) пост. FB+IG хос нэг мөр болно.
+     Постыг episodes/buffer-live.json, episodes/<анги>/posts.json дахь дугаараар нь ангитай холбоно.
+  2. episodes/dashboard-extra.json — Buffer-т байхгүй мөр: гараар оруулах урт бичлэг, товлоогүй бэлэн
+     богино бичлэг, FB-д тавих YouTube линк, Buffer-ийн ноорог.
+  3. youtube-shorts/README.md — YouTube Shorts-ийг гараар оруулах жагсаалт (өдөрт 1).
 
     python3 engine/dashboard_data.py        →  preview/dashboard/plan.json, usage.json
 
-Шат (stage):
-  planned    хуваарьт байгаа, ажил эхлээгүй
-  wip        episode хавтас / cards.js үүссэн, SCHEDULE.md-д 🎬 тэмдэггүй
-  ready      SCHEDULE.md-д 🎬 (файл бэлэн, Buffer-т товлоогүй)
-  scheduled  Buffer-т товлосон        published  Buffer нийтэлсэн        error  Buffer нийтэлж чадаагүй
+Төрөл (slot):  long урт бичлэг (YouTube) · link урт бичлэг FB-д (линк) · short богино (FB, IG) · ytshort YouTube Shorts
+Шат (stage):   planned · ready (бэлэн, товлоогүй / гараар оруулна) · scheduled · published · error
 """
 import datetime, glob, json, os, re
 
@@ -19,146 +19,149 @@ import el_usage
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "preview", "dashboard")
-SLOTS = [("card", "09:00", "Карт"), ("short", "12:00", "Shorts"), ("long", "19:00", "Урт бичлэг"),
-         ("summary", "19:30", "Товч"), ("clip", "21:30", "Клип")]
+SLOT_NAME = {"long": "Урт бичлэг", "link": "FB линк", "short": "Богино", "ytshort": "YouTube Shorts"}
+SLOT_NETS = {"long": "YouTube", "link": "Facebook", "short": "Facebook · Instagram", "ytshort": "YouTube"}
 WEEKDAYS = ["Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан", "Бямба", "Ням"]
-CHANNELS = [("fb", "facebook", "Facebook"), ("ig", "instagram", "Instagram"), ("yt", "youtube", "YouTube")]
+COL = {"facebook": "fb", "instagram": "ig", "youtube": "yt"}
+LABEL = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube"}
 WORD = {"sent": "published", "scheduled": "scheduled", "sending": "scheduled", "error": "error",
         "draft": "ready", "needs_approval": "ready"}
 UB = datetime.timezone(datetime.timedelta(hours=8))  # Asia/Ulaanbaatar, зуны цаггүй
-warnings = []
 
 
 def load(*parts):
     return json.load(open(os.path.join(ROOT, *parts), encoding="utf-8"))
 
 
-def parse_cell(text):
-    """'L003c Харх ба товчлуур ✅' → ('L003c', 'Харх ба товчлуур', 'scheduled')"""
-    text = text.strip()
-    if text in ("—", "-", ""):
-        return None
-    mark = "scheduled" if "✅" in text else "ready" if "🎬" in text else "error" if "⚠" in text else ""
-    text = re.sub(r"\(.*?\)", "", re.sub("[✅🎬⚠️]", "", text)).strip()
-    code, _, rest = text.partition(" ")
-    return code, rest.strip(), mark
+def episode_title(name):
+    path = os.path.join(ROOT, "episodes", name, "script.json")
+    if os.path.exists(path):
+        return re.sub(r"\s*\(.*?\)\s*$", "", json.load(open(path, encoding="utf-8")).get("title") or "")
+    return ""
 
 
-def schedule_rows():
-    for line in open(os.path.join(ROOT, "SCHEDULE.md"), encoding="utf-8"):
-        m = re.match(r"\|\s*(\d\d)/(\d\d)\s*\|(.*)\|\s*$", line)
-        if not m:
-            continue
-        month, day = int(m.group(1)), int(m.group(2))
-        date = datetime.date(2026 if month >= 6 else 2027, month, day)
-        cells = [c for c in m.group(3).split("|")]
-        if len(cells) == len(SLOTS):
-            yield date, [parse_cell(c) for c in cells]
+def episode_of_code(code):
+    hits = [os.path.basename(h) for h in sorted(glob.glob(os.path.join(ROOT, "episodes", code + "-*"))) if os.path.isdir(h)]
+    return hits[0] if hits else ""
 
 
-def episode_dir(prefix):
-    hits = [h for h in sorted(glob.glob(os.path.join(ROOT, "episodes", prefix + "*"))) if os.path.isdir(h)]
-    return hits[0] if hits else None
+def post_episodes():
+    """Buffer-ийн постын дугаар → ангийн хавтас."""
+    ids = {}
+    for e in load("episodes", "buffer-live.json")["posts"]:
+        for key in COL:
+            if isinstance(e.get(key), str):
+                ids[e[key]] = e["episode"].split("/")[0]
+    for path in glob.glob(os.path.join(ROOT, "episodes", "*", "posts.json")):
+        for found in re.findall(r"\b6b[0-9a-f]{22}\b", open(path, encoding="utf-8").read()):
+            ids.setdefault(found, os.path.basename(os.path.dirname(path)))
+    return ids
 
 
-def steps(slot, folder):
-    """Хийгдэж буй ажлын аль алхам нь бэлэн болсныг файлаар нь тодорхойлно."""
-    has = lambda name: os.path.exists(os.path.join(folder, name))
-    if slot == "card":
-        todo = [("карт", has("cards.js"))]
-    elif slot == "long":
-        todo = [("скрипт", has("script.json") or has("script.md")), ("дуу", has("timing.json")),
-                ("зураглал", has("scenes.js")), ("thumbnail", has("thumbnail.png"))]
-    else:
-        todo = [("скрипт", has("script.json")), ("дуу", has("timing.json")), ("зураглал", has("scenes.js"))]
-    done = [name for name, ok in todo if ok]
-    left = [name for name, ok in todo if not ok]
-    if not done:
-        return ""
-    if not left:
-        return ", ".join(done).capitalize() + " бэлэн · рендер, шалгалт үлдсэн"
-    return ", ".join(done).capitalize() + " бэлэн · дараагийнх нь " + left[0]
+def shorts_list():
+    text = open(os.path.join(ROOT, "youtube-shorts", "README.md"), encoding="utf-8").read()
+    pattern = r"^## (\d\d)\. (.*?)\s+·\s+(\d{1,2})/(\d{1,2})\n.*?\*\*Тайлбар:\*\*\n```\n(.*?)\n.*?- \[(.)\]"
+    for m in re.finditer(pattern, text, re.S | re.M):
+        month, day = int(m.group(3)), int(m.group(4))
+        yield {"n": m.group(1), "title": m.group(2), "date": datetime.date(2026 if month >= 6 else 2027, month, day),
+               "match": m.group(5).strip(), "done": m.group(6) == "x"}
+
+
+def blank(date, time, slot, code, title, how="buffer"):
+    row = {"key": "", "date": date.isoformat(), "weekday": WEEKDAYS[date.weekday()], "time": time, "slot": slot,
+           "slot_name": "Гараар" if (slot, how) == ("ytshort", "hand") else SLOT_NAME[slot] + (" · гараар" if how == "hand" else ""), "code": code, "title": title,
+           "nets": SLOT_NETS[slot], "how": how, "stage": "planned", "note": "", "match": ""}
+    for col in LABEL:
+        row[col] = ""
+        row[col + "_status"] = ""
+    return row
 
 
 def main():
-    posts_by_episode = {e["episode"]: e for e in load("episodes", "buffer-live.json")["posts"]}
     snapshot = load("episodes", "buffer-snapshot.json")
-    seen = {p["id"]: p for p in snapshot["posts"]}
+    ids = post_episodes()
+    shorts = list(shorts_list())
+    extra_doc = load("episodes", "dashboard-extra.json")
+    extra, skip = extra_doc["rows"], extra_doc.get("skip_posts", {})
     rows = []
-    for date, cells in schedule_rows():
-        long_cell = cells[2]
-        long_code = long_cell[0] if long_cell else ""
-        long_title = long_cell[1] if long_cell else ""
-        for (slot, slot_time, slot_name), cell in zip(SLOTS, cells):
-            if not cell:
-                continue
-            code, rest, mark = cell
-            # богино бичлэгийн хавтас "003-…", бусад нь кодоороо ("L003-…", "L003s-…"); карт нь урт бичлэгийнхээ хавтсанд
-            folder = episode_dir((re.sub(r"\D", "", code).zfill(3) if slot == "short" else code) + "-")
-            name = os.path.basename(folder) if folder else ""
-            entry = posts_by_episode.get(name + "/cards" if slot == "card" else name) if name else None
 
-            title = long_title
-            if slot == "clip" and rest:
-                title = rest
-            if slot == "short":
-                title = rest or "Сэдэв сонгоогүй"
-                if folder and os.path.exists(os.path.join(folder, "script.json")):
-                    title = load("episodes", name, "script.json").get("title") or title
-
-            row = {"key": f"{date.isoformat()}_{slot}", "date": date.isoformat(), "weekday": WEEKDAYS[date.weekday()],
-                   "time": slot_time, "slot": slot, "slot_name": slot_name,
-                   "code": code, "title": title,
-                   "nets": "YouTube" if slot == "long" else "Facebook · Instagram",
-                   "stage": "planned", "note": ""}
-            for col, _, _ in CHANNELS:
-                row[col] = ""
-                row[col + "_status"] = ""
-
-            ids = {}
-            if entry:
-                for col, key, _ in CHANNELS:
-                    if entry.get(key) and not str(entry.get(key + "_status", "")).startswith("draft"):
-                        ids[col] = entry[key]
-            if ids:
-                words, due = [], []
-                for col, key, label in CHANNELS:
-                    if col not in ids:
-                        continue
-                    post = seen.get(ids[col])
-                    if not post:
-                        warnings.append(f"{row['key']}: {label} пост {ids[col]} Buffer-ийн бичлэгт алга")
-                    status = post["status"] if post else "scheduled"
-                    row[col], row[col + "_status"] = ids[col], status
-                    words.append(WORD.get(status, "scheduled"))
-                    if post and post.get("dueAt") and status != "error":
-                        due.append(datetime.datetime.fromisoformat(post["dueAt"].replace("Z", "+00:00")).astimezone(UB))
-                row["stage"] = ("error" if "error" in words else "published" if all(w == "published" for w in words)
-                                else "scheduled" if any(w in ("scheduled", "published") for w in words) else "ready")
-                row["nets"] = " · ".join(label for col, _, label in CHANNELS if col in ids)
-                if due and min(due).date() == date:
-                    row["time"] = min(due).strftime("%H:%M")
-                if row["stage"] == "error":
-                    faults = [seen[i].get("fault", "") for i in ids.values() if i in seen and seen[i]["status"] == "error"]
-                    row["note"] = entry.get("note_mn") or " · ".join(f for f in faults if f)
+    # 1. Buffer-т байгаа постууд (устгагдсан = "carried", ноорог хоёрыг алгасна)
+    posts = [p for p in snapshot["posts"] if not p.get("carried") and p["status"] not in ("draft", "needs_approval") and p.get("dueAt") and p["id"] not in skip]
+    for p in sorted(posts, key=lambda p: p["dueAt"]):
+        due = datetime.datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(UB)
+        col, name = COL[p["channel"]], ids.get(p["id"], "")
+        code = name.split("-")[0]
+        is_long = bool(re.fullmatch(r"L\d+", code))
+        how, match = "buffer", ""
+        if name:
+            slot = ("long" if col == "yt" else "link") if is_long else "ytshort" if col == "yt" else "short"
+            title = episode_title(name) or p["title"]
+            if "зураг" in (p.get("media") or ""):  # хуучин баримт карт (одоо хийдэггүй)
+                slot, code = "short", code + " карт"
+        else:
+            hand_long = next((e for e in extra if e.get("match") and p["title"].startswith(e["match"])), None) if col == "yt" else None
+            short = next((s for s in shorts if p["title"].startswith(s["match"])), None) if col == "yt" else None
+            if hand_long:
+                slot, code, title, how, match = "long", hand_long["code"], hand_long["title"], "hand", hand_long["match"]
+            elif short:
+                slot, code, title, how, match = "ytshort", "Shorts " + short["n"], short["title"], "hand", short["match"]
+                short["seen"] = True
+            elif col == "fb" and not p.get("media"):
+                slot, title = "link", p["title"]
             else:
-                if mark in ("scheduled", "error"):
-                    warnings.append(f"{row['key']}: SCHEDULE.md-д тэмдэгтэй ч Buffer-ийн постын дугаар алга")
-                made = folder and (slot != "card" or os.path.exists(os.path.join(folder, "cards.js")))
-                if mark == "ready":
-                    row["stage"] = "ready"
-                elif made:
-                    row["stage"] = "wip"
-                    row["note"] = steps(slot, folder)
+                slot, title, how = "short", p["title"] or "Гараар тавьсан пост", "hand"
+        if name and col == "yt" and is_long and p["id"] not in [e.get("youtube") for e in load("episodes", "buffer-live.json")["posts"]]:
+            how = "hand"  # posts.json-д бичигдсэн, гараар оруулсан урт бичлэг
+        mate = next((r for r in rows if slot == "short" and r["slot"] == "short" and r["date"] == due.date().isoformat()
+                     and not r[col] and (r["code"], r["title"]) == (code, title) and (r["fb"] or r["ig"])), None)
+        row = mate or blank(due.date(), due.strftime("%H:%M"), slot, code, title, how)
+        row[col], row[col + "_status"], row["match"] = p["id"], p["status"], match
+        if p["status"] == "error":
+            row["note"] = p.get("fault", "")
+        if not mate:
             rows.append(row)
+    for row in rows:
+        words = [WORD.get(row[c + "_status"], "scheduled") for c in LABEL if row[c]]
+        row["stage"] = ("error" if "error" in words else "published" if all(w == "published" for w in words) else "scheduled")
+        if row["slot"] == "short":
+            row["nets"] = " · ".join(LABEL[c] for c in LABEL if row[c])
 
-    rows.sort(key=lambda r: (r["date"], [s[0] for s in SLOTS].index(r["slot"])))
+    # 2. Buffer-т байхгүй мөрүүд. Ижил код+төрөлтэй мөр Buffer-ээс гарсан бол хасна.
+    have = {(r["code"], r["slot"]) for r in rows}
+    for e in extra:
+        if (e["code"], e["slot"]) in have:
+            continue
+        if e["slot"] == "link" and any(r["code"] == e["code"] and r["slot"] == "link" for r in rows):
+            continue
+        title = e.get("title") or episode_title(episode_of_code(e["code"]))
+        row = blank(datetime.date.fromisoformat(e["date"]), e["time"], e["slot"], e["code"], title, e.get("how", "buffer"))
+        row["stage"] = "planned" if e["slot"] == "link" else "ready"
+        row["note"], row["match"] = e.get("note", ""), e.get("match", "")
+        if e.get("yt"):
+            row["yt"], row["yt_status"] = e["yt"], "draft"
+        rows.append(row)
+
+    # 3. YouTube Shorts — гараар, өдөрт 1
+    for s in shorts:
+        if s.get("seen"):
+            continue
+        row = blank(s["date"], "19:00", "ytshort", "Shorts " + s["n"], s["title"], "hand")
+        row["stage"], row["match"] = ("published" if s["done"] else "ready"), s["match"]
+        rows.append(row)
+
+    order = list(SLOT_NAME)
+    rows.sort(key=lambda r: (r["date"], r["time"], order.index(r["slot"]), r["code"]))
+    used_keys = {}
+    for row in rows:
+        base = f"{row['date']}_{row['slot']}_{row['code'] or row['time']}".replace(" ", "")
+        used_keys[base] = used_keys.get(base, 0) + 1
+        row["key"] = base if used_keys[base] == 1 else f"{base}_{used_keys[base]}"
     now = datetime.datetime.now(UB)
     code = open(os.path.abspath(__file__), encoding="utf-8").read()
     os.makedirs(OUT, exist_ok=True)
     json.dump({"rows": rows, "meta": [
         {"label": "dashboard_data.py", "value": code, "type": "code", "lang": "python"},
-        {"label": "Оролт", "value": "SCHEDULE.md · episodes/buffer-live.json · episodes/buffer-snapshot.json · episodes/<анги>/ доторх файлууд"},
+        {"label": "Оролт", "value": "episodes/buffer-snapshot.json · episodes/buffer-live.json · episodes/<анги>/posts.json, script.json · episodes/dashboard-extra.json · youtube-shorts/README.md"},
         {"label": "Buffer-ийн төлөв бичигдсэн цаг", "value": snapshot["takenAt"]},
         {"label": "Үүсгэсэн цаг", "value": now.isoformat(timespec="seconds")},
     ]}, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -177,8 +180,6 @@ def main():
     for r in rows:
         count[r["stage"]] = count.get(r["stage"], 0) + 1
     print(f"{len(rows)} мөр · {count} · ElevenLabs {used}/{el_usage.LIMIT}")
-    for w in warnings:
-        print("  ⚠", w)
 
 
 if __name__ == "__main__":

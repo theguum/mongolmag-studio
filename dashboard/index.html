@@ -47,30 +47,20 @@
 .mm-st{display:inline-flex;align-items:center;gap:.35rem;font-size:var(--cds-font-size-caption);white-space:nowrap}
 .mm-name,.mm-note{grid-column:2/-1;font-size:var(--cds-font-size-caption);overflow-wrap:anywhere}
 .mm-name{color:var(--color-fg-muted)}
-.mm-grid{margin-top:.75rem}
-.mm-rows{position:relative;min-height:12rem}
-.mm-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,2.9rem);column-gap:.25rem;align-items:center;padding:.3rem 0;border-top:1px solid var(--color-border-line)}
-.mm-row--head{padding-top:0;border-top:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.mm-row--head>:not(.mm-c-day),.mm-cellbox{display:flex;justify-content:center;text-align:center}
-.mm-c-day{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5rem}
-.mm-d{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
-.mm-wd,.mm-lt{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.mm-lt{flex:1 1 13rem;min-width:0;overflow-wrap:anywhere}
-.mm-row--today .mm-wd::after{content:" · өнөөдөр";color:var(--color-fg)}
-.mm-cell{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:1.75rem;padding:0;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:1.1rem;cursor:pointer}
-.mm-cell:hover{background:color-mix(in srgb,var(--color-fg) 8%,transparent)}
-.mm-cell:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
-.mm-none{color:var(--color-fg-muted)}
-.mm-tip{position:absolute;z-index:2;display:grid;gap:.15rem;width:max-content;max-width:min(18rem,100%);padding:.5rem .65rem;border:1px solid var(--cds-border);border-radius:var(--cds-radius);background:var(--cds-surface-popover);box-shadow:var(--cds-shadow-popover);font-size:var(--cds-font-size-caption);pointer-events:none}
-.mm-tip span{color:var(--cds-text-secondary)}
+.mm-tablebox{margin-top:.75rem;overflow-x:auto;min-height:12rem}
+.mm-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.mm-table th{padding:0 .5rem .35rem 0;text-align:left;font-weight:400;color:var(--color-fg-muted);white-space:nowrap}
+.mm-table td{padding:.4rem .5rem .4rem 0;border-top:1px solid var(--color-border-line);vertical-align:baseline}
+.mm-table td:first-child{font-size:var(--cds-font-size-body);min-width:11rem;overflow-wrap:anywhere}
+.mm-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+.mm-tr--today td{background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
+.mm-hand{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.2rem}
 .mm-notes summary{cursor:pointer;color:var(--color-fg-muted)}
 .mm-notes dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem 1rem;margin:.75rem 0}
 .mm-notes dt{font-weight:var(--cds-font-weight-medium)}
 .mm-notes dd{margin:0;color:var(--color-fg-muted)}
 .mm-notes p{margin:0;max-width:64ch;color:var(--color-fg-muted)}
 @container mm (max-width:36rem){
-.mm-row{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mm-row>.mm-c-day{grid-column:1/-1}
 .mm-notes dl{grid-template-columns:minmax(0,1fr)}
 .mm-notes dd{margin-bottom:.35rem}
 }
@@ -109,7 +99,6 @@
 <li class="mm-s-published"><i class="mm-dot"></i>Нийтлэгдсэн <b data-draw="n-published" class="dash-skeleton">—</b></li>
 <li class="mm-s-scheduled"><i class="mm-dot"></i>Товлосон <b data-draw="n-scheduled" class="dash-skeleton">—</b></li>
 <li class="mm-s-ready"><i class="mm-dot"></i>Бэлэн, товлоогүй <b data-draw="n-ready" class="dash-skeleton">—</b></li>
-<li class="mm-s-wip"><i class="mm-dot"></i>Хийгдэж байна <b data-draw="n-wip" class="dash-skeleton">—</b></li>
 <li class="mm-s-planned"><i class="mm-dot"></i>Төлөвлөсөн <b data-draw="n-planned" class="dash-skeleton">—</b></li>
 <li class="mm-s-error"><i class="mm-dot"></i>Алдаа <b data-draw="n-errors" class="dash-skeleton">—</b></li>
 </ul>
@@ -118,38 +107,43 @@
 <h2 class="mm-h">Чамаас хэрэгтэй зүйлс</h2>
 <ul class="mm-needs">
 <li data-view="need-err" hidden>Алдаатай постыг шийднэ:<ul class="mm-errs" data-draw="errors"></ul></li>
-<li data-view="need-ready" hidden><b data-draw="n-ready">—</b> пост бэлэн боловч товлогдоогүй байна. Buffer-ийн дараалалд зай гарсны дараа чатад бичвэл товлогдоно.</li>
-<li>Урт бичлэг YouTube-д гарсны дараа YouTube Studio-д thumbnail болон төгсгөлийн дэлгэцийг нь тавина.</li>
+<li data-view="need-hand" hidden>Өнөөдөр, маргааш YouTube-д гараар оруулах бичлэг (файлыг нь чатаар өгсөн):<ul class="mm-hand" data-draw="hand"></ul></li>
+<li data-view="need-ready" hidden><b data-draw="n-ready">—</b> бичлэг бэлэн, ээлжээ хүлээж байна. Buffer-ийн дараалалд зай гармагц би товлоно, гараар оруулахыг нь чи оруулна.</li>
+<li>Урт бичлэг YouTube-д гарсны дараа YouTube Studio-д нүүр зураг (thumbnail) болон төгсгөлийн дэлгэцийг нь тавина.</li>
+<li>L004 бичлэгт YouTube Studio-оос «AI-аар хийсэн» шошгыг асаана.</li>
 </ul>
 </section>
 <section id="days" data-embeddable>
 <h2 class="mm-h">Ойрын өдрүүд</h2>
-<p class="mm-sub">Өчигдрөөс эхлээд дараагийн дөрвөн өдөр. Цагийг Улаанбаатарын цагаар бичсэн.</p>
+<p class="mm-sub">Өчигдрөөс эхлээд дараагийн дөрвөн өдөр. Урт бичлэг YouTube-д 12:00-д гарна. Цагийг Улаанбаатарын цагаар бичсэн.</p>
 <div class="mm-days dash-skeleton" data-draw="days"></div>
 </section>
-<section class="mm-card" id="schedule" data-embeddable>
-<h2 class="mm-h">Бүх хуваарь</h2>
-<p class="mm-sub"><span data-draw="long-total">—</span> урт бичлэгт хүрэх хүртэлх өдөр бүрийн пост. Дугуй дүүрэх тусам ажил урагшилсан гэсэн үг. Дугуй дээр дарвал дэлгэрэнгүй нь гарна.</p>
-<div class="mm-grid" role="table" aria-label="Өдөр бүрийн постын төлөв">
-<div class="mm-row mm-row--head" role="row"><span class="mm-c-day" role="columnheader">Өдөр, урт бичлэг</span><span role="columnheader">Карт</span><span role="columnheader">Shorts</span><span role="columnheader">Урт</span><span role="columnheader">Товч</span><span role="columnheader">Клип</span></div>
-<div class="mm-rows dash-skeleton" data-draw="matrix"></div>
+<section class="mm-card" id="longs" data-embeddable>
+<h2 class="mm-h">Урт бичлэгүүд</h2>
+<p class="mm-sub">Хийсэн <span data-draw="long-total">—</span> урт бичлэг YouTube-д хэзээ, яаж гарах вэ. Сондгой дугаартайг чи гараар, тэгш дугаартайг Buffer оруулна.</p>
+<div class="mm-tablebox">
+<table class="mm-table">
+<thead><tr><th>Бичлэг</th><th>Өдөр</th><th>Цаг</th><th>Яаж</th><th>Төлөв</th></tr></thead>
+<tbody data-draw="longs"></tbody>
+</table>
 </div>
 </section>
 <details class="mm-notes" id="notes">
 <summary>Төлөв бүр юу гэсэн үг вэ, өгөгдөл хаанаас ирдэг вэ</summary>
 <dl>
-<dt>Төлөвлөсөн</dt><dd>Сэдэв нь хуваарьт орсон, ажил эхлээгүй.</dd>
+<dt>Төлөвлөсөн</dt><dd>Хуваарьт орсон, цаг нь болоогүй. Жишээ нь урт бичлэг YouTube-д гарсны дараа Facebook-т тавих линк.</dd>
 <dt>Хийгдэж байна</dt><dd>Скрипт, дуу, зураглалын аль нэг нь хийгдэж байгаа.</dd>
 <dt>Бэлэн, товлоогүй</dt><dd>Файл нь бэлэн. Buffer-ийн дараалалд зай гарахыг хүлээж байгаа.</dd>
+<dt>Чи гараар оруулна</dt><dd>Файл нь бэлэн, чатаар өгсөн. YouTube-д чи өөрөө оруулна.</dd>
 <dt>Товлосон</dt><dd>Buffer-т гарах цаг нь товлогдсон.</dd>
-<dt>Нийтлэгдсэн</dt><dd>Сувагтаа гарсан.</dd>
+<dt>Нийтлэгдсэн</dt><dd>Сувагтаа гарсан. Гараар оруулсан бичлэгийг YouTube-д гарсны дараа Buffer өөрөө таньдаг.</dd>
 <dt>Алдаа</dt><dd>Buffer нийтэлж чадаагүй.</dd>
 </dl>
-<p>Товлосон, нийтлэгдсэн, алдаатай эсэхийг хуудсыг нээх бүрд Buffer-ээс уншина. Төлөвлөсөн, хийгдэж байгаа, бэлэн болсон эсэх нь чатаар ажил хийх бүрд шинэчлэгддэг файлаас ирнэ.</p>
+<p>Товлосон, нийтлэгдсэн, алдаатай эсэхийг хуудсыг нээх бүрд Buffer-ээс уншина. Төлөвлөсөн, бэлэн болсон эсэх нь чатаар ажил хийх бүрд шинэчлэгддэг файлаас ирнэ.</p>
 </details>
 </div>
 <script>
-const SLOTS = ['card', 'short', 'long', 'summary', 'clip'];
+const SLOTS = ['long', 'link', 'short', 'ytshort'];
 const STATES = ['planned', 'wip', 'ready', 'scheduled', 'published', 'error'];
 const num = d3.format(',');
 const todayUB = () => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
@@ -193,6 +187,7 @@ const boardFn = (plan, buffer) => {
   const live = new Map((buffer || []).map((post) => [post.id, post]));
   const word = {sent: 'published', scheduled: 'scheduled', sending: 'scheduled', error: 'error', draft: 'ready', needs_approval: 'ready'};
   const label = {planned: 'Төлөвлөсөн', wip: 'Хийгдэж байна', ready: 'Бэлэн, товлоогүй', scheduled: 'Товлосон', published: 'Нийтлэгдсэн', error: 'Алдаа'};
+  const sentYt = (buffer || []).filter((post) => post.channel === 'youtube' && post.status === 'sent');
   return plan.map((item) => {
     const posts = [['fb', 'Facebook'], ['ig', 'Instagram'], ['yt', 'YouTube']].filter(([col]) => item[col]).map(([col, name]) => {
       const post = live.get(item[col]);
@@ -203,16 +198,20 @@ const boardFn = (plan, buffer) => {
       status = posts.some((post) => post.status === 'error') ? 'error'
         : posts.every((post) => post.status === 'published') ? 'published'
         : posts.some((post) => post.status === 'scheduled' || post.status === 'published') ? 'scheduled' : 'ready';
+    } else if (item.match && item.nets === 'YouTube' && sentYt.some((post) => post.title.startsWith(item.match))) {
+      status = 'published';
     }
+    const hand = item.how === 'hand';
     const faults = posts.filter((post) => post.status === 'error').map((post) => post.name + ': ' + (post.fault || 'нийтлэгдсэнгүй')).join(' · ');
     return {
       key: item.key, date: item.date, weekday: item.weekday, time: item.time, slot: item.slot, slot_name: item.slot_name,
-      code: item.code, title: item.title, nets: item.nets, status, label: label[status] || status,
-      note: status === 'error' ? (item.note || faults) : status === 'wip' ? item.note : '',
+      code: item.code, title: item.title, nets: item.nets, how: hand ? 'Гараар' : 'Buffer', status,
+      label: hand && status === 'ready' ? 'Чи гараар оруулна' : label[status] || status,
+      note: status === 'error' ? (item.note || faults) : status === 'ready' ? item.note : '',
     };
   });
 };
-dash.calc('board', {inputs: ['plan', 'buffer'], fn: boardFn, title: 'Контент бүрийн төлөв', description: 'Төлөвлөгөөний мөр бүрийг Buffer-ийн постуудтай дугаараар нь тулгаж, одоогийн төлөвийг гаргана. Buffer-ийн сүүлийн 60 постод багтаагүй хуучин постод файлд хадгалсан төлөвийг хэрэглэнэ.'});
+dash.calc('board', {inputs: ['plan', 'buffer'], fn: boardFn, title: 'Контент бүрийн төлөв', description: 'Төлөвлөгөөний мөр бүрийг Buffer-ийн постуудтай дугаараар нь тулгаж, одоогийн төлөвийг гаргана. Buffer-ийн сүүлийн 100 постод багтаагүй хуучин постод файлд хадгалсан төлөвийг хэрэглэнэ.'});
 dash.calc('board_saved', {inputs: ['plan'], fn: boardFn, title: 'Контент бүрийн төлөв (хадгалсан)', description: 'Buffer уншигдаагүй үед: төлөвлөгөөний файлд сүүлд хадгалсан төлөв.'});
 
 const totalsFn = (board) => {
@@ -257,6 +256,10 @@ const pick = () => {
   const tag = live ? '' : '_saved';
   return {live, tag, board: dash.data('board' + tag), totals: dash.data('totals' + tag), queue: dash.data('queue' + tag)};
 };
+const handRows = (rows) => {
+  const today = todayUB();
+  return rows.filter((row) => row.how === 'Гараар' && row.status === 'ready' && row.date <= shift(today, 1));
+};
 const view = (name, on) => document.querySelectorAll('[data-view="' + name + '"]').forEach((el) => { el.hidden = !on; });
 
 document.querySelectorAll('.mm').forEach((el) => el.style.setProperty('--mm-series', dash.colors[0]));
@@ -274,6 +277,7 @@ dash.onData(() => {
   view('err-none', Boolean(row) && row.errors === 0);
   view('need-err', Boolean(row) && row.errors > 0);
   view('need-ready', Boolean(row) && row.ready > 0);
+  view('need-hand', board.status === 'ok' && handRows(board.data).length > 0);
 });
 
 dash.draw('today', (el) => { el.textContent = md(todayUB()); });
@@ -391,58 +395,47 @@ dash.draw('days', (el) => {
   }));
 });
 
-dash.draw('matrix', (el) => {
+dash.draw('hand', (el) => {
   const {tag, board} = pick();
-  el.classList.toggle('dash-skeleton', board.status === 'loading');
   if (board.status !== 'ok') { el.replaceChildren(); return; }
   const source = 'board' + tag;
+  el.replaceChildren(...handRows(board.data).map((row) => {
+    const where = 'key=' + row.key;
+    const item = h('li');
+    item.append(mark(h('span', '', md(row.date)), source, 'date', where), ' ', mark(h('span', '', row.time), source, 'time', where), ' · ',
+      mark(h('b', '', row.code), source, 'code', where), ' ', mark(h('span', '', row.title), source, 'title', where));
+    return item;
+  }));
+});
+
+dash.draw('longs', (el) => {
+  const {tag, board} = pick();
+  if (board.status !== 'ok') {
+    const cell = h('td', '', board.status === 'error' ? 'Жагсаалтыг ачаалж чадсангүй.' : '');
+    cell.colSpan = 5;
+    const line = h('tr');
+    line.append(cell);
+    el.replaceChildren(line);
+    return;
+  }
+  const source = 'board' + tag;
   const today = todayUB();
-  const tip = h('div', 'mm-tip');
-  tip.hidden = true;
-  tip.setAttribute('role', 'tooltip');
-  const hide = () => { tip.hidden = true; };
-  const show = (button, row) => {
-    tip.replaceChildren(h('b', '', row.slot_name + ' · ' + row.code), h('span', '', row.title), h('span', '', row.label + ' · ' + md(row.date) + ' ' + row.time + ' · ' + row.nets));
-    if (row.note) tip.append(h('span', '', row.note));
-    tip.hidden = false;
-    const box = el.getBoundingClientRect();
-    const at = button.getBoundingClientRect();
-    const left = Math.max(0, Math.min(at.left - box.left + at.width / 2 - tip.offsetWidth / 2, el.clientWidth - tip.offsetWidth));
-    const below = at.bottom - box.top + 6;
-    const above = at.top - box.top - tip.offsetHeight - 6;
-    tip.style.left = left + 'px';
-    tip.style.top = (below + tip.offsetHeight > el.clientHeight && above >= 0 ? above : below) + 'px';
-  };
-  const rows = d3.groups(board.data, (row) => row.date).sort((a, b) => d3.ascending(a[0], b[0])).map(([date, items]) => {
-    const long = items.find((row) => row.slot === 'long') || items[0];
-    const where = 'key=' + long.key;
-    const topic = h('span', 'mm-lt');
-    topic.append(mark(h('span', '', long.code), source, 'code', where), ' · ', mark(h('span', '', long.title), source, 'title', where));
-    const day = h('span', 'mm-c-day');
-    day.setAttribute('role', 'rowheader');
-    day.append(mark(h('span', 'mm-d', md(date)), source, 'date', where), mark(h('span', 'mm-wd', long.weekday), source, 'weekday', where), topic);
-    const line = h('div', 'mm-row' + (date === today ? ' mm-row--today' : ''));
-    line.setAttribute('role', 'row');
-    line.append(day, ...SLOTS.map((slot) => {
-      const cell = h('span', 'mm-cellbox');
-      cell.setAttribute('role', 'cell');
-      const row = items.find((item) => item.slot === slot);
-      if (!row) { cell.append(h('span', 'mm-none', '–')); return cell; }
-      const button = mark(h('button', 'mm-cell ' + stateClass(row.status)), source, 'label', 'key=' + row.key);
-      button.type = 'button';
-      button.setAttribute('aria-label', md(date) + ' ' + row.slot_name + ' ' + row.code + ': ' + row.label);
-      button.append(h('i', 'mm-dot'));
-      button.addEventListener('pointerenter', () => show(button, row));
-      button.addEventListener('focus', () => show(button, row));
-      button.addEventListener('click', () => show(button, row));
-      button.addEventListener('pointerleave', hide);
-      button.addEventListener('blur', hide);
-      cell.append(button);
-      return cell;
-    }));
+  const rows = board.data.filter((row) => row.slot === 'long').sort((a, b) => d3.ascending(a.code, b.code));
+  el.replaceChildren(...rows.map((row) => {
+    const where = 'key=' + row.key;
+    const name = h('td');
+    name.append(mark(h('b', '', row.code), source, 'code', where), ' ', mark(h('span', '', row.title), source, 'title', where));
+    if (row.note) name.append(h('br'), mark(h('span', 'mm-code', row.note), source, 'note', where));
+    const state = h('td', stateClass(row.status));
+    const badge = h('span', 'mm-st');
+    badge.append(h('i', 'mm-dot'), mark(h('span', '', row.label), source, 'label', where));
+    state.append(badge);
+    const line = h('tr', row.date === today ? 'mm-tr--today' : '');
+    line.append(name, h('td'), h('td'), h('td'), state);
+    line.children[1].append(mark(h('span', '', md(row.date)), source, 'date', where));
+    line.children[2].append(mark(h('span', '', row.time), source, 'time', where));
+    line.children[3].append(mark(h('span', '', row.how), source, 'how', where));
     return line;
-  });
-  el.replaceChildren(...rows, tip);
-  el.onpointerdown = (event) => { if (!event.target.closest('.mm-cell')) hide(); };
+  }));
 });
 </script>

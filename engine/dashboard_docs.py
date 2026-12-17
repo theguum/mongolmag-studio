@@ -20,10 +20,10 @@ def main():
     docs = {
         "meta": {"title": "МонголМааг — контентын самбар", "lang": "mn"},
         "buffer": {
-            "title": "Buffer-ийн сүүлийн 60 пост",
-            "description": "Buffer дээрх хамгийн сүүлд товлогдсон 60 пост: суваг, төлөв, товлосон ба гарсан цаг.",
+            "title": "Buffer-ийн сүүлийн 100 пост",
+            "description": "Buffer дээрх хамгийн сүүлд товлогдсон 100 пост: суваг, төлөв, товлосон ба гарсан цаг.",
             "source": {"kind": "call", "connector": "Buffer", "tool": "list_posts",
-                       "args": {"organizationId": ORG, "first": 60, "sort": [{"field": "dueAt", "direction": "desc"}]}},
+                       "args": {"organizationId": ORG, "first": 100, "sort": [{"field": "dueAt", "direction": "desc"}]}},
         },
         "plan": {
             "title": "Контентын төлөвлөгөө, үйлдвэрлэлийн шат",
