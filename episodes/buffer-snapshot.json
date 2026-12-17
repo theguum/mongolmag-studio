@@ -739,16 +739,6 @@
    "fault": ""
   },
   {
-   "id": "6b22fc128a10d733170aec8e",
-   "channel": "youtube",
-   "status": "scheduled",
-   "dueAt": "2026-12-19T04:00:00.000Z",
-   "sentAt": null,
-   "title": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр туулдаг. Жолооч нар муудаа юу? Зам цөөндөө юу? 🚗",
-   "media": "video",
-   "fault": ""
-  },
-  {
    "id": "6b217a9bf2a0aa30ec61d906",
    "channel": "instagram",
    "status": "scheduled",
@@ -791,20 +781,10 @@
   {
    "id": "6b23c2ecf2bd8d8bcf9a39e6",
    "channel": "youtube",
-   "status": "draft",
-   "dueAt": "2026-12-20T04:03:00.000Z",
+   "status": "scheduled",
+   "dueAt": "2026-12-19T04:00:00.000Z",
    "sentAt": null,
    "title": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? Хүн ам, хот, уур амьсгал, эдийн засаг — дөрвөн талаас нь харъя 🇲🇳",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b21c16971a67a0ed8d265a7",
-   "channel": "youtube",
-   "status": "scheduled",
-   "dueAt": "2026-12-20T04:03:00.000Z",
-   "sentAt": null,
-   "title": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰",
    "media": "video",
    "fault": ""
   }
