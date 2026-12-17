@@ -48,9 +48,10 @@
 | Фонт Bebas Neue | Dharma Type · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
 | Фонт Antonio | The Antonio Project Authors · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
 | Фонт Whisper (гарын үсэг) | The Whisper Project Authors · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
+| Фонт Imperial Script (гарчгийн уран эхний үсэг) | The Imperial Script Project Authors · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
 | Дэвсгэр салгагч загвар BiRefNet (ONNX) | ZhengPeng7/BiRefNet; `rembg`-ийн release | MIT | ✅ | Репод хадгалахгүй (≈1 GB), ажиллуулахдаа татна |
 | onnxruntime, Pillow, numpy | Нээлттэй код | MIT / MIT-CMU / BSD-3-Clause | ✅ | — |
-| «Тамга» эффект, растр, үрэл, зохиомж | Өөрсдөө хийсэн (`prep.py`, `poster.html`) | МонголМааг | ✅ | — |
+| «Тамга» эффект, растр, үрэл, уран зураас (swash), зохиомж | Өөрсдөө хийсэн (`prep.py`, `poster.html`) | МонголМааг | ✅ | Зураасыг фонтын үсгээс биш, өөрсдийн цэгүүдээс зурдаг |
 | Хүмүүсийн гэрэл зураг, клуб/ивээн тэтгэгчийн лого | **Захиалагч өгсөн** | Захиалагчийн эрх, зөвхөн тухайн постерт | — | **Нийтийн репод хадгалахгүй** (`posters/` gitignored). Хүнийг нүүрээр нь таних оролдлого хийхгүй; нэрсийг захиалагчийн өгснөөр тавина |
 
 ## 6. Хийх ёстой зүйл (эзэмшигч)

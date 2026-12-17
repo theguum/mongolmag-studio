@@ -14,7 +14,7 @@ const TOJPG = 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert(
 const names = args.slice(1).filter((a, i, arr) => !a.startsWith('--') && !(arr[i - 1] || '').match(/^--(scale|q)$/));
 (async () => {
   const out = path.join(dir, 'out'); fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });   // CSS mask-image нь file:// зургийг CORS-оор шалгадаг
   const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: scale });
   p.on('console', m => console.log('[page]', m.text())); p.on('pageerror', e => console.log('[error]', e.message));
   await p.goto(pathToFileURL(path.join(__dirname, 'poster.html')).href);

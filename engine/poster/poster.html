@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<!-- Эвентийн постер (клубын flyer хэв маяг: улаан/хар эсвэл хар-цагаан, үрэлтэй «тамга» хүний дүрс,
-     том налуу гарчиг + гарын үсгэн бичиг). Заавар: engine/poster/README.md · загвар: engine/poster/example/
+<!-- Эвентийн постер. Хоёр хэв маяг:
+       · collage / lineup — клубын flyer: улаан/хар эсвэл хар-цагаан, үрэлтэй «тамга» хүний дүрс, том налуу гарчиг + гарын үсгэн бичиг
+       · duo — цайвар цаас, уран бичгийн том зураас, gradient map-тай (хоёр өнгийн хэвлэл мэт) хөрөг, биен дотор нь зочид
+     Заавар: engine/poster/README.md · загвар: engine/poster/example/
      Агуулга, байрлал: <posterDir>/poster.js  ->  const POSTER={name,content,heads,variants}
      Рендер: node engine/poster/render.js <posterDir> [variant ...]   ->  <posterDir>/out/[<name>-]<variant>.jpg -->
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -59,8 +61,9 @@ const LOGO=(name,o)=>`<img class="a" src="${DIR}/layers/logo-${name}.png" style=
 const HEADCSS=(id,cx,cy,hh)=>{const k=POSTER.heads[id];return {left:cx,top:cy,height:hh/k.h,transform:`translate(${-k.x*100}%,${-k.y*100}%)`}};
 
 /* ---------- бичвэр ---------- */
-/* data-fit="W": фонтын хэмжээг өргөн нь W болтол тааруулна; data-just="W": үсэг хоорондын зайгаар W хүртэл тэлнэ */
-const fitAll=()=>{document.querySelectorAll('[data-fit]').forEach(e=>{const W=+e.dataset.fit,fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=fs*W/e.getBoundingClientRect().width+'px'});
+/* data-fit="W": фонтын хэмжээг өргөн нь W болтол тааруулна; data-fitmax="W": W-ээс хэтэрсэн үед л жижигрүүлнэ; data-just="W": үсэг хоорондын зайгаар W хүртэл тэлнэ */
+const fitAll=()=>{document.querySelectorAll('[data-fitmax]').forEach(e=>{const W=+e.dataset.fitmax,w=e.getBoundingClientRect().width;if(w>W)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*W/w+'px'});
+  document.querySelectorAll('[data-fit]').forEach(e=>{const W=+e.dataset.fit,fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=fs*W/e.getBoundingClientRect().width+'px'});
   document.querySelectorAll('[data-just]').forEach(e=>{const W=+e.dataset.just,n=[...e.textContent].length;e.style.letterSpacing='0px';const w0=e.getBoundingClientRect().width;e.style.letterSpacing=(W-w0)/(n-1)+'px';e.style.marginRight=-(W-w0)/(n-1)+'px'})};
 const WHITE_INK='background:linear-gradient(180deg,#fff 46%,#dfe0e3 78%,#c9cacf 100%);-webkit-background-clip:text;background-clip:text;color:transparent';
 
@@ -76,7 +79,7 @@ const LOCKUP=(c,o)=>{const sc=o.script||{},sb=o.sub||{},ink=o.ink||WHITE_INK;
 /* Зочдын жагсаалт: жижиг улаан шошго + нэрс (cols баганаар) */
 const GUESTS=(c,o)=>box({left:o.x,top:o.y,width:o.w},
   `<div class="wide nw" style="font-weight:700;font-size:${o.ls||11.5}px;letter-spacing:.66em;color:${o.lc||RED};margin-bottom:${o.gap||16}px">${c.guestsLabel}</div>
-   <div class="bebas" style="display:grid;grid-template-columns:repeat(${o.cols||3},auto);justify-content:space-between;column-gap:${o.cg||22}px;row-gap:${o.rg||9}px;font-size:${o.size||41}px;letter-spacing:.012em;${WHITE_INK}">${c.guests.map((g,i)=>`<span class="nw" style="text-align:${(o.align||[])[i%(o.cols||3)]||'left'}">${g}</span>`).join('')}</div>`);
+   <div class="bebas" style="display:grid;grid-template-columns:repeat(${o.cols||3},auto);justify-content:space-between;column-gap:${o.cg||22}px;row-gap:${o.rg||9}px;font-size:${o.size||41}px;letter-spacing:.012em;${o.ink||WHITE_INK}">${c.guests.map((g,i)=>`<span class="nw" style="text-align:${(o.align||[])[i%(o.cols||3)]||'left'}">${g}</span>`).join('')}</div>`);
 
 /* Огноо: том өдөр + улаан сар (хоёулаа ижил өргөнтэй) */
 const DATE=(c,o)=>box({left:o.x,top:o.y,width:o.w},
@@ -134,10 +137,110 @@ T.lineup=(c,v)=>[
   ...v.logos.map(l=>LOGO(l.name,l)),
 ].join('');
 
+/* ---------- duo загварын хэрэгсэл: gradient map, уран зураас, гарчгийн блок ---------- */
+const lerp=(a,b,t)=>a+(b-a)*t, hex3=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const DUO_RED=[[0,'#140908'],[.22,'#3d0d0b'],[.48,'#a8160f'],[.7,'#ee3f22'],[.88,'#ff9a5c'],[1,'#ffe6c8']];   // хар хүрэн → улаан → улбар → цайвар
+/* gradient map: stops [[pos,'#hex'],…] → SVG filter (бүдэг→тод гэрэлтэлтийг өнгөөр солино). mix = R,G,B-ийн жин */
+const DUOFILTER=(id,stops,mix=[.5,.4,.1],n=33)=>{const tab=[[],[],[]];
+  for(let i=0;i<n;i++){const t=i/(n-1);let k=0;while(k<stops.length-2&&t>stops[k+1][0])k++;
+    const [p0,c0]=stops[k],[p1,c1]=stops[k+1],u=clamp((t-p0)/(p1-p0)),a=hex3(c0),b=hex3(c1);
+    for(let j=0;j<3;j++)tab[j].push(lerp(a[j],b[j],u).toFixed(4))}
+  const m=mix.join(' ');
+  return `<svg width="0" height="0" style="position:absolute"><filter id="${id}" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feColorMatrix type="matrix" values="${m} 0 0 ${m} 0 0 ${m} 0 0 0 0 0 1 0"/>
+    <feComponentTransfer><feFuncR type="table" tableValues="${tab[0].join(' ')}"/><feFuncG type="table" tableValues="${tab[1].join(' ')}"/><feFuncB type="table" tableValues="${tab[2].join(' ')}"/></feComponentTransfer></filter></svg>`};
+/* том үсэг (script glyph)-ийг зураас болгон: g {font,ch,size,x,y (төв),rot,sx,color}; clip — canvas-ийн координат дахь clip-path */
+const GLYPH=(g,clip)=>`<div class="fill" style="${clip?`clip-path:${clip};`:''}pointer-events:none"><div class="a nw" style="${css({left:g.x,top:g.y,'font-family':`'${g.font}'`,'font-size':g.size,'line-height':1,color:g.color,
+  transform:`translate(-50%,-50%) rotate(${g.rot||0}deg) scale(${g.sx||1},${g.sy||1})`,padding:'.5em'})}">${g.ch}</div></div>`;
+/* уран зураас (swash): төв шугамын цэгүүд [[x,y,өргөн],…] → Catmull-Rom-оор гөлгөр болгосон, хувьсах өргөнтэй дүүргэсэн хэлбэр.
+   pen:{a (үзэгний өнцөг, °),k (0…1)} — өргөн үзэгтэй бичсэн мэт чиглэлээс хамаарч нарийсна */
+const SWASHD=(pts,pen,n=28)=>{const P=[pts[0],...pts,pts[pts.length-1]],S=[],L=[],R=[];
+  const cr=(a,b,c,d,t)=>{const t2=t*t,t3=t2*t;return .5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3)};
+  for(let i=1;i<P.length-2;i++)for(let j=0;j<n;j++){const t=j/n;S.push([0,1,2].map(k=>cr(P[i-1][k],P[i][k],P[i+1][k],P[i+2][k],t)))}
+  S.push(pts[pts.length-1]);
+  for(let i=0;i<S.length;i++){const a=S[Math.max(0,i-1)],b=S[Math.min(S.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;
+    let w=Math.max(0,S[i][2])/2;if(pen)w*=(1-pen.k)+pen.k*Math.abs(Math.sin(Math.atan2(dy,dx)-pen.a*Math.PI/180));
+    L.push([S[i][0]+nx*w,S[i][1]+ny*w]);R.push([S[i][0]-nx*w,S[i][1]-ny*w])}
+  return 'M'+[...L,...R.reverse()].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'};
+const SWASHES=(list,v,clip)=>list.length?`<svg class="fill" viewBox="0 0 ${v.w} ${v.h}" style="width:100%;height:100%;overflow:visible;pointer-events:none;${clip?`clip-path:${clip}`:''}">${list.map(z=>`<path d="${SWASHD(z.pts,z.pen===undefined?v.pen:z.pen)}" fill="${z.color||v.ink||'#2a1b19'}"/>`).join('')}</svg>`:'';
+/* толгойгоор байрлуулсан зургийн хайрцаг: {x,y (толгойн төв),head (толгойн өндөр px)} → {left,top,width,height} */
+const HEADBOX=(id,o,ar)=>{const k=POSTER.heads[id],H=o.head/k.h,W=H*ar;return {left:o.x-k.x*W,top:o.y-k.y*H,width:W,height:H}};
+/* гарчгийн блок (duo): эхний үсэг нь уран бичгээр, бусад нь тод sans; доор нь жижиг дэд мөр, шугам, огноо.
+   o:{x (төв),y,size,maxW (гарчиг үүнээс өргөн гарвал жижигрүүлнэ),initial:{font,k (хэмжээний харьцаа),dx,dy,mr},color,accent,subW,dateW (мөрийг энэ өргөнд тааруулна),
+      date:[{t,w,size,track,weight,color,gap}] (огноог хэдэн мөрөөр өөрөө зохиох бол),lines (нэмэлт мөрүүд)} */
+const TITLE2=(c,o)=>{const ink=o.color||'#2a1b19',ini=o.initial||{},words=c.title.split(' '),S=o.size||78,
+    fit=(t,W,st)=>`<div style="line-height:1"><span class="wide" ${W?`data-fit="${W}"`:''} style="display:inline-block;${st}">${t}</span></div>`;
+  const line=(w,i)=>`<div class="wide" style="font-weight:${o.weight||800};font-size:${o.maxW?'1em':S+'px'};line-height:${o.lh||1.0};letter-spacing:${o.track||'.012em'};font-stretch:${o.stretch||112}%">${i===0
+     ?`<span style="font-family:'${ini.font||'Imperial Script'}';font-weight:400;font-stretch:100%;font-size:${ini.k||2.1}em;line-height:0;letter-spacing:0;display:inline-block;transform:translate(${ini.dx||0}em,${ini.dy||0}em);margin-right:${ini.mr??-.04}em">${w[0]}</span>${w.slice(1)}`:w}</div>`;
+  return `<div class="a" style="${css({left:o.x,top:o.y,width:0,height:0})}"><div class="a nw" style="transform:translateX(-50%);text-align:center;color:${ink}">
+    ${o.maxW?`<div data-fitmax="${o.maxW}" style="width:max-content;margin:0 auto;font-size:${S}px">${words.map(line).join('')}</div>`:words.map(line).join('')}
+    <div style="height:${o.subGap||S*.26}px"></div>
+    ${fit([c.script,c.sub].filter(Boolean).join(' ').toUpperCase(),o.subW,`font-weight:700;font-size:${o.subSize||S*.2}px;letter-spacing:${o.subTrack||'.36em'};padding-left:${o.subTrack||'.36em'}`)}
+    ${o.rule===0?`<div style="height:${o.ruleGap||S*.3}px"></div>`:`<div style="width:${o.ruleW||54}px;height:2px;background:${ink};margin:${o.ruleGap||S*.3}px auto"></div>`}
+    ${(o.date||[{t:`${c.dateBig} ${c.dateSmall}`,w:o.dateW}]).map(d=>`${d.gap?`<div style="height:${d.gap}px"></div>`:''}`+fit(d.t,d.w,`font-weight:${d.weight||800};font-size:${d.size||o.dateSize||S*.3}px;letter-spacing:${d.track||'.05em'};padding-left:${d.track||'.05em'};color:${d.color||o.accent||ink}`)).join('')}
+    ${(o.lines||[]).map(t=>`<div style="height:${S*.14}px"></div>`+fit(t,0,`font-weight:600;font-size:${o.lineSize||S*.19}px;letter-spacing:.3em;padding-left:.3em`)).join('')}
+  </div></div>`};
+
+/* duo: цайвар цаас + уран зураас + gradient map-тай хөрөг; хөргийн доод бие «бөмбөлөг» (дугуй) болж, дотор нь зочид.
+   v: { w,h, paper, ink, pen:{a,k}, duo:{stops,mix,grain,amp},
+        swashes:[{layer:'back'|'mid'|'front', pts:[[x,y,өргөн],…], pen, color}],   // back: хөргийн ард · mid: хөргийн урд, зочдын ард · front: бүхний урд
+        fig:{id,ar (cut зургийн өргөн/өндөр),x,y (толгойн төв),head (толгойн өндөр px),c,b,
+             circle:{cx,cy,r, top (энэ y-ээс доош дугуйгаар тайрна; мөр дугуйтай нийлэх цэг), fill (энэ y-ээс доош дугуйг бүтэн дүүргэнэ)}},
+        inner:{from,to,dark (хөргийн биеийг доошоо харлуулах), glow:[{x,y,rx,ry,op}], beams:[…], head,f0,f1,
+               people:[{id,x,y (толгойн төв),head,layer:'back'?,flip,c,b}], haze:[{from,to,op,v (0=хар … 255=цагаан)}]},
+        band:{y,color}, title:{…TITLE2}, guests, info, logos, under/mid/over/blocks (нэмэлт HTML) } */
+T.duo=(c,v)=>{const f=v.fig,b=HEADBOX(f.id||'hero',f,f.ar),ci=f.circle,inn=v.inner||{},ink=v.ink||'#2a1b19',bd=v.band,sw=v.swashes||[],
+    D={stops:DUO_RED,mix:[.55,.35,.10],...(v.duo||{})},
+    y0=ci?Math.min(ci.top??ci.cy,ci.cy):0,dx=ci?Math.sqrt(ci.r*ci.r-(ci.cy-y0)**2):0,
+    pop=ci?`path('M0 0H${v.w}V${y0}H${ci.cx+dx}A${ci.r} ${ci.r} 0 ${y0<ci.cy?1:0} 1 ${ci.cx-dx} ${y0}H0Z')`:'none',
+    mu=`url(${DIR}/cut/${f.id||'hero'}.png)`,ms=`${b.width}px ${b.height}px`,mp=`${b.left}px ${b.top}px`,
+    // ci.fill: энэ y-ээс доош дугуйг бүтнээр нь дүүргэнэ (дүрсний хонхорхой цаас болж цоорохгүй)
+    mask=ci&&ci.fill!=null?`-webkit-mask-image:linear-gradient(180deg,transparent ${ci.fill}px,#000 ${ci.fill}px),${mu};-webkit-mask-size:100% 100%,${ms};-webkit-mask-position:0 0,${mp};-webkit-mask-repeat:no-repeat`
+      :`-webkit-mask-image:${mu};-webkit-mask-size:${ms};-webkit-mask-position:${mp};-webkit-mask-repeat:no-repeat`,
+    group=(inner,extra='')=>`<div class="fill" style="filter:url(#duo);clip-path:${pop};${extra}"><div class="fill" style="${mask}">${inner}</div></div>`,
+    person=p=>`<img class="a" src="${DIR}/cut/${p.id}.png" style="${css({...HEADCSS(p.id,p.x,p.y,p.head||inn.head),opacity:p.op,
+        filter:`contrast(${p.c||inn.c||1.15}) brightness(${p.b||inn.b||1.1}) drop-shadow(0 0 ${p.sh??18}px rgba(0,0,0,${p.sha??.55}))`,
+        transform:`${HEADCSS(p.id,p.x,p.y,p.head||inn.head).transform}${p.flip?' scaleX(-1)':''}`,
+        '-webkit-mask-image':`linear-gradient(180deg,#000 ${p.f0??inn.f0??46}%,transparent ${p.f1??inn.f1??86}%)`})}">`,
+    ppl=inn.people||[];
+  return [
+  DUOFILTER('duo',D.stops,D.mix),
+  `<div class="fill" style="background:${v.paper||'#ece8e2'}"></div>`,
+  ...(v.under||[]),
+  v.glyph?GLYPH({color:ink,...v.glyph}):'',
+  SWASHES(sw.filter(z=>!z.layer||z.layer==='back'),v),
+  // A: хөрөг + гэрэл. Бүгд саарал гэрэлтэлтээр найрч, дараа нь gradient map-аар өнгө авна
+  group(`${ci&&ci.fill!=null?`<div class="a" style="left:0;top:${ci.fill}px;width:100%;bottom:0;background:#000"></div>`:''}<img class="a" src="${DIR}/cut/${f.id||'hero'}.png" style="${css({...b,filter:`contrast(${f.c||1.1}) brightness(${f.b||1})`})}">
+     ${inn.dark?`<div class="fill" style="background:linear-gradient(180deg,transparent ${inn.from}px,rgba(0,0,0,${inn.dark}) ${inn.to}px)"></div>`:''}
+     ${(inn.glow||[]).map(g=>`<div class="a" style="${css({left:g.x-g.rx,top:g.y-g.ry,width:g.rx*2,height:g.ry*2,background:`radial-gradient(closest-side,rgba(255,255,255,${g.op??.9}) 0%,rgba(255,255,255,${(g.op??.9)*(g.mid??.45)}) ${g.core??38}%,transparent 100%)`,'mix-blend-mode':g.blend||'screen'})}"></div>`).join('')}
+     ${(inn.beams||[]).map(m=>`<div class="a" style="${css({left:m.x-m.w/2,top:m.y,width:m.w,height:m.h,'transform-origin':'50% 0',transform:`rotate(${m.rot||0}deg)`,background:`linear-gradient(180deg,rgba(255,255,255,${m.op??.5}),transparent)`,'clip-path':`polygon(${50-(m.tip??6)}% 0,${50+(m.tip??6)}% 0,100% 100%,0 100%)`,'mix-blend-mode':'screen',filter:`blur(${m.blur??6}px)`})}"></div>`).join('')}
+     ${ppl.filter(p=>p.layer==='back').map(person).join('')}`),
+  // хөргийн урдуур, зочдын ард өнгөрөх зураас
+  SWASHES(sw.filter(z=>z.layer==='mid'),v,v.midClip),
+  // B: зочид (урд талын давхарга)
+  ppl.some(p=>p.layer!=='back')||inn.haze?group(`${ppl.filter(p=>p.layer!=='back').map(person).join('')}
+     ${(inn.haze||[]).map(z=>`<div class="fill" style="background:linear-gradient(180deg,rgba(${z.v??200},${z.v??200},${z.v??200},0) ${z.from}px,rgba(${z.v??200},${z.v??200},${z.v??200},${z.op??.5}) ${z.to}px)"></div>`).join('')}
+     ${(inn.over||[]).join('')}`):'',
+  SWASHES(sw.filter(z=>z.layer==='front'),v,v.frontClip),
+  bd?`<div class="a" style="${css({left:0,top:bd.y,width:v.w,height:v.h-bd.y,background:bd.color||ink})}"></div>`:'',
+  // хэвлэлийн үрэл: overlay тул дунд өнгөнд (хөрөг) хамгийн хүчтэй, зураас/туузанд бага зэрэг, цаасан дээр бараг үл мэдэгдэнэ.
+  // duo.grainFig:1 бол зөвхөн дүрсэн дээр
+  D.grainFig?`<div class="fill" style="clip-path:${pop};mix-blend-mode:${D.grainBlend||'overlay'}"><div class="fill" style="${mask}">${GRAIN({op:D.grain??.6,amp:D.amp||70,seed:3,blend:'normal'})}</div></div>`
+    :GRAIN({op:D.grain??.6,amp:D.amp||70,seed:3,blend:D.grainBlend||'overlay'}),
+  ...(v.mid||[]),
+  GRAIN(v.grain||{op:.35,amp:26}),
+  ...(v.over||[]),
+  v.title?TITLE2(c,{color:ink,...v.title}):'',
+  v.guests?GUESTS(c,v.guests):'',v.info?INFO(c,v.info):'',
+  ...(v.blocks||[]).map(x=>typeof x==='function'?x(c,v):x),
+  ...(v.logos||[]).map(l=>LOGO(l.name,l)),
+].join('')};
+
 async function render(name){
   const v=POSTER.variants[name],st=document.getElementById('stage');
   S.w=v.w;S.h=v.h;S.post=[];st.style.width=v.w+'px';st.style.height=v.h+'px';
   st.innerHTML=T[v.template](POSTER.content,v);
+  for(const f of (POSTER.fonts||[])){if(![...document.fonts].some(x=>x.family.replace(/['"]/g,'')===f.family)){const ff=new FontFace(f.family,`url(${DIR}/${f.src})`,f.desc||{});await ff.load();document.fonts.add(ff)}}   // эвентийн нэмэлт фонт: <posterDir>/<src>
   await document.fonts.ready;
   await Promise.all([...document.fonts].map(f=>f.load().catch(()=>{})));
   fitAll();S.post.forEach(f=>f());
