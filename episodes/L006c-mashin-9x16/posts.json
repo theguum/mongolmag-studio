@@ -1,11 +1,16 @@
 {
  "dueAt": "2026-12-19T21:30:00+08:00",
- "text": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #төгрөг #ханш",
+ "text": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗\n\nЧи машинаа хэдэн онд авсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #төгрөг #ханш",
  "file": "short-final.mp4",
  "targets": [
   "facebook_reel",
   "instagram_reel"
  ],
  "source": "L006-tugrug, бүлэг 2 «Ханш гэж юу вэ» — машины жишээ (clip_voice, 0 ElevenLabs тэмдэгт)",
- "status": "not scheduled yet"
+ "status": "scheduled",
+ "buffer": {
+  "asset": "6b2381553cbe995058305498",
+  "facebook_post": "6b238164df101201b0dabcee",
+  "instagram_post": "6b2381649e2b71323a1dc097"
+ }
 }

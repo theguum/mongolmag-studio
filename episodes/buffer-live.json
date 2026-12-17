@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-16 21:05 UTC (12/17 05:05 +08). YT 5 scheduled (L004 12/17 … L008 12/21, 08:00 +08). FB/IG 10/10 until 12/17 09:00 +08. Videos only on FB/IG. Times UTC.",
+ "_note": "Live Buffer posts as of 2026-12-17 06:30 UTC (14:30 +08). YouTube via Buffer = 1 post per ROLLING 24h (not per calendar day): L004 failed at 12/17 08:00 (+08) because L003 went out 12/16 14:21; re-sent 14:27. Chain moved: L005 12/18 14:45, L006 12/19 15:00, L007 12/20 15:15, L008 12/21 15:30 (+08). FB/IG 10/10. Times UTC.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -106,7 +106,10 @@
    "episode": "L004-singapur",
    "asset": "6b20b13fba1b13016dac8321",
    "asset_prev": "6b20a3f4ba1b13016dac787e",
-   "youtube": "6b206c6848a3319c5500582d"
+   "youtube": "6b206c6848a3319c5500582d",
+   "sent": "2026-12-17T06:27Z",
+   "url": "https://www.youtube.com/watch?v=npua_LQNX8Y",
+   "note_1217": "08:00 (+08) attempt failed: Buffer daily (rolling 24h) limit; shareNow at 14:27 succeeded"
   },
   {
    "due": "2026-12-17T01:00Z",
@@ -145,7 +148,7 @@
    "instagram": "6b2224d1ff6a69206470ab60"
   },
   {
-   "due": "2026-12-18T00:00Z",
+   "due": "2026-12-18T06:45Z",
    "episode": "L005-tsuuhun",
    "asset": "6b20ae385d25bee84e6521a1",
    "asset_prev": "6b20a3f41dd9daae801af0e5",
@@ -180,7 +183,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-19T00:00Z",
+   "due": "2026-12-19T07:00Z",
    "episode": "L006-tugrug",
    "asset": "6b2174d80bc126478ff7f1ad",
    "youtube": "6b2174ec99fe89bc6e5ea3b6",
@@ -195,7 +198,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-20T00:00Z",
+   "due": "2026-12-20T07:15Z",
    "episode": "L007-hoishluulah",
    "asset": "6b21c14e1312a8bce37c5f86",
    "youtube": "6b21c16971a67a0ed8d265a7",
@@ -240,7 +243,7 @@
    "design": "v3"
   },
   {
-   "due": "2026-12-21T00:00Z",
+   "due": "2026-12-21T07:30Z",
    "episode": "L008-tugjrel",
    "asset": "6b22fc006912c81496d1319c",
    "youtube": "6b22fc128a10d733170aec8e",
@@ -249,9 +252,10 @@
   {
    "episode": "009-gobi-uleg-gurvel",
    "asset": "6b22fbe38a591877bccb6bf2",
-   "planned_due": "2026-12-19T12:00:00+08:00",
-   "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
-   "design": "v3"
+   "design": "v3",
+   "due": "2026-12-19T04:00Z",
+   "facebook": "6b2381554de1011d2900d722",
+   "instagram": "6b2381564de1011d2900d723"
   },
   {
    "episode": "010-ger-dugui",
@@ -273,11 +277,17 @@
    "planned_due": "2026-12-21T09:00:00+08:00",
    "status": "NOT scheduled yet — FB/IG queue full (10/10) on 12/17 05:00 +08; schedule FB reel + IG reel when slots free",
    "design": "v3"
+  },
+  {
+   "due": "2026-12-19T13:30Z",
+   "episode": "L006c-mashin-9x16",
+   "asset": "6b2381553cbe995058305498",
+   "facebook": "6b238164df101201b0dabcee",
+   "instagram": "6b2381649e2b71323a1dc097",
+   "design": "v3"
   }
  ],
  "pending_fill_order": [
-  "12/19 12:00 009",
-  "12/19 21:30 L006c",
   "12/20 09:00 010",
   "12/20 12:00 011",
   "12/20 19:30 L007s",
