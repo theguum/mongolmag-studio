@@ -1,0 +1,14 @@
+{
+ "file": "short-final.mp4",
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "text": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? 🇲🇳\n\nЧи 2050 онд Монголд амьдарч байх уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #2050",
+ "dueAt": "2026-12-20T15:00:00+08:00",
+ "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "source": "L010-2050 (clip_voice, 0 ElevenLabs тэмдэгт)",
+ "buffer": {
+  "asset": "6b23c75d927d301904bf5e01"
+ }
+}

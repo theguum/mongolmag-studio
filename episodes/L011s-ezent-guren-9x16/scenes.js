@@ -15,7 +15,7 @@ Object.assign(scenes,{
 hook(t,d,si){
   const th=W(si,'хамгийн'),te=W(si,'эзэнт');
   let h=TITLE(t+0.6,84,330,[['Номхон далайгаас Европ хүртэл','lt',50,'',0.05],['Хамгийн том гүрэн','bd',76,`color:${GOLD}`,0.2]]);
-  const k=eio(clamp((t+0.2)/(th+0.6))),v=Math.round(24*k),g=eo((t-te+0.2)/0.4);
+  const k=eio(clamp((t+0.2)/(th+0.6))),v=24,g=eo((t-te+0.2)/0.4);
   let c=LBL('Монголын эзэнт гүрэн · 1279 он')
     +`<div class="bd" style="position:absolute;left:60px;top:96px;font-size:170px;line-height:1;white-space:nowrap;${V.grad(RED,.5)}">${v}</div><div class="lt" style="position:absolute;left:300px;top:190px;font-size:54px;white-space:nowrap">сая км²</div>`
     +EMO('🏹',150,700,96)

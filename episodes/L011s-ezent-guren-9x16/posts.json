@@ -1,0 +1,14 @@
+{
+ "file": "short-final.mp4",
+ "targets": [
+  "facebook_reel",
+  "instagram_reel"
+ ],
+ "text": "Түүхэн дэх хамгийн том эзэнт гүрнийг гадны дайсан ялаагүй. Өөрсдөө хуваагдсан. Гурван шалтгаан 🏹\n\nЗадраагүй бол өнөөдөр дэлхий ямар байх байсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+ "dueAt": "2026-12-21T15:00:00+08:00",
+ "status": "not scheduled yet — added to Buffer when a FB/IG slot frees (10-post cap)",
+ "source": "L011-ezent-guren (clip_voice, 0 ElevenLabs тэмдэгт)",
+ "buffer": {
+  "asset": "6b23c9171bd2259e1fa1810f"
+ }
+}
