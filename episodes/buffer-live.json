@@ -1,5 +1,5 @@
 {
- "_note": "Live Buffer posts as of 2026-12-17 06:55 UTC (14:55 +08). YouTube via Buffer = 1 post per ROLLING 24h (Buffer free plan, not YouTube): L004 sent 12/17 14:27 (+08). YouTube long videos go out ONLY via Buffer, in order, at a fixed ~19:00 (+08) with +5 min per day: L005 12/18 14:35 (user asked \"now\"; Buffer refused until 24h after L004) · L006 12/19 19:05 · L007 12/20 19:10 · L008 12/21 19:15. User 12/17: 'Дарааллаар нь оруул buffer-аар шууд оруул' — no hand upload of long videos. FB/IG: 6 slots/day (09:00 12:00 15:00 18:00 short · 19:30 summary · 21:30 clip), 10/10 queued. Times UTC.",
+ "_note": "Live Buffer posts as of 2026-12-17 06:55 UTC (14:55 +08). YouTube via Buffer = 1 post per ROLLING 24h (Buffer free plan, not YouTube): L004 sent 12/17 14:27 (+08). YouTube long videos go out ONLY via Buffer, in order, at a fixed ~19:00 (+08) with +5 min per day: L005 12/18 14:35 (user asked \"now\"; Buffer refused until 24h after L004) · L006 12/19 19:05 · L007 12/20 19:10 · L008 12/21 19:15. User 12/17: 'Дарааллаар нь оруул buffer-аар шууд оруул' — no hand upload of long videos. FB/IG: 6 slots/day (09:00 12:00 15:00 18:00 short · 19:30 summary · 21:30 clip), 10/10 queued. Times UTC. RULE 12/17: every L video that is SENT on YouTube also goes to Facebook as the full 16:9 video (type post, same Buffer asset, caption in episodes/<ep>/posts.json facebook_full) — FB only.",
  "channels": {
   "youtube": "6b1ed69fce80d47a499fdfcb",
   "facebook": "6b1ed5f6ce80d47a499fd84a",
@@ -309,15 +309,27 @@
    "asset": "6b23877d7b9b6b6731b7792d",
    "design": "v3",
    "status": "NOT scheduled yet — see pending_fill_order"
+  },
+  {
+   "episode": "L004-singapur",
+   "kind": "long-fb",
+   "facebook": "6b23890fb22d0a9fb25330aa",
+   "asset": "6b20b13fba1b13016dac8321",
+   "sent": "2026-12-17T07:02Z",
+   "note": "16:9 бүтэн бичлэг FB-д (хэрэглэгч 12/17: «Youtube-д L бичлэг орсон бол фэйсбүүкрүү оруул»)"
   }
  ],
  "pending_fill_order": [
+  "12/18 14:55 L005 full → FB only (after YouTube 14:35 is sent)",
   "12/18 18:00 011",
   "12/19 09:00 012",
   "12/19 12:00 L007c",
   "12/19 15:00 L008c",
+  "12/19 20:30 L006 full → FB only",
   "12/20 19:30 L007s",
+  "12/20 20:30 L007 full → FB only",
   "12/21 19:30 L008s",
+  "12/21 20:30 L008 full → FB only",
   "then NEW shorts needed: 12/19 18:00 · 12/20 09:00 12:00 15:00 18:00 21:30 · 12/21 09:00 12:00 15:00 18:00 21:30"
  ],
  "youtube_shorts_buffer": "3 YouTube Shorts posts deleted from Buffer on 12/17 — Shorts are uploaded by hand, 1 per day (youtube-shorts/README.md)"

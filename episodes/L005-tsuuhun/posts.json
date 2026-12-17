@@ -17,5 +17,12 @@
   "scheduled": "2026-12-18T14:35:00+08:00",
   "asset_prev": "6b20a3f41dd9daae801af0e5",
   "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
+ },
+ "facebook_full": {
+  "type": "post",
+  "dueAt": "2026-12-18T14:55:00+08:00",
+  "asset": "6b20ae385d25bee84e6521a1",
+  "text": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө Монгол яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳\n\nМонголын хүн ам хэдэн сая байвал зүгээр гэж бодож байна? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)"
  }
 }

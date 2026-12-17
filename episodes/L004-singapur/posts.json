@@ -17,5 +17,11 @@
   "scheduled": "2026-12-17T19:00:00+08:00",
   "asset_prev": "6b20a3f4ba1b13016dac787e",
   "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
+ },
+ "facebook_full": {
+  "type": "post",
+  "post": "6b23890fb22d0a9fb25330aa",
+  "sent": "2026-12-17T07:02Z",
+  "asset": "6b20b13fba1b13016dac8321"
  }
 }

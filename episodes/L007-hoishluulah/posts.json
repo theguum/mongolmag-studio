@@ -16,5 +16,12 @@
   "asset": "6b21c14e1312a8bce37c5f86",
   "file": "youtube-buffer.mp4",
   "scheduled": "2026-12-20T19:10:00+08:00"
+ },
+ "facebook_full": {
+  "type": "post",
+  "dueAt": "2026-12-20T20:30:00+08:00",
+  "asset": "6b21c14e1312a8bce37c5f86",
+  "text": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰\n\nЧи хамгийн сүүлд ямар ажлаа хойшлуулсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #хойшлуулах #сэтгэлзүй",
+  "rule": "post only after the YouTube video is sent; FB only (IG gets the 9:16 summary)"
  }
 }
