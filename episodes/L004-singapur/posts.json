@@ -1,27 +1,37 @@
 {
- "dueAt": "2026-12-17T19:00:00+08:00",
- "youtube": {
-  "type": "regularVideo",
-  "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-  "categoryId": "27",
-  "privacy": "public",
-  "madeForKids": false,
-  "isAiGenerated": true,
-  "text": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬\n\n0:00 Эхлэл\n0:31 Хаягдсан арал\n0:58 Байршил ба боомт\n1:24 Дэлхийг урьсан нь\n1:57 Авлигагүй төр\n2:27 Байр ба ус\n2:56 Үнэ төлбөр\n3:29 Дүгнэлт\n\nЭх сурвалж: Дэлхийн банк · Сингапурын Далайн боомтын газар (MPA) · Transparency International CPI 2024 · HDB · PUB\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #сингапур #эдийнзасаг",
-  "file": "youtube-final.mp4",
-  "thumbnail": "thumbnail.png"
- },
- "buffer": {
-  "youtube_post": "6b206c6848a3319c5500582d",
-  "asset": "6b20b13fba1b13016dac8321",
-  "scheduled": "2026-12-17T19:00:00+08:00",
-  "asset_prev": "6b20a3f4ba1b13016dac787e",
-  "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
- },
- "facebook_full": {
-  "type": "post",
-  "post": "6b23890fb22d0a9fb25330aa",
-  "sent": "2026-12-17T07:02Z",
-  "asset": "6b20b13fba1b13016dac8321"
- }
+  "dueAt": "2026-12-17T19:00:00+08:00",
+  "youtube": {
+    "type": "regularVideo",
+    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
+    "categoryId": "27",
+    "privacy": "public",
+    "madeForKids": false,
+    "isAiGenerated": true,
+    "text": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬\n\n0:00 Эхлэл\n0:31 Хаягдсан арал\n0:58 Байршил ба боомт\n1:24 Дэлхийг урьсан нь\n1:57 Авлигагүй төр\n2:27 Байр ба ус\n2:56 Үнэ төлбөр\n3:29 Дүгнэлт\n\nЭх сурвалж: Дэлхийн банк · Сингапурын Далайн боомтын газар (MPA) · Transparency International CPI 2024 · HDB · PUB\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #сингапур #эдийнзасаг",
+    "file": "youtube-final.mp4",
+    "thumbnail": "thumbnail.png",
+    "url": "https://www.youtube.com/watch?v=npua_LQNX8Y"
+  },
+  "buffer": {
+    "youtube_post": "6b206c6848a3319c5500582d",
+    "asset": "6b20b13fba1b13016dac8321",
+    "scheduled": "2026-12-17T19:00:00+08:00",
+    "asset_prev": "6b20a3f4ba1b13016dac787e",
+    "asset_note": "design v3 (2026-12-15); asset_prev = previous look, local copy youtube-final-sting.mp4"
+  },
+  "facebook_full": {
+    "type": "post",
+    "post": "6b23890fb22d0a9fb25330aa",
+    "sent": "2026-12-17T07:02Z",
+    "asset": "6b20b13fba1b13016dac8321"
+  },
+  "facebook_link": {
+    "type": "post",
+    "status": "sent",
+    "post": "6b2393459e2b71323a23b01c",
+    "sentAt": "2026-12-17T07:46:16Z",
+    "linkAttachment": {
+      "url": "https://www.youtube.com/watch?v=npua_LQNX8Y"
+    }
+  }
 }
