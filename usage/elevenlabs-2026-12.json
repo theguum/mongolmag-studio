@@ -1,5 +1,5 @@
 {
- "chars": 82715,
+ "chars": 88187,
  "log": [
   {
    "date": "2026-12-14",
@@ -630,6 +630,61 @@
    "date": "2026-12-18",
    "chars": 468,
    "what": "episodes/016-undugnii-hulgaich"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 320,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 469,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 628,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 464,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 603,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 437,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 537,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 573,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 629,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 333,
+   "what": "episodes/L014-takhi"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 479,
+   "what": "episodes/017-arvan-hoyor-takhi"
   }
  ]
 }

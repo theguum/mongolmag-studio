@@ -1,0 +1,24 @@
+{
+ "dueAt": "ХЭРЭГЛЭГЧ ГАРААР — YouTube Studio-д өөрөө товлоно",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "1969 онд Монголын говьд сүүлчийн зэрлэг тахь харагдаад, байгальд устсан. Харин өнөөдөр Монголд мянга орчим тахь чөлөөтэй давхиж байна. Ердөө 12 өвгөөс үлдсэн амьтан яаж эх нутагтаа эргэж ирсэн бэ? 🐴\n\n0:00 Эхлэл\n0:23 Сүүлчийн зэрлэг адуу\n0:57 Европ руу явсан унаганууд\n1:39 Байгальд устсан нь\n2:13 Арван хоёрхон тахь\n2:53 Гэртээ буцах төлөвлөгөө\n3:23 1992 он: Тахь газардлаа\n3:59 Говь шалгасан нь\n4:39 Өнөөдөр\n5:20 Дүгнэлт\n\nЭх сурвалж: IUCN Red List · Turghan M. A. нар, Animals (2022) · Хустайн байгалийн цогцолборт газар · International Takhi Group · Zoo Praha · San Diego Zoo Wildlife Alliance\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #тахь",
+  "tags": "mongolmag, монгол, тахь, Пржевальскийн адуу, Хустай, Хустайн нуруу, зэрлэг адуу, Тахийн тал, takhi, Przewalski horse",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "1969 онд байгальд устсан тахь өнөөдөр Монголд мянга орчим болжээ. Ердөө 12 өвгөөс яаж эргэж ирсэн бэ? 🐴\n\nЧи тахийг нүдээрээ харж байсан уу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #тахь",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
