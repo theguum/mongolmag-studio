@@ -376,5 +376,19 @@
    "ep": "L005",
    "post": "6b23934af2e4ce8c6e6bb9ec"
   }
- ]
+ ],
+ "fb_links": {
+  "L006": {
+   "yt": "https://youtu.be/XCtJH4cO5ww",
+   "fb_post": "6b24e21b53ff05cb290d4697",
+   "sent": "2026-12-18T15:34+08:00"
+  },
+  "L007": {
+   "yt": "https://youtu.be/B9cnR_ph7tw",
+   "fb_post": "6b24e22493eccca857be06ac",
+   "due": "2026-12-18T16:30+08:00"
+  },
+  "L008": "18:00-д гарсны дараа",
+  "L009": "20:00-д гарсны дараа"
+ }
 }
