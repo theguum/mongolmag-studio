@@ -1,5 +1,5 @@
 {
- "chars": 80859,
+ "chars": 81780,
  "log": [
   {
    "date": "2026-12-14",
@@ -610,6 +610,16 @@
    "date": "2026-12-17",
    "chars": 393,
    "what": "episodes/L013-govi-uleg"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 429,
+   "what": "episodes/013-hoyor-khaan"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 492,
+   "what": "episodes/014-2050-hun-am"
   }
  ]
 }
