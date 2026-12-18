@@ -1,5 +1,5 @@
 {
- "chars": 81780,
+ "chars": 82715,
  "log": [
   {
    "date": "2026-12-14",
@@ -620,6 +620,16 @@
    "date": "2026-12-18",
    "chars": 492,
    "what": "episodes/014-2050-hun-am"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 467,
+   "what": "episodes/015-sansraas-haisan"
+  },
+  {
+   "date": "2026-12-18",
+   "chars": 468,
+   "what": "episodes/016-undugnii-hulgaich"
   }
  ]
 }
