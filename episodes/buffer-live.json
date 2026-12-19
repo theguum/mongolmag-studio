@@ -454,10 +454,12 @@
   "031-soyombo": "6b25f39f8802ed390b7dce26",
   "032-garag": "6b25f39f678b6c5d188c9fc7",
   "033-jaran-minut": "6b25f3a01e7e60d39056786f",
-  "100-subscribe": "6b26a9bb9006684a26b29010"
+  "100-subscribe": "6b26a9bb9006684a26b29010",
+  "034-zurh": "6b26b8144068b6b35bd2f3b3"
  },
  "_note_1219c": "12/19 11:05: 016 scheduled 12/21 09:00 (FB 6b25f3c5a35e6e409d980ec4, IG 6b25f3c54d1fecd24a81159d). Channels full (10). Remaining fill: 12/21 12:30 021, 15:00 017, 18:00 022, 19:30 023; 12/22 09:00 024, 12:30 026, 15:00 025, 18:00 028, 19:30 027; 12/23 09:00 031 soyombo, 12:30 029, 15:00 032, 18:00 030, 19:30 033. 031 uses official flag Soyombo geometry (flag-icons mn.svg).",
  "_note_1219d": "12/19 18:51 scheduled 12/21: 12:30 021 (FB 6b2661a6a35e6e409dbaa69f, IG 6b2661a6a35e6e409dbaa6a0), 15:00 017 (FB 6b2661a726775268ff460422, IG 6b2661a7b69b913abbbd871c), 18:00 022 (FB 6b2661a726775268ff460423, IG 6b2661a8b69b913abbbd871d). Next: 12/21 19:30 023, then 12/22 (024,026,025,028,027), 12/23 (031,029,032,030,033), 12/24 first: 034 (v5, not uploaded).",
  "_note_1219e": "12/19 19:48 scheduled 12/21 19:30 023 (FB 6b266ee5d0c4ec9f2a5983c2, IG 6b266ee626775268ff4aabb1). Channels at 10 again. Hand-uploaded YouTube videos DO appear in Buffer list_posts (via:network, assets[0].source = watch URL) -> FB link can be posted without asking the user.",
- "_note_100": "100 subscribe celebration reel ready (asset 6b26a9bb9006684a26b29010). Post FB+IG shareNow ONLY when user confirms YouTube reached 100 (user 12/19: '100 bolhoor ni'). Caption in episodes/100-subscribe/posts.json."
+ "_note_100": "100 subscribe celebration reel ready (asset 6b26a9bb9006684a26b29010). Post FB+IG shareNow ONLY when user confirms YouTube reached 100 (user 12/19: '100 bolhoor ni'). Caption in episodes/100-subscribe/posts.json.",
+ "_note_1220": "12/20 YouTube: 09:00 034 зүрх via Buffer (post 6b26b82b7e60991f2d63bfa3). Hand: 13:00 далай давс, 15:00 QR, 17:00 муур, 20:30 Bluetooth (youtube-shorts/1220-5.txt). L012 12:00 hand. FB+IG 12/20 five already scheduled."
 }

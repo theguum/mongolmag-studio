@@ -203,3 +203,6 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 - Гарсны дараа FB линк пост (posts.json facebook_link).
 - ХЭРЭГЛЭГЧ 12/19: «Ene setgegdeliig ehend ni gargaad oruulah» → эхний beat (c0b0) нь үзэгчийн сэтгэгдлийн карт (@SugarBatolzii, HTML-ээр зурсан). Нэрийг дуугаар хэлэхгүй.
 - Эцсийн файл: 6:40 (400.5 с), −15.6 LUFS.
+
+## (25) 12/20 — YouTube Shorts 5
+- 09:00 034 зүрх (Buffer), гараар: 13:00 далай давс, 15:00 QR, 17:00 муур, 20:30 Bluetooth → youtube-shorts/1220-5.txt. README-ийн 03–06 энэ өдөр орно.
