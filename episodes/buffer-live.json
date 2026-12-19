@@ -354,10 +354,6 @@
   }
  ],
  "pending_fill_order": [
-  "12/21 09:00 016-undugnii-hulgaich",
-  "12/21 12:30 021-asaah-tovch",
-  "12/21 15:00 017-arvan-hoyor-takhi",
-  "12/21 18:00 022-barkod",
   "12/21 19:30 023-kartiin-hemjee",
   "12/22 09:00 024-wifi",
   "12/22 12:30 026-zogs-temdeg",
@@ -399,6 +395,11 @@
    "fb_post": "6b25261c897aab219c59efb7",
    "sent": "2026-12-18T20:25+08:00",
    "note": "YouTube тайлбар хоосон байсан — хэрэглэгчид хэлсэн"
+  },
+  "L010": {
+   "yt": "https://youtu.be/I9O6AnMi7y0",
+   "fb_post": "6b260982d0c4ec9f2a37b937",
+   "sent": "2026-12-19T12:35+08:00"
   }
  },
  "_note_1218_evening": "12/18 18:50: ноорог байсан 009 (12:30), 010 (15:00), 011 (18:00), L005s (19:30), L005c (21:30)-г FB+IG-д 12/19-нд товлов. L009 линк: 20:00-оос хойш. Дараа нь: L010s, L011s 12/20.",
@@ -450,5 +451,6 @@
   "032-garag": "6b25f39f678b6c5d188c9fc7",
   "033-jaran-minut": "6b25f3a01e7e60d39056786f"
  },
- "_note_1219c": "12/19 11:05: 016 scheduled 12/21 09:00 (FB 6b25f3c5a35e6e409d980ec4, IG 6b25f3c54d1fecd24a81159d). Channels full (10). Remaining fill: 12/21 12:30 021, 15:00 017, 18:00 022, 19:30 023; 12/22 09:00 024, 12:30 026, 15:00 025, 18:00 028, 19:30 027; 12/23 09:00 031 soyombo, 12:30 029, 15:00 032, 18:00 030, 19:30 033. 031 uses official flag Soyombo geometry (flag-icons mn.svg)."
+ "_note_1219c": "12/19 11:05: 016 scheduled 12/21 09:00 (FB 6b25f3c5a35e6e409d980ec4, IG 6b25f3c54d1fecd24a81159d). Channels full (10). Remaining fill: 12/21 12:30 021, 15:00 017, 18:00 022, 19:30 023; 12/22 09:00 024, 12:30 026, 15:00 025, 18:00 028, 19:30 027; 12/23 09:00 031 soyombo, 12:30 029, 15:00 032, 18:00 030, 19:30 033. 031 uses official flag Soyombo geometry (flag-icons mn.svg).",
+ "_note_1219d": "12/19 18:51 scheduled 12/21: 12:30 021 (FB 6b2661a6a35e6e409dbaa69f, IG 6b2661a6a35e6e409dbaa6a0), 15:00 017 (FB 6b2661a726775268ff460422, IG 6b2661a7b69b913abbbd871c), 18:00 022 (FB 6b2661a726775268ff460423, IG 6b2661a8b69b913abbbd871d). Next: 12/21 19:30 023, then 12/22 (024,026,025,028,027), 12/23 (031,029,032,030,033), 12/24 first: 034 (v5, not uploaded)."
 }
