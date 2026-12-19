@@ -359,7 +359,12 @@
   "12/21 15:00 017-arvan-hoyor-takhi",
   "12/21 18:00 022-barkod",
   "12/21 19:30 023-kartiin-hemjee",
-  "12/22-оос: шинэ v4 богино бичлэгүүд (024…), өдөрт 5",
+  "12/22 09:00 024-wifi",
+  "12/22 12:30 026-zogs-temdeg",
+  "12/22 15:00 025-et-temdeg",
+  "12/22 18:00 028-hadgalah-durs",
+  "12/22 19:30 027-qwerty",
+  "12/23-аас: шинэ v4 богино бичлэгүүд (029…), өдөрт 5",
   "L010–L014 YouTube линк → FB (гарсных нь дараа)"
  ],
  "youtube_shorts_buffer": "3 YouTube Shorts posts deleted from Buffer on 12/17 — Shorts are uploaded by hand, 1 per day (youtube-shorts/README.md)",
@@ -433,6 +438,11 @@
   "017-arvan-hoyor-takhi": "6b25d3be0a3d3e0af4d00dc8",
   "021-asaah-tovch": "6b25d3becf44dece5f732221",
   "022-barkod": "6b25d3bf09752f4b1864f5ec",
-  "023-kartiin-hemjee": "6b25d3bf09752f4b1864f5ed"
+  "023-kartiin-hemjee": "6b25d3bf09752f4b1864f5ed",
+  "024-wifi": "6b25dcf80a3d3e0af4d01556",
+  "025-et-temdeg": "6b25dcf9cf44dece5f7329d0",
+  "026-zogs-temdeg": "6b25dcf90a3d3e0af4d01558",
+  "027-qwerty": "6b25dcf97ff063488b0600f7",
+  "028-hadgalah-durs": "6b25dcfa364feb373b04f57e"
  }
 }

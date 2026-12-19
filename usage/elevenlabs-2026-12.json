@@ -1,5 +1,5 @@
 {
- "chars": 91428,
+ "chars": 94066,
  "log": [
   {
    "date": "2026-12-14",
@@ -715,6 +715,31 @@
    "date": "2026-12-19",
    "chars": 539,
    "what": "episodes/023-kartiin-hemjee"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 515,
+   "what": "episodes/024-wifi"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 554,
+   "what": "episodes/025-et-temdeg"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 542,
+   "what": "episodes/026-zogs-temdeg"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 509,
+   "what": "episodes/027-qwerty"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 518,
+   "what": "episodes/028-hadgalah-durs"
   }
  ]
 }
