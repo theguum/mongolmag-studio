@@ -1,0 +1,24 @@
+{
+ "dueAt": "ХЭРЭГЛЭГЧ ГАРААР — YouTube Studio-д өөрөө товлоно (12/25 12:00)",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Утас ч үгүй, интернэт ч үгүй. Гэтэл 800 жилийн өмнө Монголын эзэнт гүрэнд мэдээ хэдхэн хоногт мянга мянган километр туулдаг байжээ. Өртөө, пайз, буухиа элч — Өгөдэй хааны байгуулсан энэ сүлжээ хэрхэн ажилладаг байсныг үзье.\n\n0:00 Эхлэл\n0:34 Асар том зай\n1:19 Өгөдэй хааны шийдвэр\n2:02 Өртөө хэрхэн ажилладаг байсан бэ\n2:40 Пайз — эртний нэвтрэх үнэмлэх\n3:19 Хурд\n3:55 Асар том тоо\n4:24 Худалдаа ба аялагчид\n5:04 Өнөөдрийг хүртэл үлдсэн ул мөр\n5:39 Дүгнэлт\n\nЭх сурвалж: «Монголын нууц товчоо» · Марко Поло «Аяллын тэмдэглэл» · C. Atwood «Encyclopedia of Mongolia and the Mongol Empire» (2004) · T. Allsen «Culture and Conquest in Mongol Eurasia» (2001) · A. Silverstein «Postal Systems in the Pre-Modern Islamic World» (2007)\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "tags": "mongolmag, монгол, түүх, өртөө, пайз, буухиа, Өгөдэй хаан, Монголын эзэнт гүрэн, Марко Поло, yam, Mongol empire, Mongol history",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "800 жилийн өмнө утас, интернэт байгаагүй. Гэтэл Монголчууд мэдээг хэдхэн хоногт мянга мянган км-т хүргэдэг байв. Нууц нь — өртөө.\n\nЧиний нутагт өртөөний нэр үлдсэн үү? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #түүх",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}

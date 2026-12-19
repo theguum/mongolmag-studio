@@ -223,6 +223,12 @@ window.THUMBS = {
    ${COL(88, 236, [['Зүүнгар', 190, '#FFD21A', 0], ['яагаад', 128, null, 4], ['баруунд вэ?', 140, '#FFD21A', 6]])}
    ${PILL(92, 812, 'Зүүн гар · баруун гар: 2000 жилийн ёс', 44, '#FFD21A')}`;
 } },
+'L017-urtuu': { mood: ['#FFD21A', .2, '72% 46%'], flare: 560, html: () => {
+  return `<div class="a" style="left:1180px;top:250px;width:620px;height:560px;font-size:400px;line-height:1;text-align:center">🏇</div>
+   ${LOGO}
+   ${COL(88, 236, [['800 жилийн', 120, null, 0], ['өмнөх', 120, null, 4], ['ИНТЕРНЭТ', 180, '#FFD21A', 6]])}
+   ${PILL(92, 812, 'Өртөө: 30–40 км тутамд шинэ морь', 44, '#FFD21A')}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
