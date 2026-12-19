@@ -443,6 +443,12 @@
   "025-et-temdeg": "6b25dcf9cf44dece5f7329d0",
   "026-zogs-temdeg": "6b25dcf90a3d3e0af4d01558",
   "027-qwerty": "6b25dcf97ff063488b0600f7",
-  "028-hadgalah-durs": "6b25dcfa364feb373b04f57e"
- }
+  "028-hadgalah-durs": "6b25dcfa364feb373b04f57e",
+  "029-gerlen-dohio": "6b25f39f70ddfd76949e64f8",
+  "030-tsagiin-zuu": "6b25f39f16adc71f1b29b544",
+  "031-soyombo": "6b25f39f8802ed390b7dce26",
+  "032-garag": "6b25f39f678b6c5d188c9fc7",
+  "033-jaran-minut": "6b25f3a01e7e60d39056786f"
+ },
+ "_note_1219c": "12/19 11:05: 016 scheduled 12/21 09:00 (FB 6b25f3c5a35e6e409d980ec4, IG 6b25f3c54d1fecd24a81159d). Channels full (10). Remaining fill: 12/21 12:30 021, 15:00 017, 18:00 022, 19:30 023; 12/22 09:00 024, 12:30 026, 15:00 025, 18:00 028, 19:30 027; 12/23 09:00 031 soyombo, 12:30 029, 15:00 032, 18:00 030, 19:30 033. 031 uses official flag Soyombo geometry (flag-icons mn.svg)."
 }

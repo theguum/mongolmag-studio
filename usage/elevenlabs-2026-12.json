@@ -1,5 +1,5 @@
 {
- "chars": 99002,
+ "chars": 101574,
  "log": [
   {
    "date": "2026-12-14",
@@ -790,6 +790,31 @@
    "date": "2026-12-19",
    "chars": 305,
    "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 562,
+   "what": "episodes/029-gerlen-dohio"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 488,
+   "what": "episodes/030-tsagiin-zuu"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 506,
+   "what": "episodes/031-soyombo"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 478,
+   "what": "episodes/032-garag"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 538,
+   "what": "episodes/033-jaran-minut"
   }
  ]
 }
