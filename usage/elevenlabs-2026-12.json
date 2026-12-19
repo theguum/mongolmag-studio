@@ -1,5 +1,5 @@
 {
- "chars": 88187,
+ "chars": 89759,
  "log": [
   {
    "date": "2026-12-14",
@@ -685,6 +685,21 @@
    "date": "2026-12-18",
    "chars": 479,
    "what": "episodes/017-arvan-hoyor-takhi"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 497,
+   "what": "episodes/018-qr-kod"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 562,
+   "what": "episodes/019-bluetooth"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 513,
+   "what": "episodes/020-a4-tsaas"
   }
  ]
 }
