@@ -206,3 +206,7 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 
 ## (25) 12/20 — YouTube Shorts 5
 - 09:00 034 зүрх (Buffer), гараар: 13:00 далай давс, 15:00 QR, 17:00 муур, 20:30 Bluetooth → youtube-shorts/1220-5.txt. README-ийн 03–06 энэ өдөр орно.
+
+## (26) 12/20 — Instagram: холбоос bio руу
+- ХЭРЭГЛЭГЧ 12/20: «insta deer tavitsan videog ni bio ruu chigluul». IG тайлбарт URL бичихгүй; оронд нь «🔗 YouTube холбоос профайл дээр (bio)» гэж бичнэ. FB-д URL хэвээр.
+- 100-subscribe IG пост (https://www.instagram.com/reel/DhI20PLoP7A/) аль хэдийн гарсан тул Buffer засаж чадахгүй — хэрэглэгч апп дээрээ тайлбарыг засна.
