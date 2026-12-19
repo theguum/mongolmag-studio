@@ -211,6 +211,12 @@ window.THUMBS = {
    ${COL(88, 236, [['Устсан тахь', 128, null, 0], ['яаж эргэж', 150, '#FFD21A', 4], ['ирсэн бэ?', 150, '#FFD21A', 6]])}
    ${PILL(92, 812, '1969: 0  →  өнөөдөр ≈1000', 44, '#FFD21A')}`;
 } },
+'L015-kirill': { mood: ['#FFD21A', .18, '72% 46%'], flare: 560, html: () => {
+  return `<div class="a bd" style="left:1180px;top:250px;width:560px;height:560px;border-radius:110px;display:flex;align-items:center;justify-content:center;font-size:330px;line-height:1;text-transform:none;color:#FFD21A;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 6px #FFD21A,0 0 120px rgba(255,210,26,.35)">Өү</div>
+   ${LOGO}
+   ${COL(88, 236, [['Яагаад', 128, null, 0], ['кирилл', 190, '#FFD21A', 4], ['үсэг вэ?', 150, '#FFD21A', 6]])}
+   ${PILL(92, 812, '1941: 2 сарын дотор 2 шийдвэр', 44, '#FFD21A')}`;
+} },
 };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)

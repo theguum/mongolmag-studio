@@ -1,5 +1,5 @@
 {
- "chars": 94066,
+ "chars": 99002,
  "log": [
   {
    "date": "2026-12-14",
@@ -740,6 +740,56 @@
    "date": "2026-12-19",
    "chars": 518,
    "what": "episodes/028-hadgalah-durs"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 320,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 561,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 437,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 504,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 404,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 697,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 431,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 520,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 757,
+   "what": "episodes/L015-kirill"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 305,
+   "what": "episodes/L015-kirill"
   }
  ]
 }

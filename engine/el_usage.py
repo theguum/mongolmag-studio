@@ -1,6 +1,10 @@
 """Monthly ElevenLabs character budget (Creator plan ≈100k/month). Raises before a call would exceed it."""
 import json, os, datetime
-LIMIT = int(os.environ.get("EL_MONTHLY_LIMIT", "95000"))
+# 2026-12-19 09:10: хэрэглэгчийн дэлгэцийн зураг — данс дээр 95 280 кредит ҮЛДСЭН (нийт 122 159; төлбөрийн мөчлөг
+# хуанлийн сараар биш шинэчлэгддэг бололтой). Тэр үед энд 91 460 орчим бүртгэгдсэн байсан → 12-р сарын хязгаар
+# = 91 460 + 95 280 − 6 000 (нөөц) ≈ 180 000. Бусад сард хуучин 95 000 хэвээр; шинэ үлдэгдлийг хэрэглэгчээс асууж шинэчил.
+_OVERRIDE = {"2026-12": 180000}
+LIMIT = int(os.environ.get("EL_MONTHLY_LIMIT", _OVERRIDE.get(f"{datetime.date.today():%Y-%m}", 95000)))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "usage")
 def _path():
     return os.path.join(ROOT, f"elevenlabs-{datetime.date.today():%Y-%m}.json")
