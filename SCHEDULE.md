@@ -190,3 +190,8 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 
 ## (22) 12/19 — YouTube Shorts 5 (029–033)
 - Buffer YouTube-д өдөрт 1 л пост зөвшөөрдөг (өнөөдрийнх L010-д орсон) → 5 Shorts-ыг хэрэглэгч гараар оруулна. Гарчиг, тайлбар: youtube-shorts/1219-shine-5.txt
+
+## (23) 12/19 12:35 — L010 FB линк пост явсан
+- YouTube https://youtu.be/I9O6AnMi7y0 → FB пост 6b260982d0c4ec9f2a37b937 (sent).
+- ХЭРЭГЛЭГЧ 12/19: «Fb linkee oruuldaa zaaval heluuleh ym» → урт бичлэг гарсан даруйд FB линкийг хэлүүлэлгүй тавина. Buffer-ээр гарсан бол get_post.externalLink-ээс; гараар оруулсан бол линк хэрэгтэй.
+- Анхаар: L010 YouTube пост isAiGenerated=false болж гарсан (Buffer metadata); дараагийн удаа create_post-д заавал true.
