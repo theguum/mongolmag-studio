@@ -1,5 +1,5 @@
 {
- "chars": 101574,
+ "chars": 102017,
  "log": [
   {
    "date": "2026-12-14",
@@ -815,6 +815,11 @@
    "date": "2026-12-19",
    "chars": 538,
    "what": "episodes/033-jaran-minut"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 443,
+   "what": "episodes/034-zurh"
   }
  ]
 }
