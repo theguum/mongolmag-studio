@@ -1,0 +1,20 @@
+const RED='#FF1F1F',GOLD='#FFD23F',GREEN='#3BD16F',BLU='#4FB6FF',INK='#F4F4F6';
+const POP=k=>(ap(k,0),'');
+const O=k=>eo(k).toFixed(3);
+const LBL=(tx,fs=22)=>`<div class="meta" style="position:absolute;left:40px;top:28px;font-size:${fs}px">${tx}</div>`;
+const BIG=(tx,y,fs,col,op=1)=>`<div class="bd" style="position:absolute;left:0;right:0;top:${y}px;text-align:center;font-size:${fs}px;line-height:1;white-space:nowrap;color:${col};opacity:${op}">${tx}</div>`;
+const SUB=(tx,y,fs=30,op=1)=>`<div class="lt" style="position:absolute;left:0;right:0;top:${y}px;text-align:center;font-size:${fs}px;white-space:nowrap;opacity:${op}">${tx}</div>`;
+const SVG=(h,inner)=>`<svg style="position:absolute;left:0;top:0;overflow:visible" width="912" height="${h}" viewBox="0 0 912 ${h}" fill="none" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const TXT=(x,y,tx,fs=34,col='#fff',op=1,w=600)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${col}" stroke="none" opacity="${op}" font-family="inherit">${tx}</text>`;
+const NT='text-transform:none;';
+
+// ---- v5 (12/19): том карт, тод хүрээ, карт доторх тайлбар мөр, хадмал доор — идэвхтэй үг улаан дэвсгэртэй
+document.head.insertAdjacentHTML('beforeend',`<style>
+#cap{top:1296px;font-size:68px;line-height:1.22;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+#cap .on{color:#fff;background:#FF1F1F;box-shadow:0 0 0 12px #FF1F1F;border-radius:6px;text-shadow:none}
+#cap .up{opacity:.4}
+</style>`);
+const P5='overflow:hidden;background:linear-gradient(180deg,rgba(22,22,28,.92),rgba(10,10,13,.94));border:2px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.55);backdrop-filter:none';
+const FOOT=(tx,k,col=GOLD)=>`<div style="position:absolute;left:0;right:0;bottom:0;height:104px;border-top:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);display:flex;align-items:center;gap:20px;padding:0 44px;font-size:40px;font-weight:600;white-space:nowrap"><i style="width:18px;height:18px;border-radius:50%;background:${col};display:block;flex:none"></i><span style="opacity:${(0.4+0.6*O(k)).toFixed(3)}">${tx}</span></div>`;
+// CARD5: 912×610 карт (y 630–1240). inner нь 506px өндөр талбайд багтана
+const CARD5=(k,inner,foot,fk,fcol)=>V.card(84,630,912,610,k,inner+FOOT(foot,fk,fcol),44,P5);
