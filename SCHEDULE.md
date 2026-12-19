@@ -195,3 +195,11 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 - YouTube https://youtu.be/I9O6AnMi7y0 → FB пост 6b260982d0c4ec9f2a37b937 (sent).
 - ХЭРЭГЛЭГЧ 12/19: «Fb linkee oruuldaa zaaval heluuleh ym» → урт бичлэг гарсан даруйд FB линкийг хэлүүлэлгүй тавина. Buffer-ээр гарсан бол get_post.externalLink-ээс; гараар оруулсан бол линк хэрэгтэй.
 - Анхаар: L010 YouTube пост isAiGenerated=false болж гарсан (Buffer metadata); дараагийн удаа create_post-д заавал true.
+
+## (24) 12/19 — L016 «Баруун гар, зүүн гар» (үзэгчийн хүсэлт)
+- episodes/L016-baruun-zuun-gar · YouTube гарчиг: «Зүүнгар яагаад Монголын баруун талд байсан бэ?» · 12/24 12:00, хэрэглэгч гараар товлоно. Файл: out/L016/.
+- YouTube сэтгэгдэлд «баруун болон зүүн гарын улс»-ын тухай хүссэн үзэгчид хариулсан бичлэг.
+- Баримтыг вэбээр шалгаагүй (өгөгдсөн жагсаалт + эх сурвалжийн нэрс); 1635 он «орчим». Газрын зургийн байрлал ойролцоо.
+- Гарсны дараа FB линк пост (posts.json facebook_link).
+- ХЭРЭГЛЭГЧ 12/19: «Ene setgegdeliig ehend ni gargaad oruulah» → эхний beat (c0b0) нь үзэгчийн сэтгэгдлийн карт (@SugarBatolzii, HTML-ээр зурсан). Нэрийг дуугаар хэлэхгүй.
+- Эцсийн файл: 6:40 (400.5 с), −15.6 LUFS.
