@@ -210,3 +210,6 @@ L001 YouTube: https://www.youtube.com/watch?v=a82JnZSm00g
 ## (26) 12/20 — Instagram: холбоос bio руу
 - ХЭРЭГЛЭГЧ 12/20: «insta deer tavitsan videog ni bio ruu chigluul». IG тайлбарт URL бичихгүй; оронд нь «🔗 YouTube холбоос профайл дээр (bio)» гэж бичнэ. FB-д URL хэвээр.
 - 100-subscribe IG пост (https://www.instagram.com/reel/DhI20PLoP7A/) аль хэдийн гарсан тул Buffer засаж чадахгүй — хэрэглэгч апп дээрээ тайлбарыг засна.
+
+## (27) 12/21 — YouTube Shorts 5
+- 09:00 021 асаах товч (Buffer 6b26bf04544619e160ae245c); гараар: 13:00 тэмээ, 15:00 A4, 17:00 12 тахь, 20:30 сансраас хайсан → youtube-shorts/1221-5.txt. FB+IG 12/21 5 аль хэдийн товлогдсон. Урт: L013 12/21 12:00 гараар.
