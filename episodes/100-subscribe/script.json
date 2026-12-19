@@ -1,0 +1,26 @@
+{
+ "id": "100-subscribe",
+ "series": "Баярлалаа",
+ "engine": "v3",
+ "title": "YouTube 100 дагагч",
+ "voice_id": "18uJLPsGganM22ae3bs8",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "similarity_boost": 0.75
+ },
+ "scenes": [
+  {
+   "k": "hook",
+   "text": "Баярлалаа! МонголМааг YouTube дээр зуун дагагчтай боллоо."
+  },
+  {
+   "k": "s1",
+   "text": "Өдөр бүр нэг шинэ мэдлэг. Одоо хамтдаа мянга хүрье."
+  },
+  {
+   "k": "cta",
+   "text": "Та ч бас биднийг YouTube дээр дагаарай."
+  }
+ ],
+ "sources": []
+}

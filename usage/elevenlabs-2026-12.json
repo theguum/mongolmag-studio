@@ -1,5 +1,5 @@
 {
- "chars": 107797,
+ "chars": 107946,
  "log": [
   {
    "date": "2026-12-14",
@@ -875,6 +875,11 @@
    "date": "2026-12-19",
    "chars": 435,
    "what": "episodes/L016-baruun-zuun-gar"
+  },
+  {
+   "date": "2026-12-19",
+   "chars": 149,
+   "what": "episodes/100-subscribe"
   }
  ]
 }
