@@ -354,10 +354,6 @@
     }
   ],
   "pending_fill_order": [
-    "12/22 09:00 024-wifi",
-    "12/22 12:30 026-zogs-temdeg",
-    "12/22 15:00 025-et-temdeg",
-    "12/22 18:00 028-hadgalah-durs",
     "12/22 19:30 027-qwerty",
     "12/23 09:00 031-soyombo",
     "12/23 12:30 029-gerlen-dohio",
@@ -471,5 +467,26 @@
   "_note_1219d": "12/19 18:51 scheduled 12/21: 12:30 021 (FB 6b2661a6a35e6e409dbaa69f, IG 6b2661a6a35e6e409dbaa6a0), 15:00 017 (FB 6b2661a726775268ff460422, IG 6b2661a7b69b913abbbd871c), 18:00 022 (FB 6b2661a726775268ff460423, IG 6b2661a8b69b913abbbd871d). Next: 12/21 19:30 023, then 12/22 (024,026,025,028,027), 12/23 (031,029,032,030,033), 12/24 first: 034 (v5, not uploaded).",
   "_note_1219e": "12/19 19:48 scheduled 12/21 19:30 023 (FB 6b266ee5d0c4ec9f2a5983c2, IG 6b266ee626775268ff4aabb1). Channels at 10 again. Hand-uploaded YouTube videos DO appear in Buffer list_posts (via:network, assets[0].source = watch URL) -> FB link can be posted without asking the user.",
   "_note_100": "POSTED 12/20 01:23 shareNow: FB 6b26bd8bc7a6e541bdd98c5d (sent), IG 6b26bd95425e7504c44a4ecd (sending at check).",
-  "_note_1220": "12/20 YouTube: 09:00 034 зүрх via Buffer (post 6b26b82b7e60991f2d63bfa3). Hand: 13:00 далай давс, 15:00 QR, 17:00 муур, 20:30 Bluetooth (youtube-shorts/1220-5.txt). L012 12:00 hand. FB+IG 12/20 five already scheduled."
+  "_note_1220": "12/20 YouTube: 09:00 034 зүрх via Buffer (post 6b26b82b7e60991f2d63bfa3). Hand: 13:00 далай давс, 15:00 QR, 17:00 муур, 20:30 Bluetooth (youtube-shorts/1220-5.txt). L012 12:00 hand. FB+IG 12/20 five already scheduled.",
+  "_note_1220b": {
+    "scheduled_fb_ig": {
+      "12/22 09:00 024-wifi": [
+        "6b27b33b425e7504c49b6654",
+        "6b27b33cc7a6e541bd2b8130"
+      ],
+      "12/22 12:30 026-zogs-temdeg": [
+        "6b27b33c8853afb10b26230f",
+        "6b27b33c8853afb10b262311"
+      ],
+      "12/22 15:00 025-et-temdeg": [
+        "6b27b33d544619e160ff96c2",
+        "6b27b33dc7a6e541bd2b816f"
+      ],
+      "12/22 18:00 028-hadgalah-durs": [
+        "6b27b33e8853afb10b262325",
+        "6b27b33eba690c34a13b7e94"
+      ]
+    },
+    "note": "[FB, IG] post ids. 12/22 19:30 027-qwerty: зай гармагц (12/20 19:30-ийн пост гарсны дараа) товлоно."
+  }
 }
