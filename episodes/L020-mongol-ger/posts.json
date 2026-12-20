@@ -1,0 +1,24 @@
+{
+ "dueAt": "ХЭРЭГЛЭГЧ ГАРААР — YouTube Studio-д өөрөө товлоно (12/28 12:00)",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Монгол гэр яагаад дугуй вэ? Хоёр цагт босдог байшингийн нууц",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Хадаас, тоосго, цементгүй мөртлөө хоёрхон цагт босдог, хасах 40 хэмийн хүйтэнд ч дотор нь дулаахан байшин — Монгол гэр. Яагаад дугуй вэ? Хадаасгүй мөртлөө яагаад салхинд нурдаггүй вэ? Хана, унь, тооно, бүслүүрийн нууцыг нэг нэгээр нь задалъя.\n\n0:00 Эхлэл\n0:31 Хэдхэн хэсэг\n1:11 Эвхэгддэг хана\n1:41 Яагаад дугуй вэ\n2:30 Хадаасгүй бат бөх\n3:13 Хоёр цагт босгоно\n4:01 Гэрийн нарны цаг\n4:34 Гэрийн дэг журам\n5:16 Өнөөдрийн гэр\n5:48 Дүгнэлт\n\nЭх сурвалж: UNESCO «Traditional craftsmanship of the Mongol Ger and its associated customs» (2013) · National Geographic Encyclopedia «Yurt» · New World Encyclopedia «Yurt» · Гийом Рубрук «Аяллын тэмдэглэл» (1253–1255, W. W. Rockhill орч., 1900) · Chronobiology International (2014) · UN-Habitat, Дэлхийн банк — Улаанбаатарын гэр хороолол\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #гэр",
+  "tags": "mongolmag, монгол, монгол гэр, гэр, тооно, хана, унь, бүслүүр, нүүдэлчин, Рубрук, ЮНЕСКО, ger, yurt, Mongolian ger, nomads",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "shareNow as soon as the YouTube video is live",
+  "text": "Хадаас ч үгүй, тоосго ч үгүй. Гэтэл хоёрхон цагт босож, хасах 40 хэмд ч дотор нь дулаахан байдаг. Нууц нь — дугуй хэлбэр, тооно, бүслүүр.\n\nЧи гэрт амьдарч үзсэн үү? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #гэр",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
