@@ -177,7 +177,7 @@ const V={grad:_GT,white:_WT,rnd:_rnd,
   snow:(t,n=70,op=.8)=>{let s='';for(let i=0;i<n;i++){const z=_rnd(i*3+1),sz=3+z*9,x=(_rnd(i*7+2)*2100+Math.sin(t*.6+i)*30+t*18*(z-.3))%2100-90,y=((_rnd(i*11+5)*1200+t*(50+z*130))%1200)-60;
       s+=`<div class="a" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;opacity:${(.25+z*.6)*op};filter:blur(${(1-z)*2.2}px)"></div>`;}return s},
   // closing scene: question + next video card + follow button, then the YouTube end screen (tail)
-  outro:(t,si,o)=>{const tm=W(si,'биднийг'),tq=o.tq??0,tn=W(si,'дараагийн'),tc=W(si,'сэтгэгд'),END=T.duration-T.scenes[si].start;
+  outro:(t,si,o)=>{const tm=W(si,'биднийг')||W(si,'дараагийн'),tq=o.tq??0,tn=W(si,'дараагийн'),tc=W(si,'сэтгэгд'),END=T.duration-T.scenes[si].start;
     if(t<END+0.3){const s=360*eo((t-tm+0.3)/0.8),u=tn?eio((t-tn+0.55)/0.6):0,fit=1700/(o.q.length*.574);   // u: the question starts centre stage, then moves up
       return `<div class="a bd" style="left:0;right:0;top:${lerp(392,170,u)}px;text-align:center;white-space:nowrap;font-size:${lerp(Math.min(112,fit),Math.min(76,fit),u).toFixed(1)}px;${ap((t-tq)/0.5)}">${o.q}</div>
       ${tc&&u<.99?`<div class="a" style="left:0;right:0;top:600px;display:flex;justify-content:center;opacity:${1-u}"><div class="lg pg" style="position:relative;font-size:40px;font-weight:600;gap:18px;padding:20px 40px 20px 34px;${ap((t-tc)/0.4)}"><i style="width:17px;height:17px"></i>${o.c||'Сэтгэгдэлдээ бичээрэй'}</div></div>`:''}
@@ -250,8 +250,9 @@ window.setup=(script,timing)=>{
 const SC={};   // scene functions, filled by episode file
 const _TR=0.45;  // scene transition length
 // the brand-sting scene: flagged with SC.<key>.sting=true (older episodes: c0b1)
-const _isSting=k=>!!(SC[k]&&SC[k].sting)||(k=='c0b1'&&!Object.values(SC).some(f=>f.sting));
-window.__stingKey=()=>Object.keys(SC).find(k=>SC[k].sting)||'c0b1';
+// SC.c0b1.sting=false: the episode has no brand sting (c0b1 is an ordinary beat with captions)
+const _isSting=k=>!!(SC[k]&&SC[k].sting)||(k=='c0b1'&&SC.c0b1?.sting!==false&&!Object.values(SC).some(f=>f.sting));
+window.__stingKey=()=>Object.keys(SC).find(k=>SC[k].sting)||(SC.c0b1?.sting===false?'':'c0b1');
 const _emo=h=>EMOJIFY(h,'../assets/emoji/');
 window.render=(t)=>{GT=t;
   let si=0;T.scenes.forEach((sc,i)=>{if(t>=sc.start)si=i});

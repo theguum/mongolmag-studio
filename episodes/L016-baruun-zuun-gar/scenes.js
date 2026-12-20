@@ -341,3 +341,4 @@ c9b0(t,d,si){
 },
 c9b1(t,d,si){return V.outro(t,si,{q:'Чиний нутаг аль гарт багтах вэ? 💬',tq:W(si,'чиний'),next:['Монголын','эзэнт гүрэн',' яагаад задарсан бэ?']});},
 });
+SC.c0b1.sting=false;   // no brand sting: c0b1 is a normal beat with captions

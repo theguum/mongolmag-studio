@@ -16,7 +16,7 @@ const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
   const stingKey = await p.evaluate(() => (window.__stingKey ? window.__stingKey() : 'c0b1'));
   await b.close();
   const out = { pops: ev.map(x => +x.toFixed(3)), scenes: timing.scenes.map(s => s.start), duration: end,
-    cta: ([...timing.words].reverse().find(w => /^биднийг/i.test(w.w)) || {}).s ?? null, chapters: (timing.chapters || []).map(c => c.start), sting: (timing.scenes.find(s => s.k == stingKey) || {}).start ?? null };
+    cta: ([...timing.words].reverse().find(w => /^биднийг/i.test(w.w)) || (long && [...timing.words].reverse().find(w => /^дараагийн/i.test(w.w) && w.s >= timing.scenes[timing.scenes.length - 1].start)) || {}).s ?? null, chapters: (timing.chapters || []).map(c => c.start), sting: (timing.scenes.find(s => s.k == stingKey) || {}).start ?? null };
   fs.writeFileSync(path.join(ep, 'sfx_events.json'), JSON.stringify(out));
   console.log(path.basename(ep), 'pops', out.pops.length, 'scenes', out.scenes.length, 'cta', out.cta);
 })();
