@@ -231,6 +231,10 @@ window.THUMBS = {
 } },
 };
 
+// helpers for per-episode designs in episodes/<ep>/thumb-design.js (loaded by thumb.js after this file):
+//   (() => { const { COL, LOGO, PILL, word, SHD, rimY } = __TH; THUMBS['L0NN-slug'] = { mood, flare, html: () => `…` }; })();
+window.__TH = { word, COL, LOGO, PILL, SHD, rimY };
+
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
 window.__thumb = key => { const d = THUMBS[key]; if (!d) return false;
   GT = d.t ?? 3; _ambient(GT);

@@ -18,6 +18,9 @@ const dirs = args.filter((a, i) => !a.startsWith('--') && !['--out', '--sheet'].
   const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() == 'error') errs.push(m.text()); });
   await p.goto('file://' + path.join(__dirname, 'long.html'));
   await p.addScriptTag({ path: path.join(__dirname, 'thumbs.js') });
+  // optional per-episode design (keeps parallel work out of the shared thumbs.js)
+  for (const d of (args.includes('--all') ? fs.readdirSync(EPS).map(n => path.join(EPS, n)) : dirs)) {
+    const f = path.join(d, 'thumb-design.js'); if (fs.existsSync(f)) await p.addScriptTag({ path: f }); }
   await p.evaluate(() => document.fonts.ready);
   const keys = await p.evaluate(() => Object.keys(THUMBS));
   const todo = args.includes('--all') ? keys.map(k => path.join(EPS, k)) : dirs;
