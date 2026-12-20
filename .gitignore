@@ -11,3 +11,5 @@ preview/
 episodes/*/cards/
 episodes/*/cards-*/
 youtube-shorts/*.mp4
+.render.lock
+usage/.el.lock
