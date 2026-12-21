@@ -1,0 +1,72 @@
+[
+ {
+  "key": "chinggis",
+  "file": "img/chinggis-yuan.jpg",
+  "subject": "Чингис хааны хөрөг, Юань улсын үеийн цомгоос (XIV зуун)",
+  "beat": "c0b1 · c1b2 · c6b3",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "commons_title": "File:YuanEmperorAlbumGenghisPortrait.jpg",
+  "author": "Тодорхойгүй (Юань улсын ордны зураач, XIV зуун)",
+  "license": "Public domain (PD-Art / PD-old-100)",
+  "license_url": "",
+  "date": "XIV зуун",
+  "orig_size": "466x443",
+  "source": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg"
+ },
+ {
+  "key": "urga",
+  "file": "img/urga-jugder-1913.jpg",
+  "subject": "Их Хүрээ, Жүгдэрийн зураг (1913)",
+  "beat": "c3b0",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "commons_title": "File:Jugder 001.jpg",
+  "author": "Jugder (Mongolian painter who painted it in 1913)",
+  "license": "Public domain",
+  "license_url": "",
+  "date": "1913",
+  "orig_size": "1406x737",
+  "source": "https://commons.wikimedia.org/wiki/File:Jugder_001.jpg"
+ },
+ {
+  "key": "gandan",
+  "file": "img/gandan-1913.jpg",
+  "subject": "Хүрээ, 1913 он",
+  "beat": "c2b2",
+  "credit_line": "Зураг: Stéphane Passet, 1913 · Wikimedia Commons · нийтийн өмч",
+  "commons_title": "File:1913 in Khuree.jpg",
+  "author": "Stéphane Passet (1875-1942)",
+  "license": "Public domain",
+  "license_url": "",
+  "date": "1913-07",
+  "orig_size": "998x719",
+  "source": "https://commons.wikimedia.org/wiki/File:1913_in_Khuree.jpg"
+ },
+ {
+  "key": "rev1921",
+  "file": "img/sukhbaatar-choibalsan-1921.jpg",
+  "subject": "Хүрээ, 1921 он: Д. Сүхбаатар, В. Хува, Х. Чойбалсан",
+  "beat": "c3b1",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "commons_title": "File:Sukhbaatar and Choibalsan.jpg",
+  "author": "Unknown",
+  "license": "Public domain (PD-Mongolia)",
+  "license_url": "",
+  "date": "1921",
+  "orig_size": "1326x1243",
+  "source": "https://commons.wikimedia.org/wiki/File:Sukhbaatar_and_Choibalsan.jpg"
+ },
+ {
+  "key": "library",
+  "file": "img/library-2017.jpg",
+  "subject": "Үндэсний номын сан, Улаанбаатар; өмнө нь Б. Ринчений хөшөө (2017)",
+  "beat": "c5b2",
+  "credit_line": "Зураг: Wikimedia Commons · Gary Todd · CC0",
+  "commons_title": "File:Statue of Mongolian scholar Byambyn Rinchen, in front of entrance to National Library of Mongolia.jpg",
+  "author": "Gary Todd",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "date": "2017-06-30",
+  "orig_size": "1024x683",
+  "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Mongolian_scholar_Byambyn_Rinchen,_in_front_of_entrance_to_National_Library_of_Mongolia.jpg"
+ }
+]
