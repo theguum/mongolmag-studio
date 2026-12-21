@@ -42,7 +42,7 @@ s2(t,d,si){
 s3(t,d,si){
   const tj=W(si,'жиргээндээ'),ta=W(si,'ангилъя');
   let c=`<div style="position:absolute;left:50px;right:50px;top:44px;font-size:34px;font-weight:600;opacity:.75;${NT}">Chris Messina · 2007.08.23</div>`
-    +`<div style="position:absolute;left:50px;right:50px;top:112px;font-size:50px;line-height:1.28;font-weight:600;${NT}opacity:${O((t-tj)/0.4)}">how do you feel about using <span style="color:${GREEN};font-weight:800">#</span> (pound) for groups. As in <span style="color:${GREEN};font-weight:800">#barcamp</span> [msg]?</div>`
+    +`<div style="position:absolute;left:50px;right:50px;top:112px;font-size:50px;line-height:1.28;font-weight:600;${NT}opacity:${O((t-0.7)/0.4)}">how do you feel about using <span style="color:${GREEN};font-weight:800">#</span> (pound) for groups. As in <span style="color:${GREEN};font-weight:800">#barcamp</span> [msg]?</div>`
     +`<div style="position:absolute;left:50px;right:50px;top:372px;font-size:34px;font-weight:500;color:${GOLD};${NT}opacity:${O((t-ta)/0.4)}">«Бүлгээ # тэмдгээр ялгавал ямар вэ?»</div>`;
   let h=TITLE(t+0.25,84,330,[['2007 он · нэг жиргээ','lt',60,'',0.05],['Анхны хаштаг','bd',104,`color:${GOLD}`,0.2]]);
   h+=V.card(84,640,912,460,(t+0.1)/0.5,c,44,'overflow:hidden');
@@ -52,10 +52,10 @@ s3(t,d,si){
 s4(t,d,si){
   const th=W(si,'Харин'),tt=W(si,'түгээж');
   const tags=[[70,110,'#монгол',GREEN],[440,100,'#мэдлэг','#fff'],[110,220,'#түүх','#fff'],[400,230,'#дизайн',GREEN],[80,340,'#mongolmag',GOLD],[560,340,'#shorts','#fff']];
-  let g=tags.map(([x,y,tx,col],i)=>TAG(x,y,tx,col,O((t-th-i*0.35)/0.3))).join('')+TXT(456,420,'октоторп → хаштаг',40,'#fff',O((t-W(si,'хаштаг'))/0.4),600);
+  let g=tags.map(([x,y,tx,col],i)=>TAG(x,y,tx,col,O((t-0.3-i*0.55)/0.3))).join('')+TXT(456,420,'октоторп → хаштаг',40,'#fff',O((t-W(si,'хаштаг'))/0.4),600);
   let h=TITLE(t+0.25,84,330,[['Хэрэглэгчид өөрсдөө','lt',58,'',0.05],['Түгээсэн','bd',140,`color:${GOLD}`,0.2]]);
   h+=V.card(84,640,912,450,(t+0.1)/0.5,SVG(450,g),44,'overflow:hidden');
-  h+=V.chip(84,1388,'Дэлхий даяар хаштаг болсон',(t-tt)/0.4,GOLD,40)+tags.map((x,i)=>POP((t-th-i*0.35)/0.3)).join('');
+  h+=V.chip(84,1388,'Дэлхий даяар хаштаг болсон',(t-tt)/0.4,GOLD,40)+tags.map((x,i)=>POP((t-0.3-i*0.55)/0.3)).join('');
   return h;
 },
 cta(t,d,si){return CTA(t,si,['Өдөр бүр','нэг шинэ түүх','МонголМааг']);},

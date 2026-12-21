@@ -52,7 +52,7 @@ s2(t,d,si){
 s3(t,d,si){
   const a=[W(si,'хэвлэгч'),W(si,'хулгана'),W(si,'гар')],to=W(si,'Өмнө');
   const pins=(cx,cy,n,dx)=>Array.from({length:n},(_,i)=>`<circle cx="${cx+(i-(n-1)/2)*dx}" cy="${cy}" r="6" fill="#fff" stroke="none"/>`).join('');
-  let g=TXT(456,70,'нэг залгуур — олон төхөөрөмж',40,GOLD,O((t-0.2)/0.4),600)
+  let g=TXT(456,70,'нэг залгуур — олон төхөөрөмж',40,GOLD,O((t-0.2)/0.4),600)+USB(456,415,0.95,GOLD,[null,null,null],(O((t-0.2)/0.4)*(1-O((t-to)/0.3))).toFixed(3))
     +`<g opacity="${O((t-a[0])/0.3)}"><path d="M70 170H330L305 260H95Z" stroke="${RED}" stroke-width="5" fill="rgba(255,31,31,.08)"/>${pins(200,200,9,24)}${pins(200,232,8,24)}${TXT(200,320,'хэвлэгч',40,'#fff',1,600)}</g>`
     +`<g opacity="${O((t-a[1])/0.3)}"><circle cx="456" cy="215" r="58" stroke="${RED}" stroke-width="5" fill="rgba(255,31,31,.08)"/>${pins(456,196,3,26)}${pins(456,236,3,26)}${TXT(456,320,'хулгана',40,'#fff',1,600)}</g>`
     +`<g opacity="${O((t-a[2])/0.3)}"><circle cx="712" cy="215" r="70" stroke="${RED}" stroke-width="5" fill="rgba(255,31,31,.08)"/>${pins(712,190,2,60)}${pins(712,222,3,34)}${TXT(712,320,'гар',40,'#fff',1,600)}</g>`

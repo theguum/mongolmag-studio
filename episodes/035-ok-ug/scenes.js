@@ -16,7 +16,7 @@ Object.assign(scenes,{
 hook(t,d,si){
   const to=W(si,'окэй'),pu=1+0.04*Math.sin(t*5);
   let h=TITLE(t+0.4,84,330,[['Дэлхийн хамгийн','lt',58,'',0.05],['Алдартай үг','bd',118,`color:${GOLD}`,0.2],['онигоо байсан','bd',88,'',0.35]]);
-  h+=V.card(84,830,912,400,(t+0.6)/0.5,`<div class="bd" style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:280px;line-height:1;color:${GOLD};opacity:${O((t-to+0.3)/0.4)};transform:scale(${pu.toFixed(3)})">OK</div>`,44,'overflow:hidden');
+  h+=V.card(84,830,912,400,(t+0.6)/0.5,`<div class="bd" style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:280px;line-height:1;color:${GOLD};opacity:${(0.35+0.65*eo((t-to+0.3)/0.4)).toFixed(3)};transform:scale(${pu.toFixed(3)})">OK</div>`,44,'overflow:hidden');
   h+=V.chip(84,1388,'Хариулт нь 1839 онд',(t-to-0.6)/0.4,GOLD,40)+POP((t-to)/0.3);
   return h;
 },
@@ -42,7 +42,7 @@ s2(t,d,si){
 },
 s3(t,d,si){
   const th=W(si,'хоч'),tu=W(si,'уриа');
-  let g=`<text x="456" y="150" text-anchor="middle" font-size="92" font-weight="800" stroke="none" font-family="inherit" opacity="${O((t-th+0.6)/0.4)}"><tspan fill="${GOLD}">O</tspan><tspan fill="#fff">ld </tspan><tspan fill="${GOLD}">K</tspan><tspan fill="#fff">inderhook</tspan></text>`
+  let g=`<text x="456" y="150" text-anchor="middle" font-size="92" font-weight="800" stroke="none" font-family="inherit" opacity="${O((t-0.3)/0.4)}"><tspan fill="${GOLD}">O</tspan><tspan fill="#fff">ld </tspan><tspan fill="${GOLD}">K</tspan><tspan fill="#fff">inderhook</tspan></text>`
     +TXT(456,215,'Мартин Ван Бюрений хоч',36,'#fff',O((t-th)/0.4),400)
     +`<g opacity="${O((t-tu)/0.4)}"><rect x="276" y="270" width="360" height="130" rx="65" stroke="${GOLD}" stroke-width="6" fill="rgba(255,210,63,.10)"/>${TXT(456,362,'O.K.',88,GOLD,1,800)}</g>`;
   let h=TITLE(t+0.25,84,330,[['1840 он · сонгууль','lt',60,'',0.05],['Уриа болов','bd',124,`color:${GOLD}`,0.2]]);
