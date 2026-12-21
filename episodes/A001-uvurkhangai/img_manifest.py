@@ -5,7 +5,7 @@ Usage: python3 -I episodes/A001-uvurkhangai/img_manifest.py [--desc]
 import json, os, re, sys
 from PIL import Image
 EP = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(EP, "img"); SCN = os.path.join(EP, "scenes.js")
-POS = {"genden_330": "50% 30%", "jantsannorov_500": "50% 30%", "zanabazar": "50% 40%", "naadam_riders": "50% 45%"}
+POS = {"genden_330": "50% 30%", "jantsannorov_500": "50% 30%", "zanabazar": "50% 40%", "naadam_riders": "50% 45%", "kharkhorin_khangai": "50% 28%", "naiman_nuur_river": "50% 42%"}
 rows = json.load(open(os.path.join(IMG, "credits.json")))
 out = []
 for e in rows:

@@ -1,4 +1,4 @@
-// A001 — Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | «21 аймаг» №1   (16:9, engine/long/long.html — v3 kit + series badge)
+// A001 — Өвөрхангай (v2, 12/22: full-bleed photos, slideshows, galleries, inset maps, data graphics; no next-episode card): Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | «21 аймаг» №1   (16:9, engine/long/long.html — v3 kit + series badge)
 // Photos: Wikimedia Commons, PD / CC0 / CC BY / CC BY-SA, shown whole-frame or cover-cropped photos only (never the emblem / flag / maps:
 // those are shown whole, unaltered).  Credit line right under each photo.  No aimag/sum boundary data in geo.js yet → the Commons sum map
 // (Bogomolov.PL, CC BY-SA 3.0) stands in for the aimag shape; on the engine map only points + label positions are drawn (no invented borders).
@@ -26,6 +26,28 @@ const IMG={
  jantsannorov_500:{"f": "jantsannorov-500.jpg", "w": 500, "h": 500, "c": "Зураг: Wikimedia Commons · Gan-Ulzii Gonchig · CC BY-SA 4.0", "cap": "Нацагийн Жанцанноров, 2010", "pos": "50% 30%"},
  naadam_riders:{"f": "naadam-riders.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0", "cap": "Хархорины наадам — хүүхэд уяачид, 2010", "pos": "50% 45%"},
  wrestling_orkhon:{"f": "wrestling-orkhon.jpg", "w": 1920, "h": 1371, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Бөхийн барилдаан, Орхоны хөндий", "pos": "50% 50%"},
+ locator_1280:{"f": "locator-1280.png", "w": 1280, "h": 607, "c": "Зураг: Wikimedia Commons · TUBS · CC BY-SA 3.0", "cap": "Өвөрхангай Монголын газрын зураг дээр", "pos": "50% 50%"},
+ ovorkhangai_landscape:{"f": "ovorkhangai-landscape.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Өвөрхангайн тал нутаг", "pos": "50% 50%"},
+ naiman_nuur_trek:{"f": "naiman-nuur-trek.jpg", "w": 1920, "h": 1284, "c": "Зураг: Wikimedia Commons · Sergio Tittarini · CC BY 2.0", "cap": "Хүйсийн найман нуурын орчим", "pos": "50% 50%"},
+ khujirt:{"f": "khujirt.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хужирт", "pos": "50% 50%"},
+ karakorum_ruins_reclus:{"f": "karakorum-ruins-reclus.png", "w": 1280, "h": 782, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хархорумын туурь — Э. Реклюгийн «L'Homme et la Terre» (1905–1908)", "pos": "50% 50%"},
+ karakorum_map_1935_500:{"f": "karakorum-map-1935-500.jpg", "w": 500, "h": 613, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хархорумын туурийн зураг (Радлофф), 1935 оны атлас", "pos": "50% 50%"},
+ kharkhorin_1980:{"f": "kharkhorin-1980.jpg", "w": 1280, "h": 1896, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хархорин — хиймэл дагуулын зураг, 1980", "pos": "50% 50%"},
+ guchin_us_rock_art:{"f": "guchin-us-rock-art.jpg", "w": 1920, "h": 1440, "c": "Зураг: Wikimedia Commons · Torbenbrinker · CC BY-SA 3.0", "cap": "Гучин-Ус орчмын хадны зураг", "pos": "50% 50%"},
+ ger_interior:{"f": "ger-interior.jpg", "w": 1920, "h": 1108, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Гэрийн дотор, Орхоны хөндий", "pos": "50% 50%"},
+ khuushuur:{"f": "khuushuur.jpg", "w": 1280, "h": 960, "c": "Зураг: Wikimedia Commons · Gyula Péter · CC BY 3.0", "cap": "Хуушуурын газар", "pos": "50% 50%"},
+ arvaikheer_center:{"f": "arvaikheer-center.jpg", "w": 1920, "h": 1440, "c": "Зураг: Wikimedia Commons · Torbenbrinker · CC BY-SA 3.0", "cap": "Арвайхээр, төвийн гудамж", "pos": "50% 50%"},
+ turtle_erdene_zuu:{"f": "turtle-erdene-zuu.jpg", "w": 1280, "h": 948, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хархорумын чулуун яст мэлхий", "pos": "50% 50%"},
+ tovkhon_01:{"f": "tovkhon-01.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Төвхөн хийд", "pos": "50% 50%"},
+ tovkhon_04:{"f": "tovkhon-04.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Төвхөн хийд", "pos": "50% 50%"},
+ orkhon_river:{"f": "orkhon-river.jpg", "w": 1280, "h": 960, "c": "Зураг: Wikimedia Commons · He-ba-mue · CC BY-SA 2.5", "cap": "Орхон голын дээд урсгал", "pos": "50% 50%"},
+ khujirt_spa:{"f": "khujirt-spa.jpg", "w": 500, "h": 185, "c": "Зураг: Wikimedia Commons · Davaadorj.sfs · CC BY-SA 4.0", "cap": "Хужиртын рашаан сувилал", "pos": "50% 50%"},
+ naiman_nuur_river:{"f": "naiman-nuur-river.jpg", "w": 1280, "h": 1707, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хүйсийн найман нуурын нэг", "pos": "50% 42%"},
+ dairy:{"f": "dairy.jpg", "w": 1920, "h": 1080, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Өрөм, боорцог, ааруул, айраг", "pos": "50% 50%"},
+ monument_mongol_states:{"f": "monument-mongol-states.jpg", "w": 1920, "h": 1177, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Монголын төрт улсуудын хөшөө, Хархорин", "pos": "50% 50%"},
+ kharkhorin_hill:{"f": "kharkhorin-hill.jpg", "w": 1920, "h": 1272, "c": "Зураг: Wikimedia Commons · Asienreisender · CC BY-SA 4.0", "cap": "Хархорин хот, яст мэлхийт толгойгоос", "pos": "50% 50%"},
+ erdene_zuu_stupas2:{"f": "erdene-zuu-stupas2.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Aloxe · CC BY-SA 3.0", "cap": "Эрдэнэ Зуугийн суврагууд", "pos": "50% 50%"},
+ kharkhorin_khangai:{"f": "kharkhorin-khangai.jpg", "w": 1280, "h": 848, "c": "Зураг: Wikimedia Commons · Asienreisender · CC BY-SA 4.0", "cap": "Хархорин, ар талд нь Хангайн нуруу", "pos": "50% 28%"},
 };
 // @IMG-END
 const _src=im=>IMGDIR+im.f;
@@ -42,7 +64,7 @@ const WHOLEIMG=(key,x,y,w,h,k,o={})=>{const im=IMG[key];if(!im)return '';const s
     +(o.cred===false?'':PCRED(im,ix+iw/2,iy+ih+(o.bg?28:16),eo(clamp(k)),'middle',Math.max(iw,520),o.cap===false?'':o.cap||''));};
 // full-frame background photo, dimmed
 const BG=(key,op=.42,u=0,pos)=>{const im=IMG[key];if(!im)return '';const p=pos||im.pos||'50% 50%';return `<div class="a" style="inset:0;overflow:hidden;opacity:${op}"><img class="a" src="${_src(im)}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${p};transform:scale(${lerp(1.04,1.12,clamp(u)).toFixed(4)})"></div><div class="a" style="inset:0;background:linear-gradient(90deg,rgba(3,3,3,.92) 0%,rgba(3,3,3,.55) 48%,rgba(3,3,3,.25) 100%)"></div>`;};
-const BGCRED=(key,op=1)=>{const im=IMG[key];return im?PCRED(im,1840,1000,op,'end',900,im.cap):''};
+const BGCRED=(key,op=1)=>{const im=IMG[key];return im?PCRED(im,1840,918,op,'end',820,im.cap):''};
 const TAG=(x,y,txt,k,fs=30,col=GRN,o={})=>`<div class="a" style="${o.r?`right:${1920-x}px`:`left:${x}px`};top:${y}px;${o.c?'transform:translateX(-50%)':''}"><div style="display:flex;align-items:center;gap:${(fs*.45).toFixed(1)}px;padding:${(fs*.4).toFixed(1)}px ${(fs*.75).toFixed(1)}px;border-radius:${(fs*.5).toFixed(1)}px;background:linear-gradient(180deg,${col}33,${col}10);box-shadow:inset 0 0 0 1.6px ${col}b8,0 10px 30px rgba(0,0,0,.35);font-size:${fs}px;font-weight:${o.w||600};color:color-mix(in srgb,${col} 35%,#fff);white-space:nowrap;${ap(k)}">${o.dot!==false?`<i style="display:block;flex:none;width:${(fs*.3).toFixed(1)}px;height:${(fs*.3).toFixed(1)}px;border-radius:50%;background:${col};box-shadow:0 0 ${fs*.4}px ${col}"></i>`:''}${txt}</div></div>`;
 const WORDS=(x,y,parts,k,fs=90,o={})=>`<div class="a" style="left:${x}px;top:${y}px;${o.c?'transform:translateX(-50%)':''}"><div style="display:flex;gap:${(fs*.26).toFixed(1)}px;${ap(k,o.dy??30)}">${parts.map(([tx,col])=>`<div style="display:flow-root"><div class="${o.cls||'bd'}" style="white-space:nowrap;width:max-content;font-size:${fs}px;line-height:1;${col?_GT(col,o.glow??.8):_WT}">${tx}</div></div>`).join('')}</div></div>`;
 const LT=(x,y,txt,k,fs=40,o={})=>`<div class="a lt" style="left:${x}px;top:${y}px;font-size:${fs}px;white-space:${o.wrap?'normal':'nowrap'};${o.w?`width:${o.w}px;`:''}${o.col?`color:${o.col};`:''}line-height:1.25;opacity:.94;${ap(k)}">${txt}</div>`;
@@ -59,32 +81,79 @@ const PERSON=(key,x,y,w,h,k,u=0)=>{const im=IMG[key];if(!im)return '';return `<d
 const SUMS=['Арвайхээр','Баруунбаян-Улаан','Бат-Өлзий','Баян-Өндөр','Баянгол','Богд','Бүрд','Гучин-Ус','Есөнзүйл','Зүүнбаян-Улаан','Нарийнтээл','Өлзийт','Сант','Тарагт','Төгрөг','Уянга','Хайрхандулаан','Хархорин','Хужирт'];
 const NB=[['Архангай',[101.4,47.9]],['Булган',[103.6,48.9]],['Төв',[105.6,47.3]],['Дундговь',[106.3,45.6]],['Өмнөговь',[104.2,43.4]],['Баянхонгор',[99.9,45.4]]];
 
+// ================= v2 enrichment helpers (12/22): full-bleed photos, slideshows, galleries, inset maps, data graphics =================
+const GRAD={
+  l:'linear-gradient(180deg,rgba(0,0,0,.66) 0,rgba(0,0,0,0) 240px),linear-gradient(0deg,rgba(0,0,0,.8) 0,rgba(0,0,0,0) 300px),linear-gradient(90deg,rgba(4,4,4,.9) 0%,rgba(4,4,4,.66) 32%,rgba(4,4,4,.2) 60%,rgba(4,4,4,.04) 100%)',
+  c:'linear-gradient(180deg,rgba(0,0,0,.66) 0,rgba(0,0,0,0) 240px),linear-gradient(0deg,rgba(0,0,0,.82) 0,rgba(0,0,0,0) 320px),radial-gradient(70% 62% at 50% 50%,rgba(4,4,4,.74),rgba(4,4,4,.42))',
+  d:'linear-gradient(180deg,rgba(0,0,0,.66) 0,rgba(0,0,0,0) 240px),linear-gradient(0deg,rgba(0,0,0,.82) 0,rgba(0,0,0,0) 320px),linear-gradient(90deg,rgba(4,4,4,.9),rgba(4,4,4,.72))',
+};
+// one full-bleed photo; u 0→1 drives a slow Ken Burns (zoom z0→z1, pan x/y in %)
+const FULL=(key,u,o={})=>{const im=IMG[key];if(!im)return '';const p=o.pos||im.pos||'50% 50%',v=clamp(u);
+  const z=lerp(o.z0??1.05,o.z1??1.14,v),x=lerp(o.x0??0,o.x1??0,v),y=lerp(o.y0??0,o.y1??0,v);
+  return `<div class="a" style="inset:0;overflow:hidden;opacity:${(o.op??1).toFixed(3)}"><img class="a" src="${_src(im)}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${p};transform:translate(${x.toFixed(3)}%,${y.toFixed(3)}%) scale(${z.toFixed(4)})"></div>`;};
+const SHADE=(g='l',op=1)=>`<div class="a" style="inset:0;background:${GRAD[g]};opacity:${op}"></div>`;
+// full-bleed slideshow: list [[key, at (scene s), opts]]; each photo fades in over the previous one; the visible photo's credit sits
+// bottom-right, above the caption band
+const FULLS=(t,d,list,g='l',fade=0.8)=>{let h='',cr='';const L=list.filter(q=>q&&IMG[q[0]]);
+  L.forEach(([k,at,o={}],i)=>{const a=i?eio(clamp((t-at)/fade)):1;if(a<=0)return;const nx=L[i+1],b=nx?eio(clamp((t-nx[1])/fade)):0,t0=i?at:0;
+    h+=FULL(k,(t-t0)/Math.max(2.5,d-t0),{...o,op:(o.op??1)*a});
+    if(o.dark)h+=`<div class="a" style="inset:0;background:linear-gradient(90deg,rgba(4,4,4,${o.dark}) 0%,rgba(4,4,4,${(o.dark*.85).toFixed(2)}) 52%,rgba(4,4,4,${(o.dark*.3).toFixed(2)}) 78%,rgba(4,4,4,0) 100%);opacity:${((o.op??1)*a).toFixed(3)}"></div>`;
+    if(o.cred!==false)cr+=PCRED(IMG[k],1840,918,a*(1-b),'end',820,o.cap||IMG[k].cap);});
+  return h+SHADE(g)+cr;};
+// framed slideshow in the light mount: list [[key, at, opts]]; credit under the frame follows the visible photo
+const FRAMES=(t,d,x,y,w,h,k,list,fade=0.7)=>{let inner='',cr='';const L=list.filter(q=>q&&IMG[q[0]]);
+  L.forEach(([key,at,o={}],i)=>{const im=IMG[key],a=i?eio(clamp((t-at)/fade)):1;if(a<=0)return;const nx=L[i+1],b=nx?eio(clamp((t-nx[1])/fade)):0,t0=i?at:0;
+    const p=o.pos||im.pos||'50% 50%',u=clamp((t-t0)/Math.max(3,d-t0));
+    inner+=`<img class="a" src="${_src(im)}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${p};opacity:${a.toFixed(3)};transform:scale(${lerp(1,1.08,u).toFixed(4)});transform-origin:${p}">`;
+    cr+=PCRED(im,x+w/2,y+h+16,eo(clamp(k))*a*(1-b),'middle',Math.max(w,560),o.cap||im.cap);});
+  return `<div class="a" style="left:0;top:0;${ap(k)}"><div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="a" style="inset:-7px;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 30px 80px rgba(0,0,0,.6)"></div><div class="a" style="inset:0;border-radius:10px;overflow:hidden;background:#111">${inner}</div></div></div>`+cr;};
+// small inset map of Mongolia in a frosted card (the map is clipped to the card)
+const MINIMAP=(x,y,w,h,k,extra,box=MNBOX)=>`<div class="a" style="left:0;top:0;${ap(k)}"><div class="lg" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:24px;overflow:hidden"><div class="a" style="left:${-x}px;top:${-y}px;width:1920px;height:1080px">${MAP({type:'merc',box,rect:[x+26,y+26,w-52,h-52]},{[MN]:{fill:GRN,op:.22,stroke:GRN,sw:2}},extra,50,{land:'rgba(255,255,255,.07)'})}</div></div></div>`;
+// label pill for use on top of photos (dark backing so it stays legible)
+const PLAB=(x,y,txt,k,col=GRN,fs=30)=>`<div class="a" style="left:${x}px;top:${y}px;${ap(k)}"><div style="display:flex;align-items:center;gap:${(fs*.45).toFixed(1)}px;padding:${(fs*.36).toFixed(1)}px ${(fs*.7).toFixed(1)}px;border-radius:${(fs*.5).toFixed(1)}px;background:rgba(10,10,10,.74);box-shadow:inset 0 0 0 1.5px ${col}aa,0 10px 30px rgba(0,0,0,.4);font-size:${fs}px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:.02em"><i style="display:block;width:${(fs*.32).toFixed(1)}px;height:${(fs*.32).toFixed(1)}px;border-radius:50%;background:${col};box-shadow:0 0 ${fs*.4}px ${col}"></i>${txt}</div></div>`;
+// periodic-table style tile
+const ELEM=(x,y,s,k,sym,no,name,sub,col)=>V.card(x,y,s,s*1.18,k,`<div class="meta" style="position:absolute;left:24px;top:20px;font-size:${(s*.075).toFixed(0)}px;color:${col}">${no}</div><div class="bd" style="position:absolute;left:0;right:0;top:${(s*.2).toFixed(0)}px;text-align:center;font-size:${(s*.44).toFixed(0)}px;line-height:1;text-transform:none;${_GT(col,.6)}">${sym}</div><div class="bd" style="position:absolute;left:0;right:0;top:${(s*.74).toFixed(0)}px;text-align:center;font-size:${(s*.14).toFixed(0)}px;white-space:nowrap">${name}</div>${sub?`<div class="lt" style="position:absolute;left:0;right:0;top:${(s*.95).toFixed(0)}px;text-align:center;font-size:${(s*.075).toFixed(0)}px;opacity:.75;white-space:nowrap">${sub}</div>`:''}`,26);
+// 21 aimags by area (km², Wikipedia «Provinces of Mongolia», ҮСХ) — Övörkhangai is №14
+const AREAS=[['Өмнөговь',165380],['Говь-Алтай',141448],['Дорнод',123597],['Баянхонгор',115978],['Дорноговь',109472],['Хөвсгөл',100629],['Завхан',82456],['Сүхбаатар',82287],['Хэнтий',80325],['Ховд',76060],['Дундговь',74690],['Төв',74042],['Увс',69585],['Өвөрхангай',62895],['Архангай',55314],['Булган',48733],['Баян-Өлгий',45705],['Сэлэнгэ',41153],['Говьсүмбэр',5542],['Дархан-Уул',3275],['Орхон',844]];
+// recap card: photo (cover) or whole map on white, big label, credit
+const RECAP=(key,x,y,w,h,k,label,col,whole=false)=>{const im=IMG[key];if(!im)return '';let pic;
+  if(whole){const s=Math.min((w-24)/im.w,(h-24)/im.h);pic=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:12px;background:rgba(255,255,255,.93);box-shadow:0 30px 80px rgba(0,0,0,.6)"><img class="a" src="${_src(im)}" style="left:${(w-im.w*s)/2}px;top:${(h-im.h*s)/2}px;width:${im.w*s}px;height:${im.h*s}px"></div>`;}
+  else pic=FIMG(im,x,y,w,h,clamp(k)*.6);
+  return `<div class="a" style="left:0;top:0;${ap(k)}">${pic}<div class="bd a" style="left:${x}px;top:${y+h+22}px;width:${w}px;font-size:27px;line-height:1.1;white-space:normal;${_GT(col,.5)}">${label}</div><div class="a" style="left:${x}px;top:${y+h+88}px;width:${w}px;font-size:13px;line-height:1.25;color:rgba(240,240,236,.62)">${im.c}</div></div>`;};
+
 Object.assign(SC,{
 // ================= 0. Эхлэл =================
 c0b0(t,d,si){
   const tn=W(si,'найман'),th=W(si,'хархорум'),tz=W(si,'соёмбо'),tm=W(si,'занабазар');
   const kh=eo(clamp((t-th+0.3)/0.6));
-  let h=MNMAP([70,240,860,520],P=>PULSE(P,KHAR,kh,GOLD)+LBL(P,KHAR,'ХАРХОРУМ',22,-22,38,'#fff',kh,'start',800)+LBL(P,ARV,'Өвөрхангай',0,64,26,GRN,kh,'middle',700),.18);
-  h+=PHOTO(pick('erdene_zuu'),1000,210,820,520,(t-th+0.1)/0.6,t/d,{cap:'Орхоны хөндий · Эрдэнэ Зуу ба Хархорумын туурь'});
-  h+=WORDS(120,790,[['≈800 жилийн өмнө',null]],(t-tn+0.2)/0.45,60);
-  h+=TAG(120,890,'Их Монгол Улсын нийслэл',(t-th)/0.4,30,GOLD);
-  h+=TAG(600,890,'Занабазарын төрсөн нутаг',(t-tm)/0.4,30,GRN);
+  let h=FULLS(t,d,[['erdene_zuu',0,{z0:1.18,z1:1.04,x0:-2,x1:0,cap:'Эрдэнэ Зуу, ард нь Хархорумын туурь'}]],'l');
+  h+=MINIMAP(1300,196,520,320,(t-th+0.4)/0.5,P=>PULSE(P,KHAR,kh,GOLD)+LBL(P,KHAR,'ХАРХОРУМ',20,-18,26,'#fff',kh,'start',800));
+  h+=WORDS(120,236,[['≈800 жилийн өмнө',null]],(t-tn+0.2)/0.45,54);
+  h+=WORDS(120,318,[['ХАРХОРУМ',GOLD]],(t-th+0.1)/0.45,150);
+  h+=TAG(124,500,'Их Монгол Улсын нийслэл',(t-th-0.3)/0.4,32,GOLD);
+  h+=PHOTO('zanabazar',124,612,200,270,(t-tz+0.1)/0.5,(t-tz)/3,{cap:false,anc:'start',cx:124,mw:420});
+  h+=TAG(358,640,'Занабазар',(t-tm)/0.4,36,GRN);
+  h+=LT(360,736,'Соёмбо бичгийг зохиосон',(t-tz+0.2)/0.45,30,{col:PAP});
+  h+=LT(360,786,'энэ нутагт төржээ',(t-tm-0.6)/0.45,30,{col:PAP});
   return h;
 },
 c0b1(t,d,si){
   const tt=W(si,'таван'),te=W(si,'эзэнт'),ty=W(si,'яагаад');
-  let h=BG(pick('goats_orkhon'),.62,t/d)+BGCRED(pick('goats_orkhon'));
-  h+=V.chip(120,230,'5.1 сая мал · улсдаа 2-т (2024)',(t-tt+0.2)/0.4,GRN,40);
-  h+=WORDS(120,420,[['Эзэнт гүрний',null],['нийслэл',GOLD]],(t-te)/0.45,96);
-  h+=WORDS(120,560,[['яагаад',null],['яг энд?',GRN]],(t-ty)/0.45,120);
+  let h=FULLS(t,d,[['goats_orkhon',0,{z0:1.04,z1:1.12,cap:'Ямаа, Орхоны хөндий'}],['monument_mongol_states',te-0.4,{z0:1.12,z1:1.04,x0:-1.2,x1:0.8,dark:.55,cap:'Монголын төрт улсуудын хөшөө, Хархорин'}]],'l');
+  h+=V.stat(120,214,(t-tt+0.2)/0.45,{v:CU(5.1,(t-tt)/1.1,1),unit:'сая мал',fs:130});
+  h+=V.chip(124,392,'улсдаа №2 · 2024',(t-tt-0.6)/0.4,GRN,30);
+  h+=WORDS(120,546,[['Эзэнт гүрний',null],['нийслэл',GOLD]],(t-te)/0.45,80);
+  h+=WORDS(120,662,[['яагаад',null],['яг энд?',GRN]],(t-ty)/0.45,112);
   return h;
 },
 c0b2(t,d,si){
   const tm=W(si,'монголмаагийн'),tc=W(si,'цувралын'),tl=W(si,'лайк'),ts=W(si,'сувгийг')||W(si,'дагаарай');
-  let h=`<div class="a" style="left:0;right:0;top:250px;display:flex;justify-content:center"><div style="${ap((t-tm+0.2)/0.45,16)}">${V.badge(null,null,32)}</div></div>`;
+  let h=FULLS(t,d,[['kharkhorin_hill',0,{op:.62,z0:1.12,z1:1.03,cred:false}]],'c');
+  h+=`<div class="a" style="left:0;right:0;top:250px;display:flex;justify-content:center"><div style="${ap((t-tm+0.2)/0.45,16)}">${V.badge(null,null,32)}</div></div>`;
   h+=WORDS(960,370,[['ӨВӨРХАНГАЙ',GRN]],(t-tc+0.2)/0.5,170,{c:1});
   h+=`<div class="a" style="left:0;right:0;top:590px;text-align:center"><div class="lt" style="display:inline-block;font-size:44px;letter-spacing:.18em;${ap((t-tc)/0.45)}">аймаг · төв Арвайхээр</div></div>`;
   h+=V.likesub(t,tl,ts,620,760,40);
+  if(IMG.kharkhorin_hill)h+=PCRED(IMG.kharkhorin_hill,1840,918,1,'end',820,IMG.kharkhorin_hill.cap);
   return h;
 },
 c0b3(t,d){return STING(t,d);},
@@ -96,7 +165,7 @@ c1b0(t,d,si){
   h+=LT(124,372,'Хангайн өвөр = Хангай нурууны урд тал',(t-tu+0.4)/0.45,38,{col:PAP});
   h+=WORDS(120,530,[['АРВАЙ',GOLD],['+',null],['ХЭЭР',null]],(t-ta+0.1)/0.45,110);
   h+=LT(124,682,'Аймгийн төв — «арвайн хээр»',(t-tr)/0.45,44,{col:PAP});
-  h+=PHOTO(pick('arvaikheer_square'),1180,230,640,480,(t-ta+0.3)/0.6,t/d,{cap:'Арвайхээр, төв талбай'});
+  h+=FRAMES(t,d,1060,210,760,540,(t-th+0.6)/0.6,[[pick('kharkhorin_khangai','kharkhorin_view'),0,{cap:'Хархорин, ар талд нь Хангайн нуруу'}],['arvaikheer_square',ta-0.2,{cap:'Арвайхээр, төв талбай'}]]);
   return h;
 },
 c1b1(t,d,si){
@@ -117,21 +186,27 @@ c1b2(t,d,si){
 
 // ================= 2. Аймгийн хөрөг =================
 c2b0(t,d,si){
-  const tz=W(si,'зургаан');
-  let h=MAPX({type:'merc',box:[[97.2,42.6],[108.6,50.2]],rect:[60,190,1080,760]},{[MN]:{fill:GRN,op:.16,stroke:GRN,sw:2.4}},P=>{let s=PULSE(P,ARV,eo(clamp(t/0.6)),GRN)+LBL(P,ARV,'ӨВӨРХАНГАЙ',0,-34,40,'#fff',eo(clamp(t/0.6)),'middle',800);
+  const tz=W(si,'зургаан'),tx=W(si,'хойд'),tu=W(si,'урд');
+  let h=MAPX({type:'merc',box:[[97.2,42.6],[108.6,50.2]],rect:[60,190,980,700]},{[MN]:{fill:GRN,op:.16,stroke:GRN,sw:2.4}},P=>{let s=PULSE(P,ARV,eo(clamp(t/0.6)),GRN)+LBL(P,ARV,'ӨВӨРХАНГАЙ',0,-34,40,'#fff',eo(clamp(t/0.6)),'middle',800);
     NB.forEach(([n,ll],i)=>{s+=LBL(P,ll,n,0,0,30,SAND,eo(clamp((t-tz-i*0.18)/0.4)),'middle',600)});return s;},50,{land:'rgba(255,255,255,.05)'});
-  h+=WHOLEIMG('sum_map',1250,190,560,700,(t-0.3)/0.6,{cap:'Өвөрхангайн хил, сумд',bg:'rgba(255,255,255,.92)',shadow:false});
+  const loc=pick('locator_1280','sum_map');
+  h+=WHOLEIMG(loc,1110,196,720,470,(t-0.3)/0.6,{cap:loc=='locator_1280'?'Өвөрхангай — Монгол Улсын газрын зураг дээр':'Өвөрхангайн хил, сумд',bg:'rgba(255,255,255,.93)',shadow:false});
+  h+=TAG(1110,770,'Хойд хэсэг — ойт хангай',(t-tx)/0.4,32,GRN);
+  h+=TAG(1110,850,'Урд хэсэг — говь',(t-tu)/0.4,32,SAND);
   h+=V.chip(120,880,'Хил залгаа 6 аймаг',(t-tz)/0.4,GRN,32);
   return h;
 },
 c2b1(t,d,si){
-  const ta=W(si,'аймаг'),tb=W(si,'баянхонгорыг'),tg=W(si,'гучин');
+  const ta=W(si,'аймаг'),tb=W(si,'баянхонгорыг'),tg=W(si,'гучин',1);
   const X0=260,X1=1660,Y=560,k=eio(clamp((t-ta)/1.2));
-  let h=SVGF(`<line x1="${X0}" y1="${Y}" x2="${lerp(X0,X1,k)}" y2="${Y}" stroke="${GRN}" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 10px ${GRN})"/>
+  let h=FULLS(t,d,[[pick('kharkhorin_view','ovorkhangai_landscape'),0,{op:.34,z0:1.14,z1:1.05}]],'d');
+  h+=SVGF(`<line x1="${X0}" y1="${Y}" x2="${lerp(X0,X1,k)}" y2="${Y}" stroke="${GRN}" stroke-width="5" stroke-linecap="round" style="filter:drop-shadow(0 0 10px ${GRN})"/>
     <circle cx="${X0}" cy="${Y}" r="16" fill="#fff" opacity="${eo(clamp(t/0.4))}"/><circle cx="${X1}" cy="${Y}" r="16" fill="#fff" opacity="${eo(clamp((t-tb)/0.4))}"/>`);
   h+=V.txt(X0-90,330,'1931',(t+0.1)/0.45,{col:GRN,fs:150});
   h+=LT(X0-86,620,'II сарын 18 — байгуулагдсан',(t-ta)/0.45,36,{col:PAP});
   h+=TAG(X0-86,690,'31 сумтай',(t-tg)/0.4,32,GRN);
+  for(let i=0;i<31;i++){const kk=eo(clamp((t-tg-0.05-i*0.035)/0.3));h+=`<div class="a" style="left:${X0-82+(i%16)*36}px;top:${788+Math.floor(i/16)*36}px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff0c2,${GRN});box-shadow:0 0 12px ${GRN}88;opacity:${kk.toFixed(3)};transform:scale(${lerp(.3,1,kk).toFixed(3)})"></div>`;}
+  h+=META(X0-82,872,'1 цэг = 1 сум',(t-tg-0.4)/0.4,18,'rgba(255,255,255,.6)');
   h+=V.txt(X1-190,330,'1941',(t-tb)/0.45,{col:SAND,fs:150});
   h+=LT(X1-470,620,'Баянхонгор — тусдаа аймаг',(t-tb-0.3)/0.45,36,{col:PAP});
   return h;
@@ -147,12 +222,20 @@ c2b2(t,d,si){
   h+=CELL(x0+cw+g,y0+ch+g,cw,ch,(t-tn)/0.45,'Нутаг',CU(62895,(t-tn)/1.2)+' км²','21-ээс 14-т',GRN,56);
   h+=CELL(x0,y0+2*(ch+g),cw,ch,(t-0.7)/0.45,'Хүн ам',CU(113486,(t-0.7)/1.4),'2025 · ҮСХ',null,60);
   h+=CELL(x0+cw+g,y0+2*(ch+g),cw,ch,(t-0.9)/0.45,'Сум','19','аймгийн төвийг оролцуулаад',null,64);
-  // area comparison: squares with side ∝ √area
-  const kl=eo(clamp((t-tl+0.2)/0.6)),a=Math.sqrt(62895),b=Math.sqrt(64589),S=420/b;
-  h+=`<div class="a" style="left:1150px;top:${330+420-b*S}px;width:${b*S}px;height:${b*S}px;border-radius:10px;box-shadow:inset 0 0 0 3px ${SAND};background:rgba(233,216,180,.08);opacity:${kl}"></div>`;
-  h+=`<div class="a" style="left:1150px;top:${330+420-a*S}px;width:${a*S*eo(clamp((t-tn)/0.8))}px;height:${a*S}px;border-radius:10px;background:linear-gradient(180deg,${GRN}cc,${GRN}66);box-shadow:0 0 40px ${GRN}55"></div>`;
-  h+=LT(1150,780,'Өвөрхангай · 62 895 км²',(t-tn)/0.45,30,{col:GRN});
-  h+=LT(1150,826,'Латви улс · 64 589 км²',(t-tl)/0.45,30,{col:SAND});
+  // 21 aimags by area: bars sorted, Övörkhangai highlighted (№14)
+  const AX=1110,AB=690,AH=380,bw=24,bg=8,mx=165380;
+  h+=META(AX,226,'Нутаг дэвсгэр · 21 аймаг',(t-tn+0.3)/0.4,20);
+  let s='';AREAS.forEach(([n,v],i)=>{const kk=eo(clamp((t-tn-0.1-i*0.04)/0.5)),hh=Math.max(3,AH*v/mx*kk),ov=n=='Өвөрхангай';
+    s+=`<rect x="${AX+i*(bw+bg)}" y="${(AB-hh).toFixed(1)}" width="${bw}" height="${hh.toFixed(1)}" rx="5" fill="${ov?GRN:'rgba(255,255,255,.24)'}" ${ov?`style="filter:drop-shadow(0 0 12px ${GRN})"`:''}/>`;});
+  s+=`<line x1="${AX-6}" y1="${AB+1}" x2="${AX+21*(bw+bg)-bg+6}" y2="${AB+1}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`;
+  h+=SVGF(s);
+  const ix=AX+13*(bw+bg)+bw/2,ih=AH*62895/mx,ko=eo(clamp((t-tn-0.7)/0.4));
+  h+=`<div class="a" style="left:${ix}px;top:${(AB-ih-86).toFixed(1)}px;transform:translateX(-50%);opacity:${ko.toFixed(3)};text-align:center"><div style="display:flow-root"><div class="bd" style="font-size:40px;line-height:1;${_GT(GRN,.6)}">№14</div></div><div class="lt" style="font-size:18px;margin-top:6px;white-space:nowrap">Өвөрхангай</div></div>`;
+  h+=META(AX-4,AB+16,'Өмнөговь · 1',(t-tn)/0.4,15,'rgba(255,255,255,.5)');h+=`<div class="a meta" style="right:${1920-(AX+21*(bw+bg)-bg+4)}px;top:${AB+16}px;font-size:15px;color:rgba(255,255,255,.5);white-space:nowrap;${ap((t-tn)/0.4)}">21 · Орхон</div>`;
+  // Latvia comparison
+  const kl=eo(clamp((t-tl+0.2)/0.6)),LW=640;
+  h+=`<div class="a" style="left:${AX}px;top:752px;${ap((t-tn-0.4)/0.4)}"><div class="lt" style="font-size:24px;white-space:nowrap;color:${GRN}">Өвөрхангай · 62 895 км²</div><div style="margin-top:8px;width:${(LW*62895/64589*eo(clamp((t-tn)/0.9))).toFixed(1)}px;height:20px;border-radius:10px;background:linear-gradient(90deg,${GRN}99,${GRN});box-shadow:0 0 18px ${GRN}66"></div></div>`;
+  h+=`<div class="a" style="left:${AX}px;top:836px;opacity:${kl.toFixed(3)}"><div class="lt" style="font-size:24px;white-space:nowrap;color:${SAND}">Латви улс · 64 589 км²</div><div style="margin-top:8px;width:${(LW*kl).toFixed(1)}px;height:20px;border-radius:10px;background:linear-gradient(90deg,${SAND}88,${SAND})"></div></div>`;
   return h;
 },
 c2b3(t,d,si){
@@ -166,7 +249,7 @@ c2b3(t,d,si){
 },
 c2b4(t,d,si){
   const th=W(si,'халхын'),ts=W(si,'сайн'),tt=W(si,'түшээт');
-  let h=BG(pick('ovorkhangai_landscape','kharkhorin_view'),.5,t/d)+BGCRED(pick('ovorkhangai_landscape','kharkhorin_view'));
+  let h=FULLS(t,d,[[pick('ovorkhangai_landscape','kharkhorin_view'),0,{z0:1.03,z1:1.13,x0:1.5,x1:-1.5,cap:'Өвөрхангайн тал нутаг'}]],'l');
   h+=WORDS(120,300,[['Халхын',GOLD],['нутаг',null]],(t-th+0.2)/0.45,120);
   h+=LT(124,470,'Хувьсгалаас өмнө энд нутаглаж байсан:',(t-ts+0.6)/0.45,38,{col:PAP});
   h+=TAG(124,550,'Сайн ноён хан аймгийн хошууд',(t-ts)/0.4,34,GOLD);
@@ -187,16 +270,19 @@ c2b5(t,d,si){
 
 // ================= 3. Цаг уур, баялаг, аж ахуй =================
 c3b0(t,d,si){
-  const tx=W(si,'хойд'),tu=W(si,'урд'),tt=W(si,'тал');
-  let h=BG(pick('ovorkhangai_landscape','naiman_nuur_shireet'),.55,t/d)+BGCRED(pick('ovorkhangai_landscape','naiman_nuur_shireet'));
-  const Z=[['ОЙТ ХАНГАЙ','хойд',GRN,tx],['ТАЛ ХЭЭР','дунд',GOLD,tt],['ГОВЬ · Монгол Алтайн салбар','урд',SAND,tu]];
-  Z.forEach(([n,s,c,tt2],i)=>{h+=TAG(124,260+i*120,`${n}`,(t-tt2+0.1)/0.4,40,c);});
-  h+=V.chip(124,660,'Уулс 2 000 – 3 590 м',(t-tu)/0.4,GRN,34);
+  const tx=W(si,'хойд'),tu=W(si,'урд'),tm=W(si,'дунд');
+  const P3=[[pick('naiman_nuur_river','naiman_nuur_trek'),'ОЙТ ХАНГАЙ','хойд хэсэг',GRN,tx],[pick('ovorkhangai_landscape','goats_orkhon'),'ТАЛ ХЭЭР','дунд хэсэг',GOLD,tm],[pick('guchin_us_rock_art'),'ГОВЬ','урд хэсэг · Монгол Алтайн салбар уулс',SAND,tu]];
+  let h='';
+  P3.forEach(([k,n,s,c,tt2],i)=>{if(!k)return;const x=120+i*572;
+    h+=PHOTO(k,x,214,532,520,(t-tt2+0.25)/0.5,(t-tt2+0.3)/4,{cap:false,mw:532});
+    h+=PLAB(x+22,236,n,(t-tt2)/0.4,c,30);
+    h+=META(x+2,800,s,(t-tt2-0.2)/0.4,19,'rgba(255,255,255,.66)');});
+  h+=V.chip(120,860,'Уулс 2 000 – 3 590 м',(t-tu-0.6)/0.4,GRN,30);
   return h;
 },
 c3b1(t,d,si){
   const tm=W(si,'мянга'),tz=W(si,'өвөл'),tx=W(si,'хамгийн');
-  let h=PHOTO(pick('arvaikheer_square'),1120,250,700,525,(t+0.2)/0.6,t/d,{cap:'Арвайхээр'});
+  let h=FRAMES(t,d,1100,236,720,540,(t+0.2)/0.6,[[pick('arvaikheer_center','arvaikheer_square'),0,{cap:'Арвайхээр, төвийн гудамж'}],['arvaikheer_square',tz-0.2,{cap:'Арвайхээр, төв талбай'}]]);
   h+=META(120,220,'АРВАЙХЭЭР',(t+0.1)/0.4,28);
   h+=V.stat(120,270,(t-tm+0.2)/0.45,{v:'1 813',unit:'м',label:'далайн түвшнээс дээш',fs:150});
   h+=V.chip(120,620,'1-р ба 7-р сарын дундаж хэмийн зөрүү ≈30°C',(t-tz)/0.4,SKY,32);
@@ -204,31 +290,38 @@ c3b1(t,d,si){
   return h;
 },
 c3b2(t,d,si){
-  const tg=W(si,'газрын'),tu=W(si,'уянга');
-  const R=[['🪙','Алт','Уянга — шороон орд',GOLD],['🪨','Нүүрс','Баянтээг',SAND],['🟤','Зэс','',ROSE],['🔩','Төмөр','',SKY],['🧱','Барилгын<br>материал','',SAND],['♨️','Рашаан','олон рашаан',GRN]];
+  const ta=W(si,'алт'),tn=W(si,'нүүрс'),tz=W(si,'зэс'),tt=W(si,'төмөр'),tu=W(si,'уянга');
   let h=META(120,200,'ГАЗРЫН ХЭВЛИЙН БАЯЛАГ',(t+0.1)/0.4,28);
-  R.forEach(([e,n,s,c],i)=>{const x=120+(i%3)*570,y=270+Math.floor(i/3)*300,k=(t-tg-0.1-i*0.22)/0.45;
-    h+=V.card(x,y,530,250,k,`<div class="a" style="left:30px;top:50px;width:120px;height:120px;font-size:120px;line-height:1">${e}</div><div class="bd" style="position:absolute;left:180px;top:${n.length>8?52:70}px;width:330px;white-space:normal;line-height:1.05;font-size:${n.length>8?40:50}px;white-space:nowrap;${_GT(c,.5)}">${n}</div>${s?`<div class="lt" style="position:absolute;left:182px;top:150px;font-size:28px;opacity:.8;white-space:nowrap">${s}</div>`:''}`,26);});
-  if(tu)h+=`<div class="a" style="left:120px;top:262px;width:530px;height:266px;border-radius:28px;box-shadow:0 0 0 3px ${GOLD},0 0 40px ${GOLD}66;opacity:${eo(clamp((t-tu)/0.4))}"></div>`;
+  const s=330,gp=56,X=(1920-(4*s+3*gp))/2,Y=262;
+  const R=[['Au','79','Алт','Уянга — шороон орд',GOLD,ta],['C','6','Нүүрс','Баянтээг',SAND,tn],['Cu','29','Зэс','',ROSE,tz],['Fe','26','Төмөр','',SKY,tt]];
+  R.forEach(([sym,no,n,sub,c,tt2],i)=>{h+=ELEM(X+i*(s+gp),Y,s,(t-tt2+0.15)/0.45,sym,no,n,sub,c);});
+  const kg=eo(clamp((t-tu)/0.4));
+  h+=`<div class="a" style="left:${X-8}px;top:${Y-8}px;width:${s+16}px;height:${s*1.18+16}px;border-radius:32px;box-shadow:0 0 0 3px ${GOLD},0 0 46px ${GOLD}77;opacity:${kg.toFixed(3)}"></div>`;
+  h+=TAG(X,Y+s*1.18+44,'Уянга сум — шороон ордын алт',(t-tu)/0.4,32,GOLD);
+  h+=V.tint(GOLD,.1);
   return h;
 },
 c3b3(t,d,si){
   const tm=W(si,'мал'),tt=W(si,'таван'),tx=W(si,'хойд'),tg=W(si,'гурил');
-  let h=PHOTO(pick('yak'),1010,200,410,300,(t+0.2)/0.5,t/d,{cap:'Сарлаг',mw:410});
-  h+=PHOTO(pick('foal'),1440,200,380,300,(t+0.0)/0.5,t/d,{cap:'Унага',mw:380});
+  let h=PHOTO(pick('yak'),1010,200,810,380,(t+0.2)/0.5,t/d,{cap:'Сарлаг',mw:810});
+  h+=PHOTO(pick('foal'),1010,664,392,220,(t-tt+0.3)/0.5,t/d,{cap:'Унага',mw:392});
+  h+=PHOTO(pick('goats_orkhon'),1428,664,392,220,(t-tt-0.2)/0.5,t/d,{cap:'Ямаа',mw:392});
   h+=META(120,200,'ГОЛ БАЯЛАГ — МАЛ',(t-tm+0.3)/0.4,28);
-  h+=V.stat(120,250,(t-tt+0.2)/0.45,{v:CU(5.1,(t-tt)/1.2,1),unit:'сая мал',fs:170});
-  h+=V.chip(120,500,'Улсдаа №2 (2024 · 2025 урьдч.)',(t-tt-0.5)/0.4,GRN,34);
-  h+=TAG(120,640,'🌾 Тариалан — аймгийн хойд хэсэг',(t-tx)/0.4,32,GOLD);
-  h+=TAG(120,730,'🏭 Хархорины гурил тэжээлийн үйлдвэр',(t-tg)/0.4,32,SAND);
-  h+=TAG(1010,640,'🧭 Аялал жуулчлал: Хархорин · Хужирт',(t-tg-0.4)/0.4,30,SKY);
+  h+=V.stat(120,246,(t-tt+0.2)/0.45,{v:CU(5.1,(t-tt)/1.2,1),unit:'сая мал',fs:150});
+  h+=V.chip(120,440,'Улсдаа №2 (2024 · 2025 урьдч.)',(t-tt-0.5)/0.4,GRN,32);
+  // 51 dots = 5.1 million head (1 dot = 100 000)
+  for(let i=0;i<51;i++){const kk=eo(clamp((t-tt-0.1-i*0.025)/0.3));h+=`<div class="a" style="left:${124+(i%17)*46}px;top:${548+Math.floor(i/17)*44}px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8f5da,${GRN});box-shadow:0 0 10px ${GRN}77;opacity:${kk.toFixed(3)};transform:scale(${lerp(.3,1,kk).toFixed(3)})"></div>`;}
+  h+=META(124,690,'1 цэг = 100 000 мал',(t-tt-0.6)/0.4,19,'rgba(255,255,255,.62)');
+  h+=TAG(120,760,'Тариалан — аймгийн хойд хэсэг',(t-tx)/0.4,32,GOLD);
+  h+=TAG(120,852,'Хархорины гурил тэжээлийн үйлдвэр',(t-tg)/0.4,32,SAND);
   return h;
 },
 
 // ================= 4. Байгалийн үзэсгэлэнт газрууд =================
 c4b0(t,d,si){
-  const to=W(si,'орхон');
-  let h=MNMAP([900,230,940,560],P=>PULSE(P,KHAR,eo(clamp((t-to)/0.5)),SKY)+LBL(P,KHAR,'Орхон гол · Хархорин',22,-22,30,'#fff',eo(clamp((t-to)/0.5)),'start',700),.14);
+  const to=W(si,'орхон');const ko=eo(clamp((t-to)/0.5));
+  let h=FULLS(t,d,[[pick('orkhon_river','goats_orkhon'),0,{z0:1.05,z1:1.13,x0:-1,x1:1,cap:'Орхон голын дээд урсгал'}]],'l');
+  h+=MINIMAP(1330,196,490,300,(t-to+0.2)/0.4,P=>PULSE(P,KHAR,ko,SKY)+LBL(P,KHAR,'Орхон гол',18,-18,24,'#fff',ko,'start',700));
   h+=META(120,240,'ОРХОН ГОЛ',(t+0.1)/0.4,28,SKY);
   h+=V.stat(120,290,(t-0.1)/0.45,{v:CU(1124,t/1.3),unit:'км',fs:180,col:SKY});
   h+=LT(124,530,'Монголын хамгийн урт гол',(t-to)/0.45,46,{col:PAP});
@@ -236,7 +329,7 @@ c4b0(t,d,si){
 },
 c4b1(t,d,si){
   const tu=W(si,'улаан'),th=W(si,'хорь'),tl=W(si,'лаавын');
-  let h=PHOTO(pick('ulaan_tsutgalan'),760,190,1060,700,(t+0.2)/0.6,t/d,{cap:'Улаан цутгалан хүрхрээ'});
+  let h=FULLS(t,d,[['ulaan_tsutgalan',0,{z0:1.04,z1:1.12,y0:1,y1:-0.5,cap:'Улаан цутгалан хүрхрээ'}],['ulaan_tsutgalan',tl-0.4,{z0:1.3,z1:1.42,pos:'82% 45%',x0:-2,x1:-4,cap:'Улаан цутгалан — лааван хадан хавцал'}]],'l',1.0);
   h+=META(120,220,'УЛААН ЦУТГАЛАН',(t-tu+0.3)/0.4,28,SKY);
   h+=V.stat(120,280,(t-th+0.2)/0.45,{v:'≈20',unit:'м өндөр',fs:150});
   h+=V.stat(120,470,(t-th-0.4)/0.45,{v:'≈10',unit:'м өргөн',fs:110});
@@ -245,7 +338,7 @@ c4b1(t,d,si){
 },
 c4b2(t,d,si){
   const th=W(si,'хоёр'),tn=W(si,'хүйсийн'),tg=W(si,'газар');
-  let h=PHOTO(pick('naiman_nuur_shireet','naiman_nuur_trek'),980,200,840,570,(t+0.2)/0.6,t/d,{cap:'Ширээт нуур — Хүйсийн найман нуур'});
+  let h=FULLS(t,d,[[pick('naiman_nuur_trek','naiman_nuur_shireet'),0,{z0:1.12,z1:1.03,cap:'Хүйсийн найман нуурын орчим'}],['naiman_nuur_shireet',tn+0.3,{z0:1.03,z1:1.1,cap:'Ширээт нуур — Хүйсийн найман нуур'}]],'l');
   h+=WORDS(120,220,[['Хүйсийн',null],['найман нуур',SKY]],(t-tn+0.2)/0.45,58);
   h+=V.chip(120,330,'≈2 400 м · Уянга сум',(t-th)/0.4,SKY,32);
   ['Ширээт','Халиут','Бугат','Хаяа','Шанаа','Хүйс','Дөрөө','Баян-Уул'].forEach((n,i)=>{h+=TAG(120+(i%2)*330,450+Math.floor(i/2)*92,n,(t-tn-0.4-i*0.15)/0.35,30,SKY);});
@@ -253,59 +346,64 @@ c4b2(t,d,si){
   return h;
 },
 c4b3(t,d,si){
-  const tx=W(si,'хужиртын');
-  const key=pick('khujirt');
-  let h=key?PHOTO(key,900,200,920,610,(t+0.2)/0.6,t/d,{cap:'Хужирт'}):MNMAP([900,230,940,560],P=>PULSE(P,KHUJ,eo(clamp(t/0.5)),GRN)+LBL(P,KHUJ,'Хужирт',22,-22,34,'#fff',eo(clamp(t/0.5)),'start',800),.14);
-  h+=V.emo(140,230,200,'♨️',(t+0.1)/0.5,{glow:'rgba(255,120,90,.25)'});
-  h+=WORDS(120,470,[['Хужирт',GRN]],(t-tx+0.2)/0.45,110);
-  h+=LT(124,610,'Рашаан сувилал — улсдаа томоохонд тооцогддог',(t-tx-0.4)/0.45,34,{col:PAP,wrap:1,w:700});
+  const tx=W(si,'хужиртын');const kj=eo(clamp(t/0.5));
+  let h=FULLS(t,d,[[pick('khujirt','kharkhorin_view'),0,{z0:1.04,z1:1.12,cap:'Хужирт'}]],'l');
+  h+=MINIMAP(1330,196,490,300,(t+0.1)/0.4,P=>PULSE(P,KHUJ,kj,GRN)+LBL(P,KHUJ,'Хужирт',18,-18,24,'#fff',kj,'start',700));
+  h+=WORDS(120,330,[['Хужирт',GRN]],(t-tx+0.2)/0.45,130);
+  h+=LT(124,490,'Рашаан сувилал — улсдаа томоохонд тооцогддог',(t-tx-0.4)/0.45,34,{col:PAP,wrap:1,w:700});
+  if(IMG.khujirt_spa)h+=PHOTO('khujirt_spa',1180,560,640,237,(t-tx-0.2)/0.5,t/d,{cap:'Хужиртын рашаан сувилал',mw:640});
   return h;
 },
 
 // ================= 5. Түүх, соёлын дурсгал =================
 c5b0(t,d,si){
-  const tg=W(si,'гол'),to=W(si,'орхоны'),tu=W(si,'ус'),tb=W(si,'бэлчээр'),tm=W(si,'монголын');
-  let h=BG(pick('erdene_zuu'),.6,t/d)+BGCRED(pick('erdene_zuu'));
+  const tg=W(si,'гол'),to=W(si,'орхоны'),te=W(si,'эзэнт'),tu=W(si,'ус'),tb=W(si,'бэлчээр'),tm=W(si,'монголын');
+  const km=eo(clamp((t-tm)/0.5));
+  let h=FULLS(t,d,[[pick('monument_mongol_states','erdene_zuu'),0,{z0:1.04,z1:1.14,x0:1.5,x1:-1.5,dark:.6,cap:'Монголын төрт улсуудын хөшөө, Хархорин'}],['kharkhorin_khangai',tu-0.4,{z0:1.06,z1:1.14,cap:'Хархорин орчмын тал, ард нь Хангайн нуруу'}]],'l',1.0);
   h+=META(120,220,'ГОЛ АСУУЛТ: ЯАГААД ЯГ ЭНД?',(t-tg+0.3)/0.4,28,GOLD);
-  h+=WORDS(120,290,[['Орхоны хөндий',GOLD]],(t-to+0.2)/0.45,96);
-  h+=LT(124,420,'олон зууны турш тал нутгийн эзэнт гүрнүүдийн төв',(t-to-0.6)/0.45,40,{col:PAP});
-  h+=TAG(124,560,'💧 Ус элбэг',(t-tu)/0.4,40,SKY);h+=TAG(124,660,'🌿 Бэлчээр элбэг',(t-tb)/0.4,40,GRN);h+=TAG(124,760,'📍 Монголын голд',(t-tm)/0.4,40,GOLD);
+  h+=WORDS(120,284,[['Орхоны хөндий',GOLD]],(t-to+0.2)/0.45,96);
+  h+=LT(124,408,'олон зууны турш тал нутгийн эзэнт гүрнүүдийн төв',(t-to-0.6)/0.45,34,{col:PAP});
+  [['Түрэгийн хаант улс','VI–VIII зуун'],['Уйгурын хаант улс','VIII–IX зуун'],['Их Монгол Улс','XIII зуун']].forEach(([n,c],i)=>{
+    h+=TAG(124,470+i*70,`${n} <span style="opacity:.62;font-weight:400">· ${c}</span>`,(t-te-i*0.35)/0.4,26,SAND,{dot:false});});
+  h+=TAG(124,720,'Ус элбэг',(t-tu)/0.4,36,SKY);h+=TAG(380,720,'Бэлчээр элбэг',(t-tb)/0.4,36,GRN);h+=TAG(124,812,'Монголын голд',(t-tm)/0.4,36,GOLD);
+  h+=MINIMAP(1330,560,490,300,(t-tm+0.2)/0.4,P=>PULSE(P,KHAR,km,GOLD)+LBL(P,KHAR,'Орхоны хөндий',18,-18,24,'#fff',km,'start',700));
   return h;
 },
 c5b1(t,d,si){
   const tx=W(si,'хархорумыг'),tm=W(si,'мянга'),th=W(si,'хорин',1)||W(si,'таван');
-  const a=pick('karakorum_map_1935_500'),b=pick('karakorum_turtle_500','kharkhorin_view');
   let h='';
-  if(a){h+=WHOLEIMG(a,1080,190,420,560,(t+0.1)/0.6,{cap:'Хархорумын туурийн зураг (1935 оны атлас)',bg:'rgba(255,255,255,.9)',shadow:false});h+=PHOTO(b,1540,300,300,220,(t-0.6)/0.6,t/d,{mw:330});}
-  else h+=PHOTO(b,1000,210,820,540,(t+0.1)/0.6,t/d);
+  if(IMG.karakorum_map_1935_500)h+=WHOLEIMG('karakorum_map_1935_500',1030,190,400,560,(t+0.1)/0.6,{cap:'Хархорумын туурийн зураг (1935 оны атлас)',bg:'rgba(255,255,255,.9)',shadow:false});
+  if(IMG.karakorum_ruins_reclus)h+=WHOLEIMG('karakorum_ruins_reclus',1480,250,340,420,(t-0.8)/0.6,{cap:'Хархорумын туурь — XX зууны эх',bg:'rgba(255,255,255,.9)',shadow:false});
+  if(!h)h+=PHOTO(pick('karakorum_turtle_500','kharkhorin_view'),1000,210,820,540,(t+0.1)/0.6,t/d);
   h+=META(120,220,'ХАРХОРУМ',(t-tx+0.3)/0.4,28,GOLD);
   h+=V.txt(110,270,'1220',(t-tm+0.2)/0.45,{col:GOLD,fs:170});
   h+=LT(124,460,'байгуулагдсан',(t-tm)/0.45,40,{col:PAP});
   h+=V.chip(120,560,'1235 – 1260 · Их Монгол Улсын нийслэл',(t-th)/0.4,GOLD,34);
+  {const X0=130,X1=900,Y=790,xf=y=>X0+(y-1215)/(1268-1215)*(X1-X0),kl=eio(clamp((t-tm)/1.0)),kg=eio(clamp((t-th+0.1)/0.8));
+   let g=`<line x1="${xf(1218)}" y1="${Y}" x2="${lerp(xf(1218),xf(1266),kl)}" y2="${Y}" stroke="rgba(255,255,255,.32)" stroke-width="4" stroke-linecap="round"/>`;
+   g+=`<line x1="${xf(1235)}" y1="${Y}" x2="${lerp(xf(1235),xf(1260),kg)}" y2="${Y}" stroke="${GOLD}" stroke-width="10" stroke-linecap="round" opacity="${(kg>0?1:0)}" style="filter:drop-shadow(0 0 10px ${GOLD})"/>`;
+   [[1220,eo(clamp((t-tm)/0.4)),'#fff'],[1235,kg>0?eo(clamp(kg/0.3)):0,GOLD],[1260,eo(clamp((kg-0.7)/0.3)),GOLD]].forEach(([y,k,c])=>{g+=`<circle cx="${xf(y)}" cy="${Y}" r="11" fill="${c}" opacity="${k.toFixed(3)}"/>`;});
+   h+=SVGF(g);
+   [[1220,'байгуулсан',(t-tm)/0.4],[1235,'нийслэл',(t-th)/0.4],[1260,'',(t-th-0.7)/0.4]].forEach(([y,l,k])=>{h+=`<div class="a" style="left:${xf(y)}px;top:${Y+26}px;transform:translateX(-50%);text-align:center;${ap(k,10)}"><div class="bd" style="font-size:30px;line-height:1;white-space:nowrap">${y}</div>${l?`<div class="lt" style="font-size:20px;opacity:.7;margin-top:6px;white-space:nowrap">${l}</div>`:''}</div>`;});
+   h+=`<div class="a" style="left:${(xf(1235)+xf(1260))/2}px;top:${Y-74}px;transform:translateX(-50%);${ap((t-th-0.2)/0.4,10)}"><div style="display:flow-root"><div class="bd" style="font-size:44px;line-height:1;white-space:nowrap;${_GT(GOLD,.6)}">25 жил</div></div></div>`;}
   return h;
 },
 c5b2(t,d,si){
   const tx=W(si,'хааны'),tm=W(si,'мөнгөн'),td=W(si,'дарс'),to=W(si,'өнөөдөр'),tc=W(si,'чулуун');
-  const a=pick('karakorum_pavilion_14c');
+  const sw=eio(clamp((t-to+0.3)/0.7)),tk=pick('turtle_erdene_zuu','karakorum_turtle_500');
   let h='';
-  if(a)h+=WHOLEIMG(a,1180,180,600,720,(t+0.1)/0.6,{cap:'Хархорум дахь ордон — XIV зууны гар зураг'});
-  else{const k=eo(clamp((t-tm+0.3)/1.2));   // line-art silver tree (after Rubruck's description) — a drawing, not a likeness
-    let s='';const cx=1600,by=860;s+=`<path d="M${cx},${by} L${cx},${by-420*k}" stroke="#d9dde6" stroke-width="16" stroke-linecap="round"/>`;
-    [[-1,0.45],[1,0.55],[-1,0.7],[1,0.82],[-1,0.92]].forEach(([dir,f],i)=>{const kk=clamp(k*1.4-i*0.12);if(kk<=0)return;const y=by-420*f;s+=`<path d="M${cx},${y} q${dir*120*kk},-40 ${dir*230*kk},-110" fill="none" stroke="#d9dde6" stroke-width="9" stroke-linecap="round"/><circle cx="${cx+dir*230*kk}" cy="${y-110}" r="${10*kk}" fill="${GOLD}"/>`;});
-    s+=`<ellipse cx="${cx}" cy="${by+14}" rx="200" ry="22" fill="none" stroke="#d9dde6" stroke-width="5" opacity="${k}"/>`;
-    h+=SVGF(`<g style="filter:drop-shadow(0 0 14px rgba(220,230,255,.5))">${s}</g>`);h+=META(1240,920,'Мөнгөн мод — Рубрукийн тодорхойлолтоор (1254), дүрслэл',(t-tm)/0.4,18,'rgba(255,255,255,.6)');}
+  if(IMG.karakorum_pavilion_14c&&sw<1)h+=`<div class="a" style="inset:0;opacity:${(1-sw).toFixed(3)}">${WHOLEIMG('karakorum_pavilion_14c',1180,180,600,720,(t+0.1)/0.6,{cap:'Хархорум дахь ордон — XIV зууны гар зураг'})}</div>`;
+  if(tk&&sw>0)h+=`<div class="a" style="inset:0;opacity:${sw.toFixed(3)}">${PHOTO(tk,980,200,840,600,1,(t-to)/4,{cap:'Чулуун яст мэлхий — Хархорумаас үлдсэн дурсгал'})}</div>`;
   h+=META(120,220,'ХААНЫ ОРДОН',(t-tx+0.3)/0.4,28,GOLD);
   h+=WORDS(120,280,[['Мөнгөн',null],['мод',GOLD]],(t-tm+0.2)/0.45,96);
-  h+=LT(124,410,'алт мөнгөн хөшөөнөөс дарс, айраг оргилдог байжээ',(t-td)/0.45,34,{col:PAP,wrap:1,w:1000});
+  h+=LT(124,410,'алт мөнгөн хөшөөнөөс дарс, айраг оргилдог байжээ',(t-td)/0.45,34,{col:PAP,wrap:1,w:800});
   h+=TAG(124,530,'Рубрук (1254) · Рашид ад-Дин (XIV зуун)',(t-td-0.4)/0.4,28,SAND);
-  const tb=pick('karakorum_turtle_500');
-  if(tb)h+=PHOTO(tb,124,640,360,245,(t-tc)/0.5,0,{cap:'Чулуун яст мэлхий',mw:360});
-  else h+=TAG(124,660,'Өнөөдөр: чулуун яст мэлхий, туурь',(t-to)/0.4,32,GOLD);
+  h+=TAG(124,660,'Өнөөдөр: чулуун яст мэлхий, туурь',(t-tc)/0.4,32,GOLD);
   return h;
 },
 c5b3(t,d,si){
   const ty=W(si,'мянга'),ta=W(si,'абтай'),tc=W(si,'чулуугаар'),te=W(si,'эртний');
-  let h=PHOTO(pick('erdene_zuu_stupas','erdene_zuu'),960,200,860,600,(t+0.2)/0.6,t/d,{cap:'Эрдэнэ Зуу хийд'});
+  let h=FRAMES(t,d,960,200,860,600,(t+0.2)/0.6,[[pick('erdene_zuu_stupas2','erdene_zuu'),0,{cap:'Эрдэнэ Зуугийн суврагатай хэрэм'}],['erdene_zuu',tc-0.3,{cap:'Эрдэнэ Зуу, ард нь Хархорумын туурь'}]]);
   h+=META(120,220,'ЭРДЭНЭ ЗУУ',(t+0.1)/0.4,28,GOLD);
   h+=V.txt(110,270,'1585',(t-ty+0.2)/0.45,{col:GOLD,fs:170});
   h+=LT(124,460,'Абтай сайн хан бариулсан',(t-ta)/0.45,40,{col:PAP});
@@ -315,19 +413,27 @@ c5b3(t,d,si){
 },
 c5b4(t,d,si){
   const tu=W(si,'уулан'),ta=W(si,'арван'),ts=W(si,'соёмбо');
-  let h=PHOTO(pick('tovkhon'),960,200,860,600,(t+0.2)/0.6,t/d,{cap:'Төвхөн хийд'});
+  let h=FRAMES(t,d,960,200,860,600,(t+0.2)/0.6,[['tovkhon',0,{cap:'Төвхөн хийд'}],['tovkhon_01',ta+0.2,{cap:'Төвхөн хийд'}],['tovkhon_04',ts-0.2,{cap:'Төвхөн хийд'}]]);
   h+=META(120,220,'ТӨВХӨН ХИЙД',(t-tu+0.3)/0.4,28,GOLD);
   h+=V.txt(110,270,'1648',(t-tu)/0.45,{col:GOLD,fs:170});
   h+=LT(124,460,'14 настай Занабазар үүсгэсэн',(t-ta)/0.45,40,{col:PAP});
   h+=TAG(124,560,'Соёмбо бичиг — 1686',(t-ts)/0.4,34,GOLD);
+  {const X0=150,X1=760,Y=770,xf=y=>X0+(y-1632)/(1690-1632)*(X1-X0),kl=eio(clamp((t-tu)/1.2));
+   let g=`<line x1="${xf(1633)}" y1="${Y}" x2="${lerp(xf(1633),xf(1689),kl)}" y2="${Y}" stroke="rgba(255,255,255,.32)" stroke-width="4" stroke-linecap="round"/>`;
+   const P=[[1635,'Занабазар мэндэлсэн',tu,1],[1648,'Төвхөн хийд',ta,-1],[1686,'Соёмбо бичиг',ts,-1]];
+   P.forEach(([y,l,tt,dn])=>{const k=eo(clamp((t-tt)/0.4));g+=`<circle cx="${xf(y)}" cy="${Y}" r="11" fill="${y==1635?'#fff':GOLD}" opacity="${k.toFixed(3)}" ${y==1635?'':`style="filter:drop-shadow(0 0 8px ${GOLD})"`}/>`;
+     h+=`<div class="a" style="left:${xf(y)}px;top:${dn>0?Y+26:Y-92}px;transform:translateX(-50%);text-align:center;${ap(k,10)}"><div class="bd" style="font-size:30px;line-height:1;white-space:nowrap;${y==1635?_WT:_GT(GOLD,.5)}">${y}</div><div class="lt" style="font-size:20px;opacity:.72;margin-top:6px;white-space:nowrap">${l}</div></div>`;});
+   h+=SVGF(g);}
   return h;
 },
 c5b5(t,d,si){
   const tx=W(si,'хоёр'),ty=W(si,'юнеско');
-  let h=PHOTO(pick('kharkhorin_1980','kharkhorin_view'),1060,200,760,600,(t+0.2)/0.6,t/d);
-  const k=clamp((t-ty+0.2)/0.6),s=lerp(1.5,1,eo(k/0.5));
+  let h=PHOTO(pick('kharkhorin_1980','kharkhorin_view'),1060,200,760,600,(t+0.2)/0.6,t/d,{cap:IMG.kharkhorin_1980?'Хархорин — хиймэл дагуулын зураг, 1980':''});
+  const to=W(si,'орхоны')||ty;
+  h+=META(120,220,'ОРХОНЫ ХӨНДИЙ',(t+0.1)/0.4,28,GOLD);
+  const k=clamp((t-tx+0.2)/0.6),s=lerp(1.5,1,eo(k/0.5));
   h+=`<div class="a" style="left:520px;top:460px;transform:translate(-50%,-50%) rotate(-5deg) scale(${s.toFixed(3)});opacity:${eo(k/0.3).toFixed(3)}"><div style="padding:24px 46px;border:7px solid ${GOLD};border-radius:14px;outline:3px solid ${GOLD}88;outline-offset:9px;text-align:center;color:${GOLD};text-shadow:0 0 18px ${GOLD}55"><div style="font-size:30px;font-weight:700;letter-spacing:.12em">ЮНЕСКО</div><div style="font-size:64px;font-weight:800;letter-spacing:.06em">ДЭЛХИЙН ӨВ</div><div style="font-size:40px;font-weight:800">2004</div></div></div>`;
-  h+=LT(140,720,'Орхоны хөндийн соёлын дурсгалт газар',(t-ty)/0.45,36,{col:PAP});
+  h+=LT(140,720,'Орхоны хөндийн соёлын дурсгалт газар',(t-to)/0.45,36,{col:PAP});
   return h;
 },
 
@@ -338,6 +444,7 @@ c5b5(t,d,si){
   ['jantsannorov_500','Нацагийн Жанцанноров','1949','Өлзийт',['Хөгжмийн зохиолч'],'хөгжмийн']];
   const o={};P.forEach(([key,name,yrs,sum,facts,w0],i)=>{o['c6b'+i]=(t,d,si)=>{const tn=W(si,w0);
     let h=META(120,200,`НУТГИЙН АЛДАРТНУУД · ${i+1}/3`,(t+0.1)/0.4,26);
+    if(i==0)['Өндөр гэгээн Занабазар','Пэлжидийн Гэндэн','Нацагийн Жанцанноров'].forEach((n,j)=>{const kk=Math.min((t-0.2-j*0.25)/0.4,(tn-0.5-t)/0.3);if(kk>0)h+=TAG(124,300+j*104,n,kk,40,GOLD);});
     h+=PERSON(key,1260,200,i==2?560:520,i==2?560:640,(t+0.2)/0.6,t/d);
     h+=WORDS(120,270,[[name,null]],(t-tn+0.2)/0.45,name.length>18?62:72);
     h+=V.chip(124,380,yrs,(t-tn)/0.4,GOLD,34);h+=TAG(124+ (yrs.length>5?330:170),384,`${sum} сум`,(t-tn-0.3)/0.4,30,GRN);
@@ -355,38 +462,40 @@ c7b0(t,d,si){
 },
 c7b1(t,d,si){
   const tx=W(si,'хархорины'),tm=W(si,'мах'),tc=W(si,'цагаан');
-  const a=pick('ger_interior','yak'),b=pick('khuushuur','kharkhorin_view');
-  let h=PHOTO(a,960,200,860,320,(t+0.2)/0.6,t/d,{mw:860});
-  h+=PHOTO(b,960,580,860,320,(t-0.4)/0.6,t/d,{mw:860});
+  let h=PHOTO(pick('ger_interior','yak'),960,196,860,384,(t+0.2)/0.6,t/d,{cap:IMG.ger_interior?'Гэрийн дотор, Орхоны хөндий':'',mw:860});
+  h+=PHOTO(pick('khuushuur'),960,670,412,224,(t-tm+0.25)/0.5,t/d,{cap:'Хуушуурын газар',mw:412});
+  h+=PHOTO(pick('dairy'),1408,670,412,224,(t-tc+0.25)/0.5,t/d,{cap:'Өрөм, боорцог, ааруул, айраг',mw:412});
   h+=META(120,220,'НУТГИЙН БҮТЭЭГДЭХҮҮН',(t+0.1)/0.4,28,GOLD);
-  h+=TAG(124,290,'🌾 Хархорины тариа, гурил',(t-tx)/0.4,36,GOLD);
-  h+=TAG(124,390,'🥩 Хангайн бэлчээрийн мах',(t-tm)/0.4,36,ROSE);
-  h+=TAG(124,490,'🥛 Сүү, цагаан идээ',(t-tc)/0.4,36,PAP);
+  h+=TAG(124,300,'Хархорины тариа, гурил',(t-tx)/0.4,40,GOLD);
+  h+=TAG(124,450,'Хангайн бэлчээрийн мах',(t-tm)/0.4,40,ROSE);
+  h+=TAG(124,600,'Сүү, цагаан идээ',(t-tc)/0.4,40,PAP);
   return h;
 },
 c7b2(t,d,si){
   const tw=W(si,'мөсөнд'),te=W(si,'эрдэнэ');
-  let h=PHOTO(pick('ulaan_tsutgalan_winter','ulaan_tsutgalan'),980,200,840,580,(t+0.2)/0.6,t/d);
+  let h=FRAMES(t,d,940,196,880,640,(t+0.2)/0.6,[[pick('ulaan_tsutgalan_winter','ulaan_tsutgalan'),0,{}],['erdene_zuu_stupas2',te-0.3,{cap:'Эрдэнэ Зуу хийд'}]]);
   h+=META(120,220,'ӨВӨЛ',(t+0.1)/0.4,28,SKY);
-  h+=WORDS(120,280,[['Мөсөн',SKY],['хүрхрээ',null]],(t+0.1)/0.45,76);
-  h+=TAG(124,420,'❄️ Мөсөнд авирах тэмцээн',(t-tw)/0.4,34,SKY);
-  h+=TAG(124,520,'🛕 Эрдэнэ Зуу — идэвхтэй хийд',(t-te)/0.4,34,GOLD);
+  h+=WORDS(120,280,[['Мөсөн',SKY],['хүрхрээ',null]],(t+0.1)/0.45,86);
+  h+=TAG(124,470,'Мөсөнд авирах тэмцээн',(t-tw)/0.4,38,SKY);
+  h+=TAG(124,610,'Эрдэнэ Зуу — идэвхтэй хийд',(t-te)/0.4,38,GOLD);
   return h;
 },
 
 // ================= 8. Онцлог ба улсад эзлэх байр =================
 c8b0(t,d,si){
   const th=W(si,'хүн'),tm=W(si,'малын'),tn=W(si,'нутгийн');
-  const R=[['Хүн ам','№2','2020 оны тооллого',th],['Малын тоо','№2','2024',tm],['Нутгийн хэмжээ','№14','21 аймгаас',tn],['ДНБ','1.06 их наяд ₮','2023',tn+0.8],['Улсын малын','≈9%','2025 урьдч.',tn+1.4]];
-  let h=META(120,200,'УЛСАД ЭЗЛЭХ БАЙР',(t+0.1)/0.4,28);
+  const R=[['Хүн ам','№2','2020 оны тооллого',th],['Малын тоо','№2','2024',tm],['Нутгийн хэмжээ','№14','21 аймгаас',tn],['ДНБ','1.06 их наяд ₮','2023',tm+1.0],['Улсын малын','≈9%','2025 урьдч.',tm+0.5]];
+  let h=FULLS(t,d,[[pick('ovorkhangai_landscape','goats_orkhon'),0,{op:.36,z0:1.14,z1:1.06,cred:false}]],'d');
+  h+=META(120,200,'УЛСАД ЭЗЛЭХ БАЙР',(t+0.1)/0.4,28);
   R.forEach(([a,v,s,tt],i)=>{h+=CELL(120+(i%3)*570,260+Math.floor(i/3)*300,530,250,(t-tt+0.1)/0.45,a,v,s,i<3?GRN:GOLD,i==3?60:110);});
   return h;
 },
 c8b1(t,d,si){
-  const R=[['Монголын голд','📍',GOLD],['Ой, тал, говь — нэг аймагт','🌲',GRN],['Хамгийн урт гол — Орхон','🌊',SKY],['Эзэнт гүрний нийслэл','🏛️',GOLD],['Дэлхийн өв — Орхоны хөндий','🛕',SAND]];
-  let h=BG(pick('kharkhorin_view','erdene_zuu'),.35,t/d)+BGCRED(pick('kharkhorin_view','erdene_zuu'));
-  h+=META(120,200,'ӨВӨРХАНГАЙН ОНЦЛОГ',(t+0.1)/0.4,28);
-  R.forEach(([n,e,c],i)=>{h+=TAG(124,270+i*120,`${e} ${n}`,(t-0.2-i*0.45)/0.4,42,c,{dot:false});});
+  const to=W(si,'ой'),tm=W(si,'монголын'),te=W(si,'эзэнт'),tl=W(si,'аймаг');
+  let h=META(120,200,'ӨВӨРХАНГАЙН ОНЦЛОГ',(t+0.1)/0.4,28);
+  const cw=316,gp=25,y=250,ch=480;
+  const C=[[pick('naiman_nuur_shireet','ovorkhangai_landscape'),'Ой, тал, говь — нэг аймагт',GRN,to,false],[pick('locator_1280','sum_map'),'Монголын голд',GOLD,tm,true],[pick('karakorum_pavilion_14c','turtle_erdene_zuu'),'Эзэнт гүрний нийслэл',GOLD,te,false],[pick('orkhon_river','goats_orkhon'),'Хамгийн урт гол — Орхон',SKY,te+0.9,false],[pick('erdene_zuu','erdene_zuu_2024'),'Дэлхийн өв — Орхоны хөндий',SAND,te+1.5,false]];
+  C.forEach(([k,lab,c,tt,wh],i)=>{if(!k)return;h+=RECAP(k,120+i*(cw+gp),y,cw,ch,(t-tt+0.2)/0.45,lab,c,wh||k=='karakorum_pavilion_14c');});
   return h;
 },
 
