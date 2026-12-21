@@ -32,7 +32,7 @@ for try in $(seq 1 $MAXTRY); do
     if [ -n "$OUT" ]; then mv "$TMP" "$OUT"; else cat "$TMP"; rm -f "$TMP"; fi
     rm -f "$HDR"; exit 0
   fi
-  if [ "$code" = "429" ]; then echo "commons_get: 429 from $HOST ($KIND), cool-down ${ra}s (try $try/$MAXTRY)" >&2; continue; fi
+  if [ "$code" = "429" ]; then echo "commons_get: 429 from $HOST ($KIND), cool-down ${ra}s (try $try/$MAXTRY): $(head -c 240 "$TMP" | tr '\n' ' ')" >&2; continue; fi
   echo "commons_get: HTTP $code for $URL" >&2; break
 done
 rm -f "$TMP" "$HDR"; exit 1
