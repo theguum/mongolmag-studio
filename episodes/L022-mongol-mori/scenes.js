@@ -14,6 +14,9 @@ const IMG={
  horses_terelj:{"f": "horses-terelj.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0", "cap": "Монгол адуу — Горхи-Тэрэлж, 2010", "pos": "50% 50%"},
  naadam_race:{"f": "naadam-race.jpg", "w": 1280, "h": 762, "c": "Зураг: Wikimedia Commons · dave massie · CC BY 2.0", "cap": "Наадмын хурдан морины уралдаан, 2024", "pos": "50% 50%"},
  pursuit_diez:{"f": "pursuit-diez.jpg", "w": 500, "h": 398, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Монгол дайчид дайснаа хөөж буй нь — XIV зууны гар зураг (Диезийн цомог)", "pos": "50% 50%"},
+ steppe_erdene:{"f": "steppe-erdene.jpg", "w": 1280, "h": 896, "c": "Зураг: Wikimedia Commons · Quintin Soloviev · CC BY 4.0", "cap": "Монгол адуу — Төв аймаг, Эрдэнэ сум, 2025", "pos": "50% 50%"},
+ winter_steppe:{"f": "winter-steppe.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Alex Ang · CC BY-SA 3.0", "cap": "Монголын өвөл, 2008", "pos": "50% 50%"},
+ wrangler:{"f": "wrangler.jpg", "w": 1280, "h": 838, "c": "Зураг: Wikimedia Commons · Quinn Mattingly · CC BY 2.0", "cap": "Адуучин сүргээ тууж байна, 2007", "pos": "50% 50%"},
 };
 // @IMG-END
 const _src=im=>IMGDIR+im.f;
@@ -201,7 +204,7 @@ c2b0(t,d,si){
   const tg=W(si,'гадаа'),th=W(si,'гучин'),tx=W(si,'хасах'),ts=W(si,'саравч');
   const X0=300,X1=1620,Y=700,X=T=>X0+(T+40)/70*(X1-X0);
   const u=eio(clamp((t-tx+0.6)/1.8)),on=eo(clamp((t-0.3)/0.5)),Tc=lerp(30,-40,u),mx=X(Tc),col=Tc>0?ROSE:ICE;
-  let h=V.tint(ICE,.06+.08*u,'40% 60%')+V.snow(t,70,.15+.75*u);
+  let h=BGC(pick('winter_steppe'),.2+.2*u,t/d)+V.tint(ICE,.06+.08*u,'40% 60%')+V.snow(t,70,.15+.75*u);
   h+=WORDS(120,196,[['Жилийн турш',null],['гадаа',ICE]],K(t,tg-0.6),96);
   h+=SVGF(`<defs><linearGradient id="tg22" x1="0" x2="1"><stop offset="0" stop-color="${ICE}"/><stop offset=".57" stop-color="#f4f1ea"/><stop offset="1" stop-color="${ROSE}"/></linearGradient></defs>`
     +`<rect x="${X0}" y="${Y}" width="${X1-X0}" height="22" rx="11" fill="url(#tg22)" opacity="${on}"/>`
@@ -217,7 +220,7 @@ c2b0(t,d,si){
 c2b1(t,d,si){
   const tk=W(si,'тэжээдэггүй'),tt=W(si,'туурайгаараа'),tu=W(si,'ус');
   const GY=800,SX=900,SW=920,cx=1480,k=eo(clamp((t-tt)/2.6)),hw=20+150*k,dig=t>tt&&k<1?Math.sin((t-tt)*14)*5:0;
-  let h=V.tint(ICE,.12,'70% 60%')+V.snow(t,60,.6);
+  let h=BGC(pick('winter_steppe'),.3,1-t/d)+V.tint(ICE,.12,'70% 60%')+V.snow(t,60,.6);
   let g='';for(let i=0;i<46;i++){const x=SX+12+i*(SW-24)/45,hh=60+((i*37)%40);g+=`<path d="M${x},${GY} q${((i*13)%9)-4},${-hh*.6} ${((i*7)%13)-6},${-hh}" fill="none" stroke="${i%3?GRN:'#9BD16A'}" stroke-width="5" stroke-linecap="round"/>`;}
   let fl='';for(let i=0;i<9;i++){const a=(t-tt)*1.6+i*.7,q=(a%1+1)%1;if(t>tt&&k<1)fl+=`<circle cx="${cx+(i%2?1:-1)*(hw+30+q*90)}" cy="${GY-150-Math.sin(q*Math.PI)*130}" r="${9-q*5}" fill="#fff" opacity="${(1-q)*.9}"/>`;}
   h+=SVGF(`<rect x="${SX}" y="${GY}" width="${SW}" height="12" rx="6" fill="#5a4a36"/>${g}`
@@ -251,7 +254,7 @@ c2b3(t,d,si){
 },
 c2b4(t,d,si){
   const tn=W(si,'намар'),to=W(si,'өвөл'),tx=W(si,'хавар'),tm=W(si,'мянган'),tu=W(si,'үлдсэн');
-  let h=BGC(pick('steppe_erdene','ovorkhangai_landscape','foal'),.34,t/d);
+  let h=BGC(pick('ovorkhangai_landscape'),.34,t/d);
   const N=[['НАМАР','таргална',GOLD,tn],['ӨВӨЛ','өтгөн үсээр хучигдана',ICE,to],['ХАВАР','турж гарна',GRN,tx]];
   N.forEach(([a,b,col,at],i)=>{const x=120+i*580,k=K(t,at-0.1);
     h+=V.card(x,230,520,280,k,`<div class="bd" style="position:absolute;left:40px;top:44px;font-size:84px;line-height:1;${_GT(col,.6)}">${a}</div><div class="lt" style="position:absolute;left:42px;top:172px;font-size:38px;white-space:nowrap">${b}</div>`,30);
@@ -264,7 +267,7 @@ c2b4(t,d,si){
 // ================= 3. Нэг дайчин, олон морь =================
 c3b0(t,d,si){
   const tg=W(si,'ганц'),tx=W(si,'гурваас'),ts=W(si,'сэлгээний');
-  let h=BGC(pick('herd_river','herd_khorgo','steppe_erdene','ovorkhangai_landscape'),.26,t/d);
+  let h=BGC(pick('horses_terelj','ovorkhangai_landscape'),.26,t/d);
   h+=WORDS(120,200,[['Нэг дайчин',null],['—',null],['олон морь',GOLD]],(t+0.2)/0.45,84);
   h+=V.people(t,150,400,1,1,130,0,()=> '#fff',0.3);
   for(let i=0;i<5;i++)h+=HORSE(360+i*250,400,230,K(t,(i<1?tg-0.2:tx-0.5+i*0.22),.4),{glow:i?'rgba(242,193,78,.16)':null});
@@ -287,7 +290,7 @@ c3b1(t,d,si){
 },
 c3b2(t,d,si){
   const tz=W(si,'зуу'),tg=W(si,'гэдэг'),tx=W(si,'хүнд'),tu=W(si,'удаан');
-  let h=BGC(pick('steppe_erdene','herd_khorgo','herd_river','steppe_khangai'),.34,t/d);
+  let h=BGC(pick('steppe_khangai','ovorkhangai_landscape'),.34,t/d);
   h+=V.stat(120,200,K(t,tz-0.4),{meta:'МОНГОЛ МОРЬТ ЦЭРЭГ · НЭГ ӨДӨРТ',v:'≈'+CU(100,(t-tz+0.2)/1.0),unit:'км',fs:170,col:GOLD});
   h+=TAG(900,300,'…туулдаг байсан гэдэг',K(t,tg-0.2),32,SAND);
   h+=V.bars(t,120,520,1640,[['Монгол морьт цэрэг',100,()=> '≈100 км',GOLD,tz],['Хүнд морьт, явган арми',25,()=> '≈20–30 км',SKY,tx]],110,{lw:560,rh:130,vw:330,lf:36,vf:48});
@@ -296,7 +299,7 @@ c3b2(t,d,si){
 },
 c3b3(t,d,si){
   const ta=W(si,'арван'),tx=W(si,'хэдэн'),tb=W(si,'бэлчээр'),tz=W(si,'зэвсэг');
-  let h=FULLS(t,d,[[pick('herd_river','herd_khorgo','steppe_erdene','steppe_khangai'),0,{z0:1.04,z1:1.12,dark:.5}]],'l');
+  let h=FULLS(t,d,[[pick('wrangler','herd_khorgo','steppe_erdene','steppe_khangai'),0,{z0:1.04,z1:1.12,dark:.5}]],'l');
   h+=V.stat(120,200,K(t,ta-0.2),{meta:'ЖИШЭЭ',v:CU(100000,(t-ta+0.2)/1.0),unit:'дайчин',fs:104});
   h+=WORDS(124,380,[['× 3–5 морь',SAND]],K(t,ta+0.9),64);
   h+=V.stat(120,480,K(t,tx-0.2),{v:'300 000–500 000',unit:'адуу',fs:104,col:GOLD});
@@ -321,7 +324,7 @@ c3b4(t,d,si){
 // ================= 4. Дөрөө ба нум =================
 c4b0(t,d,si){
   const tx=W(si,'хос'),tz=W(si,'дөрөвдүгээр'),tb=W(si,'босож'),tt=W(si,'тэнцвэрээ');
-  let h=BGC(pick('wrangler','herders','horses_terelj','steppe_erdene'),.3,t/d);
+  let h=BGC(pick('steppe_erdene','horses_terelj'),.3,t/d);
   h+=STIRRUP(1180,300,250,K(t,tx-0.4,.8))+STIRRUP(1500,300,250,K(t,tx-0.2,.8));
   h+=WORDS(120,210,[['Хос',null],['дөрөө',GOLD]],K(t,tx-0.2),130);
   h+=TAG(124,400,'IV зуун орчим · Зүүн Ази',K(t,tz-0.2),38,GOLD);
@@ -472,7 +475,7 @@ c8b0(t,d,si){
   const t1=W(si,'нэгдүгээрт'),t2=W(si,'хоёрдугаарт'),t3=W(si,'гуравдугаарт'),t4=W(si,'дөрөвдүгээрт'),tx=W(si,'хэмжээгээрээ'),tz=W(si,'түүхийг');
   let h=V.tint(GOLD,.08,'50% 40%');
   h+=WORDS(120,176,[['Хэмжээгээрээ биш',null],['—',null],['дөрвөн зүйлээр',GOLD]],K(t,tx-0.3),62);
-  const R=[[pick('naadam_race','naadam_local','steppe_khangai'),'1 · Урт замын тэсвэр',t1],[pick('winter_steppe','winter_rider','ovorkhangai_landscape'),'2 · Өвсөө өөрөө олдог',t2],[pick('herd_river','herd_khorgo','horses_terelj','foal'),'3 · Олон сэлгээний морь',t3],[pick('boy_riding','wrangler','herders','naadam_young','naadam_riders'),'4 · Морин дээр өссөн хүмүүс',t4]];
+  const R=[[pick('naadam_race','naadam_local','steppe_khangai'),'1 · Урт замын тэсвэр',t1],[pick('winter_steppe','winter_rider','ovorkhangai_landscape'),'2 · Өвсөө өөрөө олдог',t2],[pick('steppe_erdene','herd_khorgo','horses_terelj','foal'),'3 · Олон сэлгээний морь',t3],[pick('boy_riding','wrangler','herders','naadam_young','naadam_riders'),'4 · Морин дээр өссөн хүмүүс',t4]];
   R.forEach(([key,l,at],i)=>{h+=RECAP(key,110+i*432,270,410,380,K(t,at-0.2,.5),l,GOLD);});
   h+=WORDS(960,790,[['Дэлхийн түүхийг өөрчилсөн морь',GOLD]],K(t,tz-0.8),64,{c:1});
   return h;

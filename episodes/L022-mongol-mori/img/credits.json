@@ -128,5 +128,44 @@
   "date": "30 October 2024",
   "orig_size": "6087x4841",
   "size": "500x398"
+ },
+ {
+  "file": "img/steppe-erdene.jpg",
+  "subject": "Монгол адуу — Төв аймаг, Эрдэнэ сум, 2025",
+  "beat": "c0b2",
+  "credit_line": "Зураг: Wikimedia Commons · Quintin Soloviev · CC BY 4.0",
+  "author": "Quintin Soloviev",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/?curid=166429408",
+  "commons_title": "File:Mongolian horses in Erdene, Töv, Mongolia.jpg",
+  "date": "4 May 2025, 16:40:38",
+  "orig_size": "6041x4229",
+  "size": "1280x896"
+ },
+ {
+  "file": "img/winter-steppe.jpg",
+  "subject": "Монголын өвөл, 2008",
+  "beat": "c2b1",
+  "credit_line": "Зураг: Wikimedia Commons · Alex Ang · CC BY-SA 3.0",
+  "author": "Alex Ang",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/?curid=47142903",
+  "commons_title": "File:Mong winter2 - panoramio.jpg",
+  "date": "Taken on 20 January 2008",
+  "orig_size": "3504x2336",
+  "size": "1280x853"
+ },
+ {
+  "file": "img/wrangler.jpg",
+  "subject": "Адуучин сүргээ тууж байна, 2007",
+  "beat": "c6b3, c4b0",
+  "credit_line": "Зураг: Wikimedia Commons · Quinn Mattingly · CC BY 2.0",
+  "author": "Quinn Mattingly",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/?curid=8288936",
+  "commons_title": "File:The Wrangler.jpg",
+  "date": "29 May 2007, 19:49:41",
+  "orig_size": "3250x2127",
+  "size": "1280x838"
  }
 ]
