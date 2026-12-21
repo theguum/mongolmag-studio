@@ -1,0 +1,173 @@
+{
+ "note": "Commons 429 (rate limit) — татаж амжаагүй. Стандарт thumbnail (1920/1280/500/330 px) хэмжээгээр, удаан завсартай татна.",
+ "files": [
+  {
+   "file": "img/locator-1280.png",
+   "subject": "Өвөрхангай Монголын газрын зураг дээр",
+   "beat": "ch2 Аймгийн хөрөг — байршил (түр)",
+   "credit_line": "Зураг: Wikimedia Commons · TUBS · CC BY-SA 3.0",
+   "author": "TUBS",
+   "license": "CC BY-SA 3.0 (GFDL давхар)",
+   "source": "https://commons.wikimedia.org/wiki/File:%C3%96v%C3%B6rkhangai_in_Mongolia.svg",
+   "commons_title": "File:Övörkhangai in Mongolia.svg",
+   "date": "2011-09-08",
+   "orig_size": "SVG → Wikimedia PNG 1280 px"
+  },
+  {
+   "file": "img/ovorkhangai-landscape.jpg",
+   "subject": "Өвөрхангайн тал нутаг",
+   "beat": "ch3 Цаг уур — бүсүүд",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Bernard Gagnon",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Landscape_of_Mongolia_01.jpg",
+   "commons_title": "File:Landscape of Mongolia 01.jpg",
+   "date": "2023-07-04",
+   "orig_size": "3990x2660"
+  },
+  {
+   "file": "img/ulaan-tsutgalan-winter.png",
+   "subject": "Улаан цутгалан хүрхрээ, өвөл (2023.12.03)",
+   "beat": "ch7 Ёс заншил — мөсөн хүрхрээ, мөсөнд авирах",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "MN5",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ulaan_tsutgalan_Waterfall1_in_Mongolia.png",
+   "commons_title": "File:Ulaan tsutgalan Waterfall1 in Mongolia.png",
+   "date": "2023-12-03",
+   "orig_size": "3636x2048"
+  },
+  {
+   "file": "img/naiman-nuur-trek.jpg",
+   "subject": "Хүйсийн найман нуурын орчим",
+   "beat": "ch4 Байгаль — Найман нуур (2-р зураг)",
+   "credit_line": "Зураг: Wikimedia Commons · Sergio Tittarini · CC BY 2.0",
+   "author": "Sergio Tittarini (Flickr)",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trekking_around_Naiman_Nuur_Lakes_%2828193781999%29.jpg",
+   "commons_title": "File:Trekking around Naiman Nuur Lakes (28193781999).jpg",
+   "date": "2017-07-22",
+   "orig_size": "3480x2328"
+  },
+  {
+   "file": "img/khujirt.jpg",
+   "subject": "Хужирт",
+   "beat": "ch4 Байгаль — Хужиртын рашаан",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Mieresch",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%83%D0%B6%D0%B8%D1%80%D1%82.jpg",
+   "commons_title": "File:Хужирт.jpg",
+   "date": "2024-08-29",
+   "orig_size": "5184x3456"
+  },
+  {
+   "file": "img/erdene-zuu-stupas.jpg",
+   "subject": "Эрдэнэ Зуугийн суврагатай хэрэм",
+   "beat": "ch5 Түүх — Эрдэнэ Зуу",
+   "credit_line": "Зураг: Wikimedia Commons · Gyula Péter · CC BY 3.0",
+   "author": "Gyula Péter",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:108_sztupa_ker%C3%ADti_k%C3%B6rbe_a_kolostort_%28108_stupas_girds_the_monastery%29_-_panoramio.jpg",
+   "commons_title": "File:108 sztupa keríti körbe a kolostort (108 stupas girds the monastery) - panoramio.jpg",
+   "date": "2011-05-22",
+   "orig_size": "1600x1200"
+  },
+  {
+   "file": "img/karakorum-pavilion-14c.jpg",
+   "subject": "Хархорум дахь Өгэдэйн ордон — XIV зууны гар зураг («Судрын чуулган»)",
+   "beat": "ch5 Түүх — Хархорумын ордон (архив)",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "XIV зууны зураач (тодорхойгүй)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Folio_21_verso._The_pavilion_called_Frashi%2C_built_by_order_of_Uktay_Qa%27an_in_the_city_of_Qaraqorum_with_gold_and_silver_statues_made_so_as_wine_and_qumiz%2C_deposited_in_them%2C_should_run_out_of_their_mouths.jpg",
+   "commons_title": "File:Folio 21 verso. The pavilion called Frashi, built by order of Uktay Qa'an in the city of Qaraqorum with gold and silver statues made so as wine and qumiz, deposited in them, should run out of their mouths.jpg",
+   "date": "XIV зууны сүүл",
+   "orig_size": "1380x1634"
+  },
+  {
+   "file": "img/karakorum-ruins-reclus.png",
+   "subject": "Хархорумын туурь — Э. Реклюгийн «L'Homme et la Terre» (XX зууны эх)",
+   "beat": "ch5 Түүх — туурь (архив)",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Élisée Reclus (1830–1905)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:D219-_ruines_de_karakorum_-_liv3-ch09.png",
+   "commons_title": "File:D219- ruines de karakorum - liv3-ch09.png",
+   "date": "XX зууны эх",
+   "orig_size": "1430x874"
+  },
+  {
+   "file": "img/karakorum-map-1935-500.jpg",
+   "subject": "Хархорумын туурийн зураг (Радлофф), 1935 оны атлас",
+   "beat": "ch5 Түүх — Хархорум (архив)",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Albert Herrmann, Georg Westermann",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Map_of_the_ruins_of_Karakorum_acc_to_Radloff.jpg",
+   "commons_title": "File:Map of the ruins of Karakorum acc to Radloff.jpg",
+   "date": "1935",
+   "orig_size": "555x680"
+  },
+  {
+   "file": "img/karakorum-turtle-500.jpg",
+   "subject": "Хархорумын чулуун яст мэлхий (XIII зуун)",
+   "beat": "ch5 Түүх — туурь",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Gantuya (English Wikipedia)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Karakorum_Turtoise.JPG",
+   "commons_title": "File:Karakorum Turtoise.JPG",
+   "date": "2007-09-10",
+   "orig_size": "727x494"
+  },
+  {
+   "file": "img/kharkhorin-1980.jpg",
+   "subject": "Хархорин, сансрын зураг, 1980",
+   "beat": "ch5 Түүх — дэлхийн өв (архив)",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "U.S. Geological Survey",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Kharkhorin_1980.jpg",
+   "commons_title": "File:Kharkhorin 1980.jpg",
+   "date": "1980-06-22",
+   "orig_size": "9298x13775"
+  },
+  {
+   "file": "img/guchin-us-rock-art.jpg",
+   "subject": "Гучин-Усны орчмын хадны зураг",
+   "beat": "ch5 Түүх — нэмэлт (сонголтоор)",
+   "credit_line": "Зураг: Wikimedia Commons · Torbenbrinker · CC BY-SA 3.0",
+   "author": "Torbenbrinker",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Guchin_Us3.jpg",
+   "commons_title": "File:Guchin Us3.jpg",
+   "date": "2011-08-04",
+   "orig_size": "3648x2736"
+  },
+  {
+   "file": "img/ger-interior.jpg",
+   "subject": "Гэрийн дотор, Орхоны хөндий",
+   "beat": "ch7 Идээ ундаа — гэр",
+   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+   "author": "Bernard Gagnon",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Yurt_in_Orkhon_Valley.jpg",
+   "commons_title": "File:Yurt in Orkhon Valley.jpg",
+   "date": "2023-07-03",
+   "orig_size": "3724x2150"
+  },
+  {
+   "file": "img/khuushuur.jpg",
+   "subject": "Хуушуур",
+   "beat": "ch7 Идээ ундаа — хоол",
+   "credit_line": "Зураг: Wikimedia Commons · Gyula Péter · CC BY 3.0",
+   "author": "Gyula Péter",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mongol_hus%C3%BAr_%28Mongolian_hushuur%29_-_panoramio.jpg",
+   "commons_title": "File:Mongol husúr (Mongolian hushuur) - panoramio.jpg",
+   "date": "2011-05-22",
+   "orig_size": "1600x1200"
+  }
+ ]
+}
