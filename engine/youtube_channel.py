@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """YouTube сувгийн нийтэд харагдаж буй бичлэгүүд → episodes/youtube-channel.json (самбарт: аль нь гарсан, хэдэн үзэлттэй).
 
-    curl -s -o <хавтас>/videos.html -H "Accept-Language: en-US,en;q=0.9" -A "Mozilla/5.0 ..." https://www.youtube.com/@mongolmag/videos
-    curl -s -o <хавтас>/shorts.html ... https://www.youtube.com/@mongolmag/shorts
-    python3 engine/youtube_channel.py <хавтас>/videos.html <хавтас>/shorts.html
+    python3 engine/youtube_channel.py                                   # хоёр хуудсыг өөрөө татаад уншина (curl)
+    python3 engine/youtube_channel.py <хавтас>/videos.html <хавтас>/shorts.html   # аль хэдийн татсан хуудсаар
 
 Хуудасны эхний ачаалалд ~30 бичлэг багтдаг. Товлосон, ноорог (private) бичлэг энд харагдахгүй.
 """
-import datetime, json, os, re, sys
+import datetime, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 PATH = os.path.join(ROOT, "episodes", "youtube-channel.json")
+BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 
 def initial(path):
@@ -43,7 +43,14 @@ def views(text):
 
 
 def main():
-    videos_html, shorts_html = sys.argv[1], sys.argv[2]
+    if len(sys.argv) >= 3:
+        videos_html, shorts_html = sys.argv[1], sys.argv[2]
+    else:
+        folder = tempfile.mkdtemp(prefix="yt-")
+        videos_html, shorts_html = os.path.join(folder, "videos.html"), os.path.join(folder, "shorts.html")
+        for tab, out in (("videos", videos_html), ("shorts", shorts_html)):
+            subprocess.run(["curl", "-sS", "--fail", "-o", out, "-H", "Accept-Language: en-US,en;q=0.9", "-A", BROWSER,
+                            f"https://www.youtube.com/@mongolmag/{tab}"], check=True)
     videos = []
     for item in collect(initial(videos_html), "lockupViewModel", []):
         meta = item.get("metadata", {}).get("lockupMetadataViewModel", {})
