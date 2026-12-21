@@ -1,5 +1,5 @@
 {
- "chars": 148270,
+ "chars": 152087,
  "log": [
   {
    "date": "2026-12-14",
@@ -1225,6 +1225,56 @@
    "date": "2026-12-21",
    "chars": 614,
    "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 312,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 326,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 628,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 463,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 377,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 774,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 356,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 306,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 205,
+   "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 70,
+   "what": "episodes/A001-uvurkhangai"
   }
  ]
 }

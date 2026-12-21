@@ -116,6 +116,19 @@
   "size": "1920x1440"
  },
  {
+  "file": "img/ulaan-tsutgalan-winter.png",
+  "subject": "Улаан цутгалан хүрхрээ, өвөл (2023.12.03)",
+  "beat": "ch7 Ёс заншил — мөсөн хүрхрээ, мөсөнд авирах",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "MN5",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ulaan_tsutgalan_Waterfall1_in_Mongolia.png",
+  "commons_title": "File:Ulaan tsutgalan Waterfall1 in Mongolia.png",
+  "date": "2023-12-03",
+  "orig_size": "3636x2048",
+  "size": "1920x1081"
+ },
+ {
   "file": "img/naiman-nuur-shireet.jpg",
   "subject": "Ширээт нуур, Хүйсийн найман нуур",
   "beat": "ch4 Байгаль — Найман нуур",
@@ -140,6 +153,19 @@
   "date": "2007-03-08",
   "orig_size": "3072x2304",
   "size": "1920x1440"
+ },
+ {
+  "file": "img/karakorum-pavilion-14c.jpg",
+  "subject": "Хархорум дахь Өгэдэйн ордон — XIV зууны гар зураг («Судрын чуулган»)",
+  "beat": "ch5 Түүх — Хархорумын ордон (архив)",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "XIV зууны зураач (тодорхойгүй)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Folio_21_verso._The_pavilion_called_Frashi%2C_built_by_order_of_Uktay_Qa%27an_in_the_city_of_Qaraqorum_with_gold_and_silver_statues_made_so_as_wine_and_qumiz%2C_deposited_in_them%2C_should_run_out_of_their_mouths.jpg",
+  "commons_title": "File:Folio 21 verso. The pavilion called Frashi, built by order of Uktay Qa'an in the city of Qaraqorum with gold and silver statues made so as wine and qumiz, deposited in them, should run out of their mouths.jpg",
+  "date": "XIV зууны сүүл",
+  "orig_size": "1380x1634",
+  "size": "1280x1516"
  },
  {
   "file": "img/tovkhon.jpg",
