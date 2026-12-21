@@ -1,5 +1,5 @@
 {
- "chars": 152087,
+ "chars": 152481,
  "log": [
   {
    "date": "2026-12-14",
@@ -1275,6 +1275,11 @@
    "date": "2026-12-21",
    "chars": 70,
    "what": "episodes/A001-uvurkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 394,
+   "what": "episodes/N001s-dilova-teaser"
   }
  ]
 }

@@ -1,0 +1,34 @@
+{
+ "id": "1  N001s-dilova-teaser",
+ "series": "Намтар",
+ "engine": "v3",
+ "title": "Монгол хутагт Америкт",
+ "voice_id": "18uJLPsGganM22ae3bs8",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "similarity_boost": 0.75
+ },
+ "scenes": [
+  {
+   "k": "hook",
+   "text": "Энэ гэрэл зургийг мянга есөн зуун жаран онд Америкт авчээ. Торгон дээлтэй энэ өвгөн бол Монголын хутагт."
+  },
+  {
+   "k": "s1",
+   "text": "Дилова хутагт Жамсранжав. Мянга есөн зуун дөчин есөн онд тэрээр Хятадаас Америк руу дүрвэжээ."
+  },
+  {
+   "k": "s2",
+   "text": "Балтимор хотод хүрч ирээд, Монгол судлаач Оуэн Латтиморын гэрт зочноор буусан. Энэ зургийг Латтимор өөрөө авсан юм."
+  },
+  {
+   "k": "cta",
+   "text": "Тэр яагаад эх орондоо эргэж ирээгүйг бүтэн бичлэгээс үзээрэй. Биднийг дагаарай."
+  }
+ ],
+ "sources": [
+  "TIME, «Education: Refugee from the East» (1949-03-14)",
+  "R. P. Newman, «Owen Lattimore and the Loss of China»",
+  "Photo: Owen Lattimore 1960, © American Center for Mongolian Studies"
+ ]
+}
