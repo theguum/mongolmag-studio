@@ -1,27 +1,34 @@
 {
- "takenAt": "2026-12-21T11:34+08:00",
+ "takenAt": "2026-12-21T12:05+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "ihPVqgneubw",
+   "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
+   "views": 0,
+   "views_text": "0",
+   "ago": "5 min ago"
+  },
+  {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 4,
-   "views_text": "4",
-   "ago": "3h ago"
+   "views": 47,
+   "views_text": "47",
+   "ago": "4h ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
    "views": 274,
    "views_text": "274",
-   "ago": "15h ago"
+   "ago": "16h ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
    "views": 1600,
    "views_text": "1.6K",
-   "ago": "18h ago"
+   "ago": "19h ago"
   },
   {
    "id": "cbHpT-57ZRY",
@@ -35,13 +42,13 @@
    "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
    "views": 12000,
    "views_text": "12K",
-   "ago": "1d ago"
+   "ago": "2d ago"
   },
   {
    "id": "uv0cQ8Ad0Lc",
    "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
-   "views": 939,
-   "views_text": "939",
+   "views": 1000,
+   "views_text": "1K",
    "ago": "2d ago"
   },
   {
@@ -68,8 +75,8 @@
   {
    "id": "sCZ7Xtg2U0s",
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
-   "views": 1900,
-   "views_text": "1.9K",
+   "views": 2000,
+   "views_text": "2K",
    "ago": "3d ago"
   },
   {
@@ -105,8 +112,8 @@
   {
    "id": "RtTzxtXsxFM",
    "title": "Асаах товчны тэмдэг бол хоёр тоо ⏻",
-   "views": 3,
-   "views_text": "3 views"
+   "views": 13,
+   "views_text": "13 views"
   },
   {
    "id": "-zzzGdMgtUc",
