@@ -1,5 +1,5 @@
 {
- "chars": 152926,
+ "chars": 170395,
  "log": [
   {
    "date": "2026-12-14",
@@ -1285,6 +1285,156 @@
    "date": "2026-12-21",
    "chars": 445,
    "what": "episodes/N001s-dilova-teaser"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 493,
+   "what": "episodes/035-ok-ug"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 489,
+   "what": "episodes/036-ctrl-c-v"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 480,
+   "what": "episodes/037-hashtag"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 463,
+   "what": "episodes/038-usb-temdeg"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 437,
+   "what": "episodes/039-gurvan-zuraas"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 509,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 552,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 714,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 754,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 484,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 448,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 498,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 532,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 430,
+   "what": "episodes/L022-mongol-mori"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 608,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 468,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 644,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 591,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 697,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 781,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 643,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 669,
+   "what": "episodes/L023-ovog"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 691,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 518,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 898,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 439,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 665,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 797,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 643,
+   "what": "episodes/L024-sumo"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 434,
+   "what": "episodes/L024-sumo"
   }
  ]
 }
