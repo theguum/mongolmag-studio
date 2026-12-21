@@ -1,33 +1,33 @@
 {
- "takenAt": "2026-12-21T18:41+08:00",
+ "takenAt": "2026-12-21T19:12+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
-   "views": 182,
-   "views_text": "182",
-   "ago": "6h ago"
+   "views": 209,
+   "views_text": "209",
+   "ago": "7h ago"
   },
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 293,
-   "views_text": "293",
-   "ago": "10h ago"
+   "views": 298,
+   "views_text": "298",
+   "ago": "11h ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 352,
-   "views_text": "352",
-   "ago": "22h ago"
+   "views": 405,
+   "views_text": "405",
+   "ago": "23h ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 1800,
-   "views_text": "1.8K",
+   "views": 1900,
+   "views_text": "1.9K",
    "ago": "1d ago"
   },
   {
@@ -35,7 +35,7 @@
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
    "views": 5100,
    "views_text": "5.1K",
-   "ago": "1d ago"
+   "ago": "2d ago"
   },
   {
    "id": "I9O6AnMi7y0",
@@ -54,8 +54,8 @@
   {
    "id": "LOne4UgE9Ww",
    "title": "Улаанбаатар яагаад ийм түгжрэлтэй болсон бэ? 🚗",
-   "views": 873,
-   "views_text": "873",
+   "views": 910,
+   "views_text": "910",
    "ago": "3d ago"
   },
   {
@@ -103,8 +103,8 @@
   {
    "id": "a82JnZSm00g",
    "title": "Монгол Улс далайд гарцтай байсан бол? 🌊",
-   "views": 9000,
-   "views_text": "9K",
+   "views": 9100,
+   "views_text": "9.1K",
    "ago": "7d ago"
   }
  ],
