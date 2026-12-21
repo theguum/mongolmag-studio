@@ -3,7 +3,6 @@ const GOLD='#FFD21A',VIO='#A77BFF',GREEN='#3BD16F',ORA='#FF8A3D',CYAN='#4FD8FF',
 const IMGDIR='../../episodes/L023-ovog/img/';
 // photos: PD / CC files, see img/credits.json. f file, w/h px, c credit line (shown under the photo), cap subject
 const IMG={
- chinggis:{f:'chinggis-yuan.jpg',w:466,h:443,c:'Зураг: Wikimedia Commons · нийтийн өмч',cap:'Чингис хаан · XIV зууны хөрөг (Юань улсын үе)',pos:'50% 40%'},
  urga:{f:'urga-jugder-1913.jpg',w:1280,h:671,c:'Зураг: Wikimedia Commons · нийтийн өмч',cap:'Их Хүрээ · Жүгдэрийн зураг, 1913 он',pos:'50% 50%'},
  gandan:{f:'gandan-1913.jpg',w:960,h:692,c:'Зураг: Stéphane Passet, 1913 · Wikimedia Commons · нийтийн өмч',cap:'Хүрээ, 1913 он',pos:'50% 55%'},
  rev1921:{f:'sukhbaatar-choibalsan-1921.jpg',w:1280,h:1200,c:'Зураг: Wikimedia Commons · нийтийн өмч',cap:'Д. Сүхбаатар, В. Хува, Х. Чойбалсан · Хүрээ, 1921 он',pos:'50% 38%'},
@@ -54,6 +53,8 @@ const TLINE=(x,y,w,f,ticks,k=1)=>{const a=eo(clamp(k));if(a<=0)return '';let s=`
 // grid of figures: n cols × m rows, colour by index
 const CROWD=(x,y,cols,rows,s,gx,gy,colF,t,k0,stag=0.02)=>{let g='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c,a=eo(clamp((t-k0-i*stag)/0.3));if(a<=0)continue;g+=FIG(x+c*gx,y+r*gy,s,colF(i),a)}return SVGF(g)};
 const DIM='rgba(255,255,255,.26)';
+// drawn name card (neutral silhouette, no portrait)
+const HERO=(x,y,w,h,k,name,sub)=>V.card(x,y,w,h,k,`<div class="a" style="inset:0;border-radius:34px;background:radial-gradient(60% 50% at 50% 40%,rgba(255,210,26,.24),transparent)"></div><svg class="a" style="left:0;top:0;overflow:visible" width="${w}" height="${h}">${FIG(w/2,h*.66,h*.5,GOLD,1,18)}</svg><div class="a bd" style="left:0;right:0;top:${h*.7}px;text-align:center;font-size:${(w*.1).toFixed(1)}px;line-height:1.1;white-space:nowrap;${V.grad(GOLD)}">${name}</div><div class="a lt" style="left:0;right:0;top:${h*.85}px;text-align:center;font-size:${(w*.062).toFixed(1)}px;white-space:nowrap;opacity:.85">${sub}</div>`);
 
 Object.assign(SC,{
 // 0 Hook
@@ -74,7 +75,7 @@ c0b1(t,d,si){
     g+=TAGS(x,y-172,isB?'Боржигон':(i==3?'Бэсүд':'Олхонуд'),on,isB?GOLD:'#fff',24);}
   h+=SVGF(g);
   h+=V.txt(110,760,'БОРЖИГОН',(t-tb)/0.45,{col:GOLD,fs:110});
-  h+=KB('chinggis',1340,250,440,418,(t-tc+0.2)/0.6,(t-tc)/6,{z1:1.05});
+  h+=HERO(1340,250,440,490,(t-tc+0.2)/0.5,'Чингис хаан','XIII зуун');
   h+=V.chip(1340,790,'Чингис хааны овог',(t-tc)/0.4,GOLD,40);
   return h;
 },
@@ -128,7 +129,7 @@ c1b1(t,d,si){
 c1b2(t,d,si){
   const tt=W(si,'тэмүжин'),tb=W(si,'бөртэ'),tx=W(si,'хонгирад'),to=W(si,'өэлүн'),ty=W(si,'олхонуд'),th=W(si,'хатуу');
   let h=HEAD(t,110,150,[['Овог = хүний таних тэмдэг','lt',54,'',-0.6]]);
-  h+=KB('chinggis',110,260,500,475,(t+0.1)/0.6,t/12,{z1:1.06});
+  h+=HERO(110,270,500,530,(t+0.1)/0.5,'Тэмүжин','Чингис хаан · XIII зуун');
   const A=[985,420],B=[1590,420],C=[1285,690];
   h+=SVGF(LINK(A[0]+225,A[1],B[0]-235,B[1],(t-to)/0.6,'rgba(255,255,255,.7)',4,'10 10')+LINK(A[0]+40,A[1]+70,C[0]-60,C[1]-70,(t-tb)/0.6,'rgba(255,255,255,.7)',4,'10 10'));
   h+=NODE(A[0],A[1],`<span style="opacity:.8;font-weight:500">Тэмүжин</span> · <b style="color:${GOLD}">БОРЖИГИН</b>`,(t-tt)/0.4,GOLD,35);
@@ -339,7 +340,7 @@ c6b2(t,d,si){
 c6b3(t,d,si){
   const t1=W(si,'нэгдүгээрт'),t2=W(si,'хоёрдугаарт'),tg=W(si,'гэхдээ');
   let h=HEAD(t,110,150,[['Яагаад Боржигон?','bd',90,'',-0.4]]);
-  h+=KB('chinggis',110,300,420,400,(t-t1+0.2)/0.6,(t-t1)/9,{z1:1.05,mw:420});
+  h+=HERO(110,290,440,440,(t-t1+0.2)/0.5,'Чингис хаан','Боржигин овог');
   const badge=(n,col)=>`<div class="bd" style="position:absolute;left:30px;top:40px;width:90px;height:90px;border-radius:50%;background:${col};color:#111;font-size:54px;line-height:90px;text-align:center">${n}</div>`;
   h+=V.card(640,290,1170,180,(t-t1)/0.4,badge(1,GOLD)+`<div class="bd" style="position:absolute;left:160px;top:34px;font-size:52px;white-space:nowrap;${V.grad(GOLD)}">Чингис хааны овог</div><div class="lt" style="position:absolute;left:160px;top:108px;font-size:34px">нэр хүнд</div>`);
   h+=V.card(640,500,1170,180,(t-t2)/0.4,badge(2,CYAN)+`<div class="bd" style="position:absolute;left:160px;top:34px;font-size:52px;white-space:nowrap;${V.grad(CYAN)}">Тайж нарын удам олон</div><div class="lt" style="position:absolute;left:160px;top:108px;font-size:34px">үнэхээр Боржигин удмынхан ч бий</div>`);
