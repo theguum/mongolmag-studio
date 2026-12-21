@@ -1,0 +1,54 @@
+[
+ {
+  "file": "img/foal.jpg",
+  "subject": "Унага, Өвөрхангай",
+  "beat": "ch3 Аж ахуй — мал",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Foal_in_Mongolia.jpg",
+  "commons_title": "File:Foal in Mongolia.jpg",
+  "date": "2023-07-01",
+  "orig_size": "4899x3247",
+  "size": "1920x1273"
+ },
+ {
+  "file": "img/naadam-riders.jpg",
+  "subject": "Хархорины наадам — хүүхэд уяачид, 2010",
+  "beat": "ch7 Ёс заншил — наадам",
+  "credit_line": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0",
+  "author": "Marcin Konsek",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Je%C5%BAd%C5%BAcy_na_stepie_na_lokalnym_festiwalu_Naadam_%2801%29.jpg",
+  "commons_title": "File:Jeźdźcy na stepie na lokalnym festiwalu Naadam (01).jpg",
+  "date": "2010-07-17",
+  "orig_size": "3159x2106",
+  "size": "1920x1280"
+ },
+ {
+  "file": "img/ovorkhangai-landscape.jpg",
+  "subject": "Өвөрхангайн тал нутаг",
+  "beat": "c2b4/c3b0",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Landscape_of_Mongolia_01.jpg",
+  "commons_title": "File:Landscape of Mongolia 01.jpg",
+  "pageid": 146129085,
+  "date": "2023-07-04",
+  "orig_size": "3990x2660"
+ },
+ {
+  "file": "img/dairy.jpg",
+  "subject": "Өрөм, боорцог, ааруул, айраг",
+  "beat": "c7b1",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "Brücke-Osteuropa",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mongolian_Cuisine_13.JPG",
+  "commons_title": "File:Mongolian Cuisine 13.JPG",
+  "pageid": 7385051,
+  "date": "2009-06-27",
+  "orig_size": "3328x1872"
+ }
+]
