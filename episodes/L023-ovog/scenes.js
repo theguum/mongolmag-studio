@@ -211,8 +211,9 @@ c3b2(t,d,si){
   const t1=W(si,'нэгдүгээрт'),t2=W(si,'хоёрдугаарт');
   let h=HEAD(t,110,150,[['Яагаад?','bd',90,'',-0.4]])+SRC(114,262,'СУДЛААЧДЫН ТАЙЛБАР · ХОЁР ШАЛТГААН',(t-1.2)/0.4,26);
   const badge=(n,col)=>`<div class="bd" style="position:absolute;left:30px;top:26px;width:80px;height:80px;border-radius:50%;background:${col};color:#111;font-size:48px;line-height:80px;text-align:center">${n}</div>`;
-  h+=V.card(110,330,820,480,(t-t1)/0.4,badge(1,GOLD)+`<div style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:150px;line-height:1">⚖️</div><div class="bd" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:54px;${V.grad(GOLD)}">Удмын ялгааг арилгах</div><div class="lt" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px">язгууртан · ард гэж ялгахгүй</div>`);
-  h+=V.card(990,330,820,480,(t-t2)/0.4,badge(2,CYAN)+`<div style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:150px;line-height:1">🗂️</div><div class="bd" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:54px;${V.grad(CYAN)}">Бүртгэлийг хялбарчлах</div><div class="lt" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px">хүн амын бүртгэл · татвар</div>`);
+  const dimw=(k,inner)=>`<div class="a" style="inset:0;opacity:${lerp(.3,1,eo(clamp(k))).toFixed(3)}">${inner}</div>`;
+  h+=dimw((t-t1)/0.4,V.card(110,330,820,480,(t-1.0)/0.4,badge(1,GOLD)+`<div style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:150px;line-height:1">⚖️</div><div class="bd" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:54px;${V.grad(GOLD)}">Удмын ялгааг арилгах</div><div class="lt" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px">язгууртан · ард гэж ялгахгүй</div>`));
+  h+=dimw((t-t2)/0.4,V.card(990,330,820,480,(t-1.3)/0.4,badge(2,CYAN)+`<div style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:150px;line-height:1">🗂️</div><div class="bd" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:54px;${V.grad(CYAN)}">Бүртгэлийг хялбарчлах</div><div class="lt" style="position:absolute;left:0;right:0;top:340px;text-align:center;font-size:36px">хүн амын бүртгэл · татвар</div>`));
   return h;
 },
 c3b3(t,d,si){
@@ -226,6 +227,8 @@ c3b3(t,d,si){
 c4b0(t,d,si){
   const tj=W(si,'доржийн'),tb=W(si,'бат',1),tt=W(si,'товчлохдоо'),tu=W(si,'үсгийг');
   let h=HEAD(t,110,150,[['Өнөөдрийн монгол нэр','lt',54,'',-0.6]]);
+  const td=W(si,'дорж'),tb0=W(si,'бат'),fi=eo(clamp((t-0.3)/0.4))*(1-eo(clamp((t-tj+0.5)/0.3)));
+  h+=SVGF(FIG(740,700,330,t>td-0.1?CYAN:DIM,1,t>td-0.1?16:0)+FIG(1180,700,260,t>tb0-0.1?'#fff':DIM,1)+TAGS(740,340,'аав · Дорж',(t-td)/0.3,CYAN,36)+TAGS(1180,410,'хүү · Бат',(t-tb0)/0.3,'#fff',36)+ARR(890,570,1070,570,(t-tb0+0.5)/0.4,'#fff',6),fi);
   const o1=eo(clamp((t-tj-0.5)/0.4)).toFixed(3),o2=eo(clamp((t-tb)/0.4)).toFixed(3);
   const col=(w,c,lab,o,fs)=>`<div style="text-align:center"><div class="bd" style="font-size:${fs}px;line-height:1.1;white-space:nowrap;${c==CYAN?V.grad(CYAN):V.white}">${w}</div>${lab?`<div style="height:24px;margin:8px 10px 0;border:5px solid ${c};border-top:0;opacity:${o}"></div><div style="font-size:44px;font-weight:800;color:${c};margin-top:12px;opacity:${o}">${lab}</div>`:''}</div>`;
   h+=`<div class="a" style="left:0;width:1920px;top:250px;display:flex;justify-content:center;align-items:flex-start;gap:70px;${ap((t-tj+0.2)/0.45)}">${col('Доржийн',CYAN,'эцгийн нэр',o1,190)}${col('Бат','#fff','өөрийн нэр',o2,190)}</div>`;
@@ -235,8 +238,8 @@ c4b0(t,d,si){
 c4b1(t,d,si){
   const tw=W(si,'барууны',1),tm=W(si,'манайд'),tg=W(si,'гурвуулаа'),te=W(si,'эхнэр');
   let h=HEAD(t,110,150,[['Энэ бол барууны утгаар овог биш','lt',54,'',-0.6]]);
-  const col3=(x,title,tc,names,cols,k0,hl)=>{let s=V.card(x,250,800,510,(t-k0)/0.4,`<div class="meta" style="position:absolute;left:40px;top:30px;font-size:28px;color:${tc}">${title}</div>`
-     +names.map((n,i)=>`<div style="position:absolute;left:${40+i*240}px;top:100px;width:240px;text-align:center;${ap((t-k0-0.5-i*0.6)/0.4)}"><svg width="130" height="156" viewBox="0 0 200 240"><ellipse cx="100" cy="78" rx="46" ry="54" fill="${cols[i]}"/><path d="M12,240 C16,176 52,148 100,144 C148,148 184,176 188,240 Z" fill="${cols[i]}"/></svg><div class="meta" style="font-size:22px;margin-top:10px">${['ӨВӨӨ','ААВ','ХҮҮ'][i]}</div><div class="bd" style="font-size:40px;line-height:1.12;white-space:nowrap;margin-top:6px">${n}</div></div>`).join('')
+  const col3=(x,title,tc,names,cols,k0,hl)=>{let s=V.card(x,250,800,510,(t-(x<500?0.2:0.5))/0.4,`<div class="meta" style="position:absolute;left:40px;top:30px;font-size:28px;color:${tc}">${title}</div>`
+     +names.map((n,i)=>`<div style="position:absolute;left:${40+i*240}px;top:100px;width:240px;text-align:center;${ap((t-k0-0.1-i*0.6)/0.4)}"><svg width="130" height="156" viewBox="0 0 200 240"><ellipse cx="100" cy="78" rx="46" ry="54" fill="${cols[i]}"/><path d="M12,240 C16,176 52,148 100,144 C148,148 184,176 188,240 Z" fill="${cols[i]}"/></svg><div class="meta" style="font-size:22px;margin-top:10px">${['ӨВӨӨ','ААВ','ХҮҮ'][i]}</div><div class="bd" style="font-size:40px;line-height:1.12;white-space:nowrap;margin-top:6px">${n}</div></div>`).join('')
      +`<div class="lt" style="position:absolute;left:0;right:0;top:436px;text-align:center;font-size:34px;${ap((t-hl)/0.4)}">${title=='БАРУУНД'?'нэг овог үеэс үед':'овог үе бүрт солигдоно'}</div>`);return s};
   h+=col3(110,'БАРУУНД',BLU,['John<br><span style="color:#6FB4FF">Smith</span>','Tom<br><span style="color:#6FB4FF">Smith</span>','Sam<br><span style="color:#6FB4FF">Smith</span>'],['#6FB4FF','#6FB4FF','#6FB4FF'],tw,tw+2.2);
   h+=col3(1010,'МОНГОЛД',GOLD,['<span style="opacity:.55">…</span><br>Дорж',`<span style="color:${GOLD}">Доржийн</span><br>Бат`,`<span style="color:${GREEN}">Батын</span><br>Анар`],[GOLD,GREEN,PINK],tm,tg);
@@ -247,7 +250,7 @@ c4b2(t,d,si){
   const tb=W(si,'бөглөхөд'),to=W(si,'овог'),tn=W(si,'нэр'),tx=W(si,'будлиан');
   let h=HEAD(t,110,150,[['Гадаадын маягт','lt',54,'',-0.6]]);
   const fld=(y,lab,val,k,q)=>`<div class="a" style="left:60px;right:60px;top:${y}px;height:130px;border-radius:14px;background:rgba(59,42,24,.06);box-shadow:inset 0 0 0 2px rgba(59,42,24,.3)"><div style="position:absolute;left:24px;top:12px;font-size:24px;font-weight:700;letter-spacing:.12em;color:rgba(59,42,24,.6)">${lab}</div><div style="position:absolute;left:24px;top:48px;font-size:60px;font-weight:800;color:${INK};white-space:nowrap;opacity:${eo(clamp(k)).toFixed(3)}">${val} <span style="color:#C22">${q}</span></div></div>`;
-  h+=PAPER(360,250,820,520,(t-tb+0.5)/0.5,`<div class="a" style="left:60px;top:36px;font-size:28px;font-weight:700;letter-spacing:.2em;color:rgba(59,42,24,.55)">APPLICATION FORM</div>`+fld(110,'SURNAME / FAMILY NAME','Dorj',(t-to)/0.3,'?')+fld(280,'GIVEN NAME','Bat',(t-tn)/0.3,'?'),-1.5);
+  h+=PAPER(360,250,820,520,(t-0.2)/0.5,`<div class="a" style="left:60px;top:36px;font-size:28px;font-weight:700;letter-spacing:.2em;color:rgba(59,42,24,.55)">APPLICATION FORM</div>`+fld(110,'SURNAME / FAMILY NAME','Dorj',(t-to)/0.3,'?')+fld(280,'GIVEN NAME','Bat',(t-tn)/0.3,'?'),-1.5);
   h+=V.txt(1280,330,'?',(t-tx+0.3)/0.4,{col:RED,fs:330});
   h+=V.chip(1240,700,'Байнгын будлиан',(t-tx)/0.4,RED,44);
   return h;
@@ -256,7 +259,7 @@ c4b3(t,d,si){
   const tg=W(si,'ганцхан'),td=W(si,'далаад'),t3=W(si,'гурван'),tm=W(si,'мартжээ'),t6=W(si,'жар'),ts=W(si,'сэржээ');
   let h=HEAD(t,110,150,[['Эцгийн нэр = ганцхан үе','lt',54,'',-0.6]]);
   const f=clamp((t-td+0.3)/2.4);
-  h+=TLINE(140,360,820,f,[[0,'1925',1,'#fff'],[1,'1990-ээд',(t-td-2)/0.4,GOLD]],(t-tg)/0.5);
+  h+=TLINE(140,360,820,f,[[0,'1925',1,'#fff'],[1,'1990-ээд',(t-td-2)/0.4,GOLD]],(t-0.3)/0.5);
   let g='';[0,1,2].forEach(i=>{const x=280+i*270,a=eo(clamp((t-t3-i*0.35)/0.4));g+=FIG(x,640,190,['#fff',COAL,'rgba(255,255,255,.35)'][i],a)+ST(x,690,['1-р үе','2-р үе','3-р үе'][i],32,'#fff',a,'middle',600)+ST(x,430,['мэднэ','сонссон','?'][i],36,[GREEN,ORA,RED][i],a)});
   h+=SVGF(g);
   h+=V.chip(150,760,'Олон айл овгоо мартжээ',(t-tm)/0.4,ORA,42);
@@ -282,7 +285,7 @@ c5b1(t,d,si){
   const th=W(si,'хэн'),ts=W(si,'шинэ'),tb=W(si,'бичүүлэх'),tm=W(si,'миний');
   let h=HEAD(t,110,150,[['Шинэ иргэний үнэмлэх','lt',54,'',-0.6]]);
   const bl=t>tb?(.5+.5*Math.sin(t*5)):0;
-  h+=IDCARD(110,240,860,(t-ts+0.6)/0.6,[['УРГИЙН ОВОГ',t>tb?'_ _ _ _ _ _':'',(t-tb)/0.3,bl],['ЭЦЭГ / ЭХИЙН НЭР','Дорж',1,0],['НЭР','Бат',1,0]]);
+  h+=IDCARD(110,240,860,(t+0.1)/0.6,[['УРГИЙН ОВОГ',t>tb?'_ _ _ _ _ _':'',(t-tb)/0.3,bl],['ЭЦЭГ / ЭХИЙН НЭР','Дорж',1,0],['НЭР','Бат',1,0]]);
   h+=V.chip(1060,270,'Эхэндээ бараг хэн ч тоосонгүй',(t-th+0.6)/0.4,COAL,36);
   h+=V.chip(1060,380,'Овгоо заавал бичүүлнэ',(t-tb)/0.4,GOLD,42);
   h+=V.txt(1060,520,'Миний овог',(t-tm+0.2)/0.45,{fs:110});
@@ -312,9 +315,9 @@ c6b0(t,d,si){
   let h=HEAD(t,110,150,[['Хүмүүс юу сонгосон бэ?','lt',54,'',-0.6]]);
   // orbit + rocket
   const cx=1390,cy=540,ang=t*0.5,rx=330,ry=120;let g=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="3" stroke-dasharray="6 12" transform="rotate(-18 ${cx} ${cy})"/>`;
-  h+=SVGF(g,(t-tn+0.4)/0.5)+`<div class="a" style="left:${cx-150}px;top:${cy-150}px;font-size:300px;line-height:1;${ap((t-tn+0.4)/0.5)}">🌍</div>`;
+  h+=SVGF(g,(t-0.2)/0.5)+`<div class="a" style="left:${cx-150}px;top:${cy-150}px;font-size:300px;line-height:1;${ap((t-0.2)/0.5)}">🌍</div>`;
   const rxp=cx+rx*Math.cos(ang)*Math.cos(-.314)-ry*Math.sin(ang)*Math.sin(-.314),ryp=cy+rx*Math.cos(ang)*Math.sin(-.314)+ry*Math.sin(ang)*Math.cos(-.314);
-  h+=`<div class="a" style="left:${(rxp-55).toFixed(1)}px;top:${(ryp-55).toFixed(1)}px;font-size:110px;line-height:1;${ap((t-tn)/0.5)}">🚀</div>`;
+  h+=`<div class="a" style="left:${(rxp-55).toFixed(1)}px;top:${(ryp-55).toFixed(1)}px;font-size:110px;line-height:1;${ap((t-0.7)/0.5)}">🚀</div>`;
   h+=V.stat(110,230,(t-tn+0.2)/0.45,{meta:'МОНГОЛЫН АНХНЫ САНСРЫН НИСГЭГЧ',v:'1981',unit:'он',col:BLU,fs:130});
   h+=V.chip(114,470,'Ж. Гүррагчаа',(t-tg)/0.4,CYAN,48);
   h+=V.chip(114,590,'Жинхэнэ овгоо хайгаад олоогүй гэдэг',(t-th)/0.4,COAL,36);
@@ -331,7 +334,7 @@ c6b2(t,d,si){
   const tb=W(si,'боржигон'),tt=W(si,'тал'),th=W(si,'хэдэн'),te=W(si,'эмэгтэй');
   let h=HEAD(t,110,150,[['Хамгийн олон хүний сонголт','lt',54,'',-0.6]]);
   h+=V.txt(110,230,'БОРЖИГОН',(t-tb+0.2)/0.45,{col:GOLD,fs:170});
-  h+=CROWD(170,580,16,3,96,104,108,i=>(t>tt-0.2+((i*7)%48)*0.03&&(i*7)%48<24)?GOLD:DIM,t,tb+0.3,0.012);
+  h+=CROWD(170,580,16,3,96,104,108,i=>(t>tt-0.2+((i*7)%48)*0.03&&(i*7)%48<24)?GOLD:DIM,t,0.3,0.012);
   h+=V.chip(114,812,'«Хүн амын тал нь Боржигон болсон юм шиг» — нэгэн эмэгтэй, 2004 оны сурвалжлага (AP)',(t-te-0.6)/0.4,COAL,28);
   h+=V.card(1290,215,520,190,(t-th)/0.4,`<div class="meta" style="position:absolute;left:34px;top:26px;font-size:22px">ӨНӨӨДӨР · «ГЭДЭГ»</div><div class="bd" style="position:absolute;left:34px;top:62px;font-size:56px;line-height:1.05;white-space:nowrap;${V.grad(GOLD)}">хэдэн зуун<br>мянган хүн</div>`);
   h+=SRC(1296,416,'≈700 000 ГЭХ ТОО БИЙ',(t-th-0.4)/0.4,20)+SRC(1296,444,'WIKIPEDIA «BORJIGIN» · 2026 ОНД ҮЗСЭН',(t-th-0.4)/0.4,17);
@@ -351,11 +354,12 @@ c6b3(t,d,si){
 c7b0(t,d,si){
   const th=W(si,'хэдэн'),tb=W(si,'боржигон'),tx=W(si,'хамаагүй'),to=W(si,'өөр'),tu=W(si,'үеэлүүд');
   let h=HEAD(t,110,150,[['Нэг асуудал','lt',54,'',-0.6]]);
-  h+=V.card(110,250,820,520,(t-tb+0.4)/0.4,'')+V.card(990,250,820,520,(t-to+0.4)/0.4,'');
-  const k1=(t-tb+0.2)/0.4,k2=(t-to+0.2)/0.4;
-  h+=SVGF(FIG(340,600,250,GOLD,eo(clamp(k1)))+FIG(700,600,250,GOLD,eo(clamp(k1)))+TAGS(340,310,'Боржигон',k1,GOLD,30)+TAGS(700,310,'Боржигон',k1,GOLD,30)
+  h+=V.card(110,250,820,520,(t-0.3)/0.4,'')+V.card(990,250,820,520,(t-0.6)/0.4,'');
+  const k1=(t-tb+0.2)/0.4,k2=(t-to+0.2)/0.4,f1=eo(clamp((t-0.5)/0.4)),f2=eo(clamp((t-0.8)/0.4)),G='rgba(255,255,255,.4)',c1=t>tb-0.2?GOLD:G;
+  h+=V.chip(1130,146,'Хэдэн зуун мянган хүн · нэг овог',(t-th)/0.4,GOLD,34);
+  h+=SVGF(FIG(340,600,250,c1,f1)+FIG(700,600,250,c1,f1)+TAGS(340,310,'Боржигон',k1,GOLD,30)+TAGS(700,310,'Боржигон',k1,GOLD,30)
     +LINK(420,480,620,480,(t-tx)/0.4,RED,6,'4 16')
-    +FIG(1220,600,250,VIO,eo(clamp(k2)))+FIG(1580,600,250,GREEN,eo(clamp(k2)))+TAGS(1220,310,'Бэсүд',k2,VIO,30)+TAGS(1580,310,'Олхонуд',k2,GREEN,30)
+    +FIG(1220,600,250,t>to-0.2?VIO:G,f2)+FIG(1580,600,250,t>to-0.2?GREEN:G,f2)+TAGS(1220,310,'Бэсүд',k2,VIO,30)+TAGS(1580,310,'Олхонуд',k2,GREEN,30)
     +LINK(1300,480,1500,480,(t-tu)/0.4,GREEN,7));
   h+=`<div class="a lt" style="left:110px;width:820px;top:650px;text-align:center;font-size:40px;${ap((t-tx)/0.4)}">огт хамаагүй хүмүүс байж болно</div>`;
   h+=`<div class="a lt" style="left:990px;width:820px;top:650px;text-align:center;font-size:40px;${ap((t-tu)/0.4)}">үеэлүүд байж ч мэднэ</div>`;
