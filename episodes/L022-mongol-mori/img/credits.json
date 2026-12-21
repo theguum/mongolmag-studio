@@ -14,7 +14,7 @@
  },
  {
   "file": "img/naadam-riders.jpg",
-  "subject": "Хархорины наадам — уралдаанч хүүхдүүд, 2010",
+  "subject": "Хархорины наадам — морьтой хүүхэд, залуус, 2010",
   "beat": "c0b0, c7b0–c7b3",
   "credit_line": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0",
   "author": "Marcin Konsek",
@@ -76,5 +76,57 @@
   "pageid": 146034274,
   "date": "2023-07-03",
   "orig_size": "3724x2150"
+ },
+ {
+  "file": "img/airag.jpg",
+  "subject": "Айраг",
+  "beat": "c5b1",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "Brücke-Osteuropa",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/?curid=7612429",
+  "commons_title": "File:Airag 1.JPG",
+  "date": "20 August 2009",
+  "orig_size": "3328x1872",
+  "size": "1280x720"
+ },
+ {
+  "file": "img/horses-terelj.jpg",
+  "subject": "Монгол адуу — Горхи-Тэрэлж, 2010",
+  "beat": "c0b0, c1b1",
+  "credit_line": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0",
+  "author": "Marcin Konsek",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/?curid=33673278",
+  "commons_title": "File:Konie mongolskie w Parku Narodowym Gorchi-Tereldż 01.JPG",
+  "date": "Taken on 12 July 2010, 13:49:25",
+  "orig_size": "3456x2304",
+  "size": "1280x853"
+ },
+ {
+  "file": "img/naadam-race.jpg",
+  "subject": "Наадмын хурдан морины уралдаан, 2024",
+  "beat": "c7b0, c8b0",
+  "credit_line": "Зураг: Wikimedia Commons · dave massie · CC BY 2.0",
+  "author": "dave massie",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/?curid=198838309",
+  "commons_title": "File:Horse racing during Naadam festival in Mongolia (53928830770).jpg",
+  "date": "10 July 2024, 16:14:26",
+  "orig_size": "4483x2669",
+  "size": "1280x762"
+ },
+ {
+  "file": "img/pursuit-diez.jpg",
+  "subject": "Монгол дайчид дайснаа хөөж буй нь — XIV зууны гар зураг (Диезийн цомог)",
+  "beat": "c4b1, c3b0",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "XIV зууны зураач",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/?curid=164764044",
+  "commons_title": "File:Pursuit by Mongol Warriors (Diez Albums).tif",
+  "date": "30 October 2024",
+  "orig_size": "6087x4841",
+  "size": "500x398"
  }
 ]
