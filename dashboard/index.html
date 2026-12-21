@@ -53,6 +53,7 @@
 .mm-table td{padding:.4rem .5rem .4rem 0;border-top:1px solid var(--color-border-line);vertical-align:baseline}
 .mm-table td:first-child{font-size:var(--cds-font-size-body);min-width:11rem;overflow-wrap:anywhere}
 .mm-table td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+.mm-table .mm-num{text-align:right;padding-right:0}
 .mm-tr--today td{background:color-mix(in srgb,var(--color-fg) 5%,transparent)}
 .mm-hand{list-style:none;margin:.3rem 0 0;padding:0;display:grid;gap:.2rem}
 .mm-notes summary{cursor:pointer;color:var(--color-fg-muted)}
@@ -110,7 +111,9 @@
 <li data-view="need-err" hidden>Алдаатай постыг шийднэ:<ul class="mm-errs" data-draw="errors"></ul></li>
 <li data-view="need-hand" hidden>Өнөөдөр, маргааш YouTube-д гараар оруулах бичлэг (файлыг нь чатаар өгсөн):<ul class="mm-hand" data-draw="hand"></ul></li>
 <li data-view="need-ready" hidden><b data-draw="n-ready">—</b> бичлэг бэлэн, ээлжээ хүлээж байна. Buffer-ийн дараалалд зай гармагц би товлоно, гараар оруулахыг нь чи оруулна.</li>
-<li>L015–L021 урт бичлэгийг (засварласан файлаар нь) YouTube Studio-д товлоно. Огноог чи сонгоно.</li>
+<li>«Намтар №1 — Дилова хутагт» (N001) бэлэн: YouTube Studio-д товлоно. Файлыг нь чатаар өгсөн.</li>
+<li>L015–L021-ээс товлоогүй үлдсэнийг YouTube Studio-д товлоно. Огноог чи сонгоно.</li>
+<li>12/19, 12/20-нд гараар оруулахаар өгсөн 8 Shorts, 034 зүрх сувагт харагдахгүй байна (12/21-нд шалгав): YouTube Studio-д ноорог эсвэл товлосон хэвээр байгаа эсэхийг шалгана.</li>
 <li>Урт бичлэг бүрд YouTube Studio-д нүүр зураг (thumbnail), төгсгөлийн дэлгэц, «Altered content → Yes»-ийг тавина. L010-д «Altered content»-ийг асаана.</li>
 <li>Instagram-ын профайл (bio)-д YouTube сувгийн линкийг тавина: тайлбарууд «Холбоос профайл дээр» гэж заадаг.</li>
 <li>Богино бичлэгийн шинэ загвар v5 (034 зүрх)-ыг зөвшөөрөх эсэхээ хэлнэ.</li>
@@ -123,10 +126,10 @@
 </section>
 <section class="mm-card" id="longs" data-embeddable>
 <h2 class="mm-h">Урт бичлэгүүд</h2>
-<p class="mm-sub">Бүх <span data-draw="long-total">—</span> урт бичлэг, «Намтар» цувралын хамт. Одоо бүгдийг чи YouTube Studio-д гараар оруулдаг; эхний хэдийг Buffer гаргасан.</p>
+<p class="mm-sub">Бүх <span data-draw="long-total">—</span> урт бичлэг, «Намтар» цувралын хамт. Одоо бүгдийг чи YouTube Studio-д гараар оруулдаг; эхний хэдийг Buffer гаргасан. <span data-draw="views-note"></span></p>
 <div class="mm-tablebox">
 <table class="mm-table">
-<thead><tr><th>Бичлэг</th><th>Өдөр</th><th>Цаг</th><th>Яаж</th><th>Төлөв</th></tr></thead>
+<thead><tr><th>Бичлэг</th><th>Өдөр</th><th>Цаг</th><th>Яаж</th><th>Төлөв</th><th class="mm-num">Үзэлт</th></tr></thead>
 <tbody data-draw="longs"></tbody>
 </table>
 </div>
@@ -210,6 +213,7 @@ const boardFn = (plan, buffer) => {
     return {
       key: item.key, date: item.date, weekday: item.weekday, time: item.time, slot: item.slot, slot_name: item.slot_name,
       code: item.code, title: item.title, nets: item.nets, how: hand ? 'Гараар' : 'Buffer', status,
+      views: item.views ?? null, video: item.video || '', views_at: item.views_at || '',
       label: hand && status === 'ready' ? 'Чи гараар оруулна' : label[status] || status,
       note: status === 'error' ? (item.note || faults) : status === 'ready' ? item.note : '',
     };
@@ -414,11 +418,13 @@ dash.draw('hand', (el) => {
   }));
 });
 
+const viewsText = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+
 dash.draw('longs', (el) => {
   const {tag, board} = pick();
   if (board.status !== 'ok') {
     const cell = h('td', '', board.status === 'error' ? 'Жагсаалтыг ачаалж чадсангүй.' : '');
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     const line = h('tr');
     line.append(cell);
     el.replaceChildren(line);
@@ -437,11 +443,23 @@ dash.draw('longs', (el) => {
     badge.append(h('i', 'mm-dot'), mark(h('span', '', row.label), source, 'label', where));
     state.append(badge);
     const line = h('tr', row.date === today ? 'mm-tr--today' : '');
-    line.append(name, h('td'), h('td'), h('td'), state);
+    line.append(name, h('td'), h('td'), h('td'), state, h('td', 'mm-num'));
     line.children[1].append(mark(h('span', '', md(row.date)), source, 'date', where));
     line.children[2].append(mark(h('span', '', row.time), source, 'time', where));
     line.children[3].append(mark(h('span', '', row.how), source, 'how', where));
+    line.children[5].append(row.views == null ? '—' : mark(h('span', '', viewsText(row.views)), source, 'views', where));
     return line;
   }));
+});
+
+dash.draw('views-note', (el) => {
+  const {board} = pick();
+  if (board.status !== 'ok') { el.textContent = ''; return; }
+  const seen = board.data.filter((row) => row.slot === 'long' && row.views != null);
+  if (!seen.length) { el.textContent = ''; return; }
+  const at = d3.max(seen, (row) => row.views_at);
+  const total = d3.sum(seen, (row) => row.views);
+  el.textContent = '«Үзэлт» нь YouTube-ийн нийтэд харуулдаг (бөөрөнхийлсөн) тоо, ' + md(at.slice(0, 10)) + ' ' + at.slice(11, 16)
+    + '-д уншсан. Урт бичлэгүүдийн нийт үзэлт ≈ ' + viewsText(total) + '.';
 });
 </script>

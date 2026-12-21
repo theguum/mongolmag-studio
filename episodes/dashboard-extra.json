@@ -7,8 +7,8 @@
    "how": "hand",
    "date": "2026-12-22",
    "time": "12:00",
-   "stage": "wip",
-   "note": "«Намтар» цувралын №1. Эцсийн бичлэг хийгдэж байна; бэлэн болмогц чатаар өгнө."
+   "stage": "ready",
+   "note": "«Намтар» цувралын №1. Файл бэлэн (чатаар өгсөн). Огноо, цаг нь санал — YouTube Studio-д чи өөрөө товлоно."
   },
   {
    "code": "L015",
@@ -209,7 +209,14 @@
  },
  "youtube_ids": {
   "n_YX-QUHgmU": "L002",
-  "sCZ7Xtg2U0s": "L005"
+  "sCZ7Xtg2U0s": "L005",
+  "a82JnZSm00g": "L001",
+  "EyoyT17eVFY": "L003",
+  "npua_LQNX8Y": "L004",
+  "I9O6AnMi7y0": "L010",
+  "HnW6kABFvsw": "L001s",
+  "S2amDQKdmTY": "002",
+  "RtTzxtXsxFM": "021"
  },
  "_old_rows_1217": [
   {

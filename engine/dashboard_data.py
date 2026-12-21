@@ -10,6 +10,8 @@
      Buffer гараар оруулсан Shorts-ын заримыг л таньдаг тул таниагүйг нь жагсаалтаар нь нэмнэ.
   3. episodes/dashboard-extra.json — Buffer-т байхгүй мөр: гараар оруулах урт бичлэг, товлоогүй бэлэн
      богино бичлэг, FB-д тавих YouTube линк.
+  4. episodes/youtube-channel.json — сувагт нийтэд харагдаж буй бичлэг, үзэлт (engine/youtube_channel.py).
+     Гараар оруулах Shorts сувагт харагдахгүй бол «нийтлэгдсэн» гэж тооцохгүй.
 
     python3 engine/dashboard_data.py        →  preview/dashboard/plan.json, usage.json
 
@@ -195,6 +197,32 @@ def main():
     extra, skip = extra_doc["rows"], extra_doc.get("skip_posts", {})
     ids, vids, openings, shorts = post_episodes(extra_doc), video_episodes(extra_doc), long_openings(), shorts_lists()
     now = datetime.datetime.now(UB)
+    channel_path = os.path.join(ROOT, "episodes", "youtube-channel.json")
+    channel = load("episodes", "youtube-channel.json") if os.path.exists(channel_path) else None
+    public = {v["id"]: v for v in (channel["videos"] + channel["shorts"] if channel else [])}
+    folder_vid = {name: vid for vid, name in vids.items() if name}
+
+    claimed = {}
+
+    def same_title(a, b):
+        a, b = norm(a), norm(b)
+        return bool(a and b) and (a == b or (min(len(a), len(b)) >= 12 and (a.startswith(b) or b.startswith(a))))
+
+    def on_channel(row, vid=None, pool="videos"):
+        """Сувагт нийтэд харагдаж байвал үзэлтийг нь мөрөнд бичнэ. Нэг видеог нэг л дугаарт ононо."""
+        if not channel:
+            return None
+        vid = vid or folder_vid.get(episode_of(row["code"]) if row["code"] else "")
+        seen = public.get(vid) if vid else None
+        if not seen:
+            seen = next((v for v in channel[pool] if claimed.get(v["id"], row["code"]) == row["code"]
+                         and same_title(v["title"], row["title"])), None)
+        if seen and claimed.get(seen["id"], row["code"]) != row["code"]:
+            seen = None
+        if seen:
+            claimed[seen["id"]] = row["code"]
+            row["views"], row["video"], row["views_at"] = seen["views"], seen["id"], channel["takenAt"]
+        return seen
     rows = []
 
     # 1. Buffer-т байгаа постууд (устгагдсан = "carried", ноорог хоёрыг алгасна)
@@ -253,6 +281,8 @@ def main():
             row["slot_name"] = "Урт бичлэг · FB-д бүтнээр"
         if p["status"] == "error":
             row["note"] = p.get("fault", "")
+        if col == "yt":
+            on_channel(row, video.group(1) if video else folder_vid.get(name), "videos" if slot == "long" else "shorts")
         if not mate:
             rows.append(row)
     for row in rows:
@@ -272,6 +302,8 @@ def main():
         row = blank(datetime.date.fromisoformat(e["date"]), e["time"], e["slot"], e["code"], title, e.get("how", "buffer"))
         row["stage"] = e.get("stage") or ("planned" if e["slot"] == "link" else "ready")
         row["note"], row["match"] = e.get("note", ""), e.get("match", "")
+        if row["nets"] == "YouTube" and on_channel(row, pool="videos" if e["slot"] == "long" else "shorts"):
+            row["stage"], row["note"] = "published", "Гараар оруулсан · сувагт харагдаж байна"
         rows.append(row)
 
     # 3. YouTube Shorts — гараар. Buffer таниагүйг нь жагсаалтаар нь.
@@ -285,7 +317,15 @@ def main():
         row = blank(s["date"], s["time"] or "—", "ytshort", code, s["title"], "hand")
         row["match"] = s["desc"]
         at = datetime.datetime.combine(s["date"], datetime.time.fromisoformat(s["time"] or "23:59"), UB)
-        if s["done"] or (s["list"] != "README" and s["list"][:4] < now.strftime("%m%d")):
+        if channel:
+            checked = channel["takenAt"][5:16].replace("-", "/").replace("T", " ")
+            if on_channel(row, pool="shorts"):
+                row["stage"], row["note"] = "published", "Гараар оруулсан · Buffer-т бүртгэгдээгүй"
+            elif at <= now or s["done"]:
+                row["stage"], row["note"] = "ready", f"Сувагт харагдахгүй байна ({checked}-д шалгав). YouTube Studio-д ноорог эсвэл товлосон хэвээр байж магадгүй."
+            else:
+                row["stage"], row["note"] = "ready", "Файл бэлэн, чатаар өгсөн"
+        elif s["done"] or (s["list"] != "README" and s["list"][:4] < now.strftime("%m%d")):
             row["stage"], row["note"] = "published", "Гараар оруулсан · Buffer-т бүртгэгдээгүй"
         elif at > now or s["list"] == "README":
             row["stage"], row["note"] = "ready", "Файл бэлэн, чатаар өгсөн"
@@ -303,10 +343,15 @@ def main():
         row["key"] = base if used_keys[base] == 1 else f"{base}_{used_keys[base]}"
     code = open(os.path.abspath(__file__), encoding="utf-8").read()
     os.makedirs(OUT, exist_ok=True)
+    for row in rows:
+        row.setdefault("views", None)
+        row.setdefault("video", "")
+        row.setdefault("views_at", "")
     json.dump({"rows": rows, "meta": [
         {"label": "dashboard_data.py", "value": code, "type": "code", "lang": "python"},
         {"label": "Оролт", "value": "episodes/buffer-snapshot.json (Buffer: buffer + network) · episodes/buffer-live.json · episodes/<анги>/posts.json, script.json, youtube-upload.txt · youtube-shorts/README.md, MMDD-5.txt · episodes/dashboard-extra.json"},
         {"label": "Buffer-ийн төлөв бичигдсэн цаг", "value": snapshot["takenAt"]},
+        {"label": "YouTube сувгийг уншсан цаг", "value": channel["takenAt"] if channel else "—"},
         {"label": "Үүсгэсэн цаг", "value": now.isoformat(timespec="seconds")},
     ]}, open(os.path.join(OUT, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
