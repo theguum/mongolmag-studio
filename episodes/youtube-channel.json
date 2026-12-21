@@ -1,12 +1,19 @@
 {
- "takenAt": "2026-12-21T19:43+08:00",
+ "takenAt": "2026-12-21T19:56+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "EjkOW_v1p8k",
+   "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
+   "views": 0,
+   "views_text": "0",
+   "ago": "2 min ago"
+  },
+  {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
-   "views": 234,
-   "views_text": "234",
+   "views": 244,
+   "views_text": "244",
    "ago": "7h ago"
   },
   {
@@ -19,8 +26,8 @@
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 405,
-   "views_text": "405",
+   "views": 415,
+   "views_text": "415",
    "ago": "23h ago"
   },
   {
@@ -61,8 +68,8 @@
   {
    "id": "B9cnR_ph7tw",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 77,
-   "views_text": "77",
+   "views": 79,
+   "views_text": "79",
    "ago": "3d ago"
   },
   {
@@ -75,8 +82,8 @@
   {
    "id": "sCZ7Xtg2U0s",
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
-   "views": 2200,
-   "views_text": "2.2K",
+   "views": 2300,
+   "views_text": "2.3K",
    "ago": "4d ago"
   },
   {
