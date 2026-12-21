@@ -176,9 +176,11 @@ const V={grad:_GT,white:_WT,rnd:_rnd,
   // falling particles (snow): n flakes, deterministic
   snow:(t,n=70,op=.8)=>{let s='';for(let i=0;i<n;i++){const z=_rnd(i*3+1),sz=3+z*9,x=(_rnd(i*7+2)*2100+Math.sin(t*.6+i)*30+t*18*(z-.3))%2100-90,y=((_rnd(i*11+5)*1200+t*(50+z*130))%1200)-60;
       s+=`<div class="a" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${sz}px;height:${sz}px;border-radius:50%;background:#fff;opacity:${(.25+z*.6)*op};filter:blur(${(1-z)*2.2}px)"></div>`;}return s},
+  // series label «НАМТАР №1» (header + thumbnails): thin archival tag in the series accent; '' unless window.SERIES.  x=null: inline (for centring)
+  badge:(x,y,fs=18,S_=window.SERIES)=>S_?`<div style="${x==null?'position:relative;display:inline-flex':`position:absolute;left:${x}px;top:${y}px;display:flex`};height:${(fs*2.3).toFixed(1)}px;align-items:center;gap:${(fs*.62).toFixed(1)}px;padding:0 ${(fs*.95).toFixed(1)}px 0 ${(fs*1.1).toFixed(1)}px;border-radius:${(fs*.3).toFixed(1)}px;background:linear-gradient(180deg,${S_.acc}30,${S_.acc}0c);box-shadow:inset 0 0 0 ${Math.max(1.5,fs*.075).toFixed(2)}px ${S_.acc}c8,0 0 ${fs*1.2}px ${S_.acc}26;font-size:${fs}px;font-weight:600;letter-spacing:.26em;color:color-mix(in srgb,${S_.acc} 58%,#fff);white-space:nowrap">${S_.name}<i style="display:block;width:${Math.max(1.5,fs*.075).toFixed(2)}px;height:${(fs*1.05).toFixed(1)}px;background:${S_.acc}a8"></i><b style="font-weight:800;letter-spacing:.04em;color:#fff">№${S_.no}</b></div>`:'',
   // closing scene: question + next video card + follow button, then the YouTube end screen (tail)
-  outro:(t,si,o)=>{const tm=W(si,'биднийг')||W(si,'дараагийн'),tq=o.tq??0,tn=W(si,'дараагийн'),tc=W(si,'сэтгэгд'),END=T.duration-T.scenes[si].start;
-    if(t<END+0.3){const s=360*eo((t-tm+0.3)/0.8),u=tn?eio((t-tn+0.55)/0.6):0,fit=1700/(o.q.length*.574);   // u: the question starts centre stage, then moves up
+  outro:(t,si,o)=>{const tm=W(si,'биднийг')||W(si,'дараагийн'),tq=o.tq??0,tn=o.tn??W(si,'дараагийн'),tc=W(si,'сэтгэгд'),END=T.duration-T.scenes[si].start;
+    if(t<END+0.3){const s=360*eo((t-tm+0.3)/0.8),u=tn?eio((t-tn+0.55)/0.6):0,fit=1700/(o.q.length*(o.cw??.574));   // o.cw: average glyph width per px of font size (wider caps → larger)   // u: the question starts centre stage, then moves up
       return `<div class="a bd" style="left:0;right:0;top:${lerp(392,170,u)}px;text-align:center;white-space:nowrap;font-size:${lerp(Math.min(112,fit),Math.min(76,fit),u).toFixed(1)}px;${ap((t-tq)/0.5)}">${o.q}</div>
       ${tc&&u<.99?`<div class="a" style="left:0;right:0;top:600px;display:flex;justify-content:center;opacity:${1-u}"><div class="lg pg" style="position:relative;font-size:40px;font-weight:600;gap:18px;padding:20px 40px 20px 34px;${ap((t-tc)/0.4)}"><i style="width:17px;height:17px"></i>${o.c||'Сэтгэгдэлдээ бичээрэй'}</div></div>`:''}
       <div class="lg a" style="left:120px;top:340px;width:960px;padding:40px 46px;border-radius:34px;display:flex;align-items:center;gap:30px;${ap((t-tn)/0.5)}">
@@ -228,12 +230,41 @@ function _wipe(t){let h='';
      <div class="a" style="inset:0;background:radial-gradient(60% 80% at 30% 50%,#2a0706,#0a0505 62%,#050404);${poly(0)}">
       <div class="a bd" style="left:120px;top:270px;font-size:440px;line-height:1;color:transparent;-webkit-text-stroke:3px rgba(255,70,48,.7);opacity:${k1*ko};transform:translateX(${(1-k1)*-70}px)">${String(i).padStart(2,'0')}</div>
       <div class="a" style="left:740px;top:0;height:990px;display:flex;flex-direction:column;justify-content:center;opacity:${ko}">
-       <div class="meta" style="font-size:30px;letter-spacing:.3em;white-space:nowrap;opacity:${k1};transform:translateY(${(1-k1)*20}px)"><span style="color:#FF4133">✦</span>&nbsp; Бүлэг ${String(i).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')}</div>
+       <div class="meta" style="font-size:30px;letter-spacing:.3em;white-space:nowrap;opacity:${k1};transform:translateY(${(1-k1)*20}px)"><span style="color:#FF4133">✦</span>&nbsp; Бүлэг ${String(i).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')}${_yrW(i)}</div>
        <div style="display:flow-root;margin-top:24px;opacity:${k2};transform:translateY(${(1-k2)*40}px)">${L.map(x=>`<div class="bd" style="font-size:${fs}px;line-height:1.04;white-space:nowrap;width:max-content;${_WT}">${x}</div>`).join('')}</div>
        <div style="margin-top:36px;height:8px;width:${260*k2}px;border-radius:4px;background:linear-gradient(90deg,#FF1F1F,#FF7A59);box-shadow:0 0 24px #FF1F1F"></div>
       </div></div>`;}
   document.getElementById('wipe').innerHTML=h;
 }
+
+// ---------- series branding (opt-in).  An episode joins a series by setting, in its scenes.js:
+//   window.SERIES={name:'НАМТАР',no:1,acc:'#D9B57A',born:1883,died:1965,end:2026,years:{1:1883,2:[1911,1921],…}}
+// The header then carries the «НАМТАР №1» tag right of the logo; at the start of each chapter that has a year, a thin life line
+// (born → died solid, then dashed on to «ӨВ», the legacy) shows for ~6 s with a marker sliding from the previous chapter's year;
+// the chapter wipe adds the year.  Optional: lx0/lx1 (line ends, px).  Episodes without SERIES render exactly as before.
+const _yr=y=>y==null?null:Array.isArray(y)?y:[y,y];
+const _yrT=y=>y?(y[0]==y[1]?`${y[0]}`:`${y[0]}–${y[1]}`):'';
+const _yrW=i=>{const S_=window.SERIES,y=S_&&_yr(S_.years&&S_.years[i]);return y?` &nbsp;·&nbsp; <span style="color:${S_.acc}">${_yrT(y)}</span>`:''};
+function _series(t,ci){const S_=window.SERIES;if(!S_)return;
+  let el=document.getElementById('ser');if(!el){el=document.createElement('div');el.id='ser';document.getElementById('hdr').appendChild(el);}
+  let h=V.badge(168,62,18);
+  const y=_yr(S_.years&&S_.years[ci]),u=t-T.chapters[ci].start;
+  if(ci>0&&y&&u>-0.35&&u<6.8){
+    const X0=S_.lx0??540,X1=S_.lx1??1200,Y=88,A=S_.acc,px=v=>X0+clamp((v-S_.born)/(S_.end-S_.born))*(X1-X0),xd=px(S_.died);
+    let pv=null;for(let j=ci-1;j>0&&!pv;j--)pv=_yr(S_.years[j]);
+    const op=eo((u+0.35)/0.45)*(1-eo((u-6.3)/0.45)),m=eio((u-0.45)/1.1),r=eio((u-1.5)/0.9),lab=eo((u-1.15)/0.5);
+    const tail=lerp(px(pv?pv[1]:S_.born),px(y[0]),m),head=m<1?tail:lerp(px(y[0]),px(y[1]),r),lx=(tail+head)/2;
+    const seg=(a,b,w,op,dash)=>b>a+0.5?`<line x1="${a.toFixed(1)}" y1="${Y}" x2="${b.toFixed(1)}" y2="${Y}" stroke="${A}" stroke-opacity="${op}" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:''}/>`:'';
+    const tick=x=>`<line x1="${x.toFixed(1)}" y1="${Y-5}" x2="${x.toFixed(1)}" y2="${Y+5}" stroke="${A}" stroke-opacity=".55" stroke-width="1.5"/>`;
+    const lbl=(x,tx,anc)=>`<text x="${x.toFixed(1)}" y="${Y+23}" fill="${A}" fill-opacity=".72" font-size="14" font-weight="600" letter-spacing="2" text-anchor="${anc}">${tx}</text>`;
+    h+=`<svg class="a" style="left:0;top:0;overflow:visible;opacity:${op.toFixed(3)}" width="1920" height="140">
+      ${seg(X0,xd,2,.3)}${seg(xd,X1,2,.3,'2 7')}${tick(X0)}${tick(xd)}${tick(X1)}
+      <g style="filter:drop-shadow(0 0 6px ${A})">${seg(X0,Math.min(head,xd),2.5,.95)}${seg(xd,head,2.5,.9,'2 7')}${y[0]!=y[1]?seg(px(y[0]),head,5,1):''}</g>
+      ${lbl(X0,S_.born,'start')}${lbl(xd,S_.died,'middle')}${lbl(X1,S_.legacy||'ӨВ','end')}
+      <circle cx="${head.toFixed(1)}" cy="${Y}" r="11" fill="none" stroke="${A}" stroke-opacity=".5" stroke-width="1.5"/>
+      <circle cx="${head.toFixed(1)}" cy="${Y}" r="6" fill="#FFF4E0" style="filter:drop-shadow(0 0 8px ${A})"/>
+      <text x="${lx.toFixed(1)}" y="${Y-17}" fill="#F7ECD6" opacity="${lab.toFixed(3)}" font-size="21" font-weight="800" letter-spacing="1" text-anchor="middle" style="paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:4px">${_yrT(y)}</text></svg>`;}
+  el.innerHTML=h;}
 
 // ---------- engine ----------
 let S,T,trig,lines;
@@ -277,6 +308,7 @@ window.render=(t)=>{GT=t;
   document.getElementById('hdr').style.opacity=hide?0:1;
   document.getElementById('chap').innerHTML=ci==0?'':`${String(ci).padStart(2,'0')} / ${String(T.chapters.length-1).padStart(2,'0')} &nbsp;·&nbsp; ${T.chapters[ci].title}`;
   document.getElementById('prog').innerHTML=T.chapters.map((c,i)=>`<i class="${i<ci?'done':''}"><b style="width:${i<ci?100:i==ci?100*clamp((t-c.start)/(chEnd(i)-c.start)):0}%"></b></i>`).join('');
+  _series(t,ci);
   _wipe(t);
   // captions
   let wi=-1;T.words.forEach((w,i)=>{if(t>=w.s-0.04)wi=i});

@@ -1,5 +1,5 @@
 {
- "chars": 134957,
+ "chars": 142104,
  "log": [
   {
    "date": "2026-12-14",
@@ -1120,6 +1120,61 @@
    "date": "2026-12-20",
    "chars": 294,
    "what": "episodes/L019-hunnu"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 493,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 586,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 599,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 582,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 510,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 748,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 718,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 1051,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 359,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 647,
+   "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 854,
+   "what": "episodes/N001-dilova-hutagt"
   }
  ]
 }
