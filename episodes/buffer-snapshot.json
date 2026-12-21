@@ -1,5 +1,5 @@
 {
- "takenAt": "2026-12-17T21:32:23+08:00",
+ "takenAt": "2026-12-21T11:18:00+08:00",
  "hasNextPage": false,
  "posts": [
   {
@@ -10,7 +10,9 @@
    "sentAt": "2026-12-13T23:00:33.243Z",
    "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1f23025764005428a64864",
@@ -20,7 +22,9 @@
    "sentAt": "2026-12-13T23:00:32.518Z",
    "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1f22fd5764005428a64860",
@@ -30,7 +34,9 @@
    "sentAt": "2026-12-13T23:00:43.952Z",
    "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? Газрын зураг, эдийн засаг, түүхээр хариулъя. 🌊",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff5e4da1c959f6a30f5d0",
@@ -40,7 +46,9 @@
    "sentAt": "2026-12-13T23:08:41.000Z",
    "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b1f2912409ff957989bfb96",
@@ -50,7 +58,9 @@
    "sentAt": "2026-12-13T23:24:09.715Z",
    "title": "🎬 Шинэ урт бичлэг YouTube-д гарлаа!",
    "media": "",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1f22ebbee0e9daae0ac6b2",
@@ -60,7 +70,9 @@
    "sentAt": "2026-12-14T11:01:58.584Z",
    "title": "Тэнгэр угтаа нил ягаан байх ёстой юм байна лээ 😳 Тэгвэл бид яагаад цэнхэр хараад байгаа юм бэ? 45 секундэд ойлгочихно 👀",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7ca561a124411770659",
@@ -70,7 +82,9 @@
    "sentAt": "2026-12-15T04:01:41.140Z",
    "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7c9561a124411770654",
@@ -80,7 +94,9 @@
    "sentAt": "2026-12-15T04:01:02.359Z",
    "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7c7561a1244117705cd",
@@ -90,7 +106,9 @@
    "sentAt": "2026-12-15T04:00:51.821Z",
    "title": "Ангараг дээр нар жаргалт яагаад цэнхэр байдаг вэ? 🪐",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7d50341c2c04f344dad",
@@ -111,7 +129,9 @@
    "sentAt": "2026-12-15T11:33:10.768Z",
    "title": "Мөнгө хэвлээд баяжиж болох уу? 💸",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7d7561a124411770a02",
@@ -121,7 +141,9 @@
    "sentAt": "2026-12-15T11:31:15.246Z",
    "title": "Мөнгө хэвлээд баяжиж болох уу? 💸",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b21d10581c9e30d8cec2561",
@@ -131,7 +153,9 @@
    "sentAt": "2026-12-15T23:44:05.000Z",
    "title": "Хүн бүрт сая төгрөг хэвлээд өгвөл баяжих уу? 💸",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=n_YX-QUHgmU"
   },
   {
    "id": "6b21b41c4ab589fa965e451b",
@@ -141,7 +165,9 @@
    "sentAt": "2026-12-16T01:02:43.597Z",
    "title": "Допамины тухай 4 баримт 🧠",
    "media": "6 зураг",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b21b41c14db818070108d6e",
@@ -151,7 +177,9 @@
    "sentAt": "2026-12-16T01:00:51.972Z",
    "title": "Допамины тухай 4 баримт 🧠",
    "media": "6 зураг",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff8060341c2c04f3462cf",
@@ -161,7 +189,9 @@
    "sentAt": "2026-12-16T04:02:25.604Z",
    "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7f30341c2c04f345527",
@@ -171,7 +201,9 @@
    "sentAt": "2026-12-16T04:01:12.460Z",
    "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff7f19a207f2902917302",
@@ -181,7 +213,9 @@
    "sentAt": null,
    "title": "Өөрийгөө яагаад гижигдэж чаддаггүй вэ? 🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b224460848c0019e22704b0",
@@ -191,7 +225,9 @@
    "sentAt": "2026-12-16T05:48:02.000Z",
    "title": "",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b1ff808fbcd0651a0c0e75a",
@@ -201,7 +237,9 @@
    "sentAt": "2026-12-16T06:21:18.821Z",
    "title": "Утсаа өдөрт 200 удаа шалгадаг уу? Цаана нь допамин бий 🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b222eca7015302f3322128c",
@@ -211,7 +249,9 @@
    "sentAt": "2026-12-16T06:25:23.718Z",
    "title": "Утсаа өдөрт 200 удаа шалгадаг уу? Цаана нь допамин бий 🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b222fe1ff6a69206474178d",
@@ -221,7 +261,9 @@
    "sentAt": "2026-12-16T06:29:57.613Z",
    "title": "Монгол Улс далайд гарцтай байсан бол бид илүү баян байх байсан уу? 🌊",
    "media": "",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b222fe67015302f33224bbc",
@@ -231,7 +273,9 @@
    "sentAt": "2026-12-16T06:30:02.442Z",
    "title": "Хүн бүрт сая төгрөг хэвлээд өгвөл баяжих уу? 💸",
    "media": "",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff8150341c2c04f346d7e",
@@ -241,7 +285,9 @@
    "sentAt": "2026-12-16T11:32:32.936Z",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 📱🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff80efbcd0651a0c0e88b",
@@ -251,7 +297,9 @@
    "sentAt": "2026-12-16T11:31:11.752Z",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 📱🧠",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b21b601ebcb59f2d878a95a",
@@ -261,7 +309,9 @@
    "sentAt": "2026-12-16T13:33:11.917Z",
    "title": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b21b60148472f52fb8cbb5c",
@@ -271,7 +321,9 @@
    "sentAt": "2026-12-16T13:31:06.399Z",
    "title": "Харх яагаад товчлуураас салж чадаагүй вэ? 🐀",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22cdba2bdbe67a235ef1f7",
@@ -281,7 +333,9 @@
    "sentAt": "2026-12-16T13:56:11.000Z",
    "title": "",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b22d75b3c114b98f0076d13",
@@ -291,7 +345,9 @@
    "sentAt": "2026-12-16T13:57:00.000Z",
    "title": "",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b2298eb3044f0df89b92377",
@@ -301,7 +357,9 @@
    "sentAt": "2026-12-16T13:57:00.000Z",
    "title": "",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b22eefbc780604d17c2aac0",
@@ -311,7 +369,9 @@
    "sentAt": "2026-12-16T20:02:27.000Z",
    "title": "Чи хүйтэнд төмөр долоож үзсэн үү? 👇",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/shorts/6ibjEi22B9w"
   },
   {
    "id": "6b22ef0e0c7d7dd671ff91fa",
@@ -321,7 +381,9 @@
    "sentAt": "2026-12-16T20:02:59.000Z",
    "title": "Чи сонгино хэрчихдээ ямар арга хэрэглэдэг вэ? 👇",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/shorts/oHpd70lz6OY"
   },
   {
    "id": "6b22286039263067904547c1",
@@ -331,7 +393,9 @@
    "sentAt": "2026-12-17T01:04:07.309Z",
    "title": "Далай яагаад давстай вэ? 🌊",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22285f3bd148c2c9b046c2",
@@ -341,7 +405,9 @@
    "sentAt": "2026-12-17T01:02:20.678Z",
    "title": "Далай яагаад давстай вэ? 🌊",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b21b55d7e872e8eb91b335e",
@@ -373,7 +439,9 @@
    "sentAt": "2026-12-17T04:02:35.891Z",
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff8370341c2c04f3476d7",
@@ -383,7 +451,9 @@
    "sentAt": "2026-12-17T04:01:21.910Z",
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff8369a207f290291a286",
@@ -393,7 +463,9 @@
    "sentAt": null,
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b206c6848a3319c5500582d",
@@ -403,7 +475,9 @@
    "sentAt": "2026-12-17T06:27:44.242Z",
    "title": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b222861ff6a692064717101",
@@ -413,7 +487,9 @@
    "sentAt": "2026-12-17T07:02:50.550Z",
    "title": "Муурын нүд харанхуйд яагаад гэрэлтдэг вэ? 🐱",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22286039263067904547c2",
@@ -423,7 +499,9 @@
    "sentAt": "2026-12-17T07:01:30.172Z",
    "title": "Муурын нүд харанхуйд яагаад гэрэлтдэг вэ? 🐱",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23890fb22d0a9fb25330aa",
@@ -433,7 +511,9 @@
    "sentAt": "2026-12-17T07:02:56.409Z",
    "title": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b238bb56243c0beaaf2f534",
@@ -443,7 +523,9 @@
    "sentAt": "2026-12-17T07:12:55.000Z",
    "title": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=sCZ7Xtg2U0s"
   },
   {
    "id": "6b238e917f34d5a51fe2d55b",
@@ -453,7 +535,9 @@
    "sentAt": "2026-12-17T07:26:17.142Z",
    "title": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө Монгол яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2393459e2b71323a23b01c",
@@ -463,7 +547,9 @@
    "sentAt": "2026-12-17T07:46:16.913Z",
    "title": "Ус ч, газрын баялаг ч байгаагүй жижигхэн арал 60 жилийн дотор дэлхийн хамгийн баян улсын нэг болсон түүх 🇸🇬",
    "media": "",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23934af2e4ce8c6e6bb9ec",
@@ -473,7 +559,9 @@
    "sentAt": "2026-12-17T07:46:22.926Z",
    "title": "Их Британи, Франц, Германаас том газар нутагтай мөртлөө Монгол яагаад ердөө 3.5 сая хүнтэй вэ? 🇲🇳",
    "media": "",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff839b3c0d1a241291497",
@@ -483,7 +571,9 @@
    "sentAt": "2026-12-17T10:05:44.885Z",
    "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff838fbcd0651a0c0feb4",
@@ -493,7 +583,9 @@
    "sentAt": "2026-12-17T10:03:09.485Z",
    "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b206cbcac21d036a8c11b64",
@@ -503,7 +595,9 @@
    "sentAt": "2026-12-17T11:33:44.784Z",
    "title": "Ус ч, баялаг ч байгаагүй арал хэрхэн баяжсан бэ? 🇸🇬",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b206cbbcc9637228433908e",
@@ -513,7 +607,33 @@
    "sentAt": "2026-12-17T11:31:43.236Z",
    "title": "Ус ч, баялаг ч байгаагүй арал хэрхэн баяжсан бэ? 🇸🇬",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b241ddeb6022ec1b06d897b",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-17T12:49:43.000Z",
+   "sentAt": "2026-12-17T12:49:43.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b24209cf8b16a516955bb3c",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-17T12:50:28.000Z",
+   "sentAt": "2026-12-17T12:50:28.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b23dad27d3fd02c3bb1d0ff",
@@ -523,17 +643,21 @@
    "sentAt": "2026-12-17T12:50:28.000Z",
    "title": "",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b2224d1ff6a69206470ab60",
    "channel": "instagram",
-   "status": "sending",
+   "status": "sent",
    "dueAt": "2026-12-17T13:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-17T13:32:44.780Z",
    "title": "Сингапурын амжилтын үнэ 🚫",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2224d13bd148c2c9af6f30",
@@ -543,27 +667,33 @@
    "sentAt": "2026-12-17T13:31:18.797Z",
    "title": "Сингапурын амжилтын үнэ 🚫",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22f0125ee1b74468d67544",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T01:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T01:04:31.821Z",
    "title": "Хүйтэнд хэл яагаад төмөрт наалддаг вэ? 🥶",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22f01173b7df8d08981e88",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T01:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T01:02:44.385Z",
    "title": "Хүйтэнд хэл яагаад төмөрт наалддаг вэ? 🥶",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2224d23926306790446d55",
@@ -588,64 +718,76 @@
    "carried": true
   },
   {
+   "id": "6b2493e46bf6d12dded4bee5",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-18T02:00:00.000Z",
+   "sentAt": "2026-12-18T02:00:00.000Z",
+   "title": "1992 онд 1 доллар 40 төгрөг байсан. Өнөөдөр 3 500 гаруй. Яагаад? 💵",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=XCtJH4cO5ww"
+  },
+  {
    "id": "6b217a9bf2a0aa30ec61d906",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T02:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T02:31:41.478Z",
    "title": "Төгрөг яагаад сулардаг вэ? 💵",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2175188bfa8ca86d504e67",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T02:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T02:30:41.057Z",
    "title": "Төгрөг яагаад сулардаг вэ? 💵",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b24a224a1c96f0e665de066",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-18T03:00:25.000Z",
+   "sentAt": "2026-12-18T03:00:25.000Z",
+   "title": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=B9cnR_ph7tw"
   },
   {
    "id": "6b23e4491f313d071a47a682",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T03:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T03:31:59.061Z",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? Залхуурал биш ⏰",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e4308d934d231936de1c",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T03:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T03:30:42.317Z",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? Залхуурал биш ⏰",
    "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b2381564de1011d2900d723",
-   "channel": "instagram",
-   "status": "draft",
-   "dueAt": "2026-12-18T04:00:00.000Z",
-   "sentAt": null,
-   "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b2381554de1011d2900d722",
-   "channel": "facebook",
-   "status": "draft",
-   "dueAt": "2026-12-18T04:00:00.000Z",
-   "sentAt": null,
-   "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
-   "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2174ec99fe89bc6e5ea3b6",
@@ -655,7 +797,9 @@
    "sentAt": null,
    "title": "1992 онд 1 доллар 40 төгрөг байсан. Өнөөдөр 3 500 гаруй. Яагаад? 💵",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b1ff8380341c2c04f347715",
@@ -665,107 +809,129 @@
    "sentAt": null,
    "title": "Тэмээний бөхөнд ус биш, өөх байдаг 🐫",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b238164df101201b0dabcee",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T05:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T05:01:04.317Z",
    "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b2381649e2b71323a1dc097",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T05:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T05:02:08.438Z",
    "title": "Ижил машин яагаад 15 саяар үнэтэй болов? 🚗",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e44a8d934d231936e97c",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T07:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T07:03:04.408Z",
    "title": "Виктор Гюго роман бичихийн тулд хувцсаа цоожилсон 🔒",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e4311f313d071a47a4cd",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T07:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T07:01:22.376Z",
    "title": "Виктор Гюго роман бичихийн тулд хувцсаа цоожилсон 🔒",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
-   "id": "6b2388c7df101201b0dd47a6",
-   "channel": "instagram",
-   "status": "draft",
-   "dueAt": "2026-12-18T07:00:00.000Z",
-   "sentAt": null,
-   "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b2388c6f2e4ce8c6e684130",
+   "id": "6b24e21b53ff05cb290d4697",
    "channel": "facebook",
-   "status": "draft",
-   "dueAt": "2026-12-18T07:00:00.000Z",
-   "sentAt": null,
-   "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
-   "media": "video",
-   "fault": ""
+   "status": "sent",
+   "dueAt": "2026-12-18T07:34:51.521Z",
+   "sentAt": "2026-12-18T07:34:58.672Z",
+   "title": "1992 онд 1 доллар 40 төгрөг байсан. Өнөөдөр 3 500 гаруй. Яагаад? 💵",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
-   "id": "6b23cdcf03594a9e02eb5898",
-   "channel": "instagram",
-   "status": "draft",
-   "dueAt": "2026-12-18T10:00:00.000Z",
-   "sentAt": null,
-   "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
-   "media": "video",
-   "fault": ""
-  },
-  {
-   "id": "6b23cdce03594a9e02eb5893",
+   "id": "6b24e22493eccca857be06ac",
    "channel": "facebook",
-   "status": "draft",
-   "dueAt": "2026-12-18T10:00:00.000Z",
-   "sentAt": null,
-   "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
+   "status": "sent",
+   "dueAt": "2026-12-18T08:30:00.000Z",
+   "sentAt": "2026-12-18T08:30:24.991Z",
+   "title": "Залхуурал биш. Тэгвэл бид яагаад ажлаа маргааш руу түлхдэг вэ? ⏰",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25048db3bd7d8fc9695fe5",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-18T10:00:23.000Z",
+   "sentAt": "2026-12-18T10:00:23.000Z",
+   "title": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр туулдаг. Жолооч нар муудаа юу? Зам цөөндөө юу? 🚗",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=LOne4UgE9Ww"
   },
   {
    "id": "6b23e44aab927ad6009837ec",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T10:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T10:32:39.078Z",
    "title": "Оргил цагаар Улаанбаатарт машин гүйж яваа хүнтэй адил хурдтай явдаг 🚗",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e431ab927ad600982b4e",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T10:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T10:30:39.254Z",
    "title": "Оргил цагаар Улаанбаатарт машин гүйж яваа хүнтэй адил хурдтай явдаг 🚗",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25101eca3630c14d792355",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-18T10:51:10.185Z",
+   "sentAt": "2026-12-18T10:51:17.173Z",
+   "title": "Оргил цагаар Улаанбаатарын машинууд дунджаар цагт 9-хөн километр явдаг. Жолооч нар муудаа юу, зам цөөндөө юу? 🚗",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b209e2a48a3319c550efede",
@@ -781,22 +947,26 @@
   {
    "id": "6b23e44b9589d1069e5ffc60",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T11:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T11:34:07.024Z",
    "title": "26 эгнээтэй болгосон зам яагаад улам түгжирсэн бэ? 🛣️",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e432ab927ad600982d7e",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T11:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T11:31:19.058Z",
    "title": "26 эгнээтэй болгосон зам яагаад улам түгжирсэн бэ? 🛣️",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b209e66f00666398b9e20d4",
@@ -806,7 +976,8 @@
    "sentAt": null,
    "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "carried": true
   },
   {
    "id": "6b209e66ac21d036a8cf265d",
@@ -816,47 +987,116 @@
    "sentAt": null,
    "title": "Монголоос жижиг 3 улсад 220 сая хүн, Монголд 3.5 сая. Яагаад? 🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "carried": true
+  },
+  {
+   "id": "6b2520c29f5822c3e773fa91",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-18T12:00:09.000Z",
+   "sentAt": "2026-12-18T12:00:09.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=uv0cQ8Ad0Lc"
+  },
+  {
+   "id": "6b25261c897aab219c59efb7",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-18T12:25:02.617Z",
+   "sentAt": "2026-12-18T12:25:10.609Z",
+   "title": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e44caee3458837695095",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T12:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T12:32:46.973Z",
    "title": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e433650b0ae55ccd913a",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T12:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T12:32:07.187Z",
    "title": "Монголын газар доор 80 орчим төрлийн ашигт малтмал бий. Тэгвэл яагаад баян биш байна вэ? ⛏️",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b257bbd4bfe4a61664c3780",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-18T13:23:29.000Z",
+   "sentAt": "2026-12-18T13:23:29.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b2575f9d6cf3a2a726daaca",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-18T13:24:15.000Z",
+   "sentAt": "2026-12-18T13:24:15.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b25343ef078a61c59e0dcce",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-18T13:24:15.000Z",
+   "sentAt": "2026-12-18T13:24:15.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
   },
   {
    "id": "6b23e44c9589d1069e5ffc65",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T13:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T13:34:06.009Z",
    "title": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23e4339589d1069e5fefbb",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-18T13:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-18T13:31:42.754Z",
    "title": "Ботсвана 1966 онд дэлхийн хамгийн ядуу улсуудын нэг байсан. Алмаз олдсоны дараа юу болсон бэ? 💎",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b22f010c1701d6494a3ed89",
@@ -866,7 +1106,8 @@
    "sentAt": null,
    "title": "Дэлхий дээр хэдэн Монгол хүн байдаг вэ? 🌏",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "carried": true
   },
   {
    "id": "6b22f010c1701d6494a3ec99",
@@ -876,37 +1117,884 @@
    "sentAt": null,
    "title": "Дэлхий дээр хэдэн Монгол хүн байдаг вэ? 🌏",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "carried": true
   },
   {
    "id": "6b23cdd1b29988b5a566e2f1",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-19T01:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-19T01:03:47.322Z",
    "title": "Нэг хүн нэгэн зэрэг хоёр өөр дуу гаргаж чадах уу? Монгол хөөмийч чадна 🎶",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23cdcf03594a9e02eb5899",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-19T01:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-19T01:02:43.263Z",
    "title": "Нэг хүн нэгэн зэрэг хоёр өөр дуу гаргаж чадах уу? Монгол хөөмийч чадна 🎶",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   },
   {
    "id": "6b23c2ecf2bd8d8bcf9a39e6",
    "channel": "youtube",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-19T04:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-19T04:01:14.255Z",
    "title": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? Хүн ам, хот, уур амьсгал, эдийн засаг — дөрвөн талаас нь харъя 🇲🇳",
    "media": "video",
-   "fault": ""
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2381564de1011d2900d723",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:30:00.000Z",
+   "sentAt": "2026-12-19T04:31:15.189Z",
+   "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2381554de1011d2900d722",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:30:00.000Z",
+   "sentAt": "2026-12-19T04:30:41.277Z",
+   "title": "80 сая жилийн өмнө зодолдож байгаад чулуужсан хоёр үлэг гүрвэл 🦖",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b260982d0c4ec9f2a37b937",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:35:14.133Z",
+   "sentAt": "2026-12-19T04:35:20.437Z",
+   "title": "Өнөөдөр төрсөн хүүхэд 2050 онд 24 настай байна. Тэр ямар Монголд амьдрах вэ? 🇲🇳",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b263f3295ae9d97ce93676d",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:35:28.000Z",
+   "sentAt": "2026-12-19T04:35:28.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b2631cfdc64acef9fd0d381",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:36:18.000Z",
+   "sentAt": "2026-12-19T04:36:18.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b2609ff46e52584dc09ad58",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T04:36:18.000Z",
+   "sentAt": "2026-12-19T04:36:18.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b2388c7df101201b0dd47a6",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T07:00:00.000Z",
+   "sentAt": "2026-12-19T07:03:11.510Z",
+   "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2388c6f2e4ce8c6e684130",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T07:00:00.000Z",
+   "sentAt": "2026-12-19T07:02:09.411Z",
+   "title": "Монгол гэр яагаад дөрвөлжин биш, дугуй вэ? 3 шалтгаантай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b267ce18a12074f8cefceff",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T09:39:58.000Z",
+   "sentAt": "2026-12-19T09:39:58.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b266e14dc64acef9fd0e20f",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T09:40:34.000Z",
+   "sentAt": "2026-12-19T09:40:34.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b23cdcf03594a9e02eb5898",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T10:00:00.000Z",
+   "sentAt": "2026-12-19T10:06:45.782Z",
+   "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b23cdce03594a9e02eb5893",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T10:00:00.000Z",
+   "sentAt": "2026-12-19T10:02:19.841Z",
+   "title": "Дэлхийн хамгийн хүйтэн нийслэл Москва ч биш, Оттава ч биш 🥶",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b26645da4948ed20d027780",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:00:34.000Z",
+   "sentAt": "2026-12-19T11:00:34.000Z",
+   "title": "Номхон далайгаас Европ хүртэл — түүхэн дэх хамгийн том, нэг дор үргэлжилсэн эзэнт гүрэн. Гадны дайсан ялаагүй, өөрсдөө хуваагдсан. Яагаад? Гурван гол шалтгааныг ярья 🏹",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=cbHpT-57ZRY"
+  },
+  {
+   "id": "6b25d0502b6ec5ec494bad91",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:30:00.000Z",
+   "sentAt": "2026-12-19T11:32:14.871Z",
+   "title": "QR кодын гурван буланд яагаад том дөрвөлжин байдаг вэ?",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d04f9707a66600587be7",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:30:00.000Z",
+   "sentAt": "2026-12-19T11:30:38.150Z",
+   "title": "QR кодын гурван буланд яагаад том дөрвөлжин байдаг вэ?",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b267ce18a12074f8cefcf00",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:33:06.000Z",
+   "sentAt": "2026-12-19T11:33:06.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b266e14dc64acef9fd0e210",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:33:49.000Z",
+   "sentAt": "2026-12-19T11:33:49.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b266bd91139c4208f7ac97b",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:33:49.000Z",
+   "sentAt": "2026-12-19T11:33:49.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b266edea35e6e409dbf66af",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T11:47:42.298Z",
+   "sentAt": "2026-12-19T11:47:48.719Z",
+   "title": "Түүхэн дэх хамгийн том эзэнт гүрнийг гадны дайсан ялаагүй. Өөрсдөө хуваагдсан. Яагаад? 🏹",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b26bd8bc7a6e541bdd98c5d",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-19T17:23:23.236Z",
+   "sentAt": "2026-12-19T17:23:32.539Z",
+   "title": "Баярлалаа! 🎉 МонголМааг YouTube дээр 100 дагагчтай боллоо.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b26bd95425e7504c44a4ecd",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-19T17:23:33.903Z",
+   "sentAt": "2026-12-19T17:24:32.492Z",
+   "title": "Баярлалаа! 🎉 МонголМааг YouTube дээр 100 дагагчтай боллоо.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b26b82b7e60991f2d63bfa3",
+   "channel": "youtube",
+   "status": "error",
+   "dueAt": "2026-12-20T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Чиний зүрх өдөрт 100 000 удаа цохилж, 7 000 литр цус шахдаг.",
+   "media": "video",
+   "fault": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d053f769fff11517ca7f",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T01:00:00.000Z",
+   "sentAt": "2026-12-20T01:02:20.868Z",
+   "title": "1260 онд Монголын эзэнт гүрэн нэг жилд хоёр хаантай болсон 👑👑",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0520f5247b3d5a0586a",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T01:00:00.000Z",
+   "sentAt": "2026-12-20T01:01:46.616Z",
+   "title": "1260 онд Монголын эзэнт гүрэн нэг жилд хоёр хаантай болсон 👑👑",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0519707a66600587c17",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T04:30:00.000Z",
+   "sentAt": "2026-12-20T04:31:03.715Z",
+   "title": "2050 онд Монгол хэдэн хүнтэй болох вэ? 🇲🇳",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0506bf2cf66f5e39383",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T04:30:00.000Z",
+   "sentAt": "2026-12-20T04:30:38.233Z",
+   "title": "2050 онд Монгол хэдэн хүнтэй болох вэ? 🇲🇳",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0532b6ec5ec494bb022",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T07:00:00.000Z",
+   "sentAt": "2026-12-20T07:03:52.818Z",
+   "title": "A4 цаасыг яаж ч нугалсан хэлбэр нь өөрчлөгддөггүй. Нэг хуудас нь яг 5 грамм.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0532b6ec5ec494bafd0",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T07:00:00.000Z",
+   "sentAt": "2026-12-20T07:01:22.350Z",
+   "title": "A4 цаасыг яаж ч нугалсан хэлбэр нь өөрчлөгддөггүй. Нэг хуудас нь яг 5 грамм.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27994c785b45c30d76dd9d",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-20T08:59:58.000Z",
+   "sentAt": "2026-12-20T08:59:58.000Z",
+   "title": "Дэлхийн талыг эзэлсэн хүний булш хаана байдгийг 800 жилийн дараа ч хэн ч мэдэхгүй. Хиймэл дагуул, радар ч олоогүй. Яагаад? Гурван шалтгааныг ярья 🤫",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=I61YFTnxZ_o"
+  },
+  {
+   "id": "6b27bf555f3909f457c32565",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T09:08:57.000Z",
+   "sentAt": "2026-12-20T09:08:57.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b27a73e8e17a430ffea9230",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T09:09:36.000Z",
+   "sentAt": "2026-12-20T09:09:36.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b279b90d55a797dcfdcae1e",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T09:09:36.000Z",
+   "sentAt": "2026-12-20T09:09:36.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b279c9dc7a6e541bd23b70c",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T09:15:09.376Z",
+   "sentAt": "2026-12-20T09:15:15.722Z",
+   "title": "Хиймэл дагуул, радар, дрон бүгдийг ашигласан. Гэвч Чингис хааны булш 800 жил олдоогүй хэвээр. Яагаад? 🤫",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d054f769fff11517ca94",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:00:00.000Z",
+   "sentAt": "2026-12-20T10:02:03.210Z",
+   "title": "Чингис хааны булшийг 10 000 хүн гэрээсээ хайсан 🛰️",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0546bf2cf66f5e3975f",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:00:00.000Z",
+   "sentAt": "2026-12-20T10:04:31.030Z",
+   "title": "Чингис хааны булшийг 10 000 хүн гэрээсээ хайсан 🛰️",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27bf555f3909f457c32564",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:21:09.000Z",
+   "sentAt": "2026-12-20T10:21:09.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b27e48ceaf7d53b4bfe5c17",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:21:57.000Z",
+   "sentAt": "2026-12-20T10:21:57.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b27ac83ef8d87d7cf36da27",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:21:57.000Z",
+   "sentAt": "2026-12-20T10:21:57.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b27b44d5240008944e78158",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-20T10:55:08.000Z",
+   "sentAt": "2026-12-20T10:55:08.000Z",
+   "title": "Чи далайн усыг амсаж үзсэн үү? 👇",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/shorts/-zzzGdMgtUc"
+  },
+  {
+   "id": "6b25d0522b6ec5ec494bafce",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-20T11:30:00.000Z",
+   "sentAt": "2026-12-20T11:32:24.115Z",
+   "title": "Bluetooth бол мянган жилийн өмнөх викинг хааны нэр.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25d0519707a6660058816e",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-20T11:30:00.000Z",
+   "sentAt": "2026-12-20T11:30:54.902Z",
+   "title": "Bluetooth бол мянган жилийн өмнөх викинг хааны нэр.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27c411a64382f7e909a865",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-20T12:00:46.000Z",
+   "sentAt": "2026-12-20T12:00:46.000Z",
+   "title": "Дэлхийд анх олдсон үлэг гүрвэлийн өндөг, алдарт Велоцираптор, 50 жил нууц байсан аварга гар — гурвуулаа Монголын говиос олдсон. Яагаад яг энд ийм их олддог вэ? 🦖",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=TInPGQ3u7JA"
+  },
+  {
+   "id": "6b286c4d301a3a06504ef284",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-21T00:00:05.000Z",
+   "sentAt": "2026-12-21T00:00:05.000Z",
+   "title": "1969 онд Монголын говьд сүүлчийн зэрлэг тахь харагдаад, байгальд устсан. Харин өнөөдөр Монголд мянга орчим тахь чөлөөтэй давхиж байна. Ердөө 12 өвгөөс үлдсэн амьтан яаж эх нутагтаа эргэж ирсэн бэ? 🐴",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=lRcyXeZ3ea8"
+  },
+  {
+   "id": "6b287565544619e1604c586e",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T00:40:05.491Z",
+   "sentAt": "2026-12-21T00:40:16.511Z",
+   "title": "Анхны өндөг, Велоцираптор, аварга гар — гурвуулаа Монголын говиос олдсон. Яагаад яг говь вэ? 🦖",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b26bf04544619e160ae245c",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-21T01:00:00.000Z",
+   "sentAt": "2026-12-21T01:02:21.132Z",
+   "title": "Асаах товчны тэмдэг бол 1 ба 0 хоёр тоо.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25f3c5a35e6e409d980ec4",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T01:00:00.000Z",
+   "sentAt": "2026-12-21T01:02:36.504Z",
+   "title": "100 жил хилсээр «хулгайч» гэгдсэн үлэг гүрвэл 🦖",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b25f3c54d1fecd24a81159d",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-21T01:00:00.000Z",
+   "sentAt": "2026-12-21T01:03:15.526Z",
+   "title": "100 жил хилсээр «хулгайч» гэгдсэн үлэг гүрвэл 🦖",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b288b1114c4adb02fd5035a",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T02:11:32.000Z",
+   "sentAt": "2026-12-21T02:11:32.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b288b15d5b8a7e047d37f42",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T02:11:36.000Z",
+   "sentAt": "2026-12-21T02:11:36.000Z",
+   "title": "",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": ""
+  },
+  {
+   "id": "6b2896cf1ade8fa540df99be",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T03:02:39.666Z",
+   "sentAt": "2026-12-21T03:02:46.432Z",
+   "title": "1969 онд байгальд устсан тахь өнөөдөр Монголд мянга орчим болжээ. Ердөө 12 өвгөөс яаж эргэж ирсэн бэ? 🐴",
+   "media": "",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a6a35e6e409dbaa6a0",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T04:30:00.000Z",
+   "sentAt": null,
+   "title": "Асаах товчны тэмдэг бол 1 ба 0 хоёр тоо.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a6a35e6e409dbaa69f",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T04:30:00.000Z",
+   "sentAt": null,
+   "title": "Асаах товчны тэмдэг бол 1 ба 0 хоёр тоо.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a7b69b913abbbd871c",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T07:00:00.000Z",
+   "sentAt": null,
+   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a726775268ff460422",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T07:00:00.000Z",
+   "sentAt": null,
+   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a8b69b913abbbd871d",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T10:00:00.000Z",
+   "sentAt": null,
+   "title": "Анхны баркодоор зарагдсан бараа бол бохь. Монголын код 865.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a726775268ff460423",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T10:00:00.000Z",
+   "sentAt": null,
+   "title": "Анхны баркодоор зарагдсан бараа бол бохь. Монголын код 865.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b266ee626775268ff4aabb1",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b266ee5d0c4ec9f2a5983c2",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-21T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33cc7a6e541bd2b8130",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Wi-Fi гэдэг үг ямар ч үгийн товчлол биш. Зүгээр л зохиосон нэр.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33b425e7504c49b6654",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Wi-Fi гэдэг үг ямар ч үгийн товчлол биш. Зүгээр л зохиосон нэр.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33c8853afb10b262311",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T04:30:00.000Z",
+   "sentAt": null,
+   "title": "Зогс тэмдэг ар талаасаа ч танигддаг ганц тэмдэг. Анх шар өнгөтэй байсан.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33c8853afb10b26230f",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T04:30:00.000Z",
+   "sentAt": null,
+   "title": "Зогс тэмдэг ар талаасаа ч танигддаг ганц тэмдэг. Анх шар өнгөтэй байсан.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33dc7a6e541bd2b816f",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T07:00:00.000Z",
+   "sentAt": null,
+   "title": "@ тэмдэг имэйлээс 400 жилийн өмнө байсан. Оросууд нохой, италичууд эмгэн хумс гэдэг.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33d544619e160ff96c2",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T07:00:00.000Z",
+   "sentAt": null,
+   "title": "@ тэмдэг имэйлээс 400 жилийн өмнө байсан. Оросууд нохой, италичууд эмгэн хумс гэдэг.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33eba690c34a13b7e94",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T10:00:00.000Z",
+   "sentAt": null,
+   "title": "Хадгалах товчны дүрс бол 1.44 MB-ын уян диск. Өнөөдрийн ганц зураг ч багтахгүй.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27b33e8853afb10b262325",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T10:00:00.000Z",
+   "sentAt": null,
+   "title": "Хадгалах товчны дүрс бол 1.44 MB-ын уян диск. Өнөөдрийн ганц зураг ч багтахгүй.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27bebd425e7504c49fb476",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Гарын үсгийн дараалал 150 жилийн өмнөх бичгийн машинаас үлдсэн.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b27bebc544619e160040ed9",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-22T11:30:00.000Z",
+   "sentAt": null,
+   "title": "Гарын үсгийн дараалал 150 жилийн өмнөх бичгийн машинаас үлдсэн.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2896e7e5e3a1422b45f2f0",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-23T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Соёмбын хэсэг бүр утгатай: гал, нар, сар, жад, загас, хэрэм.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2896e71ade8fa540df9cc1",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-23T01:00:00.000Z",
+   "sentAt": null,
+   "title": "Соёмбын хэсэг бүр утгатай: гал, нар, сар, жад, загас, хэрэм.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
   }
  ]
 }

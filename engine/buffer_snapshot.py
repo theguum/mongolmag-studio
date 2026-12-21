@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Buffer-ийн list_posts хариуг episodes/buffer-snapshot.json-д нэгтгэнэ.
 
-    python3 engine/buffer_snapshot.py <list_posts-ийн хариу.json> <авсан цаг, ISO>
+    python3 engine/buffer_snapshot.py <list_posts-ийн хариу.json> [<дараагийн хуудас.json> ...] <авсан цаг, ISO>
 
-Хариунд багтаагүй хуучин постууд өмнөх бичлэгээрээ үлдэнэ ("carried": true).
+Олон хуудсыг (after-аар авсан) нэг дор өгч болно. Хариунд багтаагүй хуучин постууд өмнөх бичлэгээрээ
+үлдэнэ ("carried": true). via: buffer = Buffer-ээр гарсан, network = сувагт шууд (гараар) орсон.
 """
 import json, os, sys
 
@@ -30,6 +31,7 @@ def compact(node):
     media = ""
     if assets:
         media = "video" if assets[0].get("type") == "video" else f"{len(assets)} зураг"
+    source = (assets[0].get("source") or "") if assets else ""
     return {
         "id": node["id"],
         "channel": node["channelService"],
@@ -39,17 +41,19 @@ def compact(node):
         "title": (node.get("text") or "").split("\n")[0],
         "media": media,
         "fault": (node.get("error") or {}).get("message", "") if node.get("error") else "",
+        "via": node.get("via") or "",
+        "url": source if "youtube.com/" in source else "",
     }
 
 
 def main():
-    answer, taken = sys.argv[1], sys.argv[2]
-    page = read_answer(answer)
-    fresh = {e["node"]["id"]: compact(e["node"]) for e in page["edges"]}
+    *answers, taken = sys.argv[1:]
+    pages = [read_answer(a) for a in answers]
+    fresh = {e["node"]["id"]: compact(e["node"]) for page in pages for e in page["edges"]}
     old = json.load(open(PATH, encoding="utf-8"))["posts"] if os.path.exists(PATH) else []
     carried = [dict(p, carried=True) for p in old if p["id"] not in fresh]
     posts = sorted(list(fresh.values()) + carried, key=lambda p: p["dueAt"] or "")
-    json.dump({"takenAt": taken, "hasNextPage": page["pageInfo"]["hasNextPage"], "posts": posts},
+    json.dump({"takenAt": taken, "hasNextPage": pages[-1]["pageInfo"]["hasNextPage"], "posts": posts},
               open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(fresh)} шинэ/шинэчлэгдсэн, {len(carried)} хуучнаар үлдсэн → {os.path.relpath(PATH, ROOT)}")
 

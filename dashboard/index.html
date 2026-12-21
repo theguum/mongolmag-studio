@@ -102,6 +102,7 @@
 <li class="mm-s-planned"><i class="mm-dot"></i>Төлөвлөсөн <b data-draw="n-planned" class="dash-skeleton">—</b></li>
 <li class="mm-s-error"><i class="mm-dot"></i>Алдаа <b data-draw="n-errors" class="dash-skeleton">—</b></li>
 </ul>
+<p class="mm-sub">Нийтлэгдсэнээс <b data-draw="n-hand">—</b> нь чиний гараар оруулсан (YouTube Studio, Instagram, Facebook-т шууд), <b data-draw="n-buffer">—</b> нь Buffer-ээр гарсан.</p>
 </section>
 <section class="mm-card" id="needs">
 <h2 class="mm-h">Чамаас хэрэгтэй зүйлс</h2>
@@ -109,18 +110,20 @@
 <li data-view="need-err" hidden>Алдаатай постыг шийднэ:<ul class="mm-errs" data-draw="errors"></ul></li>
 <li data-view="need-hand" hidden>Өнөөдөр, маргааш YouTube-д гараар оруулах бичлэг (файлыг нь чатаар өгсөн):<ul class="mm-hand" data-draw="hand"></ul></li>
 <li data-view="need-ready" hidden><b data-draw="n-ready">—</b> бичлэг бэлэн, ээлжээ хүлээж байна. Buffer-ийн дараалалд зай гармагц би товлоно, гараар оруулахыг нь чи оруулна.</li>
-<li>Урт бичлэг YouTube-д гарсны дараа YouTube Studio-д нүүр зураг (thumbnail) болон төгсгөлийн дэлгэцийг нь тавина.</li>
-<li>L004 бичлэгт YouTube Studio-оос «AI-аар хийсэн» шошгыг асаана.</li>
+<li>L015–L021 урт бичлэгийг (засварласан файлаар нь) YouTube Studio-д товлоно. Огноог чи сонгоно.</li>
+<li>Урт бичлэг бүрд YouTube Studio-д нүүр зураг (thumbnail), төгсгөлийн дэлгэц, «Altered content → Yes»-ийг тавина. L010-д «Altered content»-ийг асаана.</li>
+<li>Instagram-ын профайл (bio)-д YouTube сувгийн линкийг тавина: тайлбарууд «Холбоос профайл дээр» гэж заадаг.</li>
+<li>Богино бичлэгийн шинэ загвар v5 (034 зүрх)-ыг зөвшөөрөх эсэхээ хэлнэ.</li>
 </ul>
 </section>
 <section id="days" data-embeddable>
 <h2 class="mm-h">Ойрын өдрүүд</h2>
-<p class="mm-sub">Өчигдрөөс эхлээд дараагийн дөрвөн өдөр. Урт бичлэг YouTube-д 12:00-д гарна. Цагийг Улаанбаатарын цагаар бичсэн.</p>
+<p class="mm-sub">Өчигдрөөс эхлээд дараагийн дөрвөн өдөр. Урт бичлэгийг чи YouTube Studio-д өөрөө товлодог тул ирэх өдрүүдийн цаг нь санал. «Шууд тавьсан» нь чиний Instagram, Facebook-т өөрөө тавьсан пост. Цагийг Улаанбаатарын цагаар бичсэн.</p>
 <div class="mm-days dash-skeleton" data-draw="days"></div>
 </section>
 <section class="mm-card" id="longs" data-embeddable>
 <h2 class="mm-h">Урт бичлэгүүд</h2>
-<p class="mm-sub">Хийсэн <span data-draw="long-total">—</span> урт бичлэг YouTube-д хэзээ, яаж гарах вэ. Сондгой дугаартайг чи гараар, тэгш дугаартайг Buffer оруулна.</p>
+<p class="mm-sub">Бүх <span data-draw="long-total">—</span> урт бичлэг, «Намтар» цувралын хамт. Одоо бүгдийг чи YouTube Studio-д гараар оруулдаг; эхний хэдийг Buffer гаргасан.</p>
 <div class="mm-tablebox">
 <table class="mm-table">
 <thead><tr><th>Бичлэг</th><th>Өдөр</th><th>Цаг</th><th>Яаж</th><th>Төлөв</th></tr></thead>
@@ -136,7 +139,8 @@
 <dt>Бэлэн, товлоогүй</dt><dd>Файл нь бэлэн. Buffer-ийн дараалалд зай гарахыг хүлээж байгаа.</dd>
 <dt>Чи гараар оруулна</dt><dd>Файл нь бэлэн, чатаар өгсөн. YouTube-д чи өөрөө оруулна.</dd>
 <dt>Товлосон</dt><dd>Buffer-т гарах цаг нь товлогдсон.</dd>
-<dt>Нийтлэгдсэн</dt><dd>Сувагтаа гарсан. Гараар оруулсан бичлэгийг YouTube-д гарсны дараа Buffer өөрөө таньдаг.</dd>
+<dt>Нийтлэгдсэн</dt><dd>Сувагтаа гарсан. Гараар оруулсан бичлэг, постыг Buffer ихэвчлэн өөрөө таньдаг. Таниагүй YouTube Shorts-ыг чатаар өгсөн жагсаалтаар нь «Гараар оруулсан · Buffer-т бүртгэгдээгүй» гэж тэмдэглэсэн.</dd>
+<dt>Гараар</dt><dd>Buffer-ээр биш, чиний өөрөө оруулсан: YouTube Studio-д урт бичлэг, Shorts, эсвэл Instagram, Facebook-т шууд тавьсан пост.</dd>
 <dt>Алдаа</dt><dd>Buffer нийтэлж чадаагүй.</dd>
 </dl>
 <p>Товлосон, нийтлэгдсэн, алдаатай эсэхийг хуудсыг нээх бүрд Buffer-ээс уншина. Төлөвлөсөн, бэлэн болсон эсэх нь чатаар ажил хийх бүрд шинэчлэгддэг файлаас ирнэ.</p>
@@ -229,6 +233,8 @@ const totalsFn = (board) => {
     long_made: long.length - count(long, 'planned') - count(long, 'wip'),
     long_published: count(long, 'published'),
     published: count(board, 'published'),
+    hand_published: board.filter((row) => row.how === 'Гараар' && row.status === 'published').length,
+    buffer_published: board.filter((row) => row.how !== 'Гараар' && row.status === 'published').length,
     scheduled: count(board, 'scheduled'),
     ready: count(board, 'ready'),
     wip: count(board, 'wip'),
@@ -284,7 +290,7 @@ dash.draw('today', (el) => { el.textContent = md(todayUB()); });
 
 [['t-total', 'today_total'], ['t-pub', 'today_published'], ['t-sch', 'today_scheduled'], ['t-open', 'today_open'],
   ['long-made', 'long_made'], ['long-total', 'long_total'], ['long-pub', 'long_published'],
-  ['n-published', 'published'], ['n-scheduled', 'scheduled'], ['n-ready', 'ready'], ['n-wip', 'wip'], ['n-planned', 'planned'], ['n-errors', 'errors'],
+  ['n-published', 'published'], ['n-hand', 'hand_published'], ['n-buffer', 'buffer_published'], ['n-scheduled', 'scheduled'], ['n-ready', 'ready'], ['n-wip', 'wip'], ['n-planned', 'planned'], ['n-errors', 'errors'],
 ].forEach(([name, field]) => dash.draw(name, (el) => {
   const {tag, totals} = pick();
   const row = totals.status === 'ok' && totals.data.length ? totals.data[0] : null;
