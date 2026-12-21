@@ -1,13 +1,14 @@
 // N001 thumbnail — Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1
 // hero: the 1960 photo by Owen Lattimore (© American Center for Mongolian Studies), shown as a print, not edited or recoloured.
-// It is cropped above its © corner (that corner would sit under YouTube's duration badge), so the credit is printed under it.
+// It is shown whole, never cropped, so its own «© American Center for Mongolian Studies» mark stays visible; it sits high enough
+// that the © corner stays clear of YouTube's duration badge, and the credit is also printed under it.
 // words: «НАМТАР №1» badge · «Дилова хутагт» · pill: «Америкт амьдарсан монгол хутагт»
 (() => { const { COL, LOGO, PILL } = __TH;
 const SEP = '#D9B57A', SERIES = { name: 'НАМТАР', no: 1, acc: SEP };
 const SRC = '../../episodes/N001-dilova-hutagt/photo-1960.png', PW = 1904, PH = 2048;
 THUMBS['N001-dilova-hutagt'] = { planet: false, mood: [SEP, .22, '72% 44%'], html: () => {
-  // crop window in photo fractions (x0,x1,y0,y1): head to hands, © corner (y > 0.96) left out
-  const c = [0.06, 0.94, 0.02, 0.84], bx = 958, by = 104, bw = 862, bh = bw * ((c[3] - c[2]) * PH) / ((c[1] - c[0]) * PW);
+  // the whole photo (x0,x1,y0,y1 = 0,1,0,1): nothing cut, the © corner included; right edge kept at x=1820
+  const c = [0, 1, 0, 1], bw = 800, bx = 1820 - bw, by = 92, bh = bw * ((c[3] - c[2]) * PH) / ((c[1] - c[0]) * PW);
   const iw = bw / (c[1] - c[0]), ih = iw * PH / PW;
   return `<div class="a" style="left:${bx - 14}px;top:${by - 14}px;width:${bw + 28}px;height:${bh + 28}px;border-radius:4px;background:#F2EADB;box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 120px rgba(217,181,122,.22)"></div>
    <div class="a" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh.toFixed(1)}px;overflow:hidden;background:#111">
