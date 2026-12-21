@@ -549,7 +549,7 @@ c8b0(t,d,si){
   h+=PED(1520,830,.8,(t-tn+0.3)/0.6,SEP,{fill:'rgba(217,181,122,.10)',label:'Түүхийн эргэлт',lc:SEP,fs:34});
   return h;
 },
-c8b1(t,d,si){return V.outro(t,si,{q:'Дараагийн «Намтар» — хэн?',cw:.66,tq:W(si,'дараагийн'),tn:W(si,'дараагийн',1),next:['Дилова хутагт:','Монгол хутагт яаж Америкт',' очсон бэ?']});},
+c8b1(t,d,si){return V.outro(t,si,{q:'Дараагийн «Намтар»: хэний тухай?',cw:.66,tq:W(si,'дараагийн'),tn:W(si,'дараагийн',1)});},
 });
 SC.c0b3.sting=true;
 SC.c0b0.mood=SEP;SC.c0b0.moodOp=.14;SC.c0b2.mood=SEP;SC.c0b2.moodOp=.1;SC.c1b0.mood=SEP;SC.c1b2.mood=SEP;SC.c1b2.moodOp=.1;SC.c1b4.mood=RED;SC.c1b4.moodOp=.08;
