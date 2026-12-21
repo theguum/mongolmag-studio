@@ -1,6 +1,8 @@
 #!/bin/bash
 # Render + sound design + music for the given episodes. usage: engine/finalize.sh <ep>...
 set -e; cd "$(dirname "$0")/.."; LOOP=brand/sound/loop-C.mp3
+# One render at a time across all forks (separate file from .render.lock, which some callers wrap around this script).
+exec 8>.render.inner.lock; flock 8
 node engine/emoji_sync.js   # make sure every emoji used in scenes has its 3D image
 for e in "$@"; do
   E=episodes/$e
