@@ -1,5 +1,5 @@
 {
- "chars": 142104,
+ "chars": 148270,
  "log": [
   {
    "date": "2026-12-14",
@@ -1175,6 +1175,56 @@
    "date": "2026-12-21",
    "chars": 854,
    "what": "episodes/N001-dilova-hutagt"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 543,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 721,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 504,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 649,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 600,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 717,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 879,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 512,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 427,
+   "what": "episodes/N002-rinchen"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 614,
+   "what": "episodes/N002-rinchen"
   }
  ]
 }
