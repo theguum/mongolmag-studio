@@ -1,8 +1,8 @@
 [
  {
   "file": "img/foal.jpg",
-  "subject": "Унага, Өвөрхангай",
-  "beat": "ch3 Аж ахуй — мал",
+  "subject": "Унага ба зэлэнд уясан гүүд, Өвөрхангай",
+  "beat": "c5b0, c6b3, c1b1",
   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
   "author": "Bernard Gagnon",
   "license": "CC0",
@@ -14,8 +14,8 @@
  },
  {
   "file": "img/naadam-riders.jpg",
-  "subject": "Хархорины наадам — хүүхэд уяачид, 2010",
-  "beat": "ch7 Ёс заншил — наадам",
+  "subject": "Хархорины наадам — уралдаанч хүүхдүүд, 2010",
+  "beat": "c0b0, c7b0–c7b3",
   "credit_line": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0",
   "author": "Marcin Konsek",
   "license": "CC BY-SA 4.0",
@@ -27,8 +27,8 @@
  },
  {
   "file": "img/ovorkhangai-landscape.jpg",
-  "subject": "Өвөрхангайн тал нутаг",
-  "beat": "c2b4/c3b0",
+  "subject": "Монголын тал нутаг, Өвөрхангай",
+  "beat": "дэвсгэр",
   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
   "author": "Bernard Gagnon",
   "license": "CC0",
@@ -41,7 +41,7 @@
  {
   "file": "img/dairy.jpg",
   "subject": "Өрөм, боорцог, ааруул, айраг",
-  "beat": "c7b1",
+  "beat": "c5b1",
   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
   "author": "Brücke-Osteuropa",
   "license": "Public domain",
@@ -50,5 +50,31 @@
   "pageid": 7385051,
   "date": "2009-06-27",
   "orig_size": "3328x1872"
+ },
+ {
+  "file": "img/steppe-khangai.jpg",
+  "subject": "Монголын тал нутаг — Хархорин орчим, ар талд Хангайн нуруу",
+  "beat": "c2b2, c3b2, c3b3, c8b0",
+  "credit_line": "Зураг: Wikimedia Commons · Asienreisender · CC BY-SA 4.0",
+  "author": "Asienreisender",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Charchorin_Fernansicht.jpg",
+  "commons_title": "File:Charchorin Fernansicht.jpg",
+  "pageid": 70220777,
+  "date": "2018-06-01",
+  "orig_size": "4928x3264"
+ },
+ {
+  "file": "img/ger-interior.jpg",
+  "subject": "Монгол гэрийн дотор, Орхоны хөндий",
+  "beat": "c5b2",
+  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
+  "author": "Bernard Gagnon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yurt_in_Orkhon_Valley.jpg",
+  "commons_title": "File:Yurt in Orkhon Valley.jpg",
+  "pageid": 146034274,
+  "date": "2023-07-03",
+  "orig_size": "3724x2150"
  }
 ]
