@@ -13,3 +13,5 @@ episodes/*/cards-*/
 youtube-shorts/*.mp4
 .render.lock
 usage/.el.lock
+.render.inner.lock
+usage/.commons.*
