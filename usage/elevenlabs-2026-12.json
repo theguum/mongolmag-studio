@@ -1,5 +1,5 @@
 {
- "chars": 204741,
+ "chars": 214813,
  "log": [
   {
    "date": "2026-12-14",
@@ -1760,6 +1760,96 @@
    "date": "2026-12-22",
    "chars": 412,
    "what": "episodes/L028-yusun-yus"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 432,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 733,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 500,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 528,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 550,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 668,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 706,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 563,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 360,
+   "what": "episodes/L030-morin-khuur"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 497,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 509,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 657,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 548,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 320,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 872,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 620,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 602,
+   "what": "episodes/L029-ub-nuudel"
+  },
+  {
+   "date": "2026-12-22",
+   "chars": 407,
+   "what": "episodes/L029-ub-nuudel"
   }
  ]
 }
