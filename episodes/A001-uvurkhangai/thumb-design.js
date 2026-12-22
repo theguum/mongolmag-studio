@@ -1,17 +1,14 @@
-// A001 thumbnail — Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1
-// hero: Tövkhön monastery (Bernard Gagnon, CC0, Wikimedia Commons), cover-cropped photo in a light mount, credit printed under it.
-// words (all said in the video): «21 АЙМАГ №1» badge · «Өвөрхангай» · «Нийслэл яагаад энд?» · pill «Хархорум · 1235–1260»
+// A001 thumbnail — chosen by the user on 12/22 (option 2 of 3): full-bleed photo + «Өвөрхангай аймгийг 5 минутад».
+// hero: Ulaan Tsutgalan waterfall (Chongkian, CC BY-SA 4.0, Wikimedia Commons), credit printed bottom right.
 (() => { const { COL, LOGO, PILL } = __TH;
 const GRN = '#5DBB63', GOLD = '#F2C14E', SERIES = { name: '21 АЙМАГ', no: 1, acc: GRN };
-const SRC = '../../episodes/A001-uvurkhangai/img/tovkhon.jpg';
-THUMBS['A001-uvurkhangai'] = { planet: false, mood: [GRN, .2, '72% 44%'], html: () => {
-  const bx = 1060, by = 130, bw = 770, bh = 700;
-  return `<div class="a" style="left:${bx - 12}px;top:${by - 12}px;width:${bw + 24}px;height:${bh + 24}px;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 120px ${GRN}33"></div>
-   <div class="a" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;border-radius:14px;overflow:hidden"><img class="a" src="${SRC}" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%"></div>
-   <div class="a" style="left:${bx}px;top:${by + bh + 22}px;width:${bw}px;text-align:center;font-size:23px;font-weight:500;color:rgba(240,240,236,.8);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.9)">Төвхөн хийд · Зураг: Wikimedia Commons · нийтийн өмч</div>
-   ${LOGO}
-   ${V.badge(92, 208, 27, SERIES)}
-   ${COL(86, 320, [['Өвөрхангай', 122, GRN, 0], ['Нийслэл', 120, GOLD, 26], ['яагаад энд?', 120, null, 10]])}
-   ${PILL(92, 800, 'Хархорум · 1235–1260', 40, GOLD)}`;
-} };
+THUMBS['A001-uvurkhangai'] = { planet: false, mood: [GRN, .12, '72% 44%'], html: () => `
+  <img class="a" src="../../episodes/A001-uvurkhangai/img/ulaan-tsutgalan.jpg" style="left:560px;top:0;width:1360px;height:1080px;object-fit:cover;object-position:70% 40%">
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 31%,rgba(10,11,13,.86) 42%,rgba(10,11,13,.35) 58%,rgba(10,11,13,0) 72%)"></div>
+  <div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.8))"></div>
+  <div class="a" style="right:44px;top:1022px;text-align:right;font-size:23px;font-weight:500;color:rgba(240,240,236,.88);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Улаан цутгалан · Зураг: Chongkian · CC BY-SA 4.0 · Wikimedia Commons</div>
+  ${LOGO}
+  ${V.badge(92, 208, 27, SERIES)}
+  ${COL(86, 320, [['Өвөрхангай', 122, GRN, 0], ['аймгийг', 112, null, 30], ['5 минутад', 124, GOLD, 8]])}
+  ${PILL(92, 860, 'Хархорум · Эрдэнэ Зуу · Улаан цутгалан', 40, GOLD)}` };
 })();
