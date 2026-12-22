@@ -8,6 +8,7 @@ const IMG={
  naadam2:{"f": "naadam2.jpg", "w": 1920, "h": 1104, "c": "Зураг: Wikimedia Commons · Orgio89 · CC BY-SA 3.0", "cap": "Наадмын бөхчүүд, 2014", "pos": "50% 82%"},
  hakuho_dohyoiri:{"f": "hakuho_dohyoiri.jpg", "w": 1920, "h": 1275, "c": "Зураг: Wikimedia Commons · Edomura no Tokuzo · CC BY-SA 3.0", "cap": "Хакүхогийн дэвжээнд гарах ёслол, Рёгокү Кокүгикан, 2012", "pos": "50% 50%"},
  asa_hakuho_2008:{"f": "asa_hakuho_2008.jpg", "w": 960, "h": 640, "c": "Зураг: Wikimedia Commons · Morio · CC BY-SA 3.0", "cap": "Асашёрюү, Хакүхо хоёр, 2008 оны 5-р сарын башё", "pos": "50% 50%"},
+ asashoryu:{"f": "asashoryu.jpg", "w": 330, "h": 549, "c": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0", "cap": "Асашёрюү (Д. Дагвадорж), 2009 оны 5-р сарын башё", "pos": "50% 18%"},
  asashoryu_dohyoiri:{"f": "asashoryu_dohyoiri.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0", "cap": "Асашёрюүгийн дэвжээнд гарах ёслол, 2008 оны 1-р сар", "pos": "50% 50%"},
  hakuho_portrait:{"f": "hakuho_portrait.jpg", "w": 1280, "h": 2215, "c": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0", "cap": "Хакүхо, 2012 оны 1-р сар", "pos": "50% 10%"},
  kyokutenho:{"f": "kyokutenho.jpg", "w": 1920, "h": 1440, "c": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0", "cap": "Кёкүтэнхо Ерөнхий сайдын цом гардаж буй нь, 2012 оны 5-р сар", "pos": "74% 40%"},
@@ -234,7 +235,7 @@ c2b3(t,d,si){
 // 3 First yokozuna
 c3b0(t,d,si){
   const td=W(si,'дагвадорж'),ta=W(si,'арван'),ts=W(si,'ахлах'),tas=W(si,'асашёрюү');
-  let h=PH('asashoryu',1250,180,520,640,(t+0.1)/0.5,t/d);
+  let h=PH('asashoryu',1310,180,400,640,(t+0.1)/0.5,t/d);
   h+=META(114,180,'ДОЛГОРСҮРЭНГИЙН ДАГВАДОРЖ',(t-td+0.3)/0.4,28);
   h+=V.stat(110,230,(t-ta)/0.45,{meta:'1997 ОН',v:'16',unit:'настай',col:'#fff',fs:150});
   h+=TAG(110,470,'→ Японы ахлах сургууль (Мэйтокү Гижүкү)',(t-ts)/0.4,34,'#fff');
