@@ -1,33 +1,33 @@
 {
- "takenAt": "2026-12-22T10:26+08:00",
+ "takenAt": "2026-12-22T12:19+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 0,
-   "views_text": "0",
-   "ago": "1 min ago"
+   "views": 39,
+   "views_text": "39",
+   "ago": "1h ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 164,
-   "views_text": "164",
-   "ago": "14h ago"
+   "views": 257,
+   "views_text": "257",
+   "ago": "16h ago"
   },
   {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
-   "views": 500,
-   "views_text": "500",
-   "ago": "22h ago"
+   "views": 518,
+   "views_text": "518",
+   "ago": "1d ago"
   },
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 365,
-   "views_text": "365",
+   "views": 368,
+   "views_text": "368",
    "ago": "1d ago"
   },
   {
@@ -40,15 +40,15 @@
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 2200,
-   "views_text": "2.2K",
+   "views": 2300,
+   "views_text": "2.3K",
    "ago": "1d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
-   "views": 5600,
-   "views_text": "5.6K",
+   "views": 5700,
+   "views_text": "5.7K",
    "ago": "2d ago"
   },
   {
@@ -56,7 +56,7 @@
    "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
    "views": 15000,
    "views_text": "15K",
-   "ago": "2d ago"
+   "ago": "3d ago"
   },
   {
    "id": "uv0cQ8Ad0Lc",
@@ -77,13 +77,13 @@
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
    "views": 92,
    "views_text": "92",
-   "ago": "3d ago"
+   "ago": "4d ago"
   },
   {
    "id": "XCtJH4cO5ww",
    "title": "Монгол төгрөг яагаад сулардаг вэ? 💵",
-   "views": 958,
-   "views_text": "958",
+   "views": 1000,
+   "views_text": "1K",
    "ago": "4d ago"
   },
   {
@@ -110,8 +110,8 @@
   {
    "id": "n_YX-QUHgmU",
    "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 716,
-   "views_text": "716",
+   "views": 725,
+   "views_text": "725",
    "ago": "6d ago"
   },
   {
@@ -150,8 +150,8 @@
   {
    "id": "HnW6kABFvsw",
    "title": "Монгол далайд гарцтай байсан бол? 🌊",
-   "views": 48,
-   "views_text": "48 views"
+   "views": 50,
+   "views_text": "50 views"
   }
  ]
 }
