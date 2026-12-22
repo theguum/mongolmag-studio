@@ -1,6 +1,6 @@
 {
- "takenAt": "2026-12-22T04:10:00Z",
- "hasNextPage": false,
+ "takenAt": "2026-12-22T22:30+08:00",
+ "hasNextPage": true,
  "posts": [
   {
    "id": "6b1f23055764005428a64966",
@@ -1240,8 +1240,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2381564de1011d2900d723",
@@ -1253,8 +1252,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2381554de1011d2900d722",
@@ -1266,8 +1264,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b260982d0c4ec9f2a37b937",
@@ -1279,8 +1276,7 @@
    "media": "",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b263f3295ae9d97ce93676d",
@@ -1292,8 +1288,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2631cfdc64acef9fd0d381",
@@ -1305,8 +1300,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2609ff46e52584dc09ad58",
@@ -1318,8 +1312,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2388c7df101201b0dd47a6",
@@ -1331,8 +1324,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2388c6f2e4ce8c6e684130",
@@ -1344,8 +1336,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b267ce18a12074f8cefceff",
@@ -1357,8 +1348,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b266e14dc64acef9fd0e20f",
@@ -1370,8 +1360,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b23cdcf03594a9e02eb5898",
@@ -1383,8 +1372,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b23cdce03594a9e02eb5893",
@@ -1396,8 +1384,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b26645da4948ed20d027780",
@@ -1409,8 +1396,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "https://www.youtube.com/watch?v=cbHpT-57ZRY",
-   "carried": true
+   "url": "https://www.youtube.com/watch?v=cbHpT-57ZRY"
   },
   {
    "id": "6b25d0502b6ec5ec494bad91",
@@ -1422,8 +1408,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d04f9707a66600587be7",
@@ -1435,8 +1420,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b267ce18a12074f8cefcf00",
@@ -1448,8 +1432,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b266e14dc64acef9fd0e210",
@@ -1461,8 +1444,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b266bd91139c4208f7ac97b",
@@ -1474,8 +1456,7 @@
    "media": "video",
    "fault": "",
    "via": "network",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b266edea35e6e409dbf66af",
@@ -1487,8 +1468,7 @@
    "media": "",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b26bd8bc7a6e541bdd98c5d",
@@ -1500,8 +1480,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b26bd95425e7504c44a4ecd",
@@ -1513,8 +1492,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b26b82b7e60991f2d63bfa3",
@@ -1524,10 +1502,9 @@
    "sentAt": null,
    "title": "Чиний зүрх өдөрт 100 000 удаа цохилж, 7 000 литр цус шахдаг.",
    "media": "video",
-   "fault": "The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.",
+   "fault": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d053f769fff11517ca7f",
@@ -1539,8 +1516,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0520f5247b3d5a0586a",
@@ -1552,8 +1528,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0519707a66600587c17",
@@ -1565,8 +1540,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0506bf2cf66f5e39383",
@@ -1578,8 +1552,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0532b6ec5ec494bb022",
@@ -1591,8 +1564,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0532b6ec5ec494bafd0",
@@ -1604,8 +1576,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b27994c785b45c30d76dd9d",
@@ -1677,8 +1648,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0546bf2cf66f5e3975f",
@@ -1690,8 +1660,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b27bf555f3909f457c32564",
@@ -1751,8 +1720,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25d0519707a6660058816e",
@@ -1764,8 +1732,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b27c411a64382f7e909a865",
@@ -1813,8 +1780,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25f3c5a35e6e409d980ec4",
@@ -1826,8 +1792,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b25f3c54d1fecd24a81159d",
@@ -1839,8 +1804,7 @@
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b28be177aea77d18e91828f",
@@ -1953,106 +1917,50 @@
   {
    "id": "6b2661a6a35e6e409dbaa6a0",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-21T04:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-21T04:31:59.821Z",
    "title": "Асаах товчны тэмдэг бол 1 ба 0 хоёр тоо.",
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2661a6a35e6e409dbaa69f",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-21T04:30:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-21T04:30:29.582Z",
    "title": "Асаах товчны тэмдэг бол 1 ба 0 хоёр тоо.",
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
-  },
-  {
-   "id": "6b2661a7b69b913abbbd871c",
-   "channel": "instagram",
-   "status": "scheduled",
-   "dueAt": "2026-12-21T07:00:00.000Z",
-   "sentAt": null,
-   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
-   "media": "video",
-   "fault": "",
-   "via": "buffer",
-   "url": "",
-   "carried": true
-  },
-  {
-   "id": "6b2661a726775268ff460422",
-   "channel": "facebook",
-   "status": "scheduled",
-   "dueAt": "2026-12-21T07:00:00.000Z",
-   "sentAt": null,
-   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
-   "media": "video",
-   "fault": "",
-   "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2661a8b69b913abbbd871d",
    "channel": "instagram",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-21T10:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-21T10:05:39.942Z",
    "title": "Анхны баркодоор зарагдсан бараа бол бохь. Монголын код 865.",
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b2661a726775268ff460423",
    "channel": "facebook",
-   "status": "scheduled",
+   "status": "sent",
    "dueAt": "2026-12-21T10:00:00.000Z",
-   "sentAt": null,
+   "sentAt": "2026-12-21T10:02:58.898Z",
    "title": "Анхны баркодоор зарагдсан бараа бол бохь. Монголын код 865.",
    "media": "video",
    "fault": "",
    "via": "buffer",
-   "url": "",
-   "carried": true
-  },
-  {
-   "id": "6b266ee626775268ff4aabb1",
-   "channel": "instagram",
-   "status": "scheduled",
-   "dueAt": "2026-12-21T11:30:00.000Z",
-   "sentAt": null,
-   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
-   "media": "video",
-   "fault": "",
-   "via": "buffer",
-   "url": "",
-   "carried": true
-  },
-  {
-   "id": "6b266ee5d0c4ec9f2a5983c2",
-   "channel": "facebook",
-   "status": "scheduled",
-   "dueAt": "2026-12-21T11:30:00.000Z",
-   "sentAt": null,
-   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
-   "media": "video",
-   "fault": "",
-   "via": "buffer",
-   "url": "",
-   "carried": true
+   "url": ""
   },
   {
    "id": "6b29139613a2056be67553ce",
@@ -2103,6 +2011,30 @@
    "url": ""
   },
   {
+   "id": "6b2661a7b69b913abbbd871c",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-21T22:00:00.000Z",
+   "sentAt": "2026-12-21T22:08:15.566Z",
+   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2661a726775268ff460422",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-21T22:00:00.000Z",
+   "sentAt": "2026-12-21T22:02:55.185Z",
+   "title": "Дэлхийн бүх тахь ердөө 12 тахиас гаралтай 🐴",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
    "id": "6b29df6157f52dcb11f13687",
    "channel": "youtube",
    "status": "sent",
@@ -2146,6 +2078,54 @@
    "sentAt": "2026-12-22T03:34:37.211Z",
    "title": "Найман зуу орчим жилийн өмнө Их Монгол Улсын нийслэл Хархорум өнөөдрийн Өвөрхангайд байжээ. Хотоос нь чулуун яст мэлхий, туурь л үлдсэн.",
    "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2a4411e3ab778012d1404c",
+   "channel": "youtube",
+   "status": "sent",
+   "dueAt": "2026-12-22T09:33:07.000Z",
+   "sentAt": "2026-12-22T09:33:07.000Z",
+   "title": "12-р сарын 22 бол жилийн хамгийн богино өдөр. Монголчууд яг энэ өдрөөс есөн удаагийн есөн хоног буюу 81 хоногийн тоолол эхлүүлдэг. Үүнийг есөн ес гэнэ. «Нэрмэл архи хөлдөнө», «гунан үхрийн эвэр хөлдөнө», «нал шал болно» гээд ес бүр өөрийн хэллэгтэй. Термометр ч, цаг уурын мэдээ ч байгаагүй үед бий болсон энэ тоолол бодит хүйтэнтэй хэр таардаг вэ? Улаанбаатарын 30 жилийн дундаж температуртай тулгаж үзлээ. Мөн хамгийн богино өдөр яагаад хамгийн хүйтэн өдөр биш байдаг, малчид энэ тооллыг өвлийн хуанли болгон яаж ашигладаг байсныг энгийнээр тайлбарлалаа.",
+   "media": "video",
+   "fault": "",
+   "via": "network",
+   "url": "https://www.youtube.com/watch?v=qSMhrnsitvI"
+  },
+  {
+   "id": "6b266ee626775268ff4aabb1",
+   "channel": "instagram",
+   "status": "sent",
+   "dueAt": "2026-12-22T10:00:00.000Z",
+   "sentAt": "2026-12-22T10:05:26.848Z",
+   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b266ee5d0c4ec9f2a5983c2",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-22T10:00:00.000Z",
+   "sentAt": "2026-12-22T10:02:21.166Z",
+   "title": "Бүх карт 85.6 × 54 мм. Шугамгүй үед картаа ашиглаарай.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2a7ad7ccfad1b20c60f86b",
+   "channel": "facebook",
+   "status": "sent",
+   "dueAt": "2026-12-22T13:27:51.805Z",
+   "sentAt": "2026-12-22T13:27:55.732Z",
+   "title": "12-р сарын 22-ноос монголчууд 9 × 9 = 81 хоног тоолдог. «Нэрмэл архи хөлдөнө», «гунан үхрийн эвэр хөлдөнө», «нал шал болно»… Термометргүй үеийн энэ тоолол өнөөдрийн хэмжилттэй хэр таардаг вэ?",
+   "media": "",
    "fault": "",
    "via": "buffer",
    "url": ""
@@ -2397,6 +2377,30 @@
    "dueAt": "2026-12-26T22:00:00.000Z",
    "sentAt": null,
    "title": "Чи энэ нэрийг мэддэг байсан уу? 👇",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2a7e67cc1f5b7f825218cb",
+   "channel": "instagram",
+   "status": "scheduled",
+   "dueAt": "2026-12-27T10:00:00.000Z",
+   "sentAt": null,
+   "title": "USB тэмдгийн гурван үзүүр дугуй, гурвалжин, дөрвөлжин: нэг залгуурт олон төрлийн төхөөрөмж холбогдоно гэсэн санаа гэдэг.",
+   "media": "video",
+   "fault": "",
+   "via": "buffer",
+   "url": ""
+  },
+  {
+   "id": "6b2a7e64f1249cda282920f1",
+   "channel": "facebook",
+   "status": "scheduled",
+   "dueAt": "2026-12-27T10:00:00.000Z",
+   "sentAt": null,
+   "title": "USB тэмдгийн гурван үзүүр дугуй, гурвалжин, дөрвөлжин: нэг залгуурт олон төрлийн төхөөрөмж холбогдоно гэсэн санаа гэдэг.",
    "media": "video",
    "fault": "",
    "via": "buffer",
