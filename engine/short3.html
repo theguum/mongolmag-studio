@@ -131,7 +131,7 @@ let S,T,chunks,trig;
 const W=(si,prefix,n=0)=>{const a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));return a.length?a[Math.min(n,a.length-1)].r:0};
 window.setup=(script,timing)=>{
   S=script;T=timing;
-  document.getElementById('meta').textContent=`${S.series.toUpperCase()} · №${S.id.slice(0,3)}`;
+  document.getElementById('meta').textContent=S.label?S.label.toUpperCase():`${S.series.toUpperCase()} · №${S.id.slice(0,3)}`;
   T.end=T.duration+0.8;
   trig=T.scenes.map((sc,i)=>{const e=i+1<T.scenes.length?T.scenes[i+1].start:T.end;
     return T.words.filter(w=>w.s>=sc.start-0.01&&w.s<e).map(w=>({w:w.w,r:w.s-sc.start}))});
