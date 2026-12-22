@@ -6,10 +6,16 @@ const IMGDIR='../../episodes/L024-sumo/img/';
 const IMG={
  naadam1:{"f": "naadam1.jpg", "w": 1920, "h": 1281, "c": "Зураг: Wikimedia Commons · Marcin Konsek · CC BY-SA 4.0", "cap": "Наадмын бөх, Төв цэнгэлдэх хүрээлэн, Улаанбаатар, 2010", "pos": "50% 88%"},
  naadam2:{"f": "naadam2.jpg", "w": 1920, "h": 1104, "c": "Зураг: Wikimedia Commons · Orgio89 · CC BY-SA 3.0", "cap": "Наадмын бөхчүүд, 2014", "pos": "50% 82%"},
+ hakuho_dohyoiri:{"f": "hakuho_dohyoiri.jpg", "w": 1920, "h": 1275, "c": "Зураг: Wikimedia Commons · Edomura no Tokuzo · CC BY-SA 3.0", "cap": "Хакүхогийн дэвжээнд гарах ёслол, Рёгокү Кокүгикан, 2012", "pos": "50% 50%"},
  asa_hakuho_2008:{"f": "asa_hakuho_2008.jpg", "w": 960, "h": 640, "c": "Зураг: Wikimedia Commons · Morio · CC BY-SA 3.0", "cap": "Асашёрюү, Хакүхо хоёр, 2008 оны 5-р сарын башё", "pos": "50% 50%"},
  asashoryu_dohyoiri:{"f": "asashoryu_dohyoiri.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0", "cap": "Асашёрюүгийн дэвжээнд гарах ёслол, 2008 оны 1-р сар", "pos": "50% 50%"},
+ hakuho_portrait:{"f": "hakuho_portrait.jpg", "w": 1280, "h": 2215, "c": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0", "cap": "Хакүхо, 2012 оны 1-р сар", "pos": "50% 10%"},
  kyokutenho:{"f": "kyokutenho.jpg", "w": 1920, "h": 1440, "c": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0", "cap": "Кёкүтэнхо Ерөнхий сайдын цом гардаж буй нь, 2012 оны 5-р сар", "pos": "74% 40%"},
+ kyokushuzan:{"f": "kyokushuzan.jpg", "w": 1280, "h": 1919, "c": "Зураг: Wikimedia Commons · Bisuketto · CC BY-SA 3.0", "cap": "Кёкүшюзан, 2006 оны 11-р сар", "pos": "50% 20%"},
  hoshoryu:{"f": "hoshoryu.jpg", "w": 960, "h": 1440, "c": "Зураг: Wikimedia Commons · A2B48 · CC BY 4.0", "cap": "Хошёрюүгийн их аваргын ёслол, 2025 оны 11-р сар", "pos": "50% 22%"},
+ onosato:{"f": "onosato.jpg", "w": 1920, "h": 1511, "c": "Зураг: Wikimedia Commons · TSUBAME98 · CC BY-SA 4.0", "cap": "Оносато, 2025 оны 7-р сар", "pos": "50% 30%"},
+ keiko:{"f": "keiko.jpg", "w": 1920, "h": 1275, "c": "Зураг: Wikimedia Commons · Edomura no Tokuzo · CC BY-SA 4.0", "cap": "Их аваргуудын нээлттэй бэлтгэл, Токио, 2017", "pos": "50% 50%"},
+ asashoryu_fight:{"f": "asashoryu_fight.jpg", "w": 960, "h": 790, "c": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0", "cap": "Асашёрюү — Котошогикү, 2008 оны 1-р сар", "pos": "50% 50%"},
 };
 // @IMG-END
 const _src=im=>IMGDIR+im.f;
@@ -37,7 +43,7 @@ const LT=(x,y,txt,k,fs=40,o={})=>`<div class="a lt" style="left:${x}px;top:${y}p
 const META=(x,y,txt,k,fs=24,col=GOLD)=>`<div class="a meta" style="left:${x}px;top:${y}px;font-size:${fs}px;color:${col};white-space:nowrap;${ap(k)}">${txt}</div>`;
 const ICARD=(x,y,w,h,k,e,l,s,col,es=130)=>V.card(x,y,w,h,k,`<div style="position:absolute;left:0;right:0;top:${h*.1}px;text-align:center;font-size:${es}px;line-height:1">${e}</div><div class="bd" style="position:absolute;left:0;right:0;top:${h*.1+es+22}px;text-align:center;font-size:${Math.min(46,(w-40)/(l.length*.78)).toFixed(1)}px;white-space:nowrap">${l}</div>${s?`<div class="lt" style="position:absolute;left:0;right:0;top:${h*.1+es+82}px;text-align:center;font-size:28px;opacity:.8">${s}</div>`:''}`,34,`box-shadow:inset 0 0 0 2px ${col}55,0 0 50px ${col}22`);
 // numbered reason card (no emoji): big numeral + label + sub
-const NCARD=(x,y,w,h,k,n,l,s,col)=>V.card(x,y,w,h,k,`<div class="bd" style="position:absolute;left:28px;top:14px;font-size:${h*.42}px;line-height:1;${V.grad(col)}">${n}</div><div class="bd" style="position:absolute;left:30px;right:20px;top:${h*.56}px;font-size:${Math.min(38,(w-56)/(l.length*.72)).toFixed(1)}px;white-space:nowrap">${l}</div><div class="lt" style="position:absolute;left:30px;right:10px;top:${h*.56+50}px;font-size:${Math.min(25,(w-44)/(s.length*.6)).toFixed(1)}px;opacity:.82;white-space:nowrap">${s}</div>`,30,`box-shadow:inset 0 0 0 2px ${col}66,0 0 50px ${col}22`);
+const NCARD=(x,y,w,h,k,n,l,s,col)=>V.card(x,y,w,h,k,`<div class="bd" style="position:absolute;left:28px;top:14px;font-size:${h*.42}px;line-height:1;${V.grad(col)}">${n}</div><div class="bd" style="position:absolute;left:30px;right:20px;top:${h*.56}px;font-size:${Math.min(38,(w-56)/(l.length*.72)).toFixed(1)}px;white-space:nowrap">${l}</div><div class="lt" style="position:absolute;left:30px;right:10px;top:${h*.56+50}px;font-size:${Math.min(25,(w-48)/(s.length*.76)).toFixed(1)}px;opacity:.82;white-space:nowrap">${s}</div>`,30,`box-shadow:inset 0 0 0 2px ${col}66,0 0 50px ${col}22`);
 // reason header: numeral in a ring + title
 const RHEAD=(t,n,title,k,col=GOLD)=>`<div class="a" style="left:110px;top:170px;display:flex;align-items:center;gap:30px;${ap(k)}"><div class="bd" style="width:150px;height:150px;border-radius:50%;box-shadow:inset 0 0 0 5px ${col},0 0 50px ${col}55;display:flex;align-items:center;justify-content:center;font-size:96px;color:${col};background:rgba(0,0,0,.45)">${n}</div><div><div class="meta" style="font-size:26px;color:${col}">ШАЛТГААН ${n} / 4</div><div class="bd" style="font-size:84px;line-height:1.05;white-space:nowrap;margin-top:6px;${V.white}">${title}</div></div></div>`;
 // sumo wrestler pictogram (side view). (x,y) = feet centre, s = height; o.rx body half-width (34 = rikishi, 15 = slim boy)
@@ -86,7 +92,7 @@ Object.assign(SC,{
 // 0 Intro
 c0b0(t,d,si){
   const ta=W(si,'арван'),tk=W(si,'жаран'),tj=W(si,'японд'),tn=W(si,'нэг'),th=W(si,'хэтэрхий');
-  let h=FULLS(t,d,[[FIRST('kokugikan','keiko','hakuho_dohyoiri'),0,{op:.5,cred:true}]],'d');
+  const bg0=FIRST('kokugikan','keiko','hakuho_dohyoiri');let h=FULLS(t,d,[[bg0,0,{op:.42,cap:bg0=='hakuho_dohyoiri'?'Сүмогийн дэвжээ, Токио':undefined}]],'d');
   h+=META(110,170,'ЯПОН · 2000 ОНЫ ӨВӨЛ',(t-0.1)/0.4,30);
   h+=V.stat(110,230,(t-ta)/0.45,{v:'15',unit:'настай',col:'#fff',fs:150});
   h+=V.stat(110,440,(t-tk)/0.45,{v:'62',unit:'кг',col:GOLD,fs:230});
@@ -101,7 +107,7 @@ c0b0(t,d,si){
 },
 c0b1(t,d,si){
   const ts=W(si,'сүүлчийн'),tt=W(si,'тэр'),tk=W(si,'хакүхо'),td=W(si,'дөчин'),tu=W(si,'түрүүлсэн');
-  let h=BGF(t,d,[['hakuho_dohyoiri',0,{z0:1.04,z1:1.12}]],'l',()=>RIKI(1400,820,620,GOLD,(t+0.1)/0.6,{glow:30})+V.emo(1640,200,170,'🏆',(t-td)/0.5,{glow:'rgba(255,210,26,.25)'}));
+  let h=BGF(t,d,[['hakuho_dohyoiri',0,{z0:1.12,z1:1.18,x0:4,x1:5.5}]],'l',()=>RIKI(1400,820,620,GOLD,(t+0.1)/0.6,{glow:30})+V.emo(1640,200,170,'🏆',(t-td)/0.5,{glow:'rgba(255,210,26,.25)'}));
   h+=TAG(110,170,'2000.12.24 — сүүлчийн өдөр',(t-ts)/0.4,36,'#fff');
   h+=TAG(110,262,'Нэг дэвжээ авахаар болов',(t-ts-1.0)/0.4,36,GREEN);
   h+=META(114,372,'ХОЖИМ · №69 ИХ АВАРГА',(t-tk+0.2)/0.4,26);
@@ -269,15 +275,15 @@ c4b0(t,d,si){
 },
 c4b1(t,d,si){
   const t2=W(si,'хоёр'),ta=W(si,'арван'),td=W(si,'дөчин'),tm=W(si,'мянга',1),th=W(si,'хоёулаа');
-  let h=META(110,160,'ДЭЭД ЗИНДААНЫ ТҮРҮҮНИЙ ТОО · БҮХ ЦАГ ҮЕ',(t-td+0.3)/0.4,26);
-  const rows=[[`${FLAG(1,34)} Хакүхо`,45,k=>String(Math.round(45*k)),GOLD,td],['Тайхо',32,k=>String(Math.round(32*k)),'#8d8d99',td+0.25],['Чиёнофүжи',31,k=>String(Math.round(31*k)),'#8d8d99',td+0.45],
-    [`${FLAG(1,34)} Асашёрюү`,25,k=>String(Math.round(25*k)),GOLD,td+0.65],['Китаноүми',24,k=>String(Math.round(24*k)),'#8d8d99',td+0.85],['Таканохана',22,k=>String(Math.round(22*k)),'#8d8d99',td+1.05]];
+  let h=META(110,160,'ДЭЭД ЗИНДААНЫ ТҮРҮҮНИЙ ТОО · БҮХ ЦАГ ҮЕ',(t-0.15)/0.4,26);
+  const rows=[[`${FLAG(1,34)} Хакүхо`,45,k=>String(Math.round(45*k)),GOLD,td],['Тайхо',32,k=>String(Math.round(32*k)),'#8d8d99',0.4],['Чиёнофүжи',31,k=>String(Math.round(31*k)),'#8d8d99',0.6],
+    [`${FLAG(1,34)} Асашёрюү`,25,k=>String(Math.round(25*k)),GOLD,0.8],['Китаноүми',24,k=>String(Math.round(24*k)),'#8d8d99',1.0],['Таканохана',22,k=>String(Math.round(22*k)),'#8d8d99',1.2]];
   h+=V.bars(t,110,206,1180,rows,45,{lw:330,rh:100,vw:130,lf:36,vf:50});
   h+=V.stat(1390,200,(t-t2)/0.45,{meta:'№69 ИХ АВАРГА',v:'2007',unit:'',col:'#fff',fs:110});
   h+=TAG(1390,372,'14 жил оргилд',(t-ta)/0.4,34,GOLD);
   h+=V.stat(1390,480,(t-tm)/0.45,{meta:'НИЙТ ЯЛАЛТ',v:'1 187',unit:'',col:GOLD,fs:120});
   h+=TAG(1390,690,'Хоёулаа дээд амжилт',(t-th)/0.4,30,GOLD);
-  h+=META(110,826,'Эх сурвалж: Японы сүмогийн холбоо · Guinness World Records (2021)',(t-td-1.2)/0.4,20,'rgba(255,255,255,.6)');
+  h+=META(110,826,'Эх сурвалж: Японы сүмогийн холбоо · Guinness World Records (2021)',(t-1.6)/0.4,20,'rgba(255,255,255,.6)');
   return h;
 },
 c4b2(t,d,si){
@@ -384,6 +390,12 @@ c6b1(t,d,si){
 c6b2(t,d,si){
   const t25=W(si,'хоёр'),tah=W(si,'ахын'),tb=W(si,'бямбасүрэн'),to=W(si,'оносато'),tod=W(si,'одоо');
   let h=V.txt(110,160,'2025',(t-t25+0.2)/0.45,{col:'#fff',fs:150});
+  { // opening seconds: moving timeline 1992 → 2025, fades when the cards come in
+    const fo=1-eo(clamp((t-tb+0.5)/0.5)); if(fo>0){const kk=eo(clamp((t-0.1)/Math.max(1.5,t25-0.2))),P=[[1992,'6 хүү'],[1996,'Кёкүшюзан'],[2003,'№68'],[2007,'№69'],[2012,'№70'],[2014,'№71'],[2021,'№73'],[2025,'№74']];
+      h+=`<div class="a" style="inset:0;opacity:${fo.toFixed(3)}">`+V.txt(110,400,'ТҮҮХ ҮРГЭЛЖИЛЖ БАЙНА',(t-0.1)/0.45,{col:GOLD,fs:104})
+       +SVGF(`<line x1="130" y1="640" x2="1790" y2="640" stroke="rgba(255,255,255,.16)" stroke-width="6" stroke-linecap="round"/><line x1="130" y1="640" x2="${(130+1660*kk).toFixed(1)}" y2="640" stroke="${GOLD}" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 10px ${GOLD})"/>`
+        +P.map(([y,l])=>{const x=130+1660*(y-1992)/33,o=clamp((kk-(y-1992)/33)*12+0.2);return `<g opacity="${o.toFixed(3)}"><circle cx="${x.toFixed(1)}" cy="640" r="13" fill="${GOLD}" stroke="#000" stroke-width="3"/><text x="${x.toFixed(1)}" y="700" fill="#fff" font-size="30" font-weight="800" text-anchor="middle">${y}</text><text x="${x.toFixed(1)}" y="596" fill="rgba(255,255,255,.8)" font-size="24" font-weight="600" text-anchor="middle">${l}</text></g>`}).join(''))+`</div>`;}
+  }
   const pc=(key,x,k,no,nm,sub,date,m)=>{const im=IMG[key],col=m?GOLD:'#fff';
     return V.card(x,340,820,470,k,`${im?`<div style="position:absolute;left:20px;top:20px;width:330px;height:430px;border-radius:18px;overflow:hidden;background:#111"><img src="${_src(im)}" style="width:100%;height:100%;object-fit:cover;object-position:${im.pos||'50% 30%'}"></div>`:`<div style="position:absolute;left:20px;top:20px;width:330px;height:430px;border-radius:18px;background:radial-gradient(closest-side at 50% 60%,${m?GOLD+'33':'rgba(255,255,255,.16)'},rgba(255,255,255,.04) 80%)"></div>${RIKI(185,410,290,m?GOLD:'#e9e9f0',1,{glow:14})}`}
       <div class="meta" style="position:absolute;left:384px;top:36px;font-size:26px;color:${col}">№${no} ИХ АВАРГА</div>

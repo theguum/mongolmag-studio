@@ -16,6 +16,14 @@
   "credit_line": "Зураг: Wikimedia Commons · Orgio89 · CC BY-SA 3.0"
  },
  {
+  "file": "img/hakuho_dohyoiri.jpg",
+  "subject": "Хакүхогийн дэвжээнд гарах ёслол, Рёгокү Кокүгикан, 2012",
+  "author": "Edomura no Tokuzo",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:両国国技館ー１.JPG",
+  "credit_line": "Зураг: Wikimedia Commons · Edomura no Tokuzo · CC BY-SA 3.0"
+ },
+ {
   "file": "img/asa_hakuho_2008.jpg",
   "subject": "Асашёрюү, Хакүхо хоёр, 2008 оны 5-р сарын башё",
   "author": "Morio",
@@ -32,6 +40,14 @@
   "credit_line": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0"
  },
  {
+  "file": "img/hakuho_portrait.jpg",
+  "subject": "Хакүхо, 2012 оны 1-р сар",
+  "author": "FourTildes",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hakuho_2012_January.JPG",
+  "credit_line": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0"
+ },
+ {
   "file": "img/kyokutenho.jpg",
   "subject": "Кёкүтэнхо Ерөнхий сайдын цом гардаж буй нь, 2012 оны 5-р сар",
   "author": "FourTildes",
@@ -40,11 +56,43 @@
   "credit_line": "Зураг: Wikimedia Commons · FourTildes · CC BY-SA 3.0"
  },
  {
+  "file": "img/kyokushuzan.jpg",
+  "subject": "Кёкүшюзан, 2006 оны 11-р сар",
+  "author": "Bisuketto",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyokushuuzan2006.11.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · Bisuketto · CC BY-SA 3.0"
+ },
+ {
   "file": "img/hoshoryu.jpg",
   "subject": "Хошёрюүгийн их аваргын ёслол, 2025 оны 11-р сар",
   "author": "A2B48",
   "license": "CC BY 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Hoshoryu20251123.jpg",
   "credit_line": "Зураг: Wikimedia Commons · A2B48 · CC BY 4.0"
+ },
+ {
+  "file": "img/onosato.jpg",
+  "subject": "Оносато, 2025 оны 7-р сар",
+  "author": "TSUBAME98",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Onosato-20250721.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · TSUBAME98 · CC BY-SA 4.0"
+ },
+ {
+  "file": "img/keiko.jpg",
+  "subject": "Их аваргуудын нээлттэй бэлтгэл, Токио, 2017",
+  "author": "Edomura no Tokuzo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yokoduna_Keiko_Soken-19.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · Edomura no Tokuzo · CC BY-SA 4.0"
+ },
+ {
+  "file": "img/asashoryu_fight.jpg",
+  "subject": "Асашёрюү — Котошогикү, 2008 оны 1-р сар",
+  "author": "Eckhard Pecher",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Asashoryu_fight_Jan08.JPG",
+  "credit_line": "Зураг: Wikimedia Commons · Eckhard Pecher · CC BY 3.0"
  }
 ]

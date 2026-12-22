@@ -5,7 +5,7 @@ Usage: python3 -I episodes/L024-sumo/img_manifest.py [--desc]
 import json, os, re, sys
 from PIL import Image
 EP = os.path.dirname(os.path.abspath(__file__)); IMG = os.path.join(EP, "img"); SCN = os.path.join(EP, "scenes.js")
-POS = {"hakuho_portrait": "50% 22%", "asashoryu": "50% 18%", "kyokushuzan": "50% 20%", "hoshoryu": "50% 22%", "onosato": "50% 30%", "kyokutenho": "74% 40%", "kokugikan": "50% 60%", "naadam1": "50% 88%", "naadam2": "50% 82%"}
+POS = {"hakuho_portrait": "50% 10%", "asashoryu": "50% 18%", "kyokushuzan": "50% 20%", "hoshoryu": "50% 22%", "onosato": "50% 30%", "kyokutenho": "74% 40%", "kokugikan": "50% 60%", "naadam1": "50% 88%", "naadam2": "50% 82%"}
 rows = json.load(open(os.path.join(IMG, "credits.json")))
 out = []
 for e in rows:
