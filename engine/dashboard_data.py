@@ -34,10 +34,10 @@ LABEL = {"fb": "Facebook", "ig": "Instagram", "yt": "YouTube"}
 WORD = {"sent": "published", "scheduled": "scheduled", "sending": "scheduled", "error": "error",
         "draft": "ready", "needs_approval": "ready"}
 UB = datetime.timezone(datetime.timedelta(hours=8))  # Asia/Ulaanbaatar, зуны цаггүй
-LONG = re.compile(r"[LN]\d{3}")
+LONG = re.compile(r"[LNA]\d{3}")
 POST_ID = re.compile(r"\b6b[0-9a-f]{22}\b")
 VIDEO_ID = re.compile(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|shorts/))([A-Za-z0-9_-]{11})")
-CODE_IN_KEY = re.compile(r"(?<![A-Za-z0-9/:])(\d{3}(?:-[a-z0-9-]+)?|[LN]\d{3}[a-z]?(?:-[a-z0-9-]+)?)(?![\w:])")
+CODE_IN_KEY = re.compile(r"(?<![A-Za-z0-9/:])(\d{3}(?:-[a-z0-9-]+)?|[LNA]\d{3}[a-z]?(?:-[a-z0-9-]+)?)(?![\w:])")
 
 
 def load(*parts):

@@ -95,7 +95,7 @@
   {
    "code": "L018",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-06",
    "time": "09:09",
    "stage": "ready",
@@ -112,11 +112,11 @@
   {
    "code": "L019",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-24",
    "time": "08:30",
-   "stage": "ready",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "stage": "scheduled",
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L019",
@@ -128,11 +128,11 @@
   {
    "code": "L020",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-25",
    "time": "08:33",
-   "stage": "ready",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "stage": "scheduled",
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L020",
@@ -144,7 +144,7 @@
   {
    "code": "L021",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-07",
    "time": "09:12",
    "stage": "ready",
@@ -160,11 +160,11 @@
   {
    "code": "A002",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-27",
    "time": "08:39",
-   "stage": "ready",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "stage": "scheduled",
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "A002",
@@ -176,11 +176,11 @@
   {
    "code": "N002",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-28",
    "time": "08:42",
-   "stage": "ready",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "stage": "scheduled",
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "N002",
@@ -192,11 +192,11 @@
   {
    "code": "A003",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-31",
    "time": "08:51",
-   "stage": "ready",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "stage": "scheduled",
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "A003",
@@ -208,7 +208,7 @@
   {
    "code": "N003",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-04",
    "time": "09:03",
    "stage": "ready",
@@ -225,7 +225,7 @@
   {
    "code": "A004",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-05",
    "time": "09:06",
    "stage": "planned",
@@ -241,12 +241,12 @@
   {
    "code": "L022",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-26",
    "time": "08:36",
-   "stage": "ready",
+   "stage": "scheduled",
    "title": "Монгол морь яагаад жижигхэн мөртлөө дэлхийг байлдан дагуулсан бэ?",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L022",
@@ -258,7 +258,7 @@
   {
    "code": "L023",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-08",
    "time": "09:15",
    "stage": "ready",
@@ -275,7 +275,7 @@
   {
    "code": "L024",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-09",
    "time": "09:18",
    "stage": "ready",
@@ -292,7 +292,7 @@
   {
    "code": "L025",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-28",
    "time": "09:00",
    "stage": "ready",
@@ -302,7 +302,7 @@
   {
    "code": "L026",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-10",
    "time": "09:21",
    "stage": "ready",
@@ -358,12 +358,12 @@
   {
    "code": "L027",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-29",
    "time": "08:45",
-   "stage": "ready",
+   "stage": "scheduled",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L027",
@@ -375,12 +375,12 @@
   {
    "code": "L029",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-02",
    "time": "08:57",
-   "stage": "ready",
+   "stage": "scheduled",
    "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
-   "note": "Файл бэлэн. Buffer-ээр автоматаар гарна (өдөрт 1)."
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L029",
@@ -392,7 +392,7 @@
   {
    "code": "L031",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2026-12-30",
    "time": "08:48",
    "stage": "wip",
@@ -409,7 +409,7 @@
   {
    "code": "L030",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-03",
    "time": "09:00",
    "stage": "ready",
@@ -426,12 +426,12 @@
   {
    "code": "L032",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-01",
    "time": "08:54",
-   "stage": "wip",
+   "stage": "scheduled",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
-   "note": "Хийж байна."
+   "note": "Buffer-т товлогдсон, автоматаар гарна."
   },
   {
    "code": "L032",
@@ -443,7 +443,7 @@
   {
    "code": "L033",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-12",
    "time": "09:27",
    "stage": "planned",
@@ -460,7 +460,7 @@
   {
    "code": "L034",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-14",
    "time": "09:33",
    "stage": "planned",
@@ -477,7 +477,7 @@
   {
    "code": "L035",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-15",
    "time": "09:36",
    "stage": "planned",
@@ -494,7 +494,7 @@
   {
    "code": "L036",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-16",
    "time": "09:39",
    "stage": "planned",
@@ -511,7 +511,7 @@
   {
    "code": "L037",
    "slot": "long",
-   "how": "hand",
+   "how": "buffer",
    "date": "2027-01-17",
    "time": "09:42",
    "stage": "planned",
@@ -876,7 +876,16 @@
   "6b29d9a563db521ce114c9d2": "037",
   "6b29e0c457f52dcb11f1b2d3": "A001",
   "6b2a7e64f1249cda282920f1": "038",
-  "6b2a7e67cc1f5b7f825218cb": "038"
+  "6b2a7e67cc1f5b7f825218cb": "038",
+  "6b2aa78c8c97bfa33ba8f4b2": "L019",
+  "6b2aa881c8d77e1548ef7cfd": "L020",
+  "6b2aaacdd98eb5b0fea17415": "A002",
+  "6b2aa886c8d77e1548ef7d0c": "N002",
+  "6b2aab7e70c81ad57d53d7ef": "A003",
+  "6b2aa884c8d77e1548ef7d07": "L022",
+  "6b2aaad09df8fab155217660": "L027",
+  "6b2aab82a43febbcaf817004": "L029",
+  "6b2aabc7a43febbcaf81a205": "L032"
  },
  "_note_1221b": "12/21 11:36 хэрэглэгчийн дэлгэцийн зураг: L015 12/21 12:00, L016 16:00, L017 20:00 YouTube Studio-д товлогдсон; N001 «Daily upload limit reached» — 12/22-нд дахин оруулна.",
  "_note_1221c": "12/21 хэрэглэгч: урт өдөрт 2 (09:00, 21:00), богино өдөрт 2 (06:00, 18:00), Намтар Даваа бүр, Аймаг 4 хоног тутам. Buffer-ийн FB+IG богино 16 постыг 06:00/18:00 руу шилжүүлсэн (12/22–12/25).",

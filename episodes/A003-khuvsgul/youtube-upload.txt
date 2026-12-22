@@ -23,13 +23,12 @@
 · Хөвсгөл Монголын газрын зураг дээр — TUBS, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=16386209
 · Хөвсгөлийн сумдын газрын зураг — Bogomolov.PL, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=5119111
 · Хөвсгөл нуур — Yaan, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=4608526
-· Дархадын хотгор — Yaan, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=4608588
+· Дархадын хотгор (2 зураг) — Yaan, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=4608588 , ?curid=4608648
 · Чингүнжавын хөшөө, Улаанбаатар — Batu, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=29741079
 · Сарлаг, Хөвсгөл — Alex Ang, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=53139402
 · Хөвсгөл нуур — Zoharby, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=5298437
 · Уушгийн өврийн буган хөшөөд — Richard Mortel, CC BY-SA 4.0 https://commons.wikimedia.org/?curid=140987162
 · Хөвсгөл нуур, нар жаргах үе — Michael Karavanov, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=56869289
-· Дархадын хотгор — Yaan, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=4608648
 · Хөвсгөл нуурын ус — BáthoryPéter, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=12191914
 · «Сүхбаатар» хөлөг, Хөвсгөл нуур — Mongolia Expeditions, CC BY 3.0 https://commons.wikimedia.org/?curid=56252033
 · Мөрөн орчмын байгаль — Richard Mortel, CC BY 2.0 https://commons.wikimedia.org/?curid=140984874
@@ -37,10 +36,8 @@
 · Далайн Модон хүйс арал — Mongolia Expeditions, CC BY 3.0 https://commons.wikimedia.org/?curid=56252017
 Нийтийн өмч / CC0:
 · Аймгийн сүлд, туг — Latebird (Commons), нийтийн өмч; Зохиогчийн эрхийн тухай хуулийн 7-р зүйл
-· Нийтийн өмч: NASA (Хөвсгөл нуур сансраас, 2024; Дархадын хотгор сансраас; Хөвсгөл нуурын өмнөд үзүүр сансраас, 2017)
-· Нийтийн өмч: Batbayar (mn.wikipedia) (Өндөр Гонгор — архивын зураг)
-· CC0: Bernard Gagnon (Цаа буга, Хөвсгөл; Цаатны урц; Уушгийн өврийн буган хөшөө; Хатгал; Уушгийн өврийн буган хөшөөд; Мөрөнгийн зах)
-· CC0: MN5 (Хөлдсөн Хөвсгөл нуур)
+· Нийтийн өмч: Хөвсгөл нуур сансраас (2024, 2017), Дархадын хотгор сансраас (NASA); Өндөр Гонгор — архивын зураг (Batbayar, mn.wikipedia)
+· CC0: Цаа буга, цаатны урц, Уушгийн өврийн буган хөшөөд, Хатгал, Мөрөнгийн зах (Bernard Gagnon); Хөлдсөн Хөвсгөл нуур (MN5)
 
 «21 аймаг» цуврал: дугаар бүрт нэг аймаг — нэр, сүлд, газар нутаг, баялаг, түүх, алдартнууд.
 
