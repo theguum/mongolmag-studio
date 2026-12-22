@@ -52,6 +52,19 @@
   "used_width": 500
  },
  {
+  "file": "img/glade-jul.jpg",
+  "subject": "«Glade jul» — зураач Вигго Йохансен, Дани, 1891",
+  "credit_line": "Зураг: Wikimedia Commons · Вигго Йохансен, 1891 · нийтийн өмч",
+  "commons_title": "File:Viggo Johansen - Glade jul - 1891.jpg",
+  "author": "Viggo Johansen",
+  "license": "Public domain",
+  "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+  "date": "1891",
+  "orig_size": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Viggo_Johansen_-_Glade_jul_-_1891.jpg",
+  "used_width": 960
+ },
+ {
   "file": "img/unions-1952.jpg",
   "subject": "Шинэ жилийн гацуур, Москва, 1952.12.29",
   "credit_line": "Зураг: Wikimedia Commons · А. Батанов, В. Мастюков / Главархив Москвы (mos.ru) · CC BY 4.0",
@@ -62,6 +75,32 @@
   "date": "1952-12-29",
   "orig_size": "1611x2613",
   "source": "https://commons.wikimedia.org/wiki/File:New_Year_1953_in_House_of_Unions.jpg",
+  "used_width": 500
+ },
+ {
+  "file": "img/soviet-tree.jpg",
+  "subject": "Зөвлөлтийн үеийн шинэ жилийн гацуур — Оросын урлагийн музей, Миннеаполис",
+  "credit_line": "Зураг: Wikimedia Commons · Funknendai · CC0",
+  "commons_title": "File:Soviet New Year's tree and gift tins.jpg",
+  "author": "Funknendai",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "date": "2025-12-04",
+  "orig_size": "2723x3812",
+  "source": "https://commons.wikimedia.org/wiki/File:Soviet_New_Year's_tree_and_gift_tins.jpg",
+  "used_width": 960
+ },
+ {
+  "file": "img/forest.jpg",
+  "subject": "Цастай ой, Монгол, 2023",
+  "credit_line": "Зураг: Wikimedia Commons · Yumjirdulam0501 · CC0",
+  "commons_title": "File:Snow covered winter forest in Mongolia.jpg",
+  "author": "Yumjirdulam0501",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "date": "2023-11-05",
+  "orig_size": "730x910",
+  "source": "https://commons.wikimedia.org/wiki/File:Snow_covered_winter_forest_in_Mongolia.jpg",
   "used_width": 500
  },
  {

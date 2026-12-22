@@ -8,7 +8,10 @@ const IMG={
  coin_1925:{"f": "coin-1925.jpg", "w": 500, "h": 251, "c": "Зураг: Wikimedia Commons · Петров Эдуард · CC0", "cap": "5 мөнгө, 1925 он (монгол тооллын 15 он)", "pos": "50% 50%"},
  caesar:{"f": "caesar.jpg", "w": 500, "h": 679, "c": "Зураг: Wikimedia Commons · Ángel M. Felicísimo · CC BY 2.0", "cap": "Юлий Цезарь — Тускулумын хөрөг, Торины музей", "pos": "50% 28%"},
  gregory:{"f": "gregory.jpg", "w": 500, "h": 599, "c": "Зураг: Wikimedia Commons · Лавиния Фонтана · нийтийн өмч", "cap": "Ромын пап XIII Григорий — зураач Лавиния Фонтана", "pos": "50% 20%"},
+ glade_jul:{"f": "glade-jul.jpg", "w": 960, "h": 773, "c": "Зураг: Wikimedia Commons · Вигго Йохансен, 1891 · нийтийн өмч", "cap": "«Glade jul» — зураач Вигго Йохансен, Дани, 1891", "pos": "60% 40%"},
  unions_1952:{"f": "unions-1952.jpg", "w": 500, "h": 811, "c": "Зураг: Wikimedia Commons · А. Батанов, В. Мастюков / Главархив Москвы (mos.ru) · CC BY 4.0", "cap": "Шинэ жилийн гацуур, Москва, 1952.12.29", "pos": "50% 40%"},
+ soviet_tree:{"f": "soviet-tree.jpg", "w": 960, "h": 1344, "c": "Зураг: Wikimedia Commons · Funknendai · CC0", "cap": "Зөвлөлтийн үеийн шинэ жилийн гацуур — Оросын урлагийн музей, Миннеаполис", "pos": "50% 34%"},
+ forest:{"f": "forest.jpg", "w": 500, "h": 623, "c": "Зураг: Wikimedia Commons · Yumjirdulam0501 · CC0", "cap": "Цастай ой, Монгол, 2023", "pos": "50% 50%"},
  natsagdorj_1926:{"f": "natsagdorj-1926.jpg", "w": 330, "h": 415, "c": "Зураг: Wikimedia Commons · 1926 · нийтийн өмч", "cap": "Дашдоржийн Нацагдорж, 1926 он", "pos": "50% 30%"},
  dedmoroz_pair:{"f": "dedmoroz-pair.jpg", "w": 960, "h": 1440, "c": "Зураг: Wikimedia Commons · Olga-lisenkova · CC BY-SA 4.0", "cap": "Дед Мороз, Снегурочка — Зөвлөлтийн хуванцар тоглоом", "pos": "50% 24%"},
  snegurochka_1899:{"f": "snegurochka-1899.jpg", "w": 500, "h": 739, "c": "Зураг: Wikimedia Commons · Виктор Васнецов, 1899 · нийтийн өмч", "cap": "«Снегурочка» — зураач Виктор Васнецов, 1899", "pos": "50% 28%"},
@@ -208,7 +211,7 @@ Object.assign(SC,{
 
  // ---------- 3 Хориотой гацуур ----------
  c3b0(t,d,si){const a=W(si,'Германд')||2.6,b=W(si,'арван')||3.3,c=W(si,'Зул')||6.4,e=W(si,'Орост')||8.6;
-  return (IMG.glade_jul?FULLS(t,d,[['glade_jul',0,{z0:1.03,z1:1.12,pos:'62% 40%'}]],'l'):V.tint(GRN,.08,'74% 42%')+FIR(1430,830,680,K(t,.02,.6)))+META(124,186,'Гацуур чимэглэх ёс',K(t,.4),30)+WORDS(120,234,[['Герман',GRN]],K(t,a),120)+WORDS(120,364,[['XV–XVI зуун',null]],K(t,b),66)
+  return (IMG.glade_jul?SOFT('glade_jul',.6,'50% 50%')+PHOTO('glade_jul',930,176,870,650,K(t,.02,.35),t/d,{pos:'50% 45%'}):V.tint(GRN,.08,'74% 42%')+FIR(1430,830,680,K(t,.02,.6)))+META(124,186,'Гацуур чимэглэх ёс',K(t,.4),30)+WORDS(120,234,[['Герман',GRN]],K(t,a),120)+WORDS(120,364,[['XV–XVI зуун',null]],K(t,b),66)
    +TAG(124,464,'Зул сарын мод',K(t,c-.1),36,GOLD)
    +`<div class="a" style="left:0;top:0;${ap(K(t,a+.4))}"><div class="lg" style="left:120px;top:560px;width:680px;height:290px;border-radius:24px;overflow:hidden"><div class="a" style="left:-120px;top:-560px;width:1920px;height:1080px">${MAP({type:'merc',box:[[-2,45],[52,61]],rect:[130,566,660,278]},{'276':{fill:GRN,op:.5,stroke:GRN,sw:2},'643':{fill:ICE,op:lerp(.08,.4,eo(clamp((t-e)/.6))),stroke:ICE,sw:1.5}},P=>GARC(P,[10.4,51.2],[37.6,55.75],K(t,e-.3,.9),GOLD,5,.2)+DOT(P,[10.4,51.2],K(t,a+.6),GRN,7)+DOT(P,[37.6,55.75],K(t,e+.3),GOLD,7)+LBL(P,[10.4,51.2],'Герман',0,40,26,'#fff',1,'middle',800)+LBL(P,[37.6,55.75],'Орос',14,-14,28,'#fff',eo(clamp(K(t,e+.2))),'start',800),50,{land:'rgba(255,255,255,.10)'})}</div></div></div>`;},
  c3b1(t,d,si){const a=W(si,'шахаж')||3,b=W(si,'хорин')||4.9,c=W(si,'санваартан')||8.8,e=W(si,'Дараа',1)||12.2,f=W(si,'амралтын')||14.2;
@@ -229,8 +232,9 @@ Object.assign(SC,{
      <div class="a" style="left:48px;bottom:26px;font-size:24px;font-weight:600;color:#6d6654;white-space:nowrap">Агуулгыг нь товчлон орчуулав.</div></div>`
    +TAG(556,741,'сургууль бүрд',K(t,e),34,'#7a2a22').replace(/color:color-mix\([^;]*;/,'color:#7a2a22;')+TAG(912,735,'клуб бүрд',K(t,f),34,'#7a2a22').replace(/color:color-mix\([^;]*;/,'color:#7a2a22;');},
  c3b3(t,d,si){const a=W(si,'Зул')||2.8,b=W(si,'Шинэ')||4,c=W(si,'онгоц')||6.8,e=W(si,'сансрын')||7.4,f=W(si,'Монголд')||9.8;
-  const bg=[IMG.soviet_tree&&['soviet_tree',0,{z0:1.02,z1:1.1,pos:'50% 34%'}],IMG.kosmonavt&&['kosmonavt',c-.2,{z0:1.02,z1:1.12}],[pick('square_decor','erdenet_2023'),f-.2,{z0:1.02,z1:1.1,pos:IMG.square_decor?'50% 50%':'50% 46%'}]].filter(Boolean);
-  return (IMG.soviet_tree?'':V.tint(GRN,.08,'74% 42%')+(t<f+.7?FIR(1450,840,690,K(t,.02,.7),{off:t<b}):''))+(IMG.soviet_tree||t>f-.25?FULLS(t,d,IMG.soviet_tree?bg:[[bg[bg.length-1][0],0,{...bg[bg.length-1][2],op:eio(clamp((t-f+.2)/.8))}]],'l'):'')
+  const TREE=(x,y,w,h,pos)=>IMG.soviet_tree?SOFT('soviet_tree',.62,'50% 50%')+PHOTO('soviet_tree',x,y,w,h,K(t,.02,.35),t/f,{pos}):V.tint(GRN,.08,'74% 42%')+FIR(1450,840,690,K(t,.02,.7),{off:t<b});
+  return (t<f+.8?TREE(1210,170,500,656,'50% 40%'):'')+(IMG.kosmonavt&&t>c-.25&&t<f+.8?PHOTO('kosmonavt',1010,250,780,500,K(t,c-.2,.4),(t-c)/4):'')
+   +(t>f-.25?`<div class="a" style="inset:0;opacity:${eio(clamp((t-f+.2)/.8)).toFixed(3)}">${FULLS(t,d,[[pick('square_decor','erdenet_2023'),0,{z0:1.02,z1:1.1,pos:IMG.square_decor?'50% 50%':'50% 46%'}]],'l')}</div>`:'')
    +META(124,186,'Гацуур буцаж ирсэн',K(t,.3),30,GRN)+STRK(120,232,'Зул сарын мод',K(t,a-.3),84,(t-a-.9)/.5)+WORDS(120,362,[['Шинэ жилийн мод',GOLD]],K(t,b),96)
    +TAG(124,510,'онгоц',K(t,c),36,ICE)+TAG(316,510,'сансрын нисэгч',K(t,e),36,ICE)+TAG(124,598,'Монголд дэлгэрсэн хувилбар',K(t,f),36,GRN);},
 
@@ -265,7 +269,8 @@ Object.assign(SC,{
    +NOSRC(124,862,'mongolcom.mn, news.mn, gogo.mn нийтлэлүүдээр. Зураг дээр тухайн хүн биш.',K(t,1));},
  c5b1(t,d,si){const a=W(si,'тавь')||2,b=W(si,'жаран')||2.6,c=W(si,'Хэдэн')||5.6,e=W(si,'бэлэг')||7.4,N=60;
   let s='';for(let i=0;i<N;i++){const at=.5+i*.055,k=eo(clamp((t-at)/.3)),cx=150+(i%15)*62,cy=470+Math.floor(i/15)*78,col=i<50?GOLD:'#ffffff';s+=`<g transform="translate(${cx},${cy}) rotate(${(i*13+t*8).toFixed(1)}) scale(${(k*1).toFixed(3)})" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity="${(i<50?1:.62)*k}">${[0,60,120].map(r=>`<line x1="-20" y1="0" x2="20" y2="0" transform="rotate(${r})"/>`).join('')}</g>`;}
-  return FULLS(t,d,[[pick('soviet_tree','erdenet_2023'),0,{z0:1.03,z1:1.12,pos:IMG.soviet_tree?'50% 60%':'50% 46%',dark:.62}],IMG.soviet_tree&&['erdenet_2023',c-.1,{z0:1.02,z1:1.1,pos:'50% 46%',dark:.62}]],'l')+V.snow(t,30,.5)
+  const g=eio(clamp((t-c+.1)/.8));
+  return (IMG.soviet_tree&&g<1?SOFT('soviet_tree',.62,'50% 80%')+PHOTO('soviet_tree',1130,220,680,500,K(t,.02,.35),t/7,{pos:'50% 100%'}):'')+(g>0||!IMG.soviet_tree?`<div class="a" style="inset:0;opacity:${(IMG.soviet_tree?g:1).toFixed(3)}">${FULLS(t,d,[['erdenet_2023',0,{z0:1.02,z1:1.1,pos:'50% 46%',dark:.62}]],'l')}</div>`:'')+V.snow(t,30,.5)
    +META(124,186,'Г. Гомбосүрэн',K(t,.1),30)+WORDS(120,232,[['50–60 жил',GOLD]],K(t,a-.4),130)+LT(124,384,'шинэ жил бүр Өвлийн өвгөн болсон гэдэг',K(t,b),40)+SVGF(s)
    +NOSRC(124,800,'Нэг цасан ширхэг = нэг жил, ойролцоогоор',K(t,1.2));},
  c5b2(t,d,si){const a=W(si,'Дед')||1.7,b=W(si,'Жавар')||2.9,c=W(si,'Цасан')||4.3,e=W(si,'далан')||7.4,f=W(si,'Островский')||9.3,g=W(si,'Зөвлөлтөд')||12.1,h=W(si,'ач')||15.3;
@@ -283,10 +288,11 @@ Object.assign(SC,{
    +WORDS(120,236,[['Оросын замаар',GOLD]],K(t,e),92)+LT(124,350,'ирсэн шинэ жил',K(t,e+.4),52);},
 
  // ---------- 6 Хоёр шинэ жил ----------
- c6b0(t,d,si){const a=W(si,'хязгаарлаж')||3,b=W(si,'Одоо')||6.4,c=W(si,'амардаг')||7.8,e=W(si,'Зул')||9.4;
-  return FULLS(t,d,[['erdenet_2023',0,{z0:1.02,z1:1.12,pos:'50% 46%'}]],'l')+META(124,180,'Нийтээр амрах уу?',K(t,b-.2),30)
-   +TAG(124,186,'Социализмын үед: Цагаан сар хязгаартай, Шинэ жил чөлөөтэй',K(t,.5)*(1-eio(clamp((t-b+.7)/.4))),34,ROSE)
-   +YN(120,240,860,160,K(t,b),'Шинэ жил','нэгдүгээр сарын 1',true,GRN)+YN(120,424,860,160,K(t,b+.5),'Цагаан сар','3 өдөр',true,GRN)+YN(120,608,860,160,K(t,e-.1),'Зул сар','арван хоёрдугаар сарын 25',false,ROSE)
+ c6b0(t,d,si){const a=W(si,'Цагаан')||1.2,a2=W(si,'Шинэ')||3.9,b=W(si,'Одоо')||6.4,e=W(si,'Зул')||9.4,o=1-eio(clamp((t-b+.45)/.35));
+  return FULLS(t,d,[['erdenet_2023',0,{z0:1.02,z1:1.12,pos:'50% 46%',dark:.55}]],'l')
+   +(o>0?`<div class="a" style="inset:0;opacity:${o.toFixed(3)}">`+META(124,180,'Социализмын үед',K(t,.1),30)+YN(120,240,860,170,K(t,a-.2),'Цагаан сар','хэдэн арван жил хязгаартай',false,ROSE)+YN(120,434,860,170,K(t,a2-.2),'Шинэ жил','чөлөөтэй тэмдэглэнэ',true,GRN)+`</div>`:'')
+   +META(124,180,'Нийтээр амрах уу?',K(t,b-.05),30)
+   +YN(120,240,860,160,K(t,b+.05),'Шинэ жил','нэгдүгээр сарын 1',true,GRN)+YN(120,424,860,160,K(t,b+.5),'Цагаан сар','3 өдөр',true,GRN)+YN(120,608,860,160,K(t,e-.1),'Зул сар','арван хоёрдугаар сарын 25',false,ROSE)
    +NOSRC(124,800,'Нийтээр тэмдэглэх баярын өдрүүдийн тухай хууль',K(t,b+.5));},
  c6b1(t,d,si){const q=[W(si,'нараар')||2.3,W(si,'шөнө')||4.7,W(si,'гацуур')||7.6],p=[W(si,'сараар')||3.4,W(si,'мандахад')||6.3,W(si,'боовтой')||9.7],z=W(si,'хоёр',1)||W(si,'Ингээд')||11.8;
   const R=[['Нар','Сар','тоолол'],['Шөнө дунд','Нар мандах','эхлэх цаг'],['Гацуур','Ул боов','бэлгэдэл']];
@@ -311,10 +317,10 @@ Object.assign(SC,{
 
  // ---------- 8 Дүгнэлт ----------
  c8b0(t,d,si){const a=W(si,'нэгнийг')||1.7,b=W(si,'гацуурыг')||4.2,c=W(si,'Өвлийн')||6.5,e=W(si,'хорь')||12.1,f=W(si,'дөчөөд')||14.1;
-  return V.tint(GOLD,.07,'50% 36%')+META(124,176,'Шинэ жил хаанаас ирсэн бэ?',K(t,.05),32)
+  return BG('erdenet_2023',.4,t/d,'50% 46%')+BGCRED('erdenet_2023')+META(124,176,'Шинэ жил хаанаас ирсэн бэ?',K(t,.05),32)
    +RECAP('caesar',120,236,520,330,K(t,a-.5),'Ром: I сарын 1',SKY)+RECAP(pick('glade_jul','soviet_tree','unions_1952'),700,236,520,330,K(t,b-.5),'Герман: чимэглэсэн гацуур',GRN)+RECAP('dedmoroz_pair',1280,236,520,330,K(t,c-.3),'Орос: Өвлийн өвгөн, Цасан охин',GOLD)
    +HB(120,120+980*1,716,104,K(t,e-.4,1.3),ICE,'1920–30-аад он: танилцав',42)+HB(1120,1800,716,104,K(t,f-.2,1.2),GOLD,'1940-өөд он: төрийн ёолк',42);},
- c8b1(t,d,si){return V.snow(t,30,.45)+V.outro(t,si,{q:'Танайх гацуураа хэдэнд засдаг вэ?',cw:.6,tq:.1,tn:W(si,'сэтгэгдэлдээ')||W(si,'сэтгэгд'),c:'Жинхэнэ үү, хиймэл үү? Бичээрэй'});},
+ c8b1(t,d,si){return V.snow(t,30,.45)+V.outro(t,si,{q:'Танайх гацуураа хэдэнд засдаг вэ?',cw:.66,tq:.1,tn:W(si,'сэтгэгдэлдээ')||W(si,'сэтгэгд'),c:'Жинхэнэ үү, хиймэл үү? Бичээрэй'});},
 });
 SC.c0b4.sting=true;
 const _mood=(ks,col,op=.08)=>ks.forEach(k=>{SC[k].mood=col;SC[k].moodOp=op;});
