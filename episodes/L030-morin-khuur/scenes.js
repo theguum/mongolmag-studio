@@ -142,7 +142,7 @@ const WHORSE=(x,y,sc,wk,bk,op)=>{if(op<=0)return '';let f='';const w=eo(clamp(wk
   return SVGF(`<g transform="translate(${x},${(y+Math.sin(GT*1.3)*8*(1-b)).toFixed(1)}) scale(${sc})" opacity="${op.toFixed(3)}">${f}<path d="${HEADP}" fill="#090b16" stroke="${GOLD}" stroke-width="1.7" stroke-linejoin="round"/><circle cx="45" cy="36" r="3" fill="${GOLD}"/></g>`);};
 // headpiece icon on a short neck: 'ladle' | 'dragon' | 'horse'
 const TOPIC=(kind,cx,y,h,k,col)=>{const a=eo(clamp(k));if(a<=0)return '';const sc=h/130;let inner;
-  if(kind=='ladle')inner=`<rect x="33" y="62" width="14" height="68" rx="5" fill="${WOOD}"/><ellipse cx="40" cy="36" rx="30" ry="35" fill="${WOODM}" stroke="${col}" stroke-width="2.6"/><ellipse cx="40" cy="38" rx="19" ry="24" fill="${WOODD}"/>`;
+  if(kind=='ladle')inner=`<rect x="34" y="8" width="12" height="62" rx="5" fill="${WOOD}"/><circle cx="40" cy="9" r="8" fill="${WOODM}" stroke="${col}" stroke-width="2.2"/><rect x="24" y="20" width="32" height="5" rx="2.5" fill="${WOOD}"/><ellipse cx="40" cy="94" rx="30" ry="35" fill="${WOODM}" stroke="${col}" stroke-width="2.6"/><ellipse cx="40" cy="95" rx="21" ry="26" fill="${SKIN}"/><line x1="38" y1="14" x2="38" y2="122" stroke="${HAIR}" stroke-width="1.4"/><line x1="42" y1="14" x2="42" y2="122" stroke="${HAIR}" stroke-width="1"/><rect x="33" y="104" width="14" height="4" rx="2" fill="${WOODD}"/>`;
   else inner=`<path d="${kind=='dragon'?DRAGP:HEADP}" fill="${WOODM}" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="${kind=='dragon'?34:45}" cy="${kind=='dragon'?44:36}" r="3.6" fill="#1c0f06"/>`;
   const w=kind=='ladle'?80:100;
   return SVGF(`<g transform="translate(${(cx-w*sc/2).toFixed(1)},${(y+(1-a)*24).toFixed(1)}) scale(${sc.toFixed(4)})" opacity="${a.toFixed(3)}" style="filter:drop-shadow(0 0 22px ${col}66)">${inner}</g>`);};
@@ -250,7 +250,7 @@ c2b1(t,d,si){
   h+=WORDS(120,170,[['Толгой нь',null],['заавал морь байгаагүй',GOLD]],(t+0.1)/0.5,70);
   h+=TAG(124,278,'Судлаачдын үзэж буйгаар',K(t,tj-0.3),30,SAND);
   const X=[400,960,1520],Y=360,k3=K(t,t3-0.3);
-  h+=V.card(190,330,420,400,K(t,t1-0.2),'',30)+TOPIC('ladle',X[0],Y,230,K(t,t1-0.1),SAND)+`<div class="a bd" style="left:190px;width:420px;top:626px;text-align:center;font-size:42px;${ap(K(t,t1+0.6))}">Шанаган хуур</div><div class="a lt" style="left:190px;width:420px;top:682px;text-align:center;font-size:24px;opacity:.8;${ap(K(t,t1+0.8))}">шанага шиг толгойтой</div>`;
+  h+=V.card(190,330,420,400,K(t,t1-0.2),'',30)+TOPIC('ladle',X[0],Y,230,K(t,t1-0.1),SAND)+`<div class="a bd" style="left:190px;width:420px;top:626px;text-align:center;font-size:42px;${ap(K(t,t1+0.6))}">Шанаган хуур</div><div class="a lt" style="left:190px;width:420px;top:682px;text-align:center;font-size:24px;opacity:.8;${ap(K(t,t1+0.8))}">цар нь шанага шиг хэлбэртэй</div>`;
   h+=V.card(750,330,420,400,K(t,t2-0.2),'',30)+TOPIC('dragon',X[1],Y,230,K(t,t2-0.1),SKY)+`<div class="a bd" style="left:750px;width:420px;top:626px;text-align:center;font-size:36px;white-space:nowrap;${ap(K(t,t2+0.4))}">Луун толгойт хуур</div><div class="a lt" style="left:750px;width:420px;top:682px;text-align:center;font-size:24px;opacity:.8;${ap(K(t,t2+0.6))}">лууны толгойтой</div>`;
   h+=V.card(1310,330,420,400,k3,'',30,`box-shadow:inset 0 0 0 2.5px ${GOLD},0 0 60px ${GOLD}33`)+TOPIC('horse',X[2],Y,230,K(t,t3-0.1),GOLD)+`<div class="a bd" style="left:1310px;width:420px;top:626px;text-align:center;font-size:46px;color:${GOLD};${ap(K(t,tn))}">Морин хуур</div><div class="a lt" style="left:1310px;width:420px;top:684px;text-align:center;font-size:24px;opacity:.8;${ap(K(t,tn+0.3))}">нэр нь хүртэл морь</div>`;
   h+=SVGF([[628,K(t,t2-0.5)],[1188,K(t,t3-0.6)]].map(([x,k])=>`<path d="M${x},530 L${x+104},530 M${x+80},508 L${x+104},530 L${x+80},552" stroke="${GOLD}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${eo(clamp(k)).toFixed(3)}"/>`).join(''));
@@ -305,13 +305,13 @@ c3b2(t,d,si){
 c4b0(t,d,si){
   const ta=W(si,'арьсаар'),t1=W(si,'ямаа'),t2=W(si,'хонь'),t3=W(si,'ботгоны'),tz=W(si,'зөөлөн'),tg=W(si,'гэхдээ');
   let h=V.tint(SKIN,.08,'70% 45%');
-  h+=SVGF(KHUUR(1380,120,720,{k:(t+0.1)/0.6,wood:0,focus:t>ta-0.3,lit:{body:clamp((t-ta+0.3)/0.4)}}));
+  h+=SVGF(KHUUR(1230,120,720,{k:(t+0.1)/0.6,wood:0,focus:t>ta-0.3,lit:{body:clamp((t-ta+0.3)/0.4)}}));
   h+=META(124,176,'ХУУЧНЫ ХУУР',(t+0.1)/0.4,28,SAND);
   h+=WORDS(120,226,[['Арьсан',SKIN],['нүүр',null]],K(t,ta-0.4),96);
   h+=CHIP(124,400,'','Ямаа',K(t,t1-0.1),SAND,36)+CHIP(300,400,'🐑','Хонь',K(t,t2-0.1),SAND,36)+CHIP(500,400,'🐫','Ботго',K(t,t3-0.1),SAND,36);
   h+=TAG(124,520,'Зөөлөн, намуун дуутай',K(t,tz-0.2),36,GRN);
   h+=TAG(124,610,'Чийг, хүйтэнд хөг нь амархан алддаг',K(t,tg+0.4),36,ROSE);
-  h+=CALL(1380+56,120+720*.72,1600,560,'Арьсан нүүр','ямаа · хонь · ботгоны арьс',K(t,ta),SKIN,40)+CALL(1380+10,120+720*.4,1600,400,'Хялгасан утас','морины сүүл',K(t,ta+1.2),SAND,34);
+  h+=CALL(1230+56,120+720*.72,1440,560,'Арьсан нүүр','ямаа · хонь · ботгоны арьс',K(t,ta),SKIN,40)+CALL(1230+10,120+720*.4,1440,400,'Хялгасан утас','морины сүүл',K(t,ta+1.2),SAND,34);
   return h;
 },
 c4b1(t,d,si){
@@ -332,11 +332,11 @@ c4b1(t,d,si){
 c4b2(t,d,si){
   const tc=W(si,'чанга'),tt=W(si,'том'),to=W(si,'өнөөдөр'),ts=W(si,'шинэчилсэн');
   let h=V.tint(GOLD,.10,'70% 45%');
-  {const key=pick('khuur_frankfurt','solo_orchestra','group_ub','theatre','class_zaisan'),im=IMG[key];if(im){const ph=640,pw=Math.min(800,ph*im.w/im.h);h+=PHOTO(key,1800-pw,170,pw,pw*im.h/im.w>ph?ph:pw*im.h/im.w,(t-0.1)/0.6,t/d,{mw:pw});}}
-  h+=WORDS(120,190,[['Чанга',GOLD],['·',null],['тогтвортой',SKY]],K(t,tc-0.3),84);
-  h+=TAG(124,340,'Том танхимын арын эгнээнд хүрнэ',K(t,tt-0.2),38,SAND);
-  h+=WORDS(120,480,[['Өнөөдрийн',null]],K(t,to-0.2),84)+WORDS(120,580,[['морин хуур',GOLD]],K(t,to+0.2),84);
-  h+=TAG(124,720,'= шинэчилсэн хувилбар',K(t,ts-0.2),38,GOLD,{dot:false});
+  {const key=pick('khuur_frankfurt','solo_orchestra','group_ub','theatre','class_zaisan'),im=IMG[key];if(im){const ph=600,pw=Math.min(740,ph*im.w/im.h);h+=PHOTO(key,1800-pw,170,pw,pw*im.h/im.w>ph?ph:pw*im.h/im.w,(t-0.1)/0.6,t/d,{mw:pw});}}
+  h+=WORDS(120,176,[['Чанга',GOLD]],K(t,tc-0.3),92)+WORDS(120,280,[['тогтвортой',SKY]],K(t,tc+0.2),92);
+  h+=TAG(124,410,'Том танхимын арын эгнээнд хүрнэ',K(t,tt-0.2),38,SAND);
+  h+=WORDS(120,520,[['Өнөөдрийн',null]],K(t,to-0.2),80)+WORDS(120,612,[['морин хуур',GOLD]],K(t,to+0.2),80);
+  h+=TAG(124,738,'= шинэчилсэн хувилбар',K(t,ts-0.2),38,GOLD,{dot:false});
   return h;
 },
 
@@ -420,8 +420,9 @@ c6b2(t,d,si){
   h+=SVGF(rw+KHUUR(1560,140,700,{k:(t+0.1)/0.6,vib:t>tc?1:0.3}));
   h+=BIGNUM(120,160,'2002',K(t,ty-0.1),200,GOLD);
   h+=V.card(120,400,1130,190,K(t,ty+0.9),`<div class="meta" style="position:absolute;left:34px;top:26px;font-size:23px;color:${SAND}">МОНГОЛ УЛСЫН ЕРӨНХИЙЛӨГЧИЙН ЗАРЛИГ · № 17 · 2002.02.11</div><div class="bd" style="position:absolute;left:34px;bottom:34px;font-size:42px;white-space:nowrap">«Морин хуураа дээдлэн, дэлгэрүүлэх тухай»</div>`,28,`box-shadow:inset 0 0 0 2px ${GOLD}66`);
-  h+=TAG(124,630,'Цагаан сарын шинийн нэгний өглөө',K(t,tc-0.2),36,SKY);
-  h+=TAG(124,720,'Хүндэтгэлийн тоглолт — радио, телевизээр улс даяар',K(t,tc+1.7),36,GOLD);
+  h+=TAG(124,618,'Цагаан сарын шинийн нэгний өглөө',K(t,tc-0.2),34,SKY);
+  h+=TAG(124,692,'Хүндэтгэлийн тоглолт — радио, телевизээр улс даяар',K(t,tc+1.7),34,GOLD);
+  h+=TAG(124,766,'Морин цагт давтан нэвтрүүлэхээр заасан',K(t,tr+0.9),30,SAND);
   h+=SRC('Эх сурвалж: legalinfo.mn — Ерөнхийлөгчийн 2002 оны 17 дугаар зарлиг; Засгийн газрын 2002 оны 116 дугаар тогтоол',K(t,ty+1));
   return h;
 },
@@ -452,6 +453,7 @@ c7b0(t,d,si){
   h+=BIGNUM(124,340,'2003',k1,104,GOLD)+BIGNUM(804,340,'2008',k2,104,SKY);
   h+=`<div class="a lt" style="left:124px;width:600px;top:516px;font-size:32px;line-height:1.25;${ap(K(t,t1+0.6))}">Хүн төрөлхтний биет бус өвийн<br><b>шилдэг бүтээлээр</b> тунхаглав</div>`;
   h+=`<div class="a lt" style="left:804px;width:560px;top:516px;font-size:32px;line-height:1.25;${ap(K(t,t2+0.6))}"><b>Төлөөллийн жагсаалтад</b><br>бүртгэв</div>`;
+  h+=TAG(124,690,'Хийц нь морины шүтлэгтэй нягт холбоотой — ЮНЕСКО-гийн тодорхойлолт',K(t,t2+1.6),30,SAND);
   h+=SRC('Эх сурвалж: ich.unesco.org — Traditional music of the Morin Khuur (RL 00068)',K(t,t1));
   return h;
 },
