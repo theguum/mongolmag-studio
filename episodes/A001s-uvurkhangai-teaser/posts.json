@@ -1,0 +1,16 @@
+{
+ "caption_facebook": "Найман зуу орчим жилийн өмнө Их Монгол Улсын нийслэл Хархорум өнөөдрийн Өвөрхангайд байжээ. Хотоос нь чулуун яст мэлхий, туурь л үлдсэн.\n\nЧи Хархоринд очиж үзсэн үү? 👇\n\n▶️ Бүтэн бичлэг: https://youtu.be/4B9uM-N55VA\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #Өвөрхангай",
+ "caption_instagram": "Найман зуу орчим жилийн өмнө Их Монгол Улсын нийслэл Хархорум өнөөдрийн Өвөрхангайд байжээ. Хотоос нь чулуун яст мэлхий, туурь л үлдсэн.\n\nЧи Хархоринд очиж үзсэн үү? 👇\n\n🔗 Холбоос профайл дээр (bio) 👆\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #Өвөрхангай",
+ "facebook": {
+  "type": "reel"
+ },
+ "instagram": {
+  "type": "reel",
+  "shouldShareToFeed": true,
+  "isAiGenerated": true
+ },
+ "youtube_link": "https://youtu.be/4B9uM-N55VA",
+ "_note": "Teaser of A001 (21 аймаг №1). Not posted yet — the coordinator posts it. Built fresh, not cut from the long video.",
+ "duration_s": 25.2,
+ "final": "out/A001s-uvurkhangai-teaser.mp4"
+}
