@@ -225,8 +225,8 @@ c1b3(t,d,si){
   const ts=W(si,'сүх'),tg=W(si,'гэхдээ'),ta=W(si,'алдсан');
   let h=FULLS(t,d,[[pick('steppe_erdene','foal','horses_terelj'),0,{op:.7,z0:1.08,z1:1.02}]],'c');
   h+=WORDS(960,170,[['Домгийн',null],['хувилбар олон',GOLD]],(t+0.1)/0.5,76,{c:1});
-  h+=ECARD(190,300,720,300,(t-0.3)/0.5,'МОНГОЛД ТҮГЭЭМЭЛ','Хөхөө Намжил','Далавчтай морь — Жонон хар',GOLD);
-  h+=ECARD(1010,300,720,300,K(t,ts-0.4),'ӨВӨР МОНГОЛД ТҮГЭЭМЭЛ','Сүхийн цагаан морь','Сүх хүү ба цагаан морь',SKY);
+  h+=ECARD(190,300,720,300,(t-0.3)/0.5,'МОНГОЛД ТҮГЭЭМЭЛ','Хөхөө Намжил','Далавчтай морь — Жонон хар',GOLD,52);
+  h+=ECARD(1010,300,720,300,K(t,ts-0.4),'ӨВӨР МОНГОЛД ТҮГЭЭМЭЛ','Сүхийн цагаан морь','Сүх хүү ба цагаан морь',SKY,52);
   h+=TAG(960,650,'Нийтлэг санаа',K(t,tg),30,SAND,{c:1,dot:false});
   h+=WORDS(960,716,[['Алдсан мориныхоо',null],['дурсгал',GOLD]],K(t,ta-0.2),80,{c:1});
   return h;
@@ -375,7 +375,7 @@ c5b2(t,d,si){
   const pN=eio(clamp((t-tn)/2.2)),pG=clamp((t-tb)/3.2);
   let nb='';for(let j=0;j<=140*pN;j++){const u=j/140,x=180+u*700,yy=330+Math.pow(u,1.25)*230+Math.sin(u*62)*(6+34*u)*Math.sin(Math.PI*Math.min(1,u*1.4));nb+=`${j?'L':'M'}${x.toFixed(1)},${yy.toFixed(1)}`;}
   let gb='';const beats=[];for(let g=0;g<5;g++)[0,.16,.32].forEach((o,i)=>beats.push([g*.62+o,[1,.72,1.25][i]]));
-  beats.forEach(([bt,amp])=>{const u=bt/3.1;if(u>pG)return;const x=1060+u*700,pop=1+.5*Math.exp(-Math.pow((pG-u)*26,2));gb+=`<rect x="${(x-9).toFixed(1)}" y="${(560-150*amp*pop).toFixed(1)}" width="18" height="${(150*amp*pop).toFixed(1)}" rx="8" fill="${SKY}" opacity=".95" style="filter:drop-shadow(0 0 10px ${SKY}88)"/>`;});
+  beats.forEach(([bt,amp])=>{const u=bt/3.1;if(t<tb||u>pG)return;const x=1060+u*700,pop=1+.35*Math.exp(-Math.pow((pG-u)*26,2));gb+=`<rect x="${(x-9).toFixed(1)}" y="${(560-130*amp*pop).toFixed(1)}" width="18" height="${(130*amp*pop).toFixed(1)}" rx="8" fill="${SKY}" opacity=".95" style="filter:drop-shadow(0 0 10px ${SKY}88)"/>`;});
   let h=V.tint(ROSE,.07,'28% 45%')+V.tint(SKY,.07,'74% 45%');
   h+=WORDS(960,160,[['Морины',null],['дуу, явдал',GOLD],['— хоёр утсан дээр',null]],(t+0.1)/0.5,62,{c:1});
   h+=V.card(130,260,800,400,K(t,tn-0.4),`<div class="meta" style="position:absolute;left:32px;top:22px;font-size:24px;color:${ROSE}">ЯНЦГААХ · өндрөөс доош гулсаж чичирнэ</div>`,30,`box-shadow:inset 0 0 0 2px ${ROSE}55`);
@@ -399,9 +399,9 @@ c6b0(t,d,si){
   h+=SVGF(`<g opacity="${eo(clamp((t-0.3)/0.5)).toFixed(3)}"><path d="${arc(-140,-40,R-8)}" fill="${GOLD}" opacity="${(.34*kh).toFixed(3)}"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${SAND}" stroke-width="9"/><path d="M${cx-46},${cy+R} L${cx+46},${cy+R}" stroke="#101010" stroke-width="16"/><path d="M${cx-46},${cy+R} L${cx+46},${cy+R}" stroke="${ROSE}" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="30" fill="${ROSE}" opacity=".85" style="filter:drop-shadow(0 0 18px ${ROSE})"/><circle cx="${cx-64}" cy="${cy}" r="9" fill="${WOOD}"/><circle cx="${cx+64}" cy="${cy}" r="9" fill="${WOOD}"/></g>`+KHUUR(cx-110,cy-236,190,{k:(t-th+0.2)/0.5,lit:{head:kh,body:kh,neck:kh}}));
   h+=`<div class="a bd" style="left:${cx-150}px;width:400px;top:${cy-170}px;text-align:center;font-size:40px;color:${GOLD};${ap((t-th+0.3)/0.4)}">ХОЙМОР</div><div class="a lt" style="left:${cx-200}px;width:400px;top:${cy+46}px;text-align:center;font-size:22px;opacity:.85;${ap((t-0.5)/0.4)}">гал голомт</div><div class="a lt" style="left:${cx-200}px;width:400px;top:${cy+R+22}px;text-align:center;font-size:24px;opacity:.9;${ap((t-0.5)/0.4)}">хаалга · урд тал</div>`;
   h+=TAG(124,186,'Гэрийн хамгийн хүндтэй хэсэг',K(t,tg-0.2),36,SAND);
-  h+=WORDS(120,270,[['Хоймор',GOLD]],K(t,th-0.3),150);
-  h+=TAG(124,500,'Тоглодог хүнгүй айл ч хүндэтгэн хадгална',K(t,tx-0.2),36,SKY);
-  h+=TAG(124,590,'Хууртай айлд буян хишиг тогтдог гэж үздэг',K(t,tb-0.2),36,GOLD);
+  h+=WORDS(120,302,[['Хоймор',GOLD]],K(t,th-0.3),150);
+  h+=TAG(124,520,'Тоглодог хүнгүй айл ч хүндэтгэн хадгална',K(t,tx-0.2),36,SKY);
+  h+=TAG(124,610,'Хууртай айлд буян хишиг тогтдог гэж үздэг',K(t,tb-0.2),36,GOLD);
   return h;
 },
 c6b1(t,d,si){
@@ -419,7 +419,7 @@ c6b2(t,d,si){
   let h=V.tint(GOLD,.10,'76% 45%');
   h+=SVGF(rw+KHUUR(1560,140,700,{k:(t+0.1)/0.6,vib:t>tc?1:0.3}));
   h+=BIGNUM(120,160,'2002',K(t,ty-0.1),200,GOLD);
-  h+=V.card(120,400,1130,190,K(t,ty+0.9),`<div class="meta" style="position:absolute;left:34px;top:26px;font-size:23px;color:${SAND}">МОНГОЛ УЛСЫН ЕРӨНХИЙЛӨГЧИЙН ЗАРЛИГ · № 17 · 2002.02.11</div><div class="bd" style="position:absolute;left:34px;bottom:34px;font-size:42px;white-space:nowrap">«Морин хуураа дээдлэн, дэлгэрүүлэх тухай»</div>`,28,`box-shadow:inset 0 0 0 2px ${GOLD}66`);
+  h+=V.card(120,400,1130,190,K(t,ty+0.9),`<div class="meta" style="position:absolute;left:34px;top:26px;font-size:23px;color:${SAND}">МОНГОЛ УЛСЫН ЕРӨНХИЙЛӨГЧИЙН ЗАРЛИГ · № 17 · 2002.02.11</div><div class="bd" style="position:absolute;left:34px;bottom:36px;font-size:38px;white-space:nowrap">«Морин хуураа дээдлэн, дэлгэрүүлэх тухай»</div>`,28,`box-shadow:inset 0 0 0 2px ${GOLD}66`);
   h+=TAG(124,618,'Цагаан сарын шинийн нэгний өглөө',K(t,tc-0.2),34,SKY);
   h+=TAG(124,692,'Хүндэтгэлийн тоглолт — радио, телевизээр улс даяар',K(t,tc+1.7),34,GOLD);
   h+=TAG(124,766,'Морин цагт давтан нэвтрүүлэхээр заасан',K(t,tr+0.9),30,SAND);
@@ -464,7 +464,7 @@ c7b1(t,d,si){
   h+=TAG(124,186,'Хуур зөвхөн хүнд зориулагдаагүй',(t-0.3)/0.4,34,SAND);
   h+=WORDS(120,280,[['Ингэ',null],['хөөслөх',GOLD]],K(t,ti-0.3),100);
   h+=TAG(124,470,'Ботгоо голсон ингийг аргадах зан үйл',K(t,tb-0.6),36,SKY);
-  h+=TAG(124,560,'Аялгуулан дуулна + хуур тоглоно → ингэ уярна',K(t,ta-0.1),36,GOLD);
+  h+=TAG(124,560,'Аялгуулан дуулна + хуур тоглоно → ингэ уярна',K(t,ta-0.1),33,GOLD);
   h+=TAG(124,650,'Нулимс унагадаг гэж хүртэл ярьдаг',K(t,tn-0.2),36,ROSE);
   return h;
 },
