@@ -1,124 +1,131 @@
 {
- "takenAt": "2026-12-22T15:08+08:00",
+ "takenAt": "2026-12-22T21:28+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "qSMhrnsitvI",
+   "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
+   "views": 952,
+   "views_text": "952",
+   "ago": "3h ago"
+  },
+  {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 125,
-   "views_text": "125",
-   "ago": "4h ago"
+   "views": 313,
+   "views_text": "313",
+   "ago": "11h ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 374,
-   "views_text": "374",
-   "ago": "19h ago"
+   "views": 533,
+   "views_text": "533",
+   "ago": "1d ago"
   },
   {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
-   "views": 547,
-   "views_text": "547",
+   "views": 577,
+   "views_text": "577",
    "ago": "1d ago"
   },
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 368,
-   "views_text": "368",
+   "views": 469,
+   "views_text": "469",
    "ago": "1d ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 565,
-   "views_text": "565",
-   "ago": "1d ago"
+   "views": 718,
+   "views_text": "718",
+   "ago": "2d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 2300,
-   "views_text": "2.3K",
-   "ago": "1d ago"
+   "views": 2700,
+   "views_text": "2.7K",
+   "ago": "2d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
-   "views": 5900,
-   "views_text": "5.9K",
-   "ago": "2d ago"
+   "views": 6300,
+   "views_text": "6.3K",
+   "ago": "3d ago"
   },
   {
    "id": "I9O6AnMi7y0",
    "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
-   "views": 16000,
-   "views_text": "16K",
+   "views": 17000,
+   "views_text": "17K",
    "ago": "3d ago"
   },
   {
    "id": "uv0cQ8Ad0Lc",
    "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
-   "views": 1500,
-   "views_text": "1.5K",
-   "ago": "3d ago"
+   "views": 1600,
+   "views_text": "1.6K",
+   "ago": "4d ago"
   },
   {
    "id": "LOne4UgE9Ww",
    "title": "Улаанбаатар яагаад ийм түгжрэлтэй болсон бэ? 🚗",
-   "views": 993,
-   "views_text": "993",
-   "ago": "3d ago"
+   "views": 1000,
+   "views_text": "1K",
+   "ago": "4d ago"
   },
   {
    "id": "B9cnR_ph7tw",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 95,
-   "views_text": "95",
+   "views": 108,
+   "views_text": "108",
    "ago": "4d ago"
   },
   {
    "id": "XCtJH4cO5ww",
    "title": "Монгол төгрөг яагаад сулардаг вэ? 💵",
-   "views": 1100,
-   "views_text": "1.1K",
+   "views": 1300,
+   "views_text": "1.3K",
    "ago": "4d ago"
   },
   {
    "id": "sCZ7Xtg2U0s",
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
-   "views": 2700,
-   "views_text": "2.7K",
-   "ago": "4d ago"
+   "views": 2900,
+   "views_text": "2.9K",
+   "ago": "5d ago"
   },
   {
    "id": "npua_LQNX8Y",
    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 323,
-   "views_text": "323",
+   "views": 334,
+   "views_text": "334",
    "ago": "5d ago"
   },
   {
    "id": "EyoyT17eVFY",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 🧠",
-   "views": 127,
-   "views_text": "127",
+   "views": 142,
+   "views_text": "142",
    "ago": "6d ago"
   },
   {
    "id": "n_YX-QUHgmU",
    "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 739,
-   "views_text": "739",
+   "views": 754,
+   "views_text": "754",
    "ago": "6d ago"
   },
   {
    "id": "a82JnZSm00g",
    "title": "Монгол Улс далайд гарцтай байсан бол? 🌊",
-   "views": 11000,
-   "views_text": "11K",
+   "views": 12000,
+   "views_text": "12K",
    "ago": "8d ago"
   }
  ],
@@ -126,32 +133,32 @@
   {
    "id": "-zzzGdMgtUc",
    "title": "Далай яагаад давстай вэ? 🌊",
-   "views": 25,
-   "views_text": "25 views"
+   "views": 29,
+   "views_text": "29 views"
   },
   {
    "id": "oHpd70lz6OY",
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
-   "views": 25,
-   "views_text": "25 views"
+   "views": 32,
+   "views_text": "32 views"
   },
   {
    "id": "6ibjEi22B9w",
    "title": "Хүйтэнд хэл яагаад төмөрт наалддаг вэ? 🥶",
-   "views": 21,
-   "views_text": "21 views"
+   "views": 28,
+   "views_text": "28 views"
   },
   {
    "id": "S2amDQKdmTY",
    "title": "Ангараг дээр нар жаргалт яагаад цэнхэр вэ? 🪐",
-   "views": 17,
-   "views_text": "17 views"
+   "views": 26,
+   "views_text": "26 views"
   },
   {
    "id": "HnW6kABFvsw",
    "title": "Монгол далайд гарцтай байсан бол? 🌊",
-   "views": 50,
-   "views_text": "50 views"
+   "views": 58,
+   "views_text": "58 views"
   }
  ]
 }

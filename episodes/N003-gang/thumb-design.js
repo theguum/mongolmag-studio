@@ -1,24 +1,17 @@
 // N003 thumbnail — Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3
-// There is no free photo of Ганг, so no face and no figure here: the hero is a credited stock photo of an electric guitar
-// (Wikimedia Commons · Elmschrat · CC BY-SA 4.0), shown whole as a print, not edited or recoloured, with its credit printed under it;
-// under it a drawn waveform (decoration, not a recording).  Bottom-right corner kept clear of YouTube's duration badge.
+// Right: his own photo (img/gang-full.jpg, given by the user on 2026-12-22), full-bleed like the other long-video thumbnails; no retouching,
+// only a dark fade under the text.  The photo is not in the public repo, so the result is written to out/N003/thumbnail-gang.jpg (git-ignored).
+// The earlier version without a photo of him (a credited stock guitar) is thumbnail.png; its design is in git history (9012e8c).
 // words: «НАМТАР №3» badge · «Ганг» · «Халамцуу салхи» · pill: «Метал гитарчнаас ая зохиогч»
 (() => { const { COL, LOGO, PILL } = __TH;
 const SEP = '#D9B57A', SERIES = { name: 'НАМТАР', no: 3, acc: SEP };
-const SRC = '../../episodes/N003-gang/img/electric-guitar.jpg', PW = 1920, PH = 1440;
-THUMBS['N003-gang'] = { planet: false, mood: [SEP, .24, '72% 44%'], html: () => {
-  const bw = 800, bh = bw * PH / PW, bx = 1010, by = 130;
-  let bars = ''; const n = 44, wx = 1030, ww = 620, wy = 836, wh = 96;
-  for (let i = 0; i < n; i++) { const v = .22 + .78 * Math.abs(Math.sin(i * .47 + .6) * Math.sin(i * .19 + 1.1)), hh = wh * v;
-    bars += `<rect x="${(wx + i * ww / n).toFixed(1)}" y="${(wy + (wh - hh) / 2).toFixed(1)}" width="${(ww / n * .56).toFixed(1)}" height="${hh.toFixed(1)}" rx="4" fill="${SEP}" fill-opacity="${(.4 + .55 * v).toFixed(2)}"/>`; }
-  return `<div class="a" style="left:${bx}px;top:${by}px;width:${bw}px;height:${bh}px;transform:rotate(2.2deg)">
-     <div class="a" style="inset:-14px;border-radius:4px;background:#F2EADB;box-shadow:0 40px 110px rgba(0,0,0,.7),0 0 120px rgba(217,181,122,.22)"></div>
-     <img class="a" src="${SRC}" style="left:0;top:0;width:${bw}px;height:${bh}px">
-     <div class="a" style="left:0;top:${bh + 28}px;width:${bw}px;text-align:center;font-size:23px;font-weight:500;letter-spacing:.02em;color:rgba(246,238,222,.82);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.9)">Зураг: Wikimedia Commons · Elmschrat · CC BY-SA 4.0</div></div>
-   <svg class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"><g style="filter:drop-shadow(0 0 10px ${SEP}88)">${bars}</g></svg>
+THUMBS['N003-gang'] = { planet: false, mood: [SEP, .2, '74% 44%'], html: () => `
+   <img class="a" src="../../episodes/N003-gang/img/gang-full.jpg" style="left:570px;top:-24px;width:1800px;height:1198px">
+   <div class="a" style="inset:0;background:radial-gradient(62% 80% at 76% 40%,transparent 46%,rgba(10,9,8,.5) 100%)"></div>
+   <div class="a" style="inset:0;background:linear-gradient(90deg,#0c0a09 0%,#0c0a09 30.5%,rgba(12,10,9,.86) 38%,rgba(12,10,9,.34) 47%,transparent 56%)"></div>
+   <div class="a" style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(10,9,8,.55),transparent)"></div>
    ${LOGO}
    ${V.badge(92, 208, 27, SERIES)}
    ${COL(86, 306, [['Ганг', 280, SEP, 0], ['Халамцуу салхи', 84, null, 16]])}
-   ${PILL(92, 790, 'Метал гитарчнаас ая зохиогч', 40, SEP)}`;
-} };
+   ${PILL(92, 790, 'Метал гитарчнаас ая зохиогч', 40, SEP)}` };
 })();

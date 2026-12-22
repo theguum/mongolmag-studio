@@ -1,6 +1,7 @@
 // N003 — Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | «Намтар» №3   (16:9, engine/long/long.html — v3 kit + series branding)
 // Archival look as N001/N002.  There is NO free photo of Ганг (nor of «Madness»): he appears only as a plain figure with a guitar (no likeness) and in words.
-// Every photo is a Wikimedia Commons file listed in img/credits.json and is shown with its credit; none of them shows Ганг — captions say what the photo is («2008 оны зураг», «жишээ зураг»).
+// Every photo is a Wikimedia Commons file listed in img/credits.json and is shown with its credit; none of those shows Ганг — captions say what the photo is («2008 оны зураг», «жишээ зураг»).
+// gang_portrait is his own photo, given by the user on 2026-12-22 (not in the public repo).  Where the file is missing, run img_manifest.py: the beats fall back to the drawn silhouette.
 // Not used although on disk: cassette-single (a commercial cassette cover with an artist's portrait), ub-concert-2014 (another concert's title on the stage screen),
 // studio-microphone (a collage of product pictures), turntable (shows only the type plate),
 // delkhii-playtime-2015 (other singers' faces next to his name would read as him).  Song titles only: no lyrics, no music, no album covers, no logos.
@@ -33,6 +34,7 @@ const IMG={
  vinyl_record:{"f": "vinyl-record.jpg", "w": 1280, "h": 1280, "c": "Зураг: Wikimedia Commons · Evan-Amos · нийтийн өмч", "cap": "Пянз (12 инчийн LP)", "pos": "50% 50%"},
  turntable:{"f": "turntable.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · Matti Blume · CC BY-SA 4.0", "cap": "Пянз тоглуулагч", "pos": "50% 50%"},
  delkhii_playtime_2015:{"f": "delkhii-playtime-2015.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Bambaalaii · CC BY-SA 4.0", "cap": "«Дэлхий» хамтлаг, Playtime наадам (2015) — жишээ зураг", "pos": "50% 40%"},
+ gang_portrait:{"f": "gang-portrait.jpg", "w": 530, "h": 639, "c": "", "cap": "Ганбаатарын Ганхуяг (Ганг)", "pos": "50% 50%"},
 };
 // @IMG-END
 Object.assign(IMG,window.__IMG_TEST||{});
@@ -316,13 +318,15 @@ c0b2(t,d,si){
 },
 c0b3(t,d,si){
   const ta=W(si,'ая'),tp=W(si,'продюсер'),td=W(si,'дуучин'),tg=W(si,'ганг'),tb=W(si,'ганбаатарын'),tn=W(si,'намтар'),tl=W(si,'лайк'),ts=W(si,'субскрайб');
+  const gp=!!IMG.gang_portrait,cx=gp?1195:960,L0=2*cx-1920;   // with his photo the name block moves right
   let h=FRAME(250,196,1420,560,(t+0.3)/0.7);
-  h+=`<div class="a" style="left:0;right:0;top:236px;display:flex;justify-content:center"><div style="${ap((t-tn)/0.45,16)}">${V.badge(null,null,30)}</div></div>`;
-  h+=WORDS(960,330,[['ГАНГ',SEP]],(t-tg+0.1)/0.5,176,{c:1});
-  h+=`<div class="a" style="left:0;right:0;top:524px;text-align:center"><div class="lt" style="display:inline-block;font-size:50px;letter-spacing:.16em;${ap((t-tb)/0.45)}">Ганбаатарын Ганхуяг</div></div>`;
+  if(gp)h+=KB('gang_portrait',304,244,400,464,(t+0.1)/0.6,t/d,{pos:'50% 6%',z0:1.0,z1:1.09,cap:false,nocred:true});
+  h+=`<div class="a" style="left:${L0}px;right:0;top:236px;display:flex;justify-content:center"><div style="${ap((t-tn)/0.45,16)}">${V.badge(null,null,30)}</div></div>`;
+  h+=WORDS(cx,330,[['ГАНГ',SEP]],(t-tg+0.1)/0.5,176,{c:1});
+  h+=`<div class="a" style="left:${L0}px;right:0;top:524px;text-align:center"><div class="lt" style="display:inline-block;font-size:50px;letter-spacing:.16em;${ap((t-tb)/0.45)}">Ганбаатарын Ганхуяг</div></div>`;
   const R=[['ая зохиогч',ta],['продюсер',tp],['дуучин',td]];
-  h+=`<div class="a" style="left:0;right:0;top:612px;display:flex;justify-content:center;gap:26px">${R.map(([l,at])=>`<div style="${ap((t-at+0.1)/0.4,16)}"><div style="padding:10px 24px;border-radius:8px;background:linear-gradient(180deg,${SEP}2e,${SEP}0d);box-shadow:inset 0 0 0 1.6px ${SEP}b8;font-size:30px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${PAP};white-space:nowrap">${l}</div></div>`).join('')}</div>`;
-  h+=`<div class="a" style="left:0;right:0;top:692px;text-align:center"><div class="meta" style="display:inline-block;font-size:30px;color:${SEP};letter-spacing:.3em;${ap((t-tb-0.5)/0.45)}">1978 — 2019</div></div>`;
+  h+=`<div class="a" style="left:${L0}px;right:0;top:612px;display:flex;justify-content:center;gap:26px">${R.map(([l,at])=>`<div style="${ap((t-at+0.1)/0.4,16)}"><div style="padding:10px 24px;border-radius:8px;background:linear-gradient(180deg,${SEP}2e,${SEP}0d);box-shadow:inset 0 0 0 1.6px ${SEP}b8;font-size:30px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${PAP};white-space:nowrap">${l}</div></div>`).join('')}</div>`;
+  h+=`<div class="a" style="left:${L0}px;right:0;top:692px;text-align:center"><div class="meta" style="display:inline-block;font-size:30px;color:${SEP};letter-spacing:.3em;${ap((t-tb-0.5)/0.45)}">1978 — 2019</div></div>`;
   h+=V.likesub(t,tl,ts,600,816,40);
   return h;
 },
@@ -347,9 +351,12 @@ c1b0(t,d,si){
     <div class="bd" style="position:absolute;left:44px;top:212px;font-size:78px;line-height:1;${_GT(SEP,.75)}">ГАНГ</div>`);
   h+=TAG(132,716,'1978 — төрсөн гэдэг',(t-tt+0.1)/0.4,28,SEP,{dot:true,up:false});
   h+=TAG(132,792,'Бага насны тухай нийтэд ил мэдээлэл цөөн',(t-tb+0.1)/0.4,26,PAP,{dot:true,up:false});
+  if(IMG.gang_portrait)h+=KB('gang_portrait',1210,356,470,480,(t-0.1)/0.5,t/d,{pos:'50% 5%',z0:1.0,z1:1.08,cap:false});
+  else{
   // the figure with a guitar in an archival slot (no photo of him exists under a free licence)
   h+=`<div class="a" style="left:1180px;top:350px;width:520px;height:500px;${ap((t-0.1)/0.5)}"><div class="lg a" style="inset:0;border-radius:22px;overflow:hidden;background:radial-gradient(90% 80% at 50% 34%,rgba(217,181,122,.17),rgba(10,8,6,.72))"><div class="a" style="inset:14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px ${SEP}55"></div></div></div>`;
   h+=GSIL(1440,842,.9,eo(clamp((t-0.2)/0.7))*.95);
+  }
   return h;
 },
 c1b1(t,d,si){
@@ -429,8 +436,12 @@ c2b2(t,d,si){
   let h=META(128,190,'«MADNESS» · АНХНЫ БҮРЭЛДЭХҮҮН',(t+0.2)/0.4,24);
   h+=SIL(124,246,330,500,(t-ts+0.2)/0.45,'Ч. Оюунсайхан','дуучин',{icon:'mic'});
   const kg=(t-tg+0.2)/0.45;
+  if(IMG.gang_portrait){h+=PERSON('gang_portrait',494,246,330,500,kg,'','гитарчин',{pos:'50% 5%',nameHTML:`<div class="bd" style="display:inline-block;font-size:44px;line-height:.92;${_GT(SEP,.7)}">ГАНГ</div>`});
+    h+=`<div class="a" style="left:494px;top:618px;width:330px;text-align:center;font-size:18px;color:rgba(246,238,222,.8);${ap(kg,0)}">хожмын зураг</div>`;}
+  else{
   h+=SIL(494,246,330,500,kg,'','гитарчин',{fill:'rgba(0,0,0,0)',tint:'rgba(217,181,122,.32)',nameHTML:`<div class="bd" style="display:inline-block;font-size:44px;line-height:.92;${_GT(SEP,.7)}">ГАНГ</div>`});
   h+=GSIL(659,600,.6,eo(clamp(kg))*.98,{col:'rgba(234,219,190,.5)'});
+  }
   h+=SIL(864,246,330,500,(t-tz+0.2)/0.45,'…','бусад гишүүд',{fill:'rgba(234,219,190,.16)'});
   h+=YR(1256,236,'1994',(t-tu+0.4)/0.45,120);
   h+=LT(1262,372,'Тэр үед — өсвөр насны хүү',(t-tu+0.1)/0.45,32,{col:PAP});
@@ -675,11 +686,16 @@ c5b3(t,d,si){
 // ================= 6. 2019 оны намар =================
 c6b0(t,d,si){
   const tg=W(si,'ганг'),to=W(si,'өвчний'),tx=W(si,'таалал'),ti=W(si,'ид');
+  let h='';
+  if(IMG.gang_portrait){const kb=eio(clamp((t-tx+0.2)/1.8));   // colour drains out as «таалал төгслөө» is said
+    h=KB('gang_portrait',1250,186,500,640,(t+0.2)/0.8,t/d,{pos:'50% 20%',z0:1.1,z1:1.0,f:`grayscale(${kb.toFixed(3)}) brightness(${lerp(1,.86,kb).toFixed(3)})`,cap:false});}
+  else{
   // the empty microphone from the opening again, darker, slowly pulling back; the figure with the guitar fades away
-  let h=KB('microphone_stage',1250,186,500,640,(t+0.2)/0.8,t/d,{pos:'50% 38%',z0:1.16,z1:1.02,f:'grayscale(.55) brightness(.74) contrast(1.04)',cap:'Хоосон микрофон · жишээ зураг',mw:560});
+  h=KB('microphone_stage',1250,186,500,640,(t+0.2)/0.8,t/d,{pos:'50% 38%',z0:1.16,z1:1.02,f:'grayscale(.55) brightness(.74) contrast(1.04)',cap:'Хоосон микрофон · жишээ зураг',mw:560});
   const ks=eo(clamp((t+0.1)/0.8))*(1-eio(clamp((t-tg)/(d-tg-0.6))));
   h+=`<div class="a" style="left:800px;top:300px;width:420px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,181,122,${(.14*ks).toFixed(3)}),transparent)"></div>`;
   h+=GSIL(1010,846,1.02,ks*.85);
+  }
   h+=YR(124,200,'2019.09.20',(t+0.2)/0.5,132,PAP);
   h+=WORDS(124,386,[['Таалал төгсөв',null]],(t-tx+0.15)/0.5,84);
   h+=TAG(132,512,'Өвчний улмаас',(t-to+0.15)/0.4,28,SEP,{dot:true,up:false});
@@ -782,7 +798,10 @@ c8b1(t,d,si){
   h+=WORDS(124,318,[['Аялгуу нь',SEP]],(t-ta+0.2)/0.5,108);
   h+=WORDS(124,446,[['өөрөөс нь урт насалжээ',null]],(t-tu+0.4)/0.45,70);
   h+=LT(130,584,'Өнөөдөр ч өөр хүмүүс дуулсаар',(t-to+0.3)/0.45,38,{col:PAP});
-  const S=[['Халамцуу салхи',1090,296],['Зочин',1560,372],['Андууд',1250,470],['Өөрөөсөө урвахгүй',1420,590],['Ус дээшээ урсдаг',1010,700],['Амьдрал чамд',1500,760]];
+  const gp=!!IMG.gang_portrait;
+  if(gp)h+=KB('gang_portrait',1206,262,372,448,(t-tn+0.6)/0.6,t/d,{pos:'50% 6%',z0:1.0,z1:1.07,cap:false});
+  const S=gp?[['Халамцуу салхи',1040,190],['Зочин',1624,300],['Андууд',1624,416],['Өөрөөсөө урвахгүй',1420,762],['Ус дээшээ урсдаг',1050,762],['Амьдрал чамд',1610,540]]
+    :[['Халамцуу салхи',1090,296],['Зочин',1560,372],['Андууд',1250,470],['Өөрөөсөө урвахгүй',1420,590],['Ус дээшээ урсдаг',1010,700],['Амьдрал чамд',1500,760]];
   S.forEach(([n,x,y],i)=>{h+=CHIP(x+10*Math.sin(GT*.5+i*1.3),y+8*Math.sin(GT*.7+i*2.1),'«'+n+'»',(t-td+0.2-i*0.22)/0.45,i==0?SEP:PAP,21);});
   return h;
 },
