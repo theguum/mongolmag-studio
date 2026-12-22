@@ -446,7 +446,7 @@ c2b2(t,d,si){
   h+=YR(1256,236,'1994',(t-tu+0.4)/0.45,120);
   h+=LT(1262,372,'Тэр үед — өсвөр насны хүү',(t-tu+0.1)/0.45,32,{col:PAP});
   h+=V.card(1256,456,540,236,(t-th+0.15)/0.45,`<div class="meta" style="position:absolute;left:34px;top:28px;font-size:19px;color:${SEP}">ХЭВЛЭЛД ИХЭВЧЛЭН</div>
-    <div class="bd" style="position:absolute;left:34px;top:70px;font-size:40px;line-height:1.14;${_WT}">«Madness»-ийн<br>анхны <span style="${_GT(SEP,.7)}">соло гитарчин</span></div>`);
+    <div class="bd" style="position:absolute;left:34px;top:70px;font-size:36px;line-height:1.2;${_WT}">«Madness»-ийн<br>анхны <span style="${_GT(SEP,.7)}">соло гитарчин</span></div>`);
   h+=META(1262,716,'Эх сурвалж: mmusic.mn · 24tsag.mn',(t-th-0.4)/0.4,17,PAP);
   return h;
 },
