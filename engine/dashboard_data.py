@@ -303,7 +303,7 @@ def main():
         row["stage"] = e.get("stage") or ("planned" if e["slot"] == "link" else "ready")
         row["note"], row["match"] = e.get("note", ""), e.get("match", "")
         if row["nets"] == "YouTube" and on_channel(row, pool="videos" if e["slot"] == "long" else "shorts"):
-            row["stage"], row["note"] = "published", "Гараар оруулсан · сувагт харагдаж байна"
+            row["stage"], row["note"] = "published", ("Гараар оруулсан · " if row["how"] == "hand" else "") + "Сувагт харагдаж байна"
         rows.append(row)
 
     # 3. YouTube Shorts — гараар. Buffer таниагүйг нь жагсаалтаар нь.
