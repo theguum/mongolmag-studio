@@ -15,8 +15,9 @@ const IMG={
  lake_iss:{"f": "lake-iss.jpg", "w": 1920, "h": 1001, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөвсгөл нуур сансраас, 2024", "pos": "50% 50%"},
  darkhad:{"f": "darkhad.jpg", "w": 1920, "h": 787, "c": "Зураг: Wikimedia Commons · Yaan · CC BY-SA 3.0", "cap": "Дархадын хотгор", "pos": "50% 50%"},
  gongor:{"f": "gongor.jpg", "w": 330, "h": 466, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Өндөр Гонгор — архивын зураг", "pos": "50% 25%"},
+ chingunjav:{"f": "chingunjav.jpg", "w": 1280, "h": 1707, "c": "Зураг: Wikimedia Commons · Batu · CC BY-SA 3.0", "cap": "Чингүнжавын хөшөө, Улаанбаатар", "pos": "50% 30%"},
+ yaks:{"f": "yaks.jpg", "w": 960, "h": 640, "c": "Зураг: Wikimedia Commons · Alex Ang · CC BY-SA 3.0", "cap": "Сарлаг, Хөвсгөл", "pos": "50% 50%"},
  lake_pano:{"f": "lake-pano.jpg", "w": 1920, "h": 624, "c": "Зураг: Wikimedia Commons · Zoharby · CC BY-SA 3.0", "cap": "Хөвсгөл нуур", "pos": "50% 50%"},
- moron:{"f": "moron.jpg", "w": 1280, "h": 763, "c": "Зураг: Wikimedia Commons · Yaan · CC BY-SA 3.0", "cap": "Мөрөн хот", "pos": "50% 50%"},
  deer_pano:{"f": "deer-pano.jpg", "w": 1920, "h": 252, "c": "Зураг: Wikimedia Commons · Richard Mortel · CC BY-SA 4.0", "cap": "Уушгийн өврийн буган хөшөөд", "pos": "50% 50%"},
  reindeers:{"f": "reindeers.jpg", "w": 1920, "h": 1111, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Цаа буга, Хөвсгөл", "pos": "50% 50%"},
  tsaatan_tent:{"f": "tsaatan-tent.jpg", "w": 1280, "h": 777, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Цаатны урц", "pos": "50% 50%"},
@@ -24,7 +25,6 @@ const IMG={
  khatgal:{"f": "khatgal.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хатгал", "pos": "50% 50%"},
  reindeer_01:{"f": "reindeer-01.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Цаа буга, Хөвсгөл", "pos": "50% 50%"},
  deers_01:{"f": "deers-01.jpg", "w": 1280, "h": 834, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Уушгийн өврийн буган хөшөөд", "pos": "50% 50%"},
- moron_city:{"f": "moron-city.jpg", "w": 1280, "h": 316, "c": "Зураг: Wikimedia Commons · Alex Ang · CC BY-SA 3.0", "cap": "Мөрөн хот", "pos": "50% 50%"},
  gongor_statue:{"f": "gongor-statue.jpg", "w": 1280, "h": 1707, "c": "Зураг: Wikimedia Commons · Chinneeb · CC BY 4.0", "cap": "Өндөр Гонгорын хөшөө, Мөрөн", "pos": "50% 25%"},
  lake_sunset:{"f": "lake-sunset.jpg", "w": 1920, "h": 559, "c": "Зураг: Wikimedia Commons · Michael Karavanov · CC BY-SA 3.0", "cap": "Хөвсгөл нуур, нар жаргах үе", "pos": "50% 50%"},
  darkhad2:{"f": "darkhad2.jpg", "w": 1280, "h": 530, "c": "Зураг: Wikimedia Commons · Yaan · CC BY-SA 3.0", "cap": "Дархадын хотгор", "pos": "50% 50%"},
@@ -39,9 +39,7 @@ const IMG={
  ice_1:{"f": "ice-1.jpg", "w": 960, "h": 540, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөлдсөн Хөвсгөл нуур", "pos": "50% 50%"},
  ice_2:{"f": "ice-2.jpg", "w": 960, "h": 540, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөлдсөн Хөвсгөл нуур", "pos": "50% 50%"},
  ice_3:{"f": "ice-3.jpg", "w": 960, "h": 540, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөлдсөн Хөвсгөл нуур", "pos": "50% 50%"},
- ice_4:{"f": "ice-4.jpg", "w": 960, "h": 540, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөлдсөн Хөвсгөл нуур", "pos": "50% 50%"},
  island:{"f": "island.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Mongolia Expeditions… · CC BY 3.0", "cap": "Далайн Модон хүйс арал", "pos": "50% 50%"},
- lake_hovsgol:{"f": "lake-hovsgol.jpg", "w": 330, "h": 503, "c": "Зураг: Wikimedia Commons · нийтийн өмч", "cap": "Хөвсгөл нуур", "pos": "50% 50%"},
 };
 // @IMG-END
 const _src=im=>IMGDIR+im.f;

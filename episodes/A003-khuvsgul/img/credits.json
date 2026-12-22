@@ -88,7 +88,7 @@
   "subject": "Өндөр Гонгор — архивын зураг",
   "beat": "",
   "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
-  "author": "The original uploader was Batbayar at Mongolian Wikipedia .",
+  "author": "Batbayar (mn.wikipedia)",
   "license": "Public domain (нийтийн өмч)",
   "source": "https://commons.wikimedia.org/?curid=4820525",
   "commons_title": "File:Undor Gongor.jpg",
@@ -106,18 +106,6 @@
   "commons_title": "File:Hotgoid Chingunjav Statue.JPG",
   "date": "7 July 2013, 17:37:38",
   "orig_size": "3216x4288"
- },
- {
-  "file": "img/reindeer-carey.jpg",
-  "subject": "Цаа буга унасан аялагч",
-  "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · Fall109 · CC BY-SA 4.0",
-  "author": "Fall109",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/?curid=62519088",
-  "commons_title": "File:Sas Carey with Reindeer.jpg",
-  "date": "25 June 2007",
-  "orig_size": "1280x960"
  },
  {
   "file": "img/yaks.jpg",
@@ -142,18 +130,6 @@
   "commons_title": "File:Panoramic view of Lake Khövsgöl.jpg",
   "date": "23 July 2005",
   "orig_size": "5300x1723"
- },
- {
-  "file": "img/moron.jpg",
-  "subject": "Мөрөн хот",
-  "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · Yaan · CC BY-SA 3.0",
-  "author": "Yaan",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/?curid=4635065",
-  "commons_title": "File:MoronHashaa.jpg",
-  "date": "July 2008",
-  "orig_size": "3072x1832"
  },
  {
   "file": "img/deer-pano.jpg",
@@ -238,18 +214,6 @@
   "commons_title": "File:Deer stones at Uushgiin Uvur 01.jpg",
   "date": "28 June 2023",
   "orig_size": "4689x3057"
- },
- {
-  "file": "img/moron-city.jpg",
-  "subject": "Мөрөн хот",
-  "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · Alex Ang · CC BY-SA 3.0",
-  "author": "Alex Ang",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/?curid=53108680",
-  "commons_title": "File:Moron city - panoramio.jpg",
-  "date": "7 October 2010 (original upload date)",
-  "orig_size": "2351x580"
  },
  {
   "file": "img/gongor-statue.jpg",
@@ -420,39 +384,15 @@
   "orig_size": "1200x675"
  },
  {
-  "file": "img/ice-4.jpg",
-  "subject": "Хөлдсөн Хөвсгөл нуур",
-  "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
-  "author": "MN5",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/?curid=143906657",
-  "commons_title": "File:Khovsgol lake4.jpg",
-  "date": "8 January 2024",
-  "orig_size": "1200x675"
- },
- {
   "file": "img/island.jpg",
   "subject": "Далайн Модон хүйс арал",
   "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · Mongolia Expeditions… · CC BY 3.0",
-  "author": "Mongolia Expeditions…",
+  "credit_line": "Зураг: Wikimedia Commons · Mongolia Expeditions · CC BY 3.0",
+  "author": "Mongolia Expeditions",
   "license": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/?curid=56252017",
   "commons_title": "File:МОДОН ХҮЙ АРАЛ - panoramio.jpg",
   "date": "Taken on 1 March 2013",
   "orig_size": "4272x2848"
- },
- {
-  "file": "img/lake-hovsgol.jpg",
-  "subject": "Хөвсгөл нуур",
-  "beat": "",
-  "credit_line": "Зураг: Wikimedia Commons · нийтийн өмч",
-  "author": "Damiano Luchetti",
-  "license": "Public domain (нийтийн өмч)",
-  "source": "https://commons.wikimedia.org/?curid=878383",
-  "commons_title": "File:Hovsgol.jpg",
-  "date": "May 1997",
-  "orig_size": "490x747"
  }
 ]
