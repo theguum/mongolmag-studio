@@ -1,5 +1,5 @@
 {
- "chars": 174133,
+ "chars": 177850,
  "log": [
   {
    "date": "2026-12-14",
@@ -1485,6 +1485,56 @@
    "date": "2026-12-21",
    "chars": 70,
    "what": "episodes/A002-arkhangai"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 323,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 344,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 761,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 336,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 653,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 527,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 324,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 196,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 183,
+   "what": "episodes/A003-khuvsgul"
+  },
+  {
+   "date": "2026-12-21",
+   "chars": 70,
+   "what": "episodes/A003-khuvsgul"
   }
  ]
 }
