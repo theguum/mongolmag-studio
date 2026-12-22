@@ -168,7 +168,7 @@ c1b2(t,d,si){
 // 2 Шинэ засгийн бодлого
 c2b0(t,d,si){
   const tn=W(si,'шинэ'),th=W(si,'хоригийг'),t1=W(si,'суурьшуулах'),t2=W(si,'цэрэг'),t3=W(si,'албан');
-  let h=BGD(t,d,['urga_048','consulate'],.3);
+  let h=BGD(t,d,['urga_048','consulate'],.42);
   h+=META(110,190,'XX ЗУУНЫ ЭХЭН · ЧИН ГҮРЭН',(t-0.2)/0.4,28);
   h+=HEAD(t,110,232,[['«Шинэ засгийн','bd',120,'',tn-0.15],['бодлого»','bd',120,'color:'+GOLD,tn+0.25]]);
   h+=TAG(1130,396,'Хуучин хориг цуцлагдав',(t-th)/0.4,36,ROSE);
@@ -208,7 +208,7 @@ c2b2(t,d,si){
 // 3 Нууц хурал
 c3b0(t,d,si){
   const tn=W(si,'наадам'),tx=W(si,'нууцаар'),tb=W(si,'богдын'),to=W(si,'оросоос');
-  let h=BGD(t,d,['green_palace','urga_048','cossacks_khuree'],.36);
+  let h=BGD(t,d,['green_palace','urga_048'],.46);
   h+=META(110,190,'1911 ОНЫ ЗУН · ХҮРЭЭ',(t-0.2)/0.4,30);
   h+=HEAD(t,110,232,[['Нууц','bd',150,'color:'+GOLD,tx-0.2],['зөвлөгөөн','bd',118,'',tx+0.15]]);
   h+=TAG(114,560,'Даншиг наадмын үеэр',(t-tn)/0.4,34,SKY);
@@ -242,7 +242,7 @@ c3b1(t,d,si){
 },
 c3b2(t,d,si){
   const tb=W(si,'бүрэн'),tj=W(si,'бээжинд'),tk=W(si,'консулын'),th=W(si,'хагас');
-  let h=BGD(t,d,['map_1914','urga_048'],.2);
+  let h=BGD(t,d,['map_1914','urga_048'],.36);
   h+=PHOTO(FIRST('consulate','cossacks_khuree'),1110,250,680,394,(t-tk+0.3)/0.6,t/d,{mw:700});
   h+=META(110,190,'ОРОСЫН ХААНТ ЗАСГИЙН ХАРИУ',(t-0.2)/0.4,28);
   h+=ROW(110,250,900,(t-tb)/0.4,false,'Бүрэн тусгаар тогтнол','дэмжээгүй — Чин гүрэнтэй муудалцахыг хүсээгүй');
@@ -272,8 +272,9 @@ c4b0(t,d,si){
 c4b1(t,d,si){
   const tu=W(si,'үндэслэл'),th=W(si,'хятад'),tm=W(si,'манжийн'),tf=W(si,'манжийн',1),te=W(si,'дуусна');
   const fall=eio(clamp((t-tf)/1.2)),brk=eo(clamp((t-te+0.2)/0.5));
-  let h=BGD(t,d,['bogd_sharav','green_palace'],.16);
-  h+=META(110,180,'МОНГОЛ НОЁДЫН ҮНДЭСЛЭЛ',(t-tu+0.3)/0.4,28);
+  let h=BGD(t,d,['bogd_sharav','green_palace'],.3);
+  h+=META(110,180,'МОНГОЛ НОЁДЫН ҮНДЭСЛЭЛ',(t-0.2)/0.4,28);
+  h+=BIG(110,224,'Ховорхон боломж',(t-0.35)/0.45,76,GOLD);
   h+=NODE(180,440,420,170,(t-0.2)/0.45,'Монгол','ноёд, ард түмэн',GOLD);
   h+=NODE(1320,250,440,170,(t-tm)/0.45,'Манжийн хаан','Чин гүрний хаан ширээ',SKY,1-.72*fall);
   h+=NODE(1320,630,440,170,(t-th)/0.45,'Хятад улс','шинэ бүгд найрамдах засаг',GREY);
@@ -282,7 +283,7 @@ c4b1(t,d,si){
   h+=SVGF(s);
   h+=`<div class="a bd" style="left:936px;top:376px;width:48px;text-align:center;font-size:56px;line-height:1.25;color:${ROSE};opacity:${brk.toFixed(3)}">✕</div>`;
   h+=`<div class="a bd" style="left:936px;top:600px;width:48px;text-align:center;font-size:50px;color:${ROSE};${ap((t-th-0.6)/0.4)}">✕</div>`;
-  h+=TAG(760,250,'дагаар орсон: 1691',(t-tm-0.6)/0.4,26,SKY);
+  h+=TAG(900,330,'дагаар орсон: 1691',(t-tm-0.6)/0.4,26,SKY);
   h+=TAG(700,720,'дагаар ороогүй',(t-th-0.8)/0.4,26,GREY);
   h+=TAG(960,810,'Манжийн төр унавал — холбоо дуусна',(t-te)/0.4,36,GOLD,{c:1});
   return h;
@@ -321,7 +322,7 @@ c5b0(t,d,si){
 c5b1(t,d,si){
   const t5=W(si,'таван'),T5=['дотоод','гадаад','сангийн','цэргийн','шүүх'].map(p=>W(si,p)),tn=W(si,'намнансүрэн'),te=W(si,'ерөнхий'),tx=W(si,'хоёр');
   const NM=[['Дотоод','яам',GOLD],['Гадаад','яам',SKY],['Сангийн','яам',GREEN],['Цэргийн','яам',ROSE],['Шүүх','яам',JADE]];
-  let h=BGD(t,d,['green_palace','urga_048'],.22);
+  let h=BGD(t,d,['green_palace','urga_048'],.38);
   h+=META(110,190,'ШИНЭ ТӨР',(t-0.2)/0.4,30);
   h+=BIG(110,232,'5 яам',(t-t5+0.1)/0.45,130,GOLD);
   NM.forEach(([l,s,c],i)=>{const x=110+i*228,k=(t-T5[i])/0.4;h+=V.card(x,430,208,230,k,`<div class="bd" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:74px;line-height:1;${V.grad(c)}">${i+1}</div><div class="bd" style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:${l.length>6?34:40}px;white-space:nowrap">${l}</div><div class="lt" style="position:absolute;left:0;right:0;top:170px;text-align:center;font-size:26px;opacity:.8">${s}</div>`,26,`box-shadow:inset 0 0 0 2px ${c}77,0 0 40px ${c}22`);});
@@ -349,10 +350,10 @@ c5b2(t,d,si){
 // 6 Хүлээн зөвшөөрүүлэх тэмцэл
 c6b0(t,d,si){
   const tt=W(si,'тусгаар'),tz=W(si,'захидал'),tb=W(si,'бараг');
-  let h=BGD(t,d,['map_1914','green_palace'],.2);
-  h+=IMG.letter_1912?PHOTO('letter_1912',1300,200,430,590,(t-tz+0.4)/0.6,0,{whole:1,cap:'Гадаад улсуудад илгээсэн захидал, 1912',mw:560}):PHOTO('delegates_spb',1250,200,520,545,(t-tt+0.5)/0.6,t/d,{mw:600});
+  let h=BGD(t,d,['map_1914','green_palace'],.38);
+  h+=IMG.letter_1912?PHOTO('letter_1912',1300,200,430,590,(t-tz+0.4)/0.6,0,{whole:1,cap:'Гадаад улсуудад илгээсэн захидал, 1912',mw:560}):PHOTO('delegates_spb',1250,200,520,545,(t-0.25)/0.6,t/d,{mw:600});
   h+=META(110,190,'ХАМГИЙН ХЭЦҮҮ АЖИЛ',(t-0.2)/0.4,28);
-  h+=HEAD(t,110,232,[['Хүлээн','bd',104,'',tt-0.1],['зөвшөөрүүлэх','bd',104,'color:'+GOLD,tt+0.25]]);
+  h+=HEAD(t,110,232,[['Хүлээн','bd',104,'',0.4],['зөвшөөрүүлэх','bd',104,'color:'+GOLD,0.75]]);
   let s='';const gone=clamp((t-tb)/0.8);
   for(let i=0;i<7;i++){const k=eio(clamp((t-tz-i*0.22)/1.1));if(k<=0)continue;const x=lerp(180,300+i*128,k),y=lerp(760,600-Math.sin(k*Math.PI)*70+(i%2)*56,k);s+=ENV(x,y,96,gone>0?`color-mix(in srgb,${GREY} ${Math.round(gone*100)}%,${GOLD})`:GOLD,k*(1-.45*gone));}
   h+=SVGF(s);
@@ -388,7 +389,7 @@ c6b2(t,d,si){
 // 7 Алдаж, дахин олсон нь
 c7b0(t,d,si){
   const to=W(si,'орост'),t9=W(si,'1919'),tu=W(si,'устгажээ');
-  let h=BGD(t,d,['map_1914','green_palace'],.2);
+  let h=BGD(t,d,['map_1914','green_palace'],.36);
   h+=META(110,180,'1911 ОНООС ХОЙШ',(t-0.2)/0.4,28);
   const u=eio(clamp((t-0.3)/1.2))+eio(clamp((t-t9+0.6)/1.6));
   h+=TLINE(u,[1,(t-0.9)/0.4,(t-t9-0.6)/0.4]);
@@ -398,7 +399,7 @@ c7b0(t,d,si){
 },
 c7b1(t,d,si){
   const t1=W(si,'1921'),t4=W(si,'1945'),t6=W(si,'1961');
-  let h=BGD(t,d,['map_1914','green_palace'],.2);
+  let h=BGD(t,d,['map_1914','green_palace'],.36);
   h+=META(110,180,'1911 ОНЫ САНАА УНТАРСАНГҮЙ',(t-0.2)/0.4,28);
   const u=2+eio(clamp((t-t1+0.5)/1.3))+eio(clamp((t-t4+0.5)/1.3))+eio(clamp((t-t6+0.5)/1.3));
   h+=TLINE(u,[1,1,1,(t-t1-0.5)/0.4,(t-t4-0.5)/0.4,(t-t6-0.5)/0.4]);
@@ -408,7 +409,7 @@ c7b1(t,d,si){
 // 8 Яагаад «сэргээсэн» гэдэг вэ
 c8b0(t,d,si){
   const to=W(si,'олсон'),ts=W(si,'сэргээсэн'),t3=W(si,'гуравдугаар'),t7=W(si,'долдугаар'),t1=W(si,'1911'),tu=W(si,'угаас');
-  let h=BGD(t,d,['bogd_sharav','green_palace'],.16);
+  let h=BGD(t,d,['bogd_sharav','green_palace'],.3);
   h+=`<div class="a" style="left:110px;top:186px;${ap((t-to)/0.4)}"><div class="bd" style="position:relative;font-size:84px;line-height:1;white-space:nowrap;color:rgba(255,255,255,.5)">ОЛСОН<div style="position:absolute;left:-8px;top:52%;height:8px;border-radius:4px;background:${ROSE};width:${(eo(clamp((t-to-0.4)/0.35))*104).toFixed(1)}%"></div></div></div>`;
   h+=BIG(520,170,'СЭРГЭЭСЭН',(t-ts)/0.45,112,GOLD);
   // long bar: 1206 ── 1691 ── 1911 ── today  (2 px per year)
@@ -420,7 +421,7 @@ c8b0(t,d,si){
   s+=`<rect x="${X(1911)}" y="${by}" width="${((X(2026)-X(1911))*k3).toFixed(1)}" height="${bh}" rx="14" fill="${GOLD}" opacity=".95" style="filter:drop-shadow(0 0 22px ${GOLD})"/>`;
   h+=SVGF(s);
   const LB=(x,y,a,b,k,col,anc='start')=>`<div class="a" style="left:${x}px;top:${y}px;transform:translateX(${anc=='middle'?-50:anc=='end'?-100:0}%);text-align:${anc=='middle'?'center':anc=='end'?'right':'left'};${ap(k)}"><div class="bd" style="font-size:52px;line-height:1;white-space:nowrap;color:${col}">${a}</div><div class="lt" style="font-size:26px;white-space:nowrap;margin-top:8px;opacity:.9">${b}</div></div>`;
-  h+=LB(X(1206),396,'1206','Их Монгол Улс',(t-t3)/0.4,GOLD);
+  h+=LB(X(1206),396,'1206','Их Монгол Улс',(t-ts-0.6)/0.4,GOLD);
   h+=`<div class="a lt" style="left:${X(1206)+30}px;top:${by+18}px;font-size:30px;font-weight:700;color:#1a1408;white-space:nowrap;opacity:${clamp((k1-.5)*2).toFixed(3)}">өөрийн хаан · өөрийн төр</div>`;
   h+=LB((X(1691)+X(1911))/2,620,'XVII зуун','төрөө алдсан · ≈220 жил',(t-t7)/0.4,'#D6DAE2','middle');
   h+=LB(X(1911),396,'1911','сэргээсэн',(t-t1)/0.4,GOLD,'middle');
