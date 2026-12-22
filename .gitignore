@@ -15,6 +15,6 @@ youtube-shorts/*.mp4
 usage/.el.lock
 .render.inner.lock
 usage/.commons.*
-# photo of Ганг supplied by the user: author/permission not confirmed, keep it out of the public repo
-episodes/N003-gang/img/gang-*.jpg
+# photo of Ганг and the tribute-concert poster supplied by the user: author/permission not confirmed, keep them out of the public repo
+episodes/N003-gang/img/gang-*
 out/N003/thumbnail-gang.*
