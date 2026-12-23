@@ -87,6 +87,13 @@ const ICP={
   frame:'M14,18 L86,18 L86,84 L14,84 Z|M22,26 L78,26 L78,76 L22,76 Z|M30,70 L44,52 L54,62 L62,54 L72,70',
   snuff:'M40,14 Q50,4 60,14 L58,22 L42,22 Z|M41,22 L59,22 L59,27 L41,27 Z|M43,27 L43,32 C22,38 16,60 18,74 C20,90 34,96 50,96 C66,96 80,90 82,74 C84,60 78,38 57,32 L57,27|M34,72 a16,20 0 1,0 32,0 a16,20 0 1,0 -32,0',
 };
+// instruments for the line-up cards (our own line drawings): the guitars are drawn upright, then tilted
+const _tilt=(d,dg)=>{const a=dg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(m,x,y)=>{x-=50;y-=50;return (50+x*c-y*s).toFixed(1)+','+(50+x*s+y*c).toFixed(1);});};
+ICP.eguitar=_tilt('M46,54 C44,50 40,45 35,47 C30,49 32,56 34,61 C35,66 33,70 30,74 C25,82 27,93 38,96 C46,98 54,98 62,96 C73,93 75,82 70,74 C67,70 66,67 67,63 C69,57 71,50 67,48 C62,46 56,51 54,54 Z|M46.4,60 L47,12 L53,12 L53.6,60|M47,12 L42,2 L53,0 L53,12 Z|M41,68 L59,68|M41,76 L59,76|M44,86 L56,86|M49,12 L48.6,86|M51,12 L51.4,86|M43,4 L39.5,3|M44.5,8 L41,8',36);
+ICP.bass=_tilt('M46.5,52 C45,45 40,37 35,39 C30,41 32,50 34,57 C35,62 33,67 31,72 C27,81 30,92 40,95 C47,97 55,97 62,94 C71,90 71,79 67,71 C65,67 65,63 66,59 C67,54 66,49 62,49 C58,49 55,51 53.5,54 Z|M47,58 L47.4,6 L52.6,6 L53,58|M47.4,6 L45,-6 L54,-6 L52.6,6 Z|M45,-4 L40.5,-5|M46,1 L41.5,1|M53.8,-4 L58,-5|M53.2,1 L57.5,1|M42,67 L58,67|M43,85 L57,85|M48.4,6 L47.6,85|M50,6 L50,85|M51.6,6 L52.4,85',-36);
+ICP.drums='M26,64 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0|M31,64 a19,19 0 1,0 38,0 a19,19 0 1,0 -38,0|M24,30 a11,4 0 1,0 22,0 a11,4 0 1,0 -22,0|M24,30 L25.5,40 Q35,45 44.5,40 L46,30|M54,30 a11,4 0 1,0 22,0 a11,4 0 1,0 -22,0|M54,30 L55.5,40 Q65,45 74.5,40 L76,30|M2,26 Q12,19 22,24|M12,21.5 L12,88|M5,92 L12,85 L19,92|M78,24 Q88,19 98,26|M88,21.5 L88,88|M81,92 L88,85 L95,92|M33,83 L27,92|M67,83 L73,92';
+// a gold ring that lights a card up while its name is being said (a: 0 → 1 → 0)
+const LIT=(x,y,w,h,a)=>a<=0.001?'':`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:22px;opacity:${a.toFixed(3)};box-shadow:inset 0 0 0 3px ${SEP},0 0 70px ${SEP}77"></div>`;
 const ICON=(x,y,s,name,k,col=SEP,o={})=>`<svg class="a" style="left:${x}px;top:${y}px;overflow:visible;${ap(k,o.dy??20)}" width="${s}" height="${s}" viewBox="0 0 100 100"><g fill="${o.fill||'none'}" stroke="${col}" stroke-width="${o.sw||3}" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 ${o.glow??7}px ${col}90)">${ICP[name].split('|').map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;
 // a generic bust silhouette (no likeness) in an archival card
 const BUST=(w,col)=>`<svg width="${w}" height="${w*1.2}" viewBox="0 0 200 240" style="display:block"><ellipse cx="100" cy="82" rx="44" ry="52" fill="${col}"/><path d="M14,240 C18,178 52,150 100,146 C148,150 182,178 186,240 Z" fill="${col}"/></svg>`;
@@ -253,6 +260,11 @@ const FRET=(x,y,w,h,k)=>{const a=eo(clamp(k));if(a<=0)return '';const nf=12,fw=w
   const SEQ=[[2,3],[4,2],[5,2],[7,1],[5,1],[8,0],[7,1],[9,2],[10,1],[7,2],[5,3],[4,2]],q=GT*4.2,n=Math.floor(q),fr=q-n;
   for(let j=3;j>=0;j--){const [fx,st]=SEQ[((n-j)%SEQ.length+SEQ.length)%SEQ.length],op=j==0?1:.5-.13*j;s+=`<circle cx="${x+(fx+.5)*fw}" cy="${sy(st)}" r="${j==0?13+5*(1-fr):9}" fill="#FFF4E0" opacity="${op.toFixed(2)}" style="filter:drop-shadow(0 0 ${j==0?16:8}px ${SEP})"/>`;}
   return SVGF(`<g opacity="${a.toFixed(3)}" transform="translate(0,${((1-a)*22).toFixed(1)})">${s}</g>`);};
+// rhythm guitar (our own drawing): even strokes, two accents in every eight; a bright bar steps through them in time
+const BEAT=(x,y,w,h,k)=>{const a=eo(clamp(k));if(a<=0)return '';const n=16,bw=w/n,q=GT*7.2,c=Math.floor(q)%n,fr=q-Math.floor(q);let s=`<line x1="${x}" y1="${y+h/2}" x2="${x+w}" y2="${y+h/2}" stroke="${PAP}" stroke-opacity=".22" stroke-width="2"/>`;
+  for(let i=0;i<n;i++){const acc=i%8==0||i%8==3||i%8==6,b=(acc?.92:.52)*h,on=i==c?1-fr*.55:i==(c+n-1)%n?.35*(1-fr):0,bh=b*(1+.12*on);
+    s+=`<rect x="${(x+i*bw+bw*.2).toFixed(1)}" y="${(y+(h-bh)/2).toFixed(1)}" width="${(bw*.6).toFixed(1)}" height="${bh.toFixed(1)}" rx="8" fill="${RUST}" fill-opacity="${(.38+.6*on).toFixed(3)}" style="${on>.3?`filter:drop-shadow(0 0 14px ${RUST})`:''}"/>`;}
+  return SVGF(`<g opacity="${a.toFixed(3)}" transform="translate(0,${((1-a)*22).toFixed(1)})">${s}</g>`);};
 // song title card (our own text card: no cover art, no lyrics).  Flips in from the top edge
 const SONG=(x,y,w,h,k,no,title,sub='')=>{const a=eo(clamp(k));if(a<=0)return '';let bars='';
   for(let i=0;i<22;i++){const v=.25+.75*Math.abs(Math.sin(i*.9+GT*2.2+no*1.7)*Math.sin(i*.37-GT*1.3));bars+=`<i style="display:block;width:6px;height:${(34*v).toFixed(1)}px;border-radius:3px;background:${SEP};opacity:${(.3+.5*v).toFixed(2)}"></i>`;}
@@ -402,7 +414,7 @@ c1b3(t,d,si){
 
 // ================= 2. «Madness» =================
 c2b0(t,d,si){
-  const tu=W(si,'улаанбаатарт'),tm=W(si,'мэднэсс'),tt=W(si,'трэш');
+  const tu=W(si,'улаанбаатарт'),tm=W(si,'madness'),tt=W(si,'трэш');
   // an electric guitar (stock photo) on the right; «MADNESS» is our own lettering, not the band's logo
   let h=BGPH('electric_guitar',(t+0.3)/0.8,t/d,{op:.7,m0:36,m1:70,pos:'40% 50%',z0:1.03,z1:1.13,f:'sepia(.3) saturate(.85) brightness(.7) contrast(1.06)',cap:'Цахилгаан гитар · жишээ зураг'});
   const yv=Math.round(lerp(1990,1994,eio(clamp((t+0.1)/1.1))));
@@ -431,34 +443,31 @@ c2b1(t,d,si){
   return h;
 },
 c2b2(t,d,si){
-  const ts=W(si,'дуучин'),tz=W(si,'залуус'),tg=W(si,'гитарчин'),tu=W(si,'өсвөр'),th=W(si,'хэвлэлд');
-  // line-up as archival slots: a microphone, a figure with a guitar (no likeness), and «the others»
-  let h=META(128,190,'«MADNESS» · АНХНЫ БҮРЭЛДЭХҮҮН',(t+0.2)/0.4,24);
-  h+=SIL(124,246,330,500,(t-ts+0.2)/0.45,'Ч. Оюунсайхан','дуучин',{icon:'mic'});
-  const kg=(t-tg+0.2)/0.45;
-  if(IMG.gang_portrait){h+=PERSON('gang_portrait',494,246,330,500,kg,'','гитарчин',{pos:'50% 5%',nameHTML:`<div class="bd" style="display:inline-block;font-size:44px;line-height:.92;${_GT(SEP,.7)}">ГАНГ</div>`});
-    h+=`<div class="a" style="left:494px;top:618px;width:330px;text-align:center;font-size:18px;color:rgba(246,238,222,.8);${ap(kg,0)}">хожмын зураг</div>`;}
-  else{
-  h+=SIL(494,246,330,500,kg,'','гитарчин',{fill:'rgba(0,0,0,0)',tint:'rgba(217,181,122,.32)',nameHTML:`<div class="bd" style="display:inline-block;font-size:44px;line-height:.92;${_GT(SEP,.7)}">ГАНГ</div>`});
-  h+=GSIL(659,600,.6,eo(clamp(kg))*.98,{col:'rgba(234,219,190,.5)'});
-  }
-  h+=SIL(864,246,330,500,(t-tz+0.2)/0.45,'…','бусад гишүүд',{fill:'rgba(234,219,190,.16)'});
-  h+=YR(1256,236,'1994',(t-tu+0.4)/0.45,120);
-  h+=LT(1262,372,'Тэр үед — өсвөр насны хүү',(t-tu+0.1)/0.45,32,{col:PAP});
-  h+=V.card(1256,456,540,236,(t-th+0.15)/0.45,`<div class="meta" style="position:absolute;left:34px;top:28px;font-size:19px;color:${SEP}">ХЭВЛЭЛД ИХЭВЧЛЭН</div>
-    <div class="bd" style="position:absolute;left:34px;top:70px;font-size:36px;line-height:1.2;${_WT}">«Madness»-ийн<br>анхны <span style="${_GT(SEP,.7)}">соло гитарчин</span></div>`);
-  h+=META(1262,716,'Эх сурвалж: mmusic.mn · 24tsag.mn',(t-th-0.4)/0.4,17,PAP);
+  const at=[W(si,'дуучин'),W(si,'соло'),W(si,'гитарчин',1),W(si,'басс'),W(si,'бөмбөрчин')],tn=W(si,'нар'),tg=W(si,'ганг',1),tu=W(si,'өсвөр');
+  // the first line-up (mmusic.mn, 24tsag.mn): five cards, Ганг in the middle with his photo; the others have no free photo, so an instrument is drawn
+  const M=[['Ч. Оюунсайхан','дуучин','mic'],['Ч. Тамир','соло гитар','eguitar'],['Ганг','гитар',''],['Б. Гэрэлтнаран','басс гитар','bass'],['Вадим','бөмбөр','drums']],X=i=>130+i*340,Y=250,Hh=480,PH=Hh-58-34*1.06-34-6;
+  let h=META(134,192,'«MADNESS» · АНХНЫ БҮРЭЛДЭХҮҮН · 1994',(t+0.2)/0.4,24);
+  h+=`<div class="a meta" style="right:134px;top:196px;font-size:17px;color:${PAP};opacity:${(.75*eo(clamp((t-0.2)/0.4))).toFixed(3)}">Эх сурвалж: mmusic.mn · 24tsag.mn</div>`;
+  M.forEach(([n,r,ic],i)=>{const k=(t-at[i]+0.25)/0.45,end=i<4?at[i+1]:tn,on=eo(clamp((t-at[i]+0.1)/0.3))*(1-eo(clamp((t-end+0.1)/0.5)));
+    if(i!=2)h+=SIL(X(i),Y,300,Hh,k,n,r,{icon:ic,fs:34});
+    else{const nm=`<div class="bd" style="display:inline-block;font-size:44px;line-height:.86;${_GT(SEP,.7)}">ГАНГ</div>`;
+      if(IMG.gang_portrait){h+=PERSON('gang_portrait',X(i),Y,300,Hh,k,'',r,{pos:'50% 5%',nameHTML:nm,fs:34});
+        h+=`<div class="a" style="left:${X(i)}px;top:${Y+PH+12}px;width:300px;text-align:center;font-size:17px;color:rgba(246,238,222,.8);${ap(k,0)}">хожмын зураг</div>`;}
+      else{h+=SIL(X(i),Y,300,Hh,k,'',r,{fill:'rgba(0,0,0,0)',tint:'rgba(217,181,122,.32)',nameHTML:nm,fs:34});h+=GSIL(X(i)+150,Y+PH-6,.6,eo(clamp(k))*.98,{col:'rgba(234,219,190,.5)'});}}
+    h+=LIT(X(i),Y,300,PH,Math.max(on,i==2?eo(clamp((t-tg+0.2)/0.4)):0));});
+  h+=WORDS(960,800,[['Ганг тэр үед',null],['өсвөр насны хүү',SEP],['байв',null]],(t-tu+0.35)/0.45,56,{c:1});
   return h;
 },
 c2b3(t,d,si){
-  const ta=W(si,'аялгууг'),tg=W(si,'гоцлол'),tn=W(si,'ганг');
-  // the guitar photo is shown whole (a close-up of the body); the fretboard with the running light is our own drawing
-  let h=WHOLE('electric_guitar',1040,226,500,(t+0.2)/0.6,{rot:1.6*Math.sin(t*.5),sc:lerp(1,1.04,t/d),cap:'Цахилгаан гитар (1970-аад оны загвар) · жишээ зураг',mw:640});
-  h+=META(128,196,'СОЛО ГИТАРЧИН ГЭЖ ХЭН БЭ?',(t+0.2)/0.4,24);
-  h+=WORDS(124,244,[['Аялгууг',SEP],['хөтөлнө',null]],(t-ta+0.2)/0.45,74);
-  h+=FRET(128,380,820,200,(t-0.5)/0.6);
-  h+=TAG(132,626,'Дууны дундах гоцлол хэсэг',(t-tg+0.1)/0.4,28,SEP,{dot:true,up:false});
-  h+=WORDS(124,730,[['Ганг',SEP],['аялгуутай ойр байжээ',null]],(t-tn+0.1)/0.45,54);
+  const ts=W(si,'соло'),ta=W(si,'аялгуу'),tn=W(si,'нөгөө'),th=W(si,'хэмнэлийг'),tg=W(si,'ганг');
+  // why two guitars: the lead plays the tune (a light running over the fretboard), the other keeps the rhythm (even strokes) — both our own drawings
+  let h=WHOLE('electric_guitar',1100,236,470,(t+0.2)/0.6,{rot:1.6*Math.sin(t*.5),sc:lerp(1,1.04,t/d),cap:'Цахилгаан гитар (1970-аад оны загвар) · жишээ зураг',mw:640});
+  h+=META(128,192,'ХОЁР ГИТАР · ХОЁР ҮҮРЭГ',(t+0.2)/0.4,24);
+  h+=WORDS(124,244,[['Соло гитар',SEP]],(t-ts+0.25)/0.45,52)+LT(470,254,'аялгуу, гоцлол',(t-ta+0.2)/0.4,38,{col:PAP});
+  h+=FRET(128,330,860,160,(t-ts-0.1)/0.6);
+  h+=WORDS(124,540,[['Гитар',RUST]],(t-tn+0.25)/0.45,52)+LT(306,550,'суурь хэмнэл',(t-th+0.6)/0.4,38,{col:PAP});
+  h+=BEAT(128,626,860,120,(t-tn-0.1)/0.6);
+  h+=WORDS(124,806,[['Ганг',SEP],['замаа эндээс эхэлсэн',null]],(t-tg+0.2)/0.45,56);
   return h;
 },
 c2b4(t,d,si){
@@ -500,7 +509,7 @@ c3b0(t,d,si){
   return h;
 },
 c3b1(t,d,si){
-  const te=W(si,'эзгүйд'),tb=W(si,'бичүүлж'),th=W(si,'хэвлэлд'),tm=W(si,'мэднэсс'),ty=W(si,'хоёр');
+  const te=W(si,'эзгүйд'),tb=W(si,'бичүүлж'),th=W(si,'хэвлэлд'),tm=W(si,'madness'),ty=W(si,'хоёр');
   let h=KB('cds',1100,206,680,500,(t+0.2)/0.6,t/d,{pos:'40% 40%',pos1:'48% 46%',z0:1.03,z1:1.12,cap:'CD-үүд · жишээ зураг',mw:680});
   h+=TAG(132,200,'Түүнийг эзгүйд',(t-te+0.2)/0.4,28,SEP,{dot:true,up:false});
   h+=WORDS(124,276,[['Хамтлаг нь цомгоо',null]],(t-0.3)/0.45,58);
@@ -515,6 +524,18 @@ c3b1(t,d,si){
   return h;
 },
 c3b2(t,d,si){
+  const at=[W(si,'дуучин'),W(si,'соло'),W(si,'бөмбөрчин'),W(si,'басс')],tc=W(si,'шинэчлэгджээ'),tn=W(si,'нар');
+  // the renewed line-up (mmusic.mn): four cards with drawn instruments (no free photos of the members)
+  const M=[['Ч. Оюунсайхан','дуучин','mic'],['М. Гэрэлт-Од','соло гитар','eguitar'],['М. Алтаншагай','бөмбөр','drums'],['Т. Боорч','басс гитар','bass']],X=i=>210+i*400,Y=300,Hh=460,PH=Hh-58-34*1.06-34-6;
+  let h=META(214,178,'«MADNESS»',(t+0.2)/0.4,24,RUST);
+  h+=WORDS(210,220,[['Бүрэлдэхүүн',null],['шинэчлэгджээ',SEP]],(t-tc+0.5)/0.45,50);
+  h+=`<div class="a meta" style="right:210px;top:240px;font-size:17px;color:${PAP};opacity:${(.75*eo(clamp((t-tc)/0.4))).toFixed(3)}">Эх сурвалж: mmusic.mn</div>`;
+  M.forEach(([n,r,ic],i)=>{const k=(t-at[i]+0.25)/0.45,end=i<3?at[i+1]:tn,on=eo(clamp((t-at[i]+0.1)/0.3))*(1-eo(clamp((t-end+0.1)/0.5)));
+    h+=SIL(X(i),Y,300,Hh,k,n,r,{icon:ic,fs:34})+LIT(X(i),Y,300,PH,on);});
+  h+=WAVE(210,806,1500,86,(t-tc-0.3)/0.7,{soft:.55,col:SEP,n:92});
+  return h;
+},
+c3b3(t,d,si){
   const tq=W(si,'хэдэн'),tu=W(si,'юу'),tb=W(si,'баталгаатай'),to=W(si,'олдсонгүй'),tt=W(si,'таамаглахгүй');
   // the life line breaks into a blinking dashed stretch: the years we know nothing certain about
   const X0=150,X1=1770,Y=262,px=v=>X0+(v-1978)/(2019-1978)*(X1-X0),kl=eio(clamp((t+0.1)/0.9)),bl=.3+.4*(.5+.5*Math.sin(GT*4.2));
@@ -532,7 +553,7 @@ c3b2(t,d,si){
   h+=WORDS(124,720,[['Тиймээс',null],['таамаглахгүй',SEP]],(t-tt+0.5)/0.45,66);
   return h;
 },
-c3b3(t,d,si){
+c3b4(t,d,si){
   const tx=W(si,'тодорхой'),tg=W(si,'гитарчин'),ti=W(si,'илүү'),ta=W(si,'ая'),tp=W(si,'продюсер'),tn=W(si,'танигдах');
   let h=FULL('mixing_faders',(t+0.3)/0.8,t/d,{pos:'60% 50%',pos1:'48% 54%',z0:1.04,z1:1.14,cap:'Дуу найруулгын ширээ · жишээ зураг'});
   h+=TAG(132,200,'Нэг зүйл тодорхой',(t-tx+0.5)/0.4,28,SEP,{dot:true,up:false});
@@ -571,7 +592,7 @@ c4b1(t,d,si){
   return h;
 },
 c4b2(t,d,si){
-  const to=W(si,'олон'),tm=W(si,'мэднэсс'),T6=[W(si,'зочин'),W(si,'дурлал'),W(si,'өөрөөсөө'),W(si,'андууд'),W(si,'ус'),W(si,'амьдрал')];
+  const to=W(si,'олон'),tm=W(si,'madness'),T6=[W(si,'зочин'),W(si,'дурлал'),W(si,'өөрөөсөө'),W(si,'андууд'),W(si,'ус'),W(si,'амьдрал')];
   // song titles as our own text cards (no cover art, no lyrics); a stack of CDs (stock photo) dim behind
   let h=BGPH('cds',(t+0.3)/0.8,t/d,{op:.26,m0:-40,m1:20,pos:'50% 45%',z0:1.03,z1:1.1,f:'sepia(.5) saturate(.6) brightness(.6) blur(5px)',cap:'CD-үүд · жишээ зураг'});
   h+=META(128,190,'ГАНГИЙН БҮТЭЭЛҮҮД',(t+0.2)/0.4,24);
@@ -664,7 +685,7 @@ c5b2(t,d,si){
   return h;
 },
 c5b3(t,d,si){
-  const tx=W(si,'хариулт'),tt=W(si,'тусдаа'),tm=W(si,'мэднэсс'),tsh=W(si,'ширүүн'),tu=W(si,'уянгалаг'),tz=W(si,'замаар'),th=W(si,'хурдан'),ta=W(si,'аялгуу'),tw=W(si,'үгээр');
+  const tx=W(si,'хариулт'),tt=W(si,'тусдаа'),tm=W(si,'madness'),tsh=W(si,'ширүүн'),tu=W(si,'уянгалаг'),tz=W(si,'замаар'),th=W(si,'хурдан'),ta=W(si,'аялгуу'),tw=W(si,'үгээр');
   // the answer: 1994 dense red wave → 1997 → 2010 soft golden wave — one road
   let h=META(128,190,'АСУУЛТЫН ХАРИУЛТ',(t-tx+0.6)/0.4,24);
   h+=V.card(124,246,500,310,(t-0.2)/0.45,`<div class="bd" style="position:absolute;left:36px;top:28px;font-size:84px;line-height:1;${_GT(RUST,.7)}">1994</div><div class="lt" style="position:absolute;left:38px;top:124px;font-size:34px;color:${PAP}">Трэш метал</div>`);
@@ -811,7 +832,7 @@ SC.c0b4.sting=true;
 SC.c0b0.mood=SEP;SC.c0b0.moodOp=.12;SC.c0b1.mood=NIGHT;SC.c0b1.moodOp=.16;SC.c0b2.mood=SEP;SC.c0b2.moodOp=.1;SC.c0b3.mood=SEP;SC.c0b3.moodOp=.12;
 SC.c1b0.mood=SEP;SC.c1b0.moodOp=.1;SC.c1b2.mood=RUST;SC.c1b2.moodOp=.08;SC.c1b3.mood=SEP;SC.c1b3.moodOp=.1;
 SC.c2b0.mood=RUST;SC.c2b0.moodOp=.12;SC.c2b1.mood=RUST;SC.c2b1.moodOp=.1;SC.c2b2.mood=SEP;SC.c2b2.moodOp=.1;SC.c2b3.mood=SEP;SC.c2b3.moodOp=.1;SC.c2b4.mood=SEP;SC.c2b4.moodOp=.08;
-SC.c3b0.mood=SKY;SC.c3b0.moodOp=.1;SC.c3b1.mood=SEP;SC.c3b1.moodOp=.08;SC.c3b2.mood=NIGHT;SC.c3b2.moodOp=.14;SC.c3b3.mood=SEP;SC.c3b3.moodOp=.1;
+SC.c3b0.mood=SKY;SC.c3b0.moodOp=.1;SC.c3b1.mood=SEP;SC.c3b1.moodOp=.08;SC.c3b2.mood=SEP;SC.c3b2.moodOp=.1;SC.c3b3.mood=NIGHT;SC.c3b3.moodOp=.14;SC.c3b4.mood=SEP;SC.c3b4.moodOp=.1;
 SC.c4b0.mood=SEP;SC.c4b0.moodOp=.1;SC.c4b1.mood=SEP;SC.c4b1.moodOp=.1;SC.c4b2.mood=SEP;SC.c4b2.moodOp=.1;SC.c4b3.mood=SEP;SC.c4b3.moodOp=.12;SC.c4b4.mood=SEP;SC.c4b4.moodOp=.1;
 SC.c5b0.mood=SEP;SC.c5b0.moodOp=.1;SC.c5b1.mood=SEP;SC.c5b1.moodOp=.1;SC.c5b2.mood=SEP;SC.c5b2.moodOp=.14;SC.c5b3.mood=SEP;SC.c5b3.moodOp=.1;
 SC.c6b0.mood=NIGHT;SC.c6b0.moodOp=.18;SC.c6b1.mood=NIGHT;SC.c6b1.moodOp=.12;
