@@ -50,7 +50,8 @@
 | Фонт Whisper (гарын үсэг) | The Whisper Project Authors · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
 | Фонт Imperial Script (гарчгийн уран эхний үсэг) | The Imperial Script Project Authors · Google Fonts | SIL OFL 1.1 | ✅ | Мөн тэнд |
 | Дэвсгэр салгагч загвар BiRefNet (ONNX) | ZhengPeng7/BiRefNet; `rembg`-ийн release | MIT | ✅ | Репод хадгалахгүй (≈1 GB), ажиллуулахдаа татна |
-| onnxruntime, Pillow, numpy | Нээлттэй код | MIT / MIT-CMU / BSD-3-Clause | ✅ | — |
+| Томруулагч загвар Real-ESRGAN (жин `.pth`) | xinntao/Real-ESRGAN (GitHub release) | BSD-3-Clause | ✅ | Репод хадгалахгүй, ажиллуулахдаа татна (`engine/poster/upscale.py`) |
+| onnxruntime, onnx, Pillow, numpy | Нээлттэй код | MIT / Apache-2.0 / MIT-CMU / BSD-3-Clause | ✅ | — |
 | «Тамга» эффект, растр, үрэл, уран зураас (swash), зохиомж | Өөрсдөө хийсэн (`prep.py`, `poster.html`) | МонголМааг | ✅ | Зураасыг фонтын үсгээс биш, өөрсдийн цэгүүдээс зурдаг |
 | Хүмүүсийн гэрэл зураг, клуб/ивээн тэтгэгчийн лого | **Захиалагч өгсөн** | Захиалагчийн эрх, зөвхөн тухайн постерт | — | **Нийтийн репод хадгалахгүй** (`posters/` gitignored). Хүнийг нүүрээр нь таних оролдлого хийхгүй; нэрсийг захиалагчийн өгснөөр тавина |
 

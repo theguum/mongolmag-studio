@@ -12,6 +12,7 @@ HTML → Chromium (Playwright) → JPEG. Нэг `poster.js`-ээс 4:5, 1:1, 9:1
 |---|---|
 | `cutout.py` | Хүнийг дэвсгэрээс нь салгана (BiRefNet ONNX) → `cut/<нэр>.png` |
 | `prep.py` | «Тамга» давхарга (улаан / хар-цагаан), логог тунгалаг дэвсгэртэй болгоно → `layers/` |
+| `upscale.py` | Жижиг, бүдэг эх зураг/логог 4× томруулж тод болгоно (Real-ESRGAN, torch-гүй — onnxruntime) → PNG. Хэрэглээ нь файлын толгойд |
 | `poster.html` | Kit: дэвсгэр, цэгэн растр, үрэл, гарчгийн блок, зочид, огноо, хөл + загвар `collage`, `lineup`, `duo` |
 | `render.js` | Рендер → `out/[<name>-]<variant>.jpg` (2× = 2160px өргөн, 4:4:4 JPEG) |
 | `fonts/` | Archivo, Bebas Neue, Antonio, Whisper, Imperial Script — SIL OFL 1.1 (`fonts/licenses/`) |
