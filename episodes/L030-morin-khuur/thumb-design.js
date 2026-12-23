@@ -1,11 +1,15 @@
-(() => { const { COL, LOGO, PILL } = __TH;
-const GOLD = '#F2C14E';
-THUMBS['L030-morin-khuur'] = { planet: false, mood: [GOLD, .12, '72% 44%'], html: () => `
-  <img class="a" src="../../episodes/L030-morin-khuur/img/head.jpg" style="left:640px;top:-330px;width:1360px;height:2418px">
-  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 33%,rgba(10,11,13,.86) 43%,rgba(10,11,13,.3) 56%,rgba(10,11,13,0) 66%)"></div>
-  <div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.8))"></div>
-  <div class="a" style="right:44px;top:1022px;text-align:right;font-size:23px;font-weight:500;color:rgba(240,240,236,.88);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Зураг: MN5 · CC0 · Wikimedia Commons</div>
+// L030 thumbnail — Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц   (big real photo, user request 12/24)
+// Hero: the carved horse heads of a real morin khuur, 2024, MN5, CC0, Wikimedia Commons («Head of morinkhuur mongolia.jpg»): only cut out of the ger wall behind it, brightened.
+// Tag is said in the video: «Хоёрхон утас … морь шиг янцгааж».
+(() => { const { COL, LOGO, SIDE, TAG, CREDIT } = __TH;
+const DIR = '../../episodes/L030-morin-khuur/img/', GOLD = '#FFC22E', S = .9, HX = 868, HY = -4;
+THUMBS['L030-morin-khuur'] = { planet: false, html: () => `
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(1150px 900px at 72% 42%,#1d8f86 0%,#0f5e5f 38%,#073338 68%,#041c21 100%)"></div>
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;filter:drop-shadow(0 0 5px rgba(255,236,190,.95)) drop-shadow(0 0 46px rgba(255,196,84,.55)) drop-shadow(0 26px 40px rgba(0,0,0,.55))">
+    <img class="a" src="${DIR}thumb-head.webp" style="left:${HX}px;top:${HY}px;width:${1190 * S}px;height:${1430 * S}px;filter:brightness(1.22) contrast(1.12) saturate(1.28)"></div>
+  ${SIDE('4,26,30', 30, 52)}
   ${LOGO}
-  ${COL(86, 226, [['Морин', 160, null, 0], ['хуур', 200, GOLD, 4], ['яагаад морины', 70, null, 34], ['толгойтой вэ?', 70, null, 8]])}
-  ${PILL(92, 880, 'Хоёрхон утасны нууц', 40, GOLD)}` };
+  ${COL(86, 196, [['Морин', 176, null, 0], ['хуур', 236, GOLD, 4], ['яагаад морины', 84, null, 26], ['толгойтой вэ?', 84, null, 6]])}
+  ${TAG(92, 884, 'Хоёрхон утсаар янцгаадаг', 48, '#E5262C', '#fff')}
+  ${CREDIT('MN5, CC0 · Wikimedia Commons')}` };
 })();
