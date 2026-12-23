@@ -1,27 +1,17 @@
-// L023 thumbnail — Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх
-// hero: three drawn ID-style cards (generic design, no real person) that all carry the same clan name
-// big words: «Бараг бүгд · НЭГ ОВОГ?» (the card answers: БОРЖИГОН) · pill: the two years the video explains
-(() => { const { COL, LOGO, PILL } = __TH;
-const GOLD = '#FFD21A', BLU = '#2F8CFF';
-const card = (x, y, w, rot, op, big) => { const h = w * .62;
-  return `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg);opacity:${op}">
-   <div class="a" style="inset:0;border-radius:${w * .045}px;background:linear-gradient(160deg,#23262e,#101116);box-shadow:0 40px 90px rgba(0,0,0,.7),inset 0 0 0 3px rgba(255,255,255,.28)"></div>
-   <div class="a" style="left:0;right:0;top:0;height:${h * .17}px;border-radius:${w * .045}px ${w * .045}px 0 0;background:linear-gradient(90deg,${BLU},rgba(47,140,255,.25))"></div>
-   <div class="a" style="left:${w * .05}px;top:${h * .045}px;font-size:${w * .034}px;font-weight:700;letter-spacing:.2em;color:#fff;white-space:nowrap">ИРГЭНИЙ ҮНЭМЛЭХ · ЗАГВАР</div>
-   <div class="a" style="left:${w * .05}px;top:${h * .26}px;width:${w * .25}px;height:${h * .62}px;border-radius:${w * .02}px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);overflow:hidden"><svg width="${w * .25}" height="${h * .62}" viewBox="0 0 200 310"><ellipse cx="100" cy="122" rx="48" ry="56" fill="rgba(255,255,255,.45)"/><path d="M10,310 C14,232 52,196 100,192 C148,196 186,232 190,310 Z" fill="rgba(255,255,255,.45)"/></svg></div>
-   <div class="a" style="left:${w * .35}px;top:${h * .25}px;width:${w * .6}px;height:${h * .34}px;border-radius:${w * .02}px;background:rgba(255,210,26,.16);box-shadow:inset 0 0 0 ${big ? 5 : 3}px ${GOLD},0 0 ${big ? 46 : 0}px rgba(255,210,26,.45)"></div>
-   <div class="a" style="left:${w * .38}px;top:${h * .285}px;font-size:${w * .032}px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.75);white-space:nowrap">УРГИЙН ОВОГ</div>
-   <div class="a bd" style="left:${w * .38}px;top:${h * .37}px;font-size:${w * .092}px;line-height:1;white-space:nowrap;color:${GOLD};text-shadow:0 0 30px rgba(255,210,26,.5)">БОРЖИГОН</div>
-   <div class="a" style="left:${w * .35}px;top:${h * .68}px;width:${w * .44}px;height:${h * .07}px;border-radius:99px;background:rgba(255,255,255,.3)"></div>
-   <div class="a" style="left:${w * .35}px;top:${h * .81}px;width:${w * .3}px;height:${h * .07}px;border-radius:99px;background:rgba(255,255,255,.2)"></div>
-  </div>`; };
-THUMBS['L023-ovog'] = { mood: [GOLD, .2, '72% 44%'], flare: 560, html: () =>
-  `<div class="a" style="left:980px;top:180px;width:860px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,210,26,.22),rgba(47,140,255,.10) 62%,transparent)"></div>
-   ${card(1130, 150, 640, 7, .6, 0)}
-   ${card(1040, 300, 700, -6, .82, 0)}
-   ${card(1010, 440, 800, 2.5, 1, 1)}
-   ${LOGO}
-   ${COL(88, 236, [['Бараг бүгд', 124, null, 0], ['НЭГ', 220, GOLD, 12], ['ОВОГ?', 220, GOLD, -4]])}
-   ${PILL(92, 840, 'Мартагдсан овог · 1925 → 1997', 44, GOLD)}`
-};
+// L023 thumbnail — real picture (user request 12/24: «бодит зураг»): the 14th-century court portrait of Chinggis Khaan
+// (Album of Yuan Emperor Portraits, National Palace Museum; public domain, Wikimedia Commons), cut out in front of a wall
+// where every name is the same — «Боржигон». Opening: «Боржигон. Энэ бол Чингис хааны овог. Тэгвэл бид бүгд Чингис хааны удам юм уу?»
+(() => { const { COL, LOGO, SIDE, FOOT, TAG, CREDIT } = __TH;
+const DIR = '../../episodes/L023-ovog/img/';
+const wall = Array.from({ length: 13 }, (_, i) => `<div style="margin-left:${i % 2 ? -170 : 0}px;white-space:nowrap">${'Боржигон&nbsp; '.repeat(7)}</div>`).join('');
+THUMBS['L023-ovog'] = { planet: false, html: () => `
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(115deg,#1c0508 0%,#5d0c14 52%,#a3151c 100%)"></div>
+  <div class="a" style="left:560px;top:-40px;width:1500px;font-size:74px;line-height:92px;font-weight:800;letter-spacing:.01em;color:#FFC96B;opacity:.34;transform:rotate(-4deg)">${wall}</div>
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(560px 560px at 1440px 420px,rgba(255,205,110,.78) 0%,rgba(255,140,50,.34) 46%,rgba(255,100,30,0) 78%)"></div>
+  <img class="a" src="${DIR}thumb-chinggis-cut.webp" style="left:838px;top:-40px;width:1200px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 90px,#000 300px);filter:contrast(1.22) saturate(1.28) brightness(1.02) drop-shadow(0 0 34px rgba(60,0,0,.75))">
+  ${SIDE('20,5,8', 27, 57)}${FOOT('20,5,8', 280, .88)}
+  ${LOGO}
+  ${COL(86, 214, [['Бид бүгд', 138, null, 0], ['Чингисийн', 160, '#FFC22E', 6], ['<span style="letter-spacing:-.085em">у</span>дам уу?', 190, null, 10]])}
+  ${TAG(92, 884, 'Бараг бүгд «Боржигон» овогтой', 47, '#FFC22E', '#14110a')}
+  ${CREDIT('Юань гүрний хөрөг, XIV зуун · нийтийн өмч · Wikimedia Commons')}` };
 })();
