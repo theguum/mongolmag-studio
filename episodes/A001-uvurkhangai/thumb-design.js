@@ -1,14 +1,17 @@
-// A001 thumbnail — chosen by the user on 12/22 (option 2 of 3): full-bleed photo + «Өвөрхангай аймгийг 5 минутад».
-// hero: Ulaan Tsutgalan waterfall (Chongkian, CC BY-SA 4.0, Wikimedia Commons), credit printed bottom right.
-(() => { const { COL, LOGO, PILL } = __TH;
-const GRN = '#5DBB63', GOLD = '#F2C14E', SERIES = { name: '21 АЙМАГ', no: 1, acc: GRN };
-THUMBS['A001-uvurkhangai'] = { planet: false, mood: [GRN, .12, '72% 44%'], html: () => `
-  <img class="a" src="../../episodes/A001-uvurkhangai/img/ulaan-tsutgalan.jpg" style="left:560px;top:0;width:1360px;height:1080px;object-fit:cover;object-position:70% 40%">
-  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 31%,rgba(10,11,13,.86) 42%,rgba(10,11,13,.35) 58%,rgba(10,11,13,0) 72%)"></div>
-  <div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.8))"></div>
-  <div class="a" style="right:44px;top:1022px;text-align:right;font-size:23px;font-weight:500;color:rgba(240,240,236,.88);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Улаан цутгалан · Зураг: Chongkian · CC BY-SA 4.0 · Wikimedia Commons</div>
+// A001 thumbnail — Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1   (big real photos, user request 12/24)
+// Words by the user (12/24), the same on every province: «<НЭР> / Хэр сайн мэдэх вэ?». Tag: one fact the video says.
+// Two real photos of the same place, Kharkhorin: the stupas of Erdene Zuu (Aloxe, 2007, CC BY-SA 3.0) and, in front of them, the stone
+// turtle of Karakorum (François Philipp, 21.09.2011, CC BY 2.0), which does stand outside that wall. Both from Wikimedia Commons.
+(() => { const { COL, LOGO, FULL, SIDE, FOOT, TAG, CREDIT } = __TH;
+const DIR = '../../episodes/A001-uvurkhangai/img/', BG = [330, -20, 1650, 1100], TU = [976, 584, 922, 483], GRN = '#6FD06F', GOLD = '#FFC22E';
+THUMBS['A001-uvurkhangai'] = { planet: false, html: () => `
+  ${FULL(DIR + 'erdene-zuu-stupas2.jpg', BG, 'filter:brightness(1.02) saturate(1.75) contrast(1.3)')}
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(4,14,70,.5) 0%,rgba(6,18,80,.18) 30%,rgba(255,160,60,.06) 46%,rgba(8,10,16,.62) 66%,rgba(8,10,16,.95) 92%)"></div>
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;filter:drop-shadow(0 0 26px rgba(255,190,90,.6)) drop-shadow(0 18px 26px rgba(0,0,0,.7))">${FULL(DIR + 'thumb-turtle-only.webp', TU, 'filter:brightness(1.4) contrast(1.12) saturate(1.2)')}</div>
+  ${SIDE('8,10,16', 33, 60)}${FOOT('8,10,16', 220, .8)}
   ${LOGO}
-  ${V.badge(92, 208, 27, SERIES)}
-  ${COL(86, 320, [['Өвөрхангай', 122, GRN, 0], ['аймгийг', 112, null, 30], ['5 минутад', 124, GOLD, 8]])}
-  ${PILL(92, 860, 'Хархорум · Эрдэнэ Зуу · Улаан цутгалан', 40, GOLD)}` };
+  ${V.badge(262, 84, 27, { name: '21 АЙМАГ', no: 1, acc: GRN })}
+  ${COL(86, 232, [['Өвөрхангай', 132, GOLD, 0], ['Хэр сайн', 158, null, 28], ['мэдэх вэ?', 158, null, 8]])}
+  ${TAG(92, 884, 'Эзэнт гүрний нийслэл энд байсан', 48, '#E5262C', '#fff')}
+  ${CREDIT('François Philipp, CC BY 2.0 · Aloxe, CC BY-SA 3.0 · Wikimedia Commons')}` };
 })();
