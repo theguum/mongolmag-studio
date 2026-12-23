@@ -35,6 +35,7 @@ const IMG={
  turntable:{"f": "turntable.jpg", "w": 1920, "h": 1280, "c": "Зураг: Wikimedia Commons · Matti Blume · CC BY-SA 4.0", "cap": "Пянз тоглуулагч", "pos": "50% 50%"},
  delkhii_playtime_2015:{"f": "delkhii-playtime-2015.jpg", "w": 1280, "h": 853, "c": "Зураг: Wikimedia Commons · Bambaalaii · CC BY-SA 4.0", "cap": "«Дэлхий» хамтлаг, Playtime наадам (2015) — жишээ зураг", "pos": "50% 40%"},
  gang_portrait:{"f": "gang-portrait.jpg", "w": 530, "h": 639, "c": "", "cap": "Ганбаатарын Ганхуяг (Ганг)", "pos": "50% 50%"},
+ gang_band_1999:{"f": "gang-band-1999.jpg", "w": 1179, "h": 882, "c": "Зураг: Instagram · mongolianvisuals", "cap": "«Madness» хамтлаг, 1999 он", "pos": "50% 50%"},
 };
 // @IMG-END
 Object.assign(IMG,window.__IMG_TEST||{});
@@ -445,7 +446,7 @@ c2b1(t,d,si){
 c2b2(t,d,si){
   const at=[W(si,'дуучин'),W(si,'соло'),W(si,'гитарчин',1),W(si,'басс'),W(si,'бөмбөрчин')],tn=W(si,'нар'),tg=W(si,'ганг',1),tu=W(si,'өсвөр');
   // the first line-up (mmusic.mn, 24tsag.mn): five cards, Ганг in the middle with his photo; the others have no free photo, so an instrument is drawn
-  const M=[['Ч. Оюунсайхан','дуучин','mic'],['Ч. Тамир','соло гитар','eguitar'],['Ганг','гитар',''],['Б. Гэрэлтнаран','басс гитар','bass'],['Вадим','бөмбөр','drums']],X=i=>130+i*340,Y=250,Hh=480,PH=Hh-58-34*1.06-34-6;
+  const M=[['Ч. Оюунсайхан','дуучин','mic'],['Ч. Тамир','соло гитар','eguitar'],['Ганг','гитар',''],['Б. Гэрэлтнаран','басс гитар','bass'],['А. Вадим','бөмбөр','drums']],X=i=>130+i*340,Y=250,Hh=480,PH=Hh-58-34*1.06-34-6;
   let h=META(134,192,'«MADNESS» · АНХНЫ БҮРЭЛДЭХҮҮН · 1994',(t+0.2)/0.4,24);
   h+=`<div class="a meta" style="right:134px;top:196px;font-size:17px;color:${PAP};opacity:${(.75*eo(clamp((t-0.2)/0.4))).toFixed(3)}">Эх сурвалж: mmusic.mn · 24tsag.mn</div>`;
   M.forEach(([n,r,ic],i)=>{const k=(t-at[i]+0.25)/0.45,end=i<4?at[i+1]:tn,on=eo(clamp((t-at[i]+0.1)/0.3))*(1-eo(clamp((t-end+0.1)/0.5)));
@@ -510,7 +511,10 @@ c3b0(t,d,si){
 },
 c3b1(t,d,si){
   const te=W(si,'эзгүйд'),tb=W(si,'бичүүлж'),th=W(si,'хэвлэлд'),tm=W(si,'madness'),ty=W(si,'хоёр');
-  let h=KB('cds',1100,206,680,500,(t+0.2)/0.6,t/d,{pos:'40% 40%',pos1:'48% 46%',z0:1.03,z1:1.12,cap:'CD-үүд · жишээ зураг',mw:680});
+  // the band without him, 1999 (photo given by the user, not in the public repo); where the file is missing, the CDs stand in
+  const bp=!!IMG.gang_band_1999;
+  let h=bp?KB('gang_band_1999',1064,206,740,554,(t+0.2)/0.6,t/d,{pos:'50% 30%',z0:1.0,z1:1.05,cap:'«Madness» хамтлаг, 1999 он<br>Ч.&nbsp;Оюунсайхан, А.&nbsp;Вадим, Б.&nbsp;Гэрэлтнаран, Ч.&nbsp;Тамир',mw:800})
+    :KB('cds',1100,206,680,500,(t+0.2)/0.6,t/d,{pos:'40% 40%',pos1:'48% 46%',z0:1.03,z1:1.12,cap:'CD-үүд · жишээ зураг',mw:680});
   h+=TAG(132,200,'Түүнийг эзгүйд',(t-te+0.2)/0.4,28,SEP,{dot:true,up:false});
   h+=WORDS(124,276,[['Хамтлаг нь цомгоо',null]],(t-0.3)/0.45,58);
   h+=WORDS(124,348,[['бичүүлж байв',null]],(t-tb+0.2)/0.45,58);

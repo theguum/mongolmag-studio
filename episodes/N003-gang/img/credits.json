@@ -340,5 +340,17 @@
   "license": "хэрэглэгч 2026-12-22-нд чатаар өгсөн зураг — зохиогч, зөвшөөрөл тодруулах",
   "note": "Нийтийн repo-д ХИЙГЭЭГҮЙ (.gitignore). gang-portrait.jpg = gang-full.jpg (960x639)-ийн 195..725 багана.",
   "source": null
+ },
+ {
+  "key": "gangBand1999",
+  "file": "img/gang-band-1999.jpg",
+  "subject": "«Madness» хамтлаг, 1999 он",
+  "beat": "ch3 b1",
+  "credit_line": "Зураг: Instagram · mongolianvisuals",
+  "commons_title": null,
+  "author": null,
+  "license": "хэрэглэгч 2026-12-23-нд чатаар өгсөн дэлгэцийн зураг — авсан хүн, зөвшөөрөл тодруулаагүй",
+  "note": "Нийтийн repo-д ХИЙГЭЭГҮЙ (.gitignore). Instagram-ын mongolianvisuals хуудасны нийтлэлээс зөвхөн зургийг тайрсан. Нийтлэлийн тайлбар: «Маднесс хамтлаг (1999 он). Гишүүд: Ч.Оюунсайхан, А.Вадим, Б.Гэрэлтнаран, Ч.Тамир». Хэн нь хэн болохыг зурагт заагаагүй.",
+  "source": "Instagram: mongolianvisuals"
  }
 ]
