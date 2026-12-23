@@ -100,15 +100,16 @@
    "date": "2026-12-23",
    "time": "17:54",
    "stage": "published",
-   "note": "Хэрэглэгчийн хүсэлтээр 12/23 17:54-д Buffer-ээр гарсан.",
+   "note": "Хэрэглэгчийн хүсэлтээр 12/23 17:54-д Buffer-ээр гарсан. https://youtu.be/ggJ3YyBHdfk",
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ?"
   },
   {
    "code": "L018",
    "slot": "link",
    "date": "2026-12-23",
-   "time": "18:10",
-   "note": "YouTube-д гармагц FB-д линкийг нь би тавина."
+   "time": "17:56",
+   "note": "FB линк 12/23 17:56-д тавьсан.",
+   "stage": "published"
   },
   {
    "code": "L019",
@@ -670,7 +671,8 @@
   "RtTzxtXsxFM": "021",
   "EjkOW_v1p8k": "N001",
   "qSMhrnsitvI": "L028",
-  "L016": "m__ftszTmm0"
+  "L016": "m__ftszTmm0",
+  "L018": "ggJ3YyBHdfk"
  },
  "_old_rows_1217": [
   {
