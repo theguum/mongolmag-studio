@@ -1,20 +1,27 @@
 {
- "takenAt": "2026-12-23T07:27+08:00",
+ "takenAt": "2026-12-23T09:20+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "m__ftszTmm0",
+   "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
+   "views": 3,
+   "views_text": "3",
+   "ago": "20 min ago"
+  },
+  {
    "id": "qSMhrnsitvI",
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
-   "views": 2200,
-   "views_text": "2.2K",
-   "ago": "13h ago"
+   "views": 2300,
+   "views_text": "2.3K",
+   "ago": "15h ago"
   },
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
    "views": 462,
    "views_text": "462",
-   "ago": "21h ago"
+   "ago": "22h ago"
   },
   {
    "id": "EjkOW_v1p8k",
@@ -33,29 +40,29 @@
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 594,
-   "views_text": "594",
-   "ago": "1d ago"
+   "views": 601,
+   "views_text": "601",
+   "ago": "2d ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 781,
-   "views_text": "781",
+   "views": 787,
+   "views_text": "787",
    "ago": "2d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 2800,
-   "views_text": "2.8K",
+   "views": 2900,
+   "views_text": "2.9K",
    "ago": "2d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
-   "views": 6600,
-   "views_text": "6.6K",
+   "views": 6700,
+   "views_text": "6.7K",
    "ago": "3d ago"
   },
   {
@@ -89,8 +96,8 @@
   {
    "id": "XCtJH4cO5ww",
    "title": "Монгол төгрөг яагаад сулардаг вэ? 💵",
-   "views": 1500,
-   "views_text": "1.5K",
+   "views": 1600,
+   "views_text": "1.6K",
    "ago": "4d ago"
   },
   {
@@ -117,9 +124,9 @@
   {
    "id": "n_YX-QUHgmU",
    "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 785,
-   "views_text": "785",
-   "ago": "6d ago"
+   "views": 787,
+   "views_text": "787",
+   "ago": "7d ago"
   },
   {
    "id": "a82JnZSm00g",

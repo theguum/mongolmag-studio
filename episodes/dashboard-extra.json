@@ -49,15 +49,16 @@
    "how": "hand",
    "date": "2026-12-23",
    "time": "09:00",
-   "note": "YouTube Studio-д 12/23 09:00-д товлосон (12/21 14:20 дэлгэцийн зураг).",
-   "stage": "scheduled"
+   "note": "12/23 09:00-д гарсан (хэрэглэгч YouTube Studio-д товлосон). https://youtu.be/m__ftszTmm0",
+   "stage": "published"
   },
   {
    "code": "L016",
    "slot": "link",
    "date": "2026-12-23",
-   "time": "09:10",
-   "note": "YouTube-д гармагц FB-д линкийг нь би тавина."
+   "time": "09:21",
+   "note": "FB линк 12/23 09:21-д тавьсан.",
+   "stage": "published"
   },
   {
    "code": "L017",
@@ -659,7 +660,8 @@
   "S2amDQKdmTY": "002",
   "RtTzxtXsxFM": "021",
   "EjkOW_v1p8k": "N001",
-  "qSMhrnsitvI": "L028"
+  "qSMhrnsitvI": "L028",
+  "L016": "m__ftszTmm0"
  },
  "_old_rows_1217": [
   {
