@@ -1,5 +1,5 @@
 {
- "chars": 227687,
+ "chars": 230762,
  "log": [
   {
    "date": "2026-12-14",
@@ -1965,6 +1965,26 @@
    "date": "2026-12-22",
    "chars": 359,
    "what": "episodes/L030s-khoyor-utas"
+  },
+  {
+   "date": "2026-12-23",
+   "chars": 889,
+   "what": "episodes/N003-gang"
+  },
+  {
+   "date": "2026-12-23",
+   "chars": 699,
+   "what": "episodes/N003-gang"
+  },
+  {
+   "date": "2026-12-23",
+   "chars": 801,
+   "what": "episodes/N003-gang"
+  },
+  {
+   "date": "2026-12-23",
+   "chars": 686,
+   "what": "episodes/N003-gang"
   }
  ]
 }
