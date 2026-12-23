@@ -1,5 +1,5 @@
 // A003 thumbnail — Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3   (big real photos, user request 12/24)
-// Words by the user (12/24), the same on every province: «<НЭР> / Хэр сайн мэдэх вэ?». Tag: one fact the video says.
+// Words by the user (12/24), the same on every province: «Та <НЭР-г> хэр сайн мэдэх вэ?» (the name in the accusative, see episodes/aimag-series.md). Tag: one fact the video says.
 // Two real photos of the same place: Lake Khövsgöl with the mountains behind it (Richard Mortel, 17.08.2018, CC BY 2.0) and a reindeer photographed
 // by that lake (Bernard Gagnon, 27.06.2023, CC0; cut out and mirrored so that it looks towards the words). Both from Wikimedia Commons.
 (() => { const { COL, LOGO, FULL, SIDE, FOOT, TAG, CREDIT } = __TH;
@@ -13,7 +13,7 @@ THUMBS['A003-khuvsgul'] = { planet: false, html: () => `
   ${SIDE('7,14,34', 33, 60)}
   ${LOGO}
   ${V.badge(262, 84, 27, { name: '21 АЙМАГ', no: 3, acc: GRN })}
-  ${COL(86, 232, [['Хөвсгөл', 160, GOLD, 0], ['Хэр сайн', 150, null, 22], ['мэдэх вэ?', 150, null, 8]])}
+  ${COL(86, 206, [['Та', 112, null, 0], ['Хөвсгөлийг', 134, GOLD, 8], ['хэр сайн', 142, null, 16], ['мэдэх вэ?', 142, null, 6]])}
   ${TAG(92, 884, 'Монголын цэнгэг усны 70% энд', 48, '#E5262C', '#fff')}
   ${CREDIT('Bernard Gagnon, CC0 · Richard Mortel, CC BY 2.0 · Wikimedia Commons')}` };
 })();

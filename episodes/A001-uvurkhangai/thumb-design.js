@@ -1,5 +1,5 @@
 // A001 thumbnail — Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1   (big real photos, user request 12/24)
-// Words by the user (12/24), the same on every province: «<НЭР> / Хэр сайн мэдэх вэ?». Tag: one fact the video says.
+// Words by the user (12/24), the same on every province: «Та <НЭР-г> хэр сайн мэдэх вэ?» (the name in the accusative, see episodes/aimag-series.md). Tag: one fact the video says.
 // Two real photos of the same place, Kharkhorin: the stupas of Erdene Zuu (Aloxe, 2007, CC BY-SA 3.0) and, in front of them, the stone
 // turtle of Karakorum (François Philipp, 21.09.2011, CC BY 2.0), which does stand outside that wall. Both from Wikimedia Commons.
 (() => { const { COL, LOGO, FULL, SIDE, FOOT, TAG, CREDIT } = __TH;
@@ -11,7 +11,7 @@ THUMBS['A001-uvurkhangai'] = { planet: false, html: () => `
   ${SIDE('8,10,16', 33, 60)}${FOOT('8,10,16', 220, .8)}
   ${LOGO}
   ${V.badge(262, 84, 27, { name: '21 АЙМАГ', no: 1, acc: GRN })}
-  ${COL(86, 232, [['Өвөрхангай', 132, GOLD, 0], ['Хэр сайн', 158, null, 28], ['мэдэх вэ?', 158, null, 8]])}
+  ${COL(86, 206, [['Та', 112, null, 0], ['Өвөрхангайг', 122, GOLD, 10], ['хэр сайн', 142, null, 18], ['мэдэх вэ?', 142, null, 6]])}
   ${TAG(92, 884, 'Эзэнт гүрний нийслэл энд байсан', 48, '#E5262C', '#fff')}
   ${CREDIT('François Philipp, CC BY 2.0 · Aloxe, CC BY-SA 3.0 · Wikimedia Commons')}` };
 })();
