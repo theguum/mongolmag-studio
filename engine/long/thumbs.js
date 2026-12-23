@@ -233,7 +233,15 @@ window.THUMBS = {
 
 // helpers for per-episode designs in episodes/<ep>/thumb-design.js (loaded by thumb.js after this file):
 //   (() => { const { COL, LOGO, PILL, word, SHD, rimY } = __TH; THUMBS['L0NN-slug'] = { mood, flare, html: () => `…` }; })();
-window.__TH = { word, COL, LOGO, PILL, SHD, rimY };
+// real-photo thumbnails (12/24): photo full-bleed, dark side behind the words, solid tag instead of the glass pill (still legible
+// at phone size), credit bottom LEFT because YouTube prints the duration over the bottom-right corner.
+const FULL = (src, box, css = '') => `<img class="a" src="${src}" style="left:${box[0]}px;top:${box[1]}px;width:${box[2]}px;height:${box[3]}px;${css}">`;
+const SIDE = (ink = '10,11,13', a = 26, b = 66, side = 'left') => `<div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(${side == 'left' ? 90 : 270}deg,rgb(${ink}) 0%,${
+  [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1].map(t => `rgba(${ink},${(.985 * (1 - t * t * (3 - 2 * t))).toFixed(3)}) ${(a + (b - a) * 1.18 * t).toFixed(1)}%`).join(',')})"></div>`;   // eased, so no seam shows on a bright sky
+const FOOT = (ink = '10,11,13', h = 300, o = .82) => `<div class="a" style="left:0;top:${1080 - h}px;width:1920px;height:${h}px;background:linear-gradient(180deg,rgba(${ink},0),rgba(${ink},${o}))"></div>`;
+const TAG = (x, y, txt, fs = 54, bg = '#FFC22E', ink = '#111216') => `<div class="a" style="left:${x}px;top:${y}px;background:${bg};color:${ink};font-weight:800;font-size:${fs}px;line-height:1;letter-spacing:-.01em;white-space:nowrap;padding:${fs * .32}px ${fs * .46}px ${fs * .34}px;border-radius:${fs * .24}px;box-shadow:0 14px 34px rgba(0,0,0,.5)">${txt}</div>`;
+const CREDIT = (txt, x = 92, y = 1018) => `<div class="a" style="left:${x}px;top:${y}px;font-size:23px;font-weight:500;color:rgba(240,240,236,.86);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Зураг: ${txt}</div>`;
+window.__TH = { word, COL, LOGO, PILL, SHD, rimY, FULL, SIDE, FOOT, TAG, CREDIT };
 
 // draw one thumbnail on the engine page (engine/long/thumb.js takes the screenshot)
 window.__thumb = key => { const d = THUMBS[key]; if (!d) return false;

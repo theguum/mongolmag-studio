@@ -2,9 +2,11 @@
 # Polite, globally serialized fetch for Wikimedia (and other image hosts).
 # Usage: engine/commons_get.sh <url> [output-file]   (no output file -> stdout)
 # All forks share one lock, so requests are >=5 s apart across the whole machine.
-# 429 -> the host+kind (api/search vs pages vs files) gets a cool-down of Retry-After (60..180 s); the lock is
+# 429 -> the host+kind (api/search vs pages vs files) gets a cool-down of Retry-After (20..180 s; never less than the server asks); the lock is
 # released while waiting, so other hosts/kinds keep moving. api.php / search: ONE try only (they are "too busy"
 # from here — use /wiki/ pages or index.php?action=raw instead). Never use a browser UA.
+# Pictures (since 12/2026): https://thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<File>/<width>px-<File>, standard widths only
+# (250/330/500/960/1280/1920); upload.wikimedia.org/…/thumb/ answers 429 now. Rules: https://wikitech.wikimedia.org/wiki/Robot_policy
 set -u
 URL="$1"; OUT="${2:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,7 +26,7 @@ for try in $(seq 1 $MAXTRY); do
   code=$(curl -sS -L -m 120 -A "$UA" -D "$HDR" -o "$TMP" -w '%{http_code}' "$URL" || echo 000)
   if [ "$code" = "429" ]; then
     ra=$(grep -i '^retry-after:' "$HDR" | tail -1 | tr -dc '0-9'); ra=${ra:-90}
-    [ "$ra" -lt 60 ] && ra=60; [ "$ra" -gt 180 ] && ra=180
+    [ "$ra" -lt 20 ] && ra=20; [ "$ra" -gt 180 ] && ra=180
     echo $(( $(date +%s) + ra )) > "$COOL"
   fi
   exec 9>&-    # release the lock
