@@ -1,14 +1,16 @@
-// A002 thumbnail — Архангай | 21 аймаг №2. hero: Terkhiin Tsagaan Lake (Bernard Gagnon, CC0, Wikimedia Commons).
-// Series look chosen by the user on 12/22 (A001 option 2): full-bleed photo + «… аймгийг 5 минутад».
-(() => { const { COL, LOGO, PILL } = __TH;
-const ACC = '#5DBB63', GOLD = '#F2C14E', SERIES = { name: '21 АЙМАГ', no: 2, acc: ACC };
-THUMBS['A002-arkhangai'] = { planet: false, mood: [ACC, .12, '72% 44%'], html: () => `
-  <img class="a" src="../../episodes/A002-arkhangai/img/terkh-03.jpg" style="left:560px;top:0;width:1360px;height:1080px;object-fit:cover;object-position:55% 50%">
-  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 31%,rgba(10,11,13,.86) 42%,rgba(10,11,13,.35) 58%,rgba(10,11,13,0) 72%)"></div>
-  <div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.8))"></div>
-  <div class="a" style="right:44px;top:1022px;text-align:right;font-size:23px;font-weight:500;color:rgba(240,240,236,.88);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Тэрхийн цагаан нуур · Зураг: Bernard Gagnon · CC0 · Wikimedia Commons</div>
+// A002 thumbnail — Архангай: Хархорумаас өмнөх нийслэл хаана байсан бэ? | 21 аймаг №2   (big real photo, user request 12/24)
+// Words by the user (12/24), the same on every province: «<НЭР> / Хэр сайн мэдэх вэ?». Tag: one fact the video says (2024 livestock census).
+// One real photo, nothing added: saddled yaks in front of Taikhar rock, Ikh-Tamir, Arkhangai. Josep Renalias, 9.08.2024, CC BY 4.0, Wikimedia Commons.
+(() => { const { COL, LOGO, FULL, SIDE, FOOT, TAG, CREDIT } = __TH;
+const DIR = '../../episodes/A002-arkhangai/img/', S = .648, PH = [1920 - 1800 * S, 0, 1800 * S, 1668 * S], GRN = '#6FD06F', GOLD = '#FFC22E';
+THUMBS['A002-arkhangai'] = { planet: false, html: () => `
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:#0a0e14"></div>
+  ${FULL(DIR + 'thumb-taikhar-yak.webp', PH, 'filter:brightness(1.18) saturate(1.45) contrast(1.12)')}
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,12,30,.35) 0%,rgba(6,12,30,0) 34%,rgba(8,10,16,0) 70%,rgba(8,10,16,.72) 100%)"></div>
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0e14 0%,#0a0e14 ${PH[0] / 19.2}%,rgba(10,14,20,.82) ${PH[0] / 19.2 + 6}%,rgba(10,14,20,.25) ${PH[0] / 19.2 + 15}%,rgba(10,14,20,0) ${PH[0] / 19.2 + 22}%)"></div>
   ${LOGO}
-  ${V.badge(92, 208, 27, SERIES)}
-  ${COL(86, 320, [['Архангай', 122, ACC, 0], ['аймгийг', 112, null, 30], ['5 минутад', 124, GOLD, 8]])}
-  ${PILL(92, 860, 'Хар балгас · Хорго · Тэрхийн цагаан нуур', 40, GOLD)}` };
+  ${V.badge(262, 84, 27, { name: '21 АЙМАГ', no: 2, acc: GRN })}
+  ${COL(86, 232, [['Архангай', 150, GOLD, 0], ['Хэр сайн', 150, null, 24], ['мэдэх вэ?', 150, null, 8]])}
+  ${TAG(92, 884, 'Адуу, үхрээр Монголд №1', 48, '#E5262C', '#fff')}
+  ${CREDIT('Josep Renalias, CC BY 4.0 · Wikimedia Commons · Тайхар чулуу')}` };
 })();

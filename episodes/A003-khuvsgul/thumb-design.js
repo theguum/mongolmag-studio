@@ -1,14 +1,19 @@
-// A003 thumbnail — Хөвсгөл | 21 аймаг №3. hero: Lake Khövsgöl (Yaan, CC BY-SA 3.0, Wikimedia Commons).
-// Series look chosen by the user on 12/22 (A001 option 2): full-bleed photo + «… аймгийг 5 минутад».
-(() => { const { COL, LOGO, PILL } = __TH;
-const ACC = '#4FA8D8', GOLD = '#F2C14E', SERIES = { name: '21 АЙМАГ', no: 3, acc: ACC };
-THUMBS['A003-khuvsgul'] = { planet: false, mood: [ACC, .12, '72% 44%'], html: () => `
-  <img class="a" src="../../episodes/A003-khuvsgul/img/lake-blue.jpg" style="left:560px;top:0;width:1360px;height:1080px;object-fit:cover;object-position:40% 60%">
-  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(90deg,#0a0b0d 0%,#0a0b0d 31%,rgba(10,11,13,.86) 42%,rgba(10,11,13,.35) 58%,rgba(10,11,13,0) 72%)"></div>
-  <div class="a" style="left:0;top:820px;width:1920px;height:260px;background:linear-gradient(180deg,rgba(10,11,13,0),rgba(10,11,13,.8))"></div>
-  <div class="a" style="right:44px;top:1022px;text-align:right;font-size:23px;font-weight:500;color:rgba(240,240,236,.88);white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.95)">Хөвсгөл нуур · Зураг: Yaan · CC BY-SA 3.0 · Wikimedia Commons</div>
+// A003 thumbnail — Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3   (big real photos, user request 12/24)
+// Words by the user (12/24), the same on every province: «<НЭР> / Хэр сайн мэдэх вэ?». Tag: one fact the video says.
+// Two real photos of the same place: Lake Khövsgöl with the mountains behind it (Richard Mortel, 17.08.2018, CC BY 2.0) and a reindeer photographed
+// by that lake (Bernard Gagnon, 27.06.2023, CC0; cut out and mirrored so that it looks towards the words). Both from Wikimedia Commons.
+(() => { const { COL, LOGO, FULL, SIDE, FOOT, TAG, CREDIT } = __TH;
+const DIR = '../../episodes/A003-khuvsgul/img/', LAKE = [260, -240, 2040, 1320], S = .94, DEER = [1012, 56, 1465 * S, 1065 * S], GRN = '#6FD06F', GOLD = '#FFC22E';
+THUMBS['A003-khuvsgul'] = { planet: false, html: () => `
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:#071226"></div>
+  ${FULL(DIR + 'thumb-lake.webp', LAKE, 'filter:brightness(.94) saturate(1.45) contrast(1.42)')}
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(4,14,70,.34) 0%,rgba(6,18,80,0) 40%,rgba(5,14,40,0) 66%,rgba(5,12,34,.82) 100%)"></div>
+  <div class="a" style="left:0;top:0;width:1920px;height:1080px;filter:drop-shadow(0 0 30px rgba(255,255,255,.35)) drop-shadow(0 14px 30px rgba(0,0,0,.6))">${FULL(DIR + 'thumb-reindeer.webp', DEER, 'filter:brightness(1.2) contrast(1.06) saturate(1.15)')}</div>
+  <div class="a" style="left:0;top:800px;width:1920px;height:280px;background:linear-gradient(180deg,rgba(5,12,34,0),rgba(5,12,34,.86))"></div>
+  ${SIDE('7,14,34', 33, 60)}
   ${LOGO}
-  ${V.badge(92, 208, 27, SERIES)}
-  ${COL(86, 320, [['Хөвсгөл', 122, ACC, 0], ['аймгийг', 112, null, 30], ['5 минутад', 124, GOLD, 8]])}
-  ${PILL(92, 860, 'Хөвсгөл нуур · Цаатан · Буган хөшөө', 40, GOLD)}` };
+  ${V.badge(262, 84, 27, { name: '21 АЙМАГ', no: 3, acc: GRN })}
+  ${COL(86, 232, [['Хөвсгөл', 160, GOLD, 0], ['Хэр сайн', 150, null, 22], ['мэдэх вэ?', 150, null, 8]])}
+  ${TAG(92, 884, 'Монголын цэнгэг усны 70% энд', 48, '#E5262C', '#fff')}
+  ${CREDIT('Bernard Gagnon, CC0 · Richard Mortel, CC BY 2.0 · Wikimedia Commons')}` };
 })();
