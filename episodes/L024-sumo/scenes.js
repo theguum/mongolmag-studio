@@ -1,4 +1,4 @@
-// L024 — Монгол бөхчүүд Японы сүмог яаж эзэлсэн бэ?  (16:9, engine/long/long.html — v3 kit)
+// L024 — Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ?  (16:9, engine/long/long.html — v3 kit)
 // Photos: Wikimedia Commons, PD / CC0 / CC BY / CC BY-SA only; cover-cropped or whole, credit line under each photo. No next-video card.
 const GOLD='#FFD21A',JPW='#EDEDF3',ROSE='#FF5A6E',GREEN='#3BD16F',CYAN='#4FD8FF',CLAY='#C9A26B',ORA='#FF8A3D';
 const IMGDIR='../../episodes/L024-sumo/img/';
@@ -93,13 +93,13 @@ Object.assign(SC,{
 // 0 Intro
 c0b0(t,d,si){
   const ta=W(si,'арван'),tk=W(si,'жаран'),tj=W(si,'японд'),tn=W(si,'нэг'),th=W(si,'хэтэрхий');
-  const bg0=FIRST('kokugikan','keiko','hakuho_dohyoiri');let h=FULLS(t,d,[[bg0,0,{op:.42,cap:bg0=='hakuho_dohyoiri'?'Сүмогийн дэвжээ, Токио':undefined}]],'d');
+  const bg0=FIRST('kokugikan','keiko','hakuho_dohyoiri');let h=FULLS(t,d,[[bg0,0,{op:.42,cap:bg0=='hakuho_dohyoiri'?'Сумогийн дэвжээ, Токио':undefined}]],'d');
   h+=META(110,170,'ЯПОН · 2000 ОНЫ ӨВӨЛ',(t-0.1)/0.4,30);
   h+=V.stat(110,230,(t-ta)/0.45,{v:'15',unit:'настай',col:'#fff',fs:150});
   h+=V.stat(110,440,(t-tk)/0.45,{v:'62',unit:'кг',col:GOLD,fs:230});
   // the slim boy next to a full-size rikishi
   h+=RIKI(960,800,300,GOLD,(t-tk)/0.5,{rx:14,ry:26,glow:22})+RIKI(1330,800,400,'rgba(255,255,255,.22)',(t-tj)/0.6,{rx:34});
-  h+=LT(935,815,'хүү',(t-tk)/0.4,28)+LT(1270,815,'сүмо бөх',(t-tj)/0.4,28);
+  h+=LT(935,815,'хүү',(t-tk)/0.4,28)+LT(1270,815,'сумо бөх',(t-tj)/0.4,28);
   // closed doors
   for(let i=0;i<5;i++){const k=(t-tn-i*0.16)/0.35;h+=`<div class="a" style="left:${1460+(i%3)*112+(i>2?56:0)}px;top:${250+Math.floor(i/3)*140}px;width:86px;height:118px;border-radius:12px 12px 4px 4px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.4);${ap(k)}"><div class="bd" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;color:${ROSE}">✕</div></div>`;}
   h+=TAG(1810,560,'2 сар — нэг ч дэвжээ аваагүй',(t-tn-0.5)/0.4,28,ROSE,{r:1});
@@ -114,7 +114,7 @@ c0b1(t,d,si){
   h+=META(114,372,'ХОЖИМ · №69 ИХ АВАРГА',(t-tk+0.2)/0.4,26);
   h+=V.txt(110,410,'ХАКҮХО',(t-tk)/0.45,{col:GOLD,fs:170});
   h+=V.stat(110,610,(t-td)/0.45,{v:'45',unit:'түрүү',col:'#fff',fs:170});
-  h+=TAG(114,806,'Сүмогийн түүхэн дээд амжилт',(t-tu)/0.4,32,GOLD);
+  h+=TAG(114,806,'Сумогийн түүхэн дээд амжилт',(t-tu)/0.4,32,GOLD);
   return h;
 },
 c0b2(t,d,si){
@@ -144,7 +144,7 @@ c0b4(t,d){return STING(t,d);},
 c1b0(t,d,si){
   const td=W(si,'дөрвөн'),tr=W(si,'дүрэм'),tg=W(si,'дугуйнаас'),th=W(si,'хөлийн'),ty=W(si,'ялагдана');
   let h=FULLS(t,d,[[FIRST('kokugikan','hakuho_dohyoiri','asashoryu_dohyoiri'),0,{op:.34}]],'d');
-  h+=V.txt(110,170,'СҮМО',(t-0.1)/0.45,{col:GOLD,fs:170});
+  h+=V.txt(110,170,'СУМО',(t-0.1)/0.45,{col:GOLD,fs:170});
   const R=250,p=eio(clamp((t-tg)/1.3)),q=eio(clamp((t-th)/0.7));
   const ax=lerp(-95,110,p),bx=lerp(95,R+70,p);
   h+=DOHYO(1330,520,R,(t-0.2)/0.6,{inner:WDOT(ax,0,46,GOLD)+WDOT(bx,0,46,'#fff',1)+(p>0.9?`<text x="${R+70}" y="-70" fill="${ROSE}" font-size="44" font-weight="800" text-anchor="middle" opacity="${clamp((p-.9)*10)}">гарлаа</text>`:'')});
@@ -193,7 +193,7 @@ c2b0(t,d,si){
   h+=TAG(110,590,'Ошима дэвжээ · шалгаруулалт',(t-tu)/0.4,32,'#fff');
   for(let i=0;i<6;i++)h+=RIKI(150+i*84,790,96,GOLD,(t-tz-i*0.1)/0.35,{rx:17,ry:26,glow:10});
   h+=LT(640,720,'6 хүү',(t-tz-0.5)/0.4,44,{col:GOLD});
-  h+=TAG(110,810,'Мэргэжлийн сүмо дахь анхны монголчууд',(t-ta)/0.4,30,GOLD);
+  h+=TAG(110,810,'Мэргэжлийн сумо дахь анхны монголчууд',(t-ta)/0.4,30,GOLD);
   return h;
 },
 c2b1(t,d,si){
@@ -240,7 +240,7 @@ c3b0(t,d,si){
   h+=V.stat(110,230,(t-ta)/0.45,{meta:'1997 ОН',v:'16',unit:'настай',col:'#fff',fs:150});
   h+=TAG(110,470,'→ Японы ахлах сургууль (Мэйтокү Гижүкү)',(t-ts)/0.4,34,'#fff');
   h+=V.txt(110,570,'АСАШЁРЮҮ',(t-tas)/0.45,{col:GOLD,fs:140});
-  h+=TAG(114,760,'1999 — мэргэжлийн сүмод',(t-tas-0.5)/0.4,32,GOLD);
+  h+=TAG(114,760,'1999 — мэргэжлийн сумод',(t-tas-0.5)/0.4,32,GOLD);
   return h;
 },
 c3b1(t,d,si){
@@ -258,7 +258,7 @@ c3b2(t,d,si){
   [1,3,5,7,9,11].forEach((m,i)=>{const k=(t-tz-i*0.12)/0.35,w=(t-tb-i*0.14)/0.35;
     h+=V.card(110+i*205,220,185,250,k,`<div class="lt" style="position:absolute;left:0;right:0;top:16px;text-align:center;font-size:26px;opacity:.85">${m}-р сар</div><div style="position:absolute;left:0;right:0;top:60px;text-align:center;font-size:120px;line-height:1;opacity:${eo(clamp(w))};transform:scale(${lerp(.6,1,eo(clamp(w)))})">🏆</div><div class="bd" style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:26px;color:${GOLD};opacity:${eo(clamp(w))}">ТҮРҮҮ</div>`,26,`box-shadow:inset 0 0 0 2px ${t>tb+i*0.14?GOLD+'aa':'rgba(255,255,255,.2)'}`);});
   h+=V.txt(1400,214,'6 / 6',(t-tb-0.6)/0.45,{col:GOLD,fs:150});
-  h+=TAG(110,520,'Сүмогийн түүхэнд анх удаа',(t-to)/0.4,40,GOLD);
+  h+=TAG(110,520,'Сумогийн түүхэнд анх удаа',(t-to)/0.4,40,GOLD);
   h+=V.stat(110,620,(t-th)/0.45,{meta:'АСАШЁРЮҮ · НИЙТ',v:'25',unit:'түрүү',col:'#fff',fs:150});
   h+=IMG.asashoryu_fight?PHOTO('asashoryu_fight',1180,470,620,340,(t-to+0.2)/0.5,t/d):RIKI(1500,810,300,GOLD,(t-to+0.2)/0.5,{glow:20});
   return h;
@@ -284,7 +284,7 @@ c4b1(t,d,si){
   h+=TAG(1390,372,'14 жил оргилд',(t-ta)/0.4,34,GOLD);
   h+=V.stat(1390,480,(t-tm)/0.45,{meta:'НИЙТ ЯЛАЛТ',v:'1 187',unit:'',col:GOLD,fs:120});
   h+=TAG(1390,690,'Хоёулаа дээд амжилт',(t-th)/0.4,30,GOLD);
-  h+=META(110,826,'Эх сурвалж: Японы сүмогийн холбоо · Guinness World Records (2021)',(t-1.6)/0.4,20,'rgba(255,255,255,.6)');
+  h+=META(110,826,'Эх сурвалж: Японы сумогийн холбоо · Guinness World Records (2021)',(t-1.6)/0.4,20,'rgba(255,255,255,.6)');
   return h;
 },
 c4b2(t,d,si){
@@ -327,7 +327,7 @@ c5b1(t,d,si){
   const tj=W(si,'жингийн'),tji=W(si,'жижиг'),tt=W(si,'том'),tm=W(si,'мэхээр');
   let h=RHEAD(t,2,'ЖИНГИЙН АНГИЛАЛГҮЙ',(t-0.1)/0.45);
   h+=V.card(110,380,400,130,(t-tj)/0.4,`<div class="bd" style="position:absolute;left:28px;top:20px;font-size:34px;white-space:nowrap">${FLAG(1,34)} Монгол бөх</div><div class="lt" style="position:absolute;left:28px;top:74px;font-size:28px;color:${GREEN}">✓ ангилалгүй</div>`,24);
-  h+=V.card(540,380,400,130,(t-tj-0.3)/0.4,`<div class="bd" style="position:absolute;left:28px;top:20px;font-size:34px;white-space:nowrap">${FLAG(0,34)} Сүмо</div><div class="lt" style="position:absolute;left:28px;top:74px;font-size:28px;color:${GREEN}">✓ ангилалгүй</div>`,24);
+  h+=V.card(540,380,400,130,(t-tj-0.3)/0.4,`<div class="bd" style="position:absolute;left:28px;top:20px;font-size:34px;white-space:nowrap">${FLAG(0,34)} Сумо</div><div class="lt" style="position:absolute;left:28px;top:74px;font-size:28px;color:${GREEN}">✓ ангилалгүй</div>`,24);
   h+=RIKI(1290,810,230,GOLD,(t-tji)/0.45,{rx:19,ry:27,glow:16})+RIKI(1600,810,400,'rgba(255,255,255,.5)',(t-tt)/0.45,{rx:36});
   h+=LT(1245,822,'жижиг',(t-tji)/0.4,30,{col:GOLD})+LT(1570,822,'том',(t-tt)/0.4,30);
   h+=TAG(110,560,'Жижиг нь томтойгоо барилдаж сурна',(t-tji-0.2)/0.4,34,'#fff');
@@ -340,7 +340,7 @@ c5b2(t,d,si){
   // left: sumo ring — push out (loop)
   const p=(t>tt?eio(((t-tt)*0.5)%1):0),R=150;
   h+=DOHYO(420,620,R,(t-th+0.4)/0.5,{inner:WDOT(lerp(-60,60,p),0,30,'#fff')+WDOT(lerp(60,R+46,p),0,30,'#9aa')});
-  h+=`<div class="a bd" style="left:420px;top:846px;transform:translateX(-50%);font-size:32px;white-space:nowrap;${ap((t-tt)/0.4)}">${FLAG(0,30)} Сүмо: түлхэж гаргана</div>`;
+  h+=`<div class="a bd" style="left:420px;top:846px;transform:translateX(-50%);font-size:32px;white-space:nowrap;${ap((t-tt)/0.4)}">${FLAG(0,30)} Сумо: түлхэж гаргана</div>`;
   // right: open steppe — throw (loop)
   const q=(t>tu?eio(clamp(((t-tu)*0.5)%1*1.4)):0);
   h+=SVGF(`<g opacity="${eo(clamp((t-th)/0.5))}"><rect x="760" y="400" width="620" height="430" rx="24" fill="rgba(59,209,111,.10)" stroke="${GREEN}" stroke-width="3" stroke-dasharray="4 16" opacity=".8"/>`
@@ -361,13 +361,13 @@ c5b3(t,d,si){
   h+=TAG(110,576,'Ухрах зам байгаагүй',(t-tu)/0.4,36,ROSE);
   // declining recruits (trend only, no numbers)
   const kk=(t-th)/0.4;
-  h+=V.card(110,676,860,170,kk,`<div class="meta" style="position:absolute;left:28px;top:18px;font-size:21px;color:#B9B9C6">ЯПОНД СҮМОД ШИНЭЭР ОРОХ ЗАЛУУС (ЧИГ ХАНДЛАГА)</div>`+[1,.86,.74,.62,.5,.42,.34,.28].map((v,i)=>`<div style="position:absolute;left:${34+i*62}px;bottom:22px;width:44px;height:${(92*v*eo(clamp((t-th-i*0.08)/0.5))).toFixed(1)}px;border-radius:8px;background:linear-gradient(180deg,#fff,#8d8d99)"></div>`).join('')+`<div class="bd" style="position:absolute;right:34px;bottom:34px;font-size:54px;color:${ROSE}">↘ цөөрсөн</div>`,26);
+  h+=V.card(110,676,860,170,kk,`<div class="meta" style="position:absolute;left:28px;top:18px;font-size:21px;color:#B9B9C6">ЯПОНД СУМОД ШИНЭЭР ОРОХ ЗАЛУУС (ЧИГ ХАНДЛАГА)</div>`+[1,.86,.74,.62,.5,.42,.34,.28].map((v,i)=>`<div style="position:absolute;left:${34+i*62}px;bottom:22px;width:44px;height:${(92*v*eo(clamp((t-th-i*0.08)/0.5))).toFixed(1)}px;border-radius:8px;background:linear-gradient(180deg,#fff,#8d8d99)"></div>`).join('')+`<div class="bd" style="position:absolute;right:34px;bottom:34px;font-size:54px;color:${ROSE}">↘ цөөрсөн</div>`,26);
   return h;
 },
 // 6 One foreigner per stable
 c6b0(t,d,si){
   const t2=W(si,'хоёр'),tn=W(si,'нэг'),td=W(si,'дөч'),tx=W(si,'эрс');
-  let h=V.stat(110,170,(t-t2+0.2)/0.45,{meta:'ЯПОНЫ СҮМОГИЙН ХОЛБОО · ШИНЭ ДҮРЭМ',v:'2002',unit:'он',col:'#fff',fs:170});
+  let h=V.stat(110,170,(t-t2+0.2)/0.45,{meta:'ЯПОНЫ СУМОГИЙН ХОЛБОО · ШИНЭ ДҮРЭМ',v:'2002',unit:'он',col:'#fff',fs:170});
   h+=V.card(110,440,760,190,(t-tn)/0.4,`<div class="bd" style="position:absolute;left:0;right:0;top:26px;text-align:center;font-size:58px;white-space:nowrap">1 ДЭВЖЭЭ</div><div class="bd" style="position:absolute;left:0;right:0;top:100px;text-align:center;font-size:58px;white-space:nowrap;${V.grad(GOLD)}">= 1 ГАДААД БӨХ</div>`,30,`box-shadow:inset 0 0 0 3px ${GOLD}aa,0 0 60px ${GOLD}33`);
   h+=TAG(110,680,'Гадаад бөхийн тоо эрс хязгаарлагдав',(t-tx)/0.4,34,ROSE);
   // 44 stables, one seat each
@@ -421,7 +421,7 @@ c7b0(t,d,si){
   h+=LT(114,800,'Хэн ч авахыг хүсээгүй хүү — түүхийн хамгийн олон түрүүтэй бөх',(t-ttr)/0.4,32);
   return h;
 },
-c7b1(t,d,si){return V.outro(t,si,{q:'Чиний хамгийн дуртай сүмо бөх хэн бэ?',cw:.6,tq:W(si,'чиний'),tn:W(si,'сэтгэгдэлд'),c:'Сэтгэгдэлдээ бичээрэй'});},
+c7b1(t,d,si){return V.outro(t,si,{q:'Чиний хамгийн дуртай сумо бөх хэн бэ?',cw:.6,tq:W(si,'чиний'),tn:W(si,'сэтгэгдэлд'),c:'Сэтгэгдэлдээ бичээрэй'});},
 });
 SC.c0b4.sting=true;
 SC.c0b2.mood=GOLD;SC.c1b2.mood=GOLD;SC.c3b2.mood=GOLD;SC.c4b1.mood=GOLD;SC.c4b2.mood=GOLD;SC.c6b0.mood=GOLD;SC.c7b0.mood=GOLD;

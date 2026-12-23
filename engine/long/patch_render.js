@@ -1,6 +1,7 @@
 // Re-render only the changed beats of a finished long video and splice them in (minutes instead of a full render).
 // Use it when scenes.js changed but script.json, timing.json and the sound did not.
 // Usage: node engine/long/patch_render.js <episodeDir> --src <finished.mp4> --out <new.mp4> --beats c0b3,c1b0 [--tail 20] [--workers 2]
+//    or: … --times 4.6-14.2,20.7-25.7   (seconds) when only some moments changed, such as one misspelt word in the captions
 // How: each changed beat (plus its cross-fade) is widened to the source's own keyframes, only those frames are drawn again,
 // the rest of the picture and the whole sound track are copied from the source untouched.
 const { chromium } = require('playwright');
@@ -8,7 +9,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), { execFile
 
 const args = process.argv.slice(2), ep = path.resolve(args[0]);
 const opt = (n, d) => { const i = args.indexOf('--' + n); return i > 0 ? args[i + 1] : d; };
-const src = path.resolve(opt('src')), out = path.resolve(opt('out')), beats = opt('beats').split(','), workers = +opt('workers', 2), fps = 30, TR = 0.45;
+const src = path.resolve(opt('src')), out = path.resolve(opt('out')), beats = opt('beats', '').split(',').filter(Boolean), times = opt('times', '').split(',').filter(Boolean), workers = +opt('workers', 2), fps = 30, TR = 0.45;
 if (src === out) throw new Error('--out must differ from --src');
 const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json')));
 const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json'))); timing.tail = +opt('tail', 20);
@@ -24,7 +25,10 @@ const keys = probe(['-select_streams', 'v:0', '-show_entries', 'packet=pts_time,
 let ranges = beats.map(b => { const i = timing.scenes.findIndex(s => s.k === b); if (i < 0) throw new Error('no beat ' + b);
   const s = timing.scenes[i].start, e = i + 1 < timing.scenes.length ? timing.scenes[i + 1].start + TR : timing.duration + timing.tail;
   const f0 = Math.max(0, Math.floor(s * fps) - 1), f1 = Math.min(nFrames, Math.ceil(e * fps) + 2);
-  return [keys.filter(k => k <= f0).pop(), keys.find(k => k >= f1)]; }).sort((a, b) => a[0] - b[0]);
+  return [f0, f1]; })
+  .concat(times.map(r => { const [a, b] = r.split('-').map(Number); if (!(b > a)) throw new Error('bad time range ' + r); return [Math.max(0, Math.floor(a * fps)), Math.min(nFrames, Math.ceil(b * fps) + 1)]; }))
+  .map(([f0, f1]) => [keys.filter(k => k <= f0).pop(), keys.find(k => k >= f1)]).sort((a, b) => a[0] - b[0]);
+if (!ranges.length) throw new Error('give --beats or --times');
 ranges = ranges.reduce((r, x) => { const l = r[r.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else r.push([...x]); return r; }, []);
 const todo = ranges.reduce((a, [x, y]) => a + y - x, 0);
 console.log('redraw', ranges.map(([a, b]) => `${(a / fps).toFixed(2)}–${(b / fps).toFixed(2)}s`).join(', '), `= ${todo} of ${nFrames} frames`);
