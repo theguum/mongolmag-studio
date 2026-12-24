@@ -1,0 +1,24 @@
+{
+ "dueAt": "товлоогүй",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Бид орчлон ертөнцөд ганцаараа юу?",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "1977 онд нэг радио дуран сансраас 72 секундийн хүчтэй дохио барьжээ. Тэр дохио дахиж хэзээ ч ирээгүй. Тэгвэл биднээс өөр хэн нэгэн бий юу? Ангарагийн толботой чулуу, мөсөн доорх далай, «ногоон хүмүүс» гэж нэрлэсэн дохио, гэрлийн нэг хоногийн зайд хүрсэн Вояжер хүртэл хамт хайя.\n\n0:00 Эхлэл\n0:22 Хэдэн гариг байдаг вэ?\n0:43 Тэгвэл хаана байна?\n1:00 Хамгийн ойрын хөрш\n1:18 Мөсөн доорх далай\n1:43 Хуурамч баяр\n2:19 Хэтэрхий хол\n2:47 Бид сайн хайсан уу?\n3:11 Төгсгөл\n\nЭх сурвалж: Ohio State University, Big Ear, 1977; Méndez нар, 2025 (Вау дохио) · NASA Exoplanet Archive, 2026 оны 10 сар (6 445 гариг) · Bryson нар, The Astronomical Journal, 2020 (300 сая) · Los Alamos, LA-10311-MS (Ферми, 1950) · Hurowitz нар, Nature, 2025 (Ангарагийн чулуу) · Khawaja нар, Nature Astronomy, 2025; Postberg нар, Nature, 2023 (Энцелад) · NASA Europa Clipper · Physics Today, APS (Жоселин Белл) · Fernández-Rodríguez нар, Astronomy and Astrophysics, 2026 (K2-18b) · NASA Voyager, 2026 оны 11 сарын 18 · DLR, National Geographic (Аресибо захиа) · Wright нар, The Astronomical Journal, 2018 (ванн ба далай) · Sandberg, Drexler, Ord, 2018\nТэмдэглэл: 300 сая гэдэг нь шингэн ус тогтож болох зайд байгаа чулуурхаг гаригийн хамгийн болгоомжтой тооцоо. Тэнд амьдрал байгаа гэсэн үг биш. Галактик, гариг, хөлгийн 3D дүрс нь зурмал.\n\nЗургийн эх сурвалж (Wikimedia Commons): Вау дохионы цаас — Big Ear, NAAPO, нийтийн өмч · Энрико Ферми — АНУ-ын Эрчим хүчний яам, нийтийн өмч · Жоселин Белл, 1967 — Roger W Haworth, CC BY-SA 2.0 · Ангараг — NASA/JPL-Caltech/MSSS · Энцелад — NASA/JPL/Space Science Institute · Европ — NASA/JPL/DLR · Дэлхий — NASA · Ангараг гариг — ESA, OSIRIS, CC BY-SA IGO 3.0 · Аресибо дуран — H. Schweiker/WIYN, NOAO/AURA/NSF, CC BY 4.0 · Аресибо захиа — Arne Nordmann (norro), CC BY-SA 3.0. Зургуудыг тайрсан.\n\nАнхны амьдрал хаанаас олдох вэ? Ангараг, мөсөн далай, эсвэл алс одноос уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #сансар #шинжлэхухаан",
+  "tags": "mongolmag, монгол, сансар, харь гариг, амьдрал, ангараг, вояжер, одон орон, гариг, галактик, шинжлэх ухаан, сонирхолтой баримт, aliens, space, voyager",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "товлоогүй",
+  "text": "1977 онд сансраас 72 секундийн хүчтэй дохио ирсэн. Дахиж хэзээ ч давтагдаагүй.\n\nБид ганцаараа юу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #сансар #шинжлэхухаан",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
