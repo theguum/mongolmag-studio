@@ -203,5 +203,61 @@
   "orig_size": "998x719",
   "date": "1913-07",
   "reused_from": "N001-dilova-hutagt"
+ },
+ {
+  "key": "buuz",
+  "file": "img/buuz-cut.webp",
+  "subject": "Бууз (дэвсгэр авсан)",
+  "beat": "c7b2 бууз",
+  "credit_line": "Зураг: Wikimedia Commons · Mizu basyo · CC BY-SA 3.0",
+  "commons_title": "File:Mongolian buuz.jpg",
+  "author": "Mizu basyo",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "date": "2013-12-10",
+  "orig_size": "4500x3000",
+  "used_width": 1280,
+  "source": "https://commons.wikimedia.org/wiki/File:Mongolian_buuz.jpg",
+  "source_curid": "https://commons.wikimedia.org/?curid=30076331"
+ },
+ {
+  "key": "festival",
+  "file": "img/festival-cut.webp",
+  "subject": "Ул боов, шинийн идээ — Цагаан сарын арга хэмжээ (Цүкүба, 2024) (дэвсгэр авсан)",
+  "beat": "c7b2 шинийн идээ — нэмэлт",
+  "credit_line": "Зураг: Wikimedia Commons · Syced · CC0",
+  "commons_title": "File:Mongolian lunar new year festival, in Tsukuba 9.jpg",
+  "author": "Syced",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "date": "2024-02-12",
+  "orig_size": "3072x4080",
+  "used_width": 1280,
+  "source": "https://commons.wikimedia.org/wiki/File:Mongolian_lunar_new_year_festival,_in_Tsukuba_9.jpg",
+  "source_curid": "https://commons.wikimedia.org/?curid=145357125"
+ },
+ {
+  "key": "moon",
+  "file": "img/moon-disc.jpg",
+  "subject": "Тэргэл сар (дискээр нь тайрсан)",
+  "beat": "c1b0 сар",
+  "credit_line": "Зураг: Wikimedia Commons · Gregory H. Revera · CC BY-SA 3.0",
+  "commons_title": "File:FullMoon2010.jpg",
+  "author": "Gregory H. Revera",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "date": "2010-10-22",
+  "orig_size": "466x443",
+  "used_width": "",
+  "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+  "source_curid": "https://commons.wikimedia.org/?curid=11901243"
+ },
+ {
+  "file": "img/gallop.webp",
+  "subject": "«The Horse in Motion», 1878 (дүрс болгож зурсан)",
+  "author": "Eadweard Muybridge",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · Eadweard Muybridge · Public domain"
  }
 ]

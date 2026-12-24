@@ -1,7 +1,7 @@
 {
  "id": "L025-tsagaan-sar",
  "title": "Цагаан сар яагаад жил бүр өөр өдөр болдог вэ?",
- "series": "МонголМааг",
+ "engine": "v8", "series": "МонголМааг",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",
  "voice_settings": {
