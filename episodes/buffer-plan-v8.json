@@ -110,26 +110,85 @@
   }
  ],
  "next_long": [
-  "N003 (Даваа 2027-01-04 09:18)",
-  "L019",
-  "L021",
-  "L026 (TUBS газрын зургийн эх сурвалж нэмэх)",
-  "L025 (Цагаан сарын өмнө)",
-  "A004",
-  "L033",
-  "L034",
-  "L035",
-  "L036",
-  "L037",
-  "L038",
-  "L039",
-  "L040",
+  "N003 (Даваа 2027-01-04 09:18, Buffer)",
+  "L040 (01-05 09:21, Buffer)",
   "L041",
   "L042",
-  "L043"
+  "L043",
+  "L044",
+  "L025 (Цагаан сарын өмнө, ≈2027-01-28)"
  ],
  "next_reels": [
   "030 (2026-12-30 06:00)",
   "033 (2026-12-30 18:00)"
- ]
+ ],
+ "manual_evening": [
+  {
+   "episode": "L019-hunnu",
+   "hand": "12 Хүннү",
+   "dueAt": "2026-12-25T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L021-hoomii",
+   "hand": "13 Хөөмий",
+   "dueAt": "2026-12-26T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L026-mongol-bichig",
+   "hand": "14 Монгол бичиг",
+   "dueAt": "2026-12-27T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L033-delkhii-zogsvol",
+   "hand": "17 Дэлхий зогсвол",
+   "dueAt": "2026-12-28T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L034-bagiin-dursamj",
+   "hand": "18 Хүүхэд нас",
+   "dueAt": "2026-12-29T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L035-apple",
+   "hand": "19 Apple",
+   "dueAt": "2026-12-30T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L036-piramid",
+   "hand": "20 Пирамид",
+   "dueAt": "2026-12-31T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L037-mergejil",
+   "hand": "21 Мэргэжил",
+   "dueAt": "2027-01-01T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L038-dalain-gun",
+   "hand": "22 Далайн гүн",
+   "dueAt": "2027-01-02T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "L039-gantsaaraa",
+   "hand": "23 Ганцаараа юу",
+   "dueAt": "2027-01-03T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  },
+  {
+   "episode": "A004-umnugovi",
+   "hand": "16 Өмнөговь",
+   "dueAt": "2027-01-04T21:00:00+08:00",
+   "by": "user, YouTube Studio"
+  }
+ ],
+ "rule": "Өдөрт 2 урт: ≈09:00 Buffer, 21:00 хэрэглэгч гараар (12/25)"
 }
