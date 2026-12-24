@@ -21,5 +21,29 @@
   "author": "unknown (C. E. Weller, The Early History of the Typewriter, 1918)",
   "license": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Christopher_Latham_Sholes.png"
+ },
+ {
+  "file": "img/machine.webp",
+  "title": "The Sholes & Glidden Typewriter of 1873.jpg",
+  "author": "Tony Casillo",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Sholes_%26_Glidden_Typewriter_of_1873.jpg",
+  "changes": "background removed"
+ },
+ {
+  "file": "img/c64.webp",
+  "title": "Commodore-64-Computer-FL.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Commodore-64-Computer-FL.jpg",
+  "changes": "background removed"
+ },
+ {
+  "file": "img/key.webp",
+  "title": "Ancient warded lock key transparent.png",
+  "author": "Pethrus; derivative work: Adiblol",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ancient_warded_lock_key_transparent.png",
+  "changes": "resized"
  }
 ]

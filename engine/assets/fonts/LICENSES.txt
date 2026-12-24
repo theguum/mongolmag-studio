@@ -1,0 +1,7 @@
+Fonts used by the films (subsets of the files published by Fontsource, fontsource.org)
+- Special Elite: Astigmatic, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+- Old Standard TT: The Old Standard Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org)
+- UnifrakturCook: j. "mach" wust, SIL Open Font License 1.1
+- ok/ok-ko, ok-ja, ok-ar, ok-hi, ok-th: Noto Sans (Google), SIL Open Font License 1.1
+- Manrope, Noto Sans Mongolian: see the OFL files beside this one
+- Inter / Inter Display (system font, also the outlines written by engine/glyph.py): Rasmus Andersson, SIL Open Font License 1.1

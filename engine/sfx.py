@@ -45,6 +45,16 @@ def chime():
 def click():
     n = int(0.05*SR); t = np.arange(n)/SR
     return bp(rng.standard_normal(n), 1500, 6000)*np.exp(-t*160)*0.5
+def key(i):   # one stroke on an old typewriter: a sharp tick and a small wooden thud
+    n = int(0.09*SR); t = np.arange(n)/SR; k = 1 + 0.12*np.sin(i*2.4)
+    return bp(rng.standard_normal(n), 1800*k, 7000*k)*np.exp(-t*150)*0.55 + np.sin(2*np.pi*(190*k)*t)*np.exp(-t*60)*0.35 + np.sin(2*np.pi*2350*k*t)*np.exp(-t*95)*0.10
+def clank():   # two steel arms hit each other
+    n = int(0.9*SR); t = np.arange(n)/SR; y = np.zeros(n)
+    for f, a, d in [(1240,1,9),(1873,.8,11),(2710,.7,14),(3620,.45,18),(4890,.3,24),(620,.5,12)]: y += a*np.sin(2*np.pi*f*t + f)*np.exp(-t*d)
+    return (y/3.2 + bp(rng.standard_normal(n), 900, 6000)*np.exp(-t*70)*0.7)*0.42
+def ding():   # the little bell at the end of the line
+    n = int(1.6*SR); t = np.arange(n)/SR
+    return sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f, a, d in [(2217,1,3.6),(4434,.32,6),(6100,.2,9),(1108,.12,4)])*0.26
 W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
 # hook impact
 place(impact(), 0.0, 0.55)
@@ -66,6 +76,10 @@ for j, t in enumerate(E.get("moves") or []):
     if any(abs(t - s) < 0.3 for s in sc): continue
     place(W_mv, t - 0.12, 0.42, 0.35 if j % 2 else -0.35)
 for t in E.get("hits") or []: place(impact()[:int(0.5 * SR)] * np.exp(-np.arange(int(0.5 * SR)) / SR * 7), t, 0.42)
+# v8 poster: key strokes, steel, bell
+for j, t in enumerate(E.get("keys") or []): place(key(j), t, 0.38, ((j * 5) % 7 - 3) * 0.08)
+for t in E.get("clank") or []: place(clank(), t, 0.6)
+for t in E.get("ding") or []: place(ding(), t, 0.75)
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8); place(chime(), E["cta"] + 0.05, 0.9)
 out = np.tanh(out * 1.1) * 0.9   # fixed gains, soft-limit (no peak normalisation)

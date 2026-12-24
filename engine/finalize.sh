@@ -12,7 +12,7 @@ for e in "$@"; do
     python3 engine/sfx.py $E
     python3 engine/music.py $E/youtube.mp4 $LOOP -21 $E/youtube-final.mp4 $E/sfx.wav
   else
-    (cd engine && node render.js ../$E --workers 3)
+    (cd engine && node render.js ../$E --workers ${W:-3})
     node engine/events.js $E
     python3 engine/sfx.py $E
     python3 engine/music.py $E/short.mp4 $LOOP -20 $E/short-final.mp4 $E/sfx.wav
