@@ -1,0 +1,14 @@
+[
+ {
+  "file": "khuur.png",
+  "title": "Morin khuur scroll",
+  "author": "MN5",
+  "license": "CC0",
+  "changes": "background removed, lower end faded"
+ },
+ {
+  "file": "earth.png",
+  "author": "own 3D render (engine/gl.js)",
+  "license": "own work"
+ }
+]
