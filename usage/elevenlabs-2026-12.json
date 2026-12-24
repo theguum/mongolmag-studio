@@ -1,5 +1,5 @@
 {
- "chars": 242697,
+ "chars": 246367,
  "log": [
   {
    "date": "2026-12-14",
@@ -2145,6 +2145,61 @@
    "date": "2026-12-24",
    "chars": 377,
    "what": "episodes/L034-bagiin-dursamj"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 340,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 336,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 361,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 376,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 295,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 321,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 416,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 367,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 171,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 327,
+   "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 360,
+   "what": "episodes/L035-apple"
   }
  ]
 }
