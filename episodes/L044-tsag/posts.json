@@ -1,0 +1,24 @@
+{
+ "dueAt": "товлоогүй",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Улс орнуудын цаг яагаад өөр байдаг вэ?",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Нэг улсын хүмүүс пүрэв гарагт унтаад, бямба гарагт сэрсэн. Баасан гараг огт болоогүй! Тэгвэл цагийг хэн шийддэг вэ? Галт тэрэг, Гринвич, Хятад, Самоа, бас манай Улаанбаатарын 12:52 цагийн түүх.\n\n0:00 Эхлэл\n0:20 Нар бүгдэд зэрэг мандахгүй\n0:38 Галт тэрэг бүхнийг өөрчилсөн\n1:06 Тэг цэг яагаад Лондонд вэ?\n1:25 Цагийг нар биш, улс шийддэг\n1:48 Манай цаг\n2:09 Алга болсон баасан гараг\n2:29 Гурван өдөр зэрэг\n\nЭх сурвалж: BBC, Al Jazeera, EarthSky, 2011, timeanddate.com (Самоа) · Atlas Obscura, Bristol24/7, Londonist (Бристолын цаг) · Vermont Historical Society, Chicago Tribune, 1883 (53 цаг) · History Matters, GMU (хоёр үд) · International Conference held at Washington, 1884, Linda Hall Library (Гринвич) · Wikipedia: Time in China, Xinjiang Time, Afghanistan–China border, Nepal Standard Time · IANA tz database (Монголын цаг)\nТэмдэглэл: Улаанбаатар, Лондон, Нью-Йоркийн цагийг зуны цагаар харьцуулсан. Улаанбаатарын 12:52 бол уртрагаар нь хийсэн бидний дундаж тооцоо, улирлаас хамаарч хэдэн минутаар хэлбэлзэнэ. Гурван өдрийн жишээг 2027 оны 1-р сарын 5-ны 18:30 цагаар авсан. Бөмбөрцөг дээрх цагийн бүс, огнооны шугам ойролцоо.\n\nЗургийн эх сурвалж (Wikimedia Commons): Бристолын цаг: Rick Crowley, CC BY-SA 2.0 https://commons.wikimedia.org/?curid=107118143 · Гринвич: Daniel Case, CC BY-SA 3.0 https://commons.wikimedia.org/?curid=37564411 · Кашгар: Laika ac, CC BY-SA 2.0 https://commons.wikimedia.org/?curid=49184105 · Самоагийн сүм: Simon_sees, CC BY 2.0 https://commons.wikimedia.org/?curid=31938667 · Вашингтоны бага хурал, 1884: нийтийн өмч. Зургуудыг тайрсан.\n\nБүх дэлхий нэг цагтай байсан нь дээр үү? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #цаг #дэлхий",
+  "tags": "mongolmag, монгол, цаг, цагийн бүс, самоа, гринвич, хятад, улаанбаатар, зуны цаг, дэлхий, сонирхолтой баримт, time zones",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "товлоогүй",
+  "text": "Нэг улсын хүмүүс пүрэвт унтаад, бямбад сэрсэн. Баасан гараг огт болоогүй.\n\nЦагийг тэгж сольж болдог юм уу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #цаг #дэлхий",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ }
+}
