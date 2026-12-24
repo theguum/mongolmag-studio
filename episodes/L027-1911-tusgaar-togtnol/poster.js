@@ -1,5 +1,5 @@
 // L027 1911 (design v8, 16:9). Calendar pages, a chain, treaties on scrolls, five pillars, a ballot box and the ger in 3D; period photos as cards, unaltered.
-window.STING='c0b3';
+window.BTNEXT=1;window.STING='c0b3';
 window.EPGL=()=>{GL.obj('mn',T=>MAP3(T,AIMAGS,{s:1.25}));for(let i=0;i<3;i++)GL.obj('pin'+i,T=>MPIN3(T,0xff4a1c));GL.obj('gl',T=>GLOBE3(T,300,{hi:/^Mongolia/}));GL.obj('ger',T=>GER3(T));GL.obj('ch',T=>CHAIN3(T));GL.obj('seal',T=>SEAL3(T));GL.obj('box',T=>BALLOT3(T));GL.obj('env',T=>ENV3(T));for(let i=0;i<4;i++)GL.obj('en'+i,T=>ENV3(T));for(let i=0;i<5;i++)GL.obj('pl'+i,T=>PILLAR3(T));
  GL.obj('c29',T=>CAL3(T,{top:'12-р сар',big:'29',sub:'1911 он'}));GL.obj('c10',T=>CAL3(T,{top:'10-р сар',big:'10',sub:'1911 он'}));GL.obj('c1',T=>CAL3(T,{top:'12-р сар',big:'1',sub:'1911 он'}));GL.obj('c2011',T=>CAL3(T,{top:'12-р сар',big:'29',sub:'Баярын өдөр'}));
  GL.obj('s1691',T=>SCROLL3(T,{title:'Долоннуур',sub:'1691 он'}));GL.obj('spol',T=>SCROLL3(T,{title:'Шинэ засгийн\nбодлого',sub:'Чин гүрэн'}));GL.obj('sind',T=>SCROLL3(T,{title:'Бүрэн тусгаар\nтогтнол',sub:'Хүсэлт'}));GL.obj('s1912',T=>SCROLL3(T,{title:'Гэрээ',sub:'Орос · Монгол · 1912'}));GL.obj('s1915',T=>SCROLL3(T,{title:'Хиагтын\nгэрээ',sub:'1915 он'}));GL.obj('saut',T=>SCROLL3(T,{title:'Автономит\nэрх',sub:'1915–1919'}));GL.obj('stun',T=>SCROLL3(T,{title:'Тунхаг',sub:'1911 он'}));

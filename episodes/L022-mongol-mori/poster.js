@@ -1,5 +1,5 @@
 // L022 Монгол морь (design v8, 16:9): real horses cut out of photos, Muybridge's 1878 gallop as running cavalry, 3D stirrup / bow / globe
-window.STING='c0b3';
+window.BTNEXT=1;window.STING='c0b3';
 window.EPGL=()=>{GL.obj('em',T=>GLOBE3(T,300,{hi:/^Mongolia/}));GL.obj('st1',T=>STIRRUP3(T));GL.obj('st2',T=>STIRRUP3(T));GL.obj('bow',T=>BOW3(T));for(let i=0;i<4;i++)GL.obj('ar'+i,T=>ARROW3(T));
  // cart full of fodder
  GL.obj('cart',T=>{const g=new T.Group(),wd=new T.MeshPhysicalMaterial({color:0xb8683a,roughness:.55,clearcoat:.3,envMapIntensity:.8}),dk=new T.MeshPhysicalMaterial({color:0x4a2214,roughness:.6}),bx=(w,h,d,x,y,z,m=wd)=>{const q=new T.Mesh(new T.RoundedBoxGeometry(w,h,d,3,3),m);q.position.set(x,y,z);g.add(q);return q;};

@@ -1,5 +1,5 @@
 // N002 Бямбын Ринчен (design v8, 16:9). No free photo of Rinchen exists: he is shown only as his statue. Books, cell door, film reel, medal in 3D.
-window.STING='c0b3';
+window.BTNEXT=1;window.STING='c0b3';
 window.EPGL=()=>{GL.obj('mn',T=>MAP3(T,AIMAGS,{s:1.25}));GL.obj('pin',T=>MPIN3(T,0xff4a1c));GL.obj('gl',T=>GLOBE3(T,300,{hi:/^Mongolia/}));GL.obj('cell',T=>CELL3(T));GL.obj('reel',T=>REEL3(T));GL.obj('clap',T=>CLAP3(T,{lines:['«Цогт тайж»','1945','Кино']}));GL.obj('med',T=>MEDAL3(T));GL.obj('env',T=>ENV3(T));GL.obj('pl',T=>PLINTH3(T,400,330));
  GL.obj('story',T=>BOOK3(T,{title:'Ардын\nаман\nзохиол',c:'#8f2a1b'}));GL.obj('custom',T=>BOOK3(T,{title:'Ёс\nзаншил',c:'#3b171c'}));GL.obj('dawn',T=>BOOK3(T,{title:'Үүрийн\nтуяа',sub:'Б. Ринчен',c:'#c23c1d'}));GL.obj('dawn2',T=>BOOK3(T,{title:'II',fs:240,c:'#8f2a1b'}));GL.obj('dawn3',T=>BOOK3(T,{title:'III',fs:240,c:'#4a1b1e'}));
  GL.obj('gor',T=>BOOK3(T,{title:'Горький',c:'#3b171c'}));GL.obj('mop',T=>BOOK3(T,{title:'Мопассан',c:'#a8341c'}));for(let i=1;i<5;i++)GL.obj('gr'+i,T=>BOOK3(T,{title:'Монгол\nбичгийн\nхэлний зүй',sub:i+'-р боть',c:i===3?'#d8421e':'#4a1b1e'}));};

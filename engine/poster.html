@@ -109,7 +109,7 @@ const ARW=(x1,y1,x2,y2,w,c,k=1,o=1)=>{if(k<=.02)return '';const X=lerp(x1,x2,k),
 const SEQ=(t,L,x,y,w,max,o={})=>{let i=-1;L.forEach((q,j)=>{if(t>=q[0]-.05)i=j;});if(i<0)return '';const sf=o.sf||42,one=(q,f,sm)=>{const fs=FITW(q[1],w,max);return (sm&&q[2]?sm(q):'')+BIG(q[1],x,y,fs,{f});};let h='';const q=L[i],z=t-q[0]+.05;if(i&&z<.4){const p=L[i-1];h+=one(p,SINK(z,0,.012),p[2]&&p[2]!==q[2]?u=>TX(u[2],x,y-sf*1.5,sf,'sm',`opacity:${f3(1-clamp(z/.16))}`):null);}
  return h+one(q,q[0]<=0&&o.st0?undefined:RISE(t,q[0]+(i?.04:0),.028),u=>i&&L[i-1][2]===u[2]?TX(u[2],x,y-sf*1.5,sf,'sm'):SMALL(u[2],x,y-sf*1.5,sf,t,q[0]));};
 // a beat that knows the time of its own words: BT(scene, word|0, r=>({...})), r(word,n) = seconds from the start of the beat
-const BT=(k,w,f,off=-.06,n=0)=>{const t0=(w?W(k,w,n):0)+off,r=(p,m=0)=>W(k,p,m)-t0;return {k,w:w||undefined,n,off,...f(r)};};
+const BT=(k,w,f,off=-.06,n=0)=>{const t0=(w?W(k,w,n):0)+off,r=(p,m)=>{const v=W(k,p,m||0)-t0;if(m===undefined&&window.BTNEXT&&v<-.05)for(let i=1;i<9;i++){const u=W(k,p,i)-t0;if(u>-.05){if(window.BTLOG)console.log('LATER',k,w,p,v.toFixed(2),'->',u.toFixed(2));return u;}}return v;};return {k,w:w||undefined,n,off,...f(r)};};   // window.BTNEXT=1 in poster.js: r('word') is the first such word inside this beat, not inside the whole scene
 // ---------- timeline ----------
 const W=(k,prefix,n=0)=>{const si=T.scenes.findIndex(s=>s.k===k),a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));if(!a.length)console.log('NO WORD',k,prefix);return a.length?a[Math.min(n,a.length-1)].r:0;};
 window.__stingKey=()=>window.STING||(LONG?'':'c0b1');

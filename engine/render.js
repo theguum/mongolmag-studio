@@ -35,12 +35,11 @@ async function openPage() {
   const fdir = path.join(ep, 'frames');
   fs.rmSync(fdir, { recursive: true, force: true }); fs.mkdirSync(fdir);
   const total = Math.ceil((timing.duration + 0.8) * fps);
-  const per = Math.ceil(total / workers);
   const v8 = script.engine === 'v8', SUB = +opt('blur', 1), Q = v8 ? 97 : 92;   // v8: fast moments are drawn several times inside one frame and averaged = real motion blur
-  let done = 0; const t0 = Date.now();
+  let done = 0, next = 0; const t0 = Date.now();
   await Promise.all([...Array(workers).keys()].map(async w => {
     const { b, p } = await openPage();
-    for (let f = w * per; f < Math.min(total, (w + 1) * per); f++) {
+    for (let f; (f = next++) < total;) {   // each browser takes the next free frame, so none of them waits for the slowest part
       const n = v8 && SUB && f > 0 ? Math.max(1, Math.round(SUB * await p.evaluate(t => +window.__fast(t), f / fps))) : 1, name = String(f).padStart(5, '0');
       for (let j = 0; j < n; j++) {
         await p.evaluate(t => { render(t); return Promise.all([...document.images].map(i => i.decode().catch(() => {}))); }, (f + (n > 1 ? .55 * ((j + .5) / n - .5) : 0)) / fps);

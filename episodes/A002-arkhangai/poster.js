@@ -1,5 +1,5 @@
 // A002 Архангай (design v8, 16:9): a 3D map of Mongolia and of the 19 sums, a 3D volcano, real photos of the province
-window.STING='c0b3';
+window.BTNEXT=1;window.STING='c0b3';
 window.EPGL=()=>{GL.obj('mn',T=>MAP3(T,AIMAGS,{s:1.25}));GL.obj('ak',T=>MAP3(T,SUMS,{cx:640,cy:405,s:.86,depth:46,holes:{},bevel:3}));for(let i=0;i<4;i++)GL.obj('pin'+i,T=>MPIN3(T,i?0xff7a45:0xff4a1c));GL.obj('vol',T=>VOLC3(T));
  // the headstone of Kul Tigin is a photo; a plain stone slab with runes carries the inscriptions beat
  GL.obj('drop',T=>{const g=new T.Group(),m=new T.MeshPhysicalMaterial({color:0xffe2d2,metalness:0,roughness:.08,transmission:0,clearcoat:1,envMapIntensity:1.5});g.add(new T.Mesh(new T.SphereGeometry(20,24,18),m));return g;});};
