@@ -3,6 +3,7 @@
      headline whose letters move, a REAL object standing in front of it, small rounded tags, running captions. Logo always top centre. No grain.
      Used when script.json has "engine":"v8"; beats live in <ep>/poster.js. Shared pieces: brand/v8/look.{css,js}. Everything is a pure function of the time t. -->
 <html><head><script>/* poster.html?long = 1920x1080 for YouTube, otherwise 1080x1920 */const LONG=/long/.test(location.search),VW=LONG?1920:1080,VH=LONG?1080:1920;if(LONG)document.documentElement.className='long';</script><meta charset="utf-8"><link rel="stylesheet" href="../brand/v8/look.css"><style>
+@font-face{font-family:'Noto Sans Mongolian';src:url(assets/fonts/NotoSansMongolian-Regular.woff2) format('woff2')}
 @font-face{font-family:'Special Elite';font-display:block;src:url(assets/fonts/special-elite-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Old Standard';font-weight:400;font-display:block;src:url(assets/fonts/old-standard-latin-400.woff2) format('woff2')}
 @font-face{font-family:'Old Standard';font-weight:700;font-display:block;src:url(assets/fonts/old-standard-latin-700.woff2) format('woff2')}
@@ -36,8 +37,8 @@ html.long,html.long body{width:1920px;height:1080px}
 .long #cap:empty{display:none}
 </style></head><body>
 <div id="bg"></div><div id="st"></div><div id="top"><img id="logo" src="../brand/logo/logo-mark-orange.svg"></div><div id="chp"></div><div id="cap"></div>
-<div class="a" style="opacity:0;left:0;top:0">ӨөҮү Аб Abc №1 <b>Өө</b><span style="font-family:'Special Elite'">abc</span><span style="font-family:'Old Standard';font-weight:400">abc Абв өү <b>abc Абв өү</b></span><span style="font-family:'Unifraktur';font-weight:700">abc</span><span style="font-family:'World';font-weight:700">오케이 オーケー أوكي ओके โอเค</span></div>
-<script>const ROOT='../';</script><script src="../brand/v8/look.js"></script><script src="long/geo.js"></script><script src="assets/lib/three.bundle.js"></script><script src="gl.js"></script><script src="ger3d.js"></script><script src="horse3d.js"></script>
+<div class="a" style="opacity:0;left:0;top:0">ӨөҮү Аб Abc №1 <b>Өө</b><span style="font-family:'Noto Sans Mongolian'">ᠮᠣᠩᠭᠣᠯ</span><span style="font-family:'Special Elite'">abc</span><span style="font-family:'Old Standard';font-weight:400">abc Абв өү <b>abc Абв өү</b></span><span style="font-family:'Unifraktur';font-weight:700">abc</span><span style="font-family:'World';font-weight:700">오케이 オーケー أوكي ओके โอเค</span></div>
+<script>const ROOT='../';</script><script src="../brand/v8/look.js"></script><script src="long/geo.js"></script><script src="assets/lib/three.bundle.js"></script><script src="gl.js"></script><script src="ger3d.js"></script><script src="horse3d.js"></script><script src="assets/mn-aimags.js"></script><script src="map3d.js"></script><script src="things3d.js"></script><script src="film_kit.js"></script>
 <script>
 // ---------- maths ----------
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
