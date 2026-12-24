@@ -1,5 +1,5 @@
 {
- "chars": 231293,
+ "chars": 235014,
  "log": [
   {
    "date": "2026-12-14",
@@ -1990,6 +1990,56 @@
    "date": "2026-12-24",
    "chars": 531,
    "what": "episodes/040-zul-sar"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 319,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 279,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 583,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 403,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 503,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 806,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 215,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 385,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 158,
+   "what": "episodes/A004-umnugovi"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 70,
+   "what": "episodes/A004-umnugovi"
   }
  ]
 }
