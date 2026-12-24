@@ -60,6 +60,12 @@ sc = E["scenes"]
 for j, t in enumerate(sorted(E["pops"])):
     if t - last < 0.22 or any(abs(t - s) < 0.25 for s in sc): continue
     place(pop(notes[j % 5]), t, 0.6, (j % 3 - 1) * 0.35); last = t
+# v7 plate: a short soft slide for every move, a small thud for every jolt
+W_mv = whoosh(0.34, True)
+for j, t in enumerate(E.get("moves") or []):
+    if any(abs(t - s) < 0.3 for s in sc): continue
+    place(W_mv, t - 0.12, 0.42, 0.35 if j % 2 else -0.35)
+for t in E.get("hits") or []: place(impact()[:int(0.5 * SR)] * np.exp(-np.arange(int(0.5 * SR)) / SR * 7), t, 0.42)
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8); place(chime(), E["cta"] + 0.05, 0.9)
 out = np.tanh(out * 1.1) * 0.9   # fixed gains, soft-limit (no peak normalisation)

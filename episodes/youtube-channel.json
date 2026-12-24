@@ -1,90 +1,97 @@
 {
- "takenAt": "2026-12-24T15:50+08:00",
+ "takenAt": "2026-12-24T21:10+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "XGOvu9KOho8",
+   "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
+   "views": 5,
+   "views_text": "5",
+   "ago": "10 min ago"
+  },
+  {
    "id": "yepegowRU0E",
    "title": "Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх",
-   "views": 31,
-   "views_text": "31",
-   "ago": "50 min ago"
+   "views": 619,
+   "views_text": "619",
+   "ago": "6h ago"
   },
   {
    "id": "_qgH3AvASOo",
    "title": "Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
-   "views": 556,
-   "views_text": "556",
-   "ago": "6h ago"
+   "views": 1300,
+   "views_text": "1.3K",
+   "ago": "12h ago"
   },
   {
    "id": "ggJ3YyBHdfk",
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ? 🥶",
-   "views": 1900,
-   "views_text": "1.9K",
-   "ago": "21h ago"
+   "views": 3000,
+   "views_text": "3K",
+   "ago": "1d ago"
   },
   {
    "id": "m__ftszTmm0",
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
-   "views": 2300,
-   "views_text": "2.3K",
+   "views": 3300,
+   "views_text": "3.3K",
    "ago": "1d ago"
   },
   {
    "id": "qSMhrnsitvI",
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
-   "views": 3700,
-   "views_text": "3.7K",
-   "ago": "1d ago"
+   "views": 4000,
+   "views_text": "4K",
+   "ago": "2d ago"
   },
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 587,
-   "views_text": "587",
+   "views": 619,
+   "views_text": "619",
    "ago": "2d ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 786,
-   "views_text": "786",
-   "ago": "2d ago"
+   "views": 819,
+   "views_text": "819",
+   "ago": "3d ago"
   },
   {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
-   "views": 891,
-   "views_text": "891",
+   "views": 946,
+   "views_text": "946",
    "ago": "3d ago"
   },
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 869,
-   "views_text": "869",
+   "views": 877,
+   "views_text": "877",
    "ago": "3d ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 939,
-   "views_text": "939",
-   "ago": "3d ago"
+   "views": 982,
+   "views_text": "982",
+   "ago": "4d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 3300,
-   "views_text": "3.3K",
-   "ago": "3d ago"
+   "views": 3500,
+   "views_text": "3.5K",
+   "ago": "4d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
-   "views": 7900,
-   "views_text": "7.9K",
-   "ago": "4d ago"
+   "views": 8100,
+   "views_text": "8.1K",
+   "ago": "5d ago"
   },
   {
    "id": "I9O6AnMi7y0",
@@ -96,64 +103,64 @@
   {
    "id": "uv0cQ8Ad0Lc",
    "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
-   "views": 2200,
-   "views_text": "2.2K",
-   "ago": "5d ago"
+   "views": 2300,
+   "views_text": "2.3K",
+   "ago": "6d ago"
   },
   {
    "id": "LOne4UgE9Ww",
    "title": "Улаанбаатар яагаад ийм түгжрэлтэй болсон бэ? 🚗",
    "views": 1500,
    "views_text": "1.5K",
-   "ago": "5d ago"
+   "ago": "6d ago"
   },
   {
    "id": "B9cnR_ph7tw",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 153,
-   "views_text": "153",
+   "views": 157,
+   "views_text": "157",
    "ago": "6d ago"
   },
   {
    "id": "XCtJH4cO5ww",
    "title": "Монгол төгрөг яагаад сулардаг вэ? 💵",
-   "views": 2300,
-   "views_text": "2.3K",
+   "views": 2500,
+   "views_text": "2.5K",
    "ago": "6d ago"
   },
   {
    "id": "sCZ7Xtg2U0s",
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
-   "views": 3900,
-   "views_text": "3.9K",
+   "views": 4100,
+   "views_text": "4.1K",
    "ago": "7d ago"
   },
   {
    "id": "npua_LQNX8Y",
    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 417,
-   "views_text": "417",
+   "views": 434,
+   "views_text": "434",
    "ago": "7d ago"
   },
   {
    "id": "EyoyT17eVFY",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 🧠",
-   "views": 244,
-   "views_text": "244",
+   "views": 246,
+   "views_text": "246",
    "ago": "8d ago"
   },
   {
    "id": "n_YX-QUHgmU",
    "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 952,
-   "views_text": "952",
+   "views": 1000,
+   "views_text": "1K",
    "ago": "8d ago"
   },
   {
    "id": "a82JnZSm00g",
    "title": "Монгол Улс далайд гарцтай байсан бол? 🌊",
-   "views": 17000,
-   "views_text": "17K",
+   "views": 18000,
+   "views_text": "18K",
    "ago": "10d ago"
   }
  ],
@@ -161,8 +168,8 @@
   {
    "id": "-zzzGdMgtUc",
    "title": "Далай яагаад давстай вэ? 🌊",
-   "views": 58,
-   "views_text": "58 views"
+   "views": 61,
+   "views_text": "61 views"
   },
   {
    "id": "oHpd70lz6OY",
@@ -185,8 +192,8 @@
   {
    "id": "HnW6kABFvsw",
    "title": "Монгол далайд гарцтай байсан бол? 🌊",
-   "views": 78,
-   "views_text": "78 views"
+   "views": 81,
+   "views_text": "81 views"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "id": "027-qwerty",
  "series": "Яагаад?",
- "engine": "v3",
+ "engine": "v7",
  "title": "Гарын үсгийн дараалал",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",
@@ -37,5 +37,11 @@
  "sources": [
   "C. L. Sholes, 1873 (Sholes & Glidden typewriter)",
   "TYPEWRITER: бүх үсэг нь дээд эгнээнд"
+ ],
+ "labels": [
+  "Яагаад?",
+  "№27",
+  "@mongolmag",
+  "Гарын үсэг"
  ]
 }

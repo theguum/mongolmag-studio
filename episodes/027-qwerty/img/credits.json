@@ -1,0 +1,25 @@
+[
+ {
+  "file": "img/machine-lit.jpg",
+  "title": "The Sholes & Glidden Typewriter of 1873.jpg",
+  "author": "Tony Casillo",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Sholes_%26_Glidden_Typewriter_of_1873.jpg",
+  "changes": "cropped"
+ },
+ {
+  "file": "img/typebars.jpg",
+  "title": "Typebars in close-up (Unsplash).jpg",
+  "author": "Csabi Elter",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Typebars_in_close-up_(Unsplash).jpg",
+  "changes": "cropped"
+ },
+ {
+  "file": "img/sholes.webp",
+  "title": "Christopher Latham Sholes.png",
+  "author": "unknown (C. E. Weller, The Early History of the Typewriter, 1918)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Christopher_Latham_Sholes.png"
+ }
+]

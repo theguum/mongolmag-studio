@@ -13,8 +13,8 @@ const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
 async function openPage() {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, script.engine === 'v3' ? 'short3.html' : 'short.html'));   // "engine":"v3" in script.json -> design v3
-  const sc = path.join(ep, 'scenes.js');
+  await p.goto('file://' + path.join(__dirname, script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html'));   // "engine":"v3" in script.json -> design v3
+  const sc = path.join(ep, script.engine === 'v7' ? 'plate.js' : 'scenes.js');
   if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });   // episode-specific scenes
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);

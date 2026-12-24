@@ -1,7 +1,7 @@
 {
  "id": "036-ctrl-c-v",
  "series": "Яагаад?",
- "engine": "v3",
+ "engine": "v7",
  "title": "Ctrl+C, Ctrl+V яагаад яг эдгээр үсэг вэ",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",
@@ -37,5 +37,11 @@
  "sources": [
   "Larry Tesler, Tim Mott — Xerox PARC, Gypsy (1974–75): cut/copy/paste (Wikipedia «Larry Tesler», IEEE Spectrum, CBC 2020)",
   "Z X C V: C = copy, X ≈ хайч/зурж хасах, V ≈ оруулах тэмдэг (hackaday 2021) → «гэдэг»"
+ ],
+ "labels": [
+  "Яагаад?",
+  "№36",
+  "@mongolmag",
+  "Ctrl+C"
  ]
 }
