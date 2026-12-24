@@ -17,6 +17,7 @@ async function openPage() {
   const sc = path.join(ep, script.engine === 'v8' ? 'poster.js' : script.engine === 'v7' ? 'plate.js' : 'scenes.js');
   if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });   // episode-specific scenes
   await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => Promise.resolve(window.EPWAIT).then(() => 0));   // photos used as 3D textures
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   return { b, p };
 }

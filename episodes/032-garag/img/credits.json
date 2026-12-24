@@ -1,0 +1,58 @@
+[
+ {
+  "file": "img/moon.jpg",
+  "subject": "Сар",
+  "author": "Gregory H. Revera",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/mars.jpg",
+  "subject": "Ангараг",
+  "author": "ESA & MPS for OSIRIS Team",
+  "license": "CC BY-SA 3.0 IGO",
+  "source": "https://commons.wikimedia.org/wiki/File:OSIRIS_Mars_true_color.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/merc.jpg",
+  "subject": "Буд",
+  "author": "NASA",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/jup.jpg",
+  "subject": "Бархасбадь",
+  "author": "NASA, ESA, A. Simon (GSFC)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/ven.jpg",
+  "subject": "Сугар",
+  "author": "NASA / Ricardo Nunes",
+  "license": "Free use with attribution",
+  "source": "https://commons.wikimedia.org/wiki/File:Venus-real_color.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/sat.webp",
+  "subject": "Санчир",
+  "author": "NASA / JPL / Space Science Institute",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Saturn_during_Equinox.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ },
+ {
+  "file": "img/sun.jpg",
+  "subject": "Нар",
+  "author": "NASA / SDO (AIA 304)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg",
+  "changes": "дискээр нь тайрч, бөмбөрцөг дээр буулгасан"
+ }
+]
