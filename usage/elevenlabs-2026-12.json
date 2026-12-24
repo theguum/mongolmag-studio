@@ -1,5 +1,5 @@
 {
- "chars": 246367,
+ "chars": 249547,
  "log": [
   {
    "date": "2026-12-14",
@@ -2200,6 +2200,51 @@
    "date": "2026-12-24",
    "chars": 360,
    "what": "episodes/L035-apple"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 360,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 296,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 430,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 355,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 394,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 305,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 434,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 378,
+   "what": "episodes/L036-piramid"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 228,
+   "what": "episodes/L036-piramid"
   }
  ]
 }
