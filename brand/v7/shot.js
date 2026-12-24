@@ -9,7 +9,7 @@ const fs=require('fs'),path=require('path'),{pathToFileURL}=require('url'),{chro
   const page0=path.join(root,'brand/v7/.still-'+process.pid+'.html');
   const code=fs.readFileSync(path.resolve(art),'utf8');
   fs.writeFileSync(page0,`<!doctype html><html><head><meta charset="utf-8"><style>${css}
-html,body{overflow:hidden;color:#F5F0E6;font-family:Nunito,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;position:relative;background:#111}
+html,body{overflow:hidden;color:#F5F0E6;font-family:Manrope,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;position:relative;background:#0a0809}
 #art{position:absolute;inset:0;overflow:hidden}</style></head><body><div id="art"></div><script>${js}
 S={id:''};const ARG=${JSON.stringify(Object.fromEntries(kv.map(x=>x.split('='))))};
 const P=(p,o={})=>plate(norm(p),o.under||'',o.c||'',o);

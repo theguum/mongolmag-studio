@@ -1,5 +1,5 @@
 // Facebook cover, 1640×924. Computers show the middle strip 1640×607 (y 158–766), phones everything; the profile picture covers the lower left corner.
-const BG=()=>`<div class="a" style="inset:0;background:linear-gradient(180deg,#1b1b1b 0%,#111111 60%,#0c0c0c 100%)"></div>${BEAM(-560,60,1700,380,-52,.75,84)}${BEAM(760,470,1700,380,-52,.55,84,1)}${AIR(820,730,560,190,.13)}`;
+const BG=()=>`<div class="a" style="inset:0;background:#0a0809"></div>`+AUR(820,690,1800,760,.8)+AUR(820,-90,1600,460,.4)+GHOST([[230,800,420,190,-10,14,.5],[1430,110,420,190,10,14,.5],[1390,840,380,170,8,17,.4],[250,120,380,170,-9,17,.4]],0);
 const TOP=[['Түүх',214,352,226,122,52,180],['Байгаль',188,506,278,146,50,180],['Дизайн',1438,340,250,122,50,0],['Шинжлэх<br>ухаан',1460,506,284,172,44,0]];
 const ART={w:1640,h:924,html:()=>BG()
  +`<div class="a" style="inset:0;opacity:.75">${DIAL(820,1200,1096,4,{deg:1.8,len:40,span:32,needle:0,dot:64})}</div>`

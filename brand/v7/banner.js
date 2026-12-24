@@ -1,5 +1,5 @@
 // YouTube channel banner, 2560×1440. Computers show the middle strip 2560×423, phones only its middle 1546×423, TVs everything.
-const BG=()=>`<div class="a" style="inset:0;background:linear-gradient(180deg,#1b1b1b 0%,#111111 60%,#0c0c0c 100%)"></div>${BEAM(-700,250,2300,460,-52,.75,100)}${BEAM(1250,600,2300,460,-52,.55,100,1)}${BEAM(500,-700,2000,360,-52,.35,100)}${AIR(1280,930,900,170,.13)}`;
+const BG=()=>`<div class="a" style="inset:0;background:#0a0809"></div>`+AUR(1280,1010,2700,900,.8)+AUR(1280,-120,2600,700,.4)+GHOST([[260,1190,640,280,-10,20,.5],[2280,250,640,280,10,20,.5],[1700,1290,560,240,8,24,.4],[640,190,560,250,-8,24,.4]],0);
 // topic plates left and right of the main one (computers and TVs); x,y,w,h, lit side
 const TOP=[['Намтар',146,638,232,146,46,180],['Түүх',402,638,256,146,60,180],['Байгаль',280,810,500,170,76,180],['Дизайн',2170,638,284,146,60,0],['21 аймаг',2430,638,212,146,40,0],['Шинжлэх ухаан',2282,810,508,170,55,0]];
 const ART={w:2560,h:1440,html:()=>BG()

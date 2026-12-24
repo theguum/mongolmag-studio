@@ -1,25 +1,25 @@
 <!doctype html>
-<!-- МонголМааг short-video design v7 (12/24, «apple design, rounded»): flat black canvas, ONE calm rounded card that slides, stretches, splits and
-     carries every fact inside it. Charcoal cards with continuous corners, a hairline rim and a soft shadow; ivory rounded letters (Nunito); crimson only as a flat accent; photos in their own colours.
-     Logo always top centre. Used when script.json has "engine":"v7"; beats live in <ep>/plate.js. Everything is a pure function of the time t. -->
+<!-- МонголМааг short-video design v7 (12/24): near-black canvas with ONE soft crimson light behind the card; dark glass cards whose corners catch that light,
+     a thin rim with a spark running along it, blurred cards floating far behind. Ivory Manrope letters; photos in their own colours. The card slides, stretches, splits and
+     carries every fact inside it. Logo always top centre. Used when script.json has "engine":"v7"; beats live in <ep>/plate.js. Everything is a pure function of the time t. -->
 <html><head><meta charset="utf-8"><style>
-@font-face{font-family:'Nunito';font-weight:200 1000;font-display:block;src:url(assets/fonts/nunito-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:'Nunito';font-weight:200 1000;font-display:block;src:url(assets/fonts/nunito-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Nunito';font-weight:200 1000;font-display:block;src:url(assets/fonts/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:block;src:url(assets/fonts/manrope-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:block;src:url(assets/fonts/manrope-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:block;src:url(assets/fonts/manrope-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#1b1b1b 0%,#111111 60%,#0c0c0c 100%);color:#F5F0E6;font-family:Nunito,'Inter Display',Inter,sans-serif;font-weight:800;letter-spacing:-.02em;position:relative}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0809;color:#F5F0E6;font-family:Manrope,'Inter Display',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;position:relative}
 .a{position:absolute}
 #streak,#amb,#pl,#ui{position:absolute;inset:0}
 #pl{transform-origin:540px 840px}
 .sq{position:absolute;corner-shape:superellipse(var(--k,1.75))}
 .rim{position:absolute;inset:0;border:3px solid transparent;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0) border-box;-webkit-mask-composite:xor;mask-composite:exclude}
 .g,.gd,.h{padding:.12em .08em .2em;margin:-.12em -.08em -.2em}
-.g{color:#F5F0E6}.gd{color:#BDB8AF}.h{color:#E0304C}
+.g,.gd,.h{-webkit-background-clip:text;background-clip:text;color:transparent}.g{background-image:linear-gradient(180deg,#FFFDF8 25%,#D8CDC6 90%)}.gd{background-image:linear-gradient(180deg,#C2B8B4 25%,#97898A 90%)}.h{background-image:linear-gradient(180deg,#FF6078 20%,#D9203F 85%)}
 .col{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ln{white-space:nowrap;width:max-content;line-height:1.04;letter-spacing:-.025em!important}
+.ln{white-space:nowrap;width:max-content;line-height:1.04;letter-spacing:-.035em!important}
 #logo{position:absolute;left:50%;top:250px;height:122px;transform-origin:50% 0;transform:translateX(-50%);}
 .lab{position:absolute;font-size:33px;font-weight:700;letter-spacing:-.01em;color:#F5F0E6;white-space:nowrap}
-#cap{position:absolute;left:90px;right:90px;top:1312px;text-align:center;font-size:70px;line-height:1.15;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+#cap{position:absolute;left:90px;right:90px;top:1312px;text-align:center;font-size:70px;line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
 #cap span{color:rgba(244,238,234,.42)}
 #cap .on{color:#F5F0E6}
 </style></head><body>
@@ -41,6 +41,11 @@ let GT=0,S,T,chunks,trig,K=[],EV=[];window.__ev=EV;
 const HUE={
  red:[[240,190,184],[214,44,66],[181,18,42],[128,0,32],[62,0,16],[181,18,42],[128,0,32]],
  ice:[[244,238,234],[222,216,206],[150,146,139],[84,82,78],[32,31,30],[208,203,194],[120,117,111]]};
+// ---------- light ----------
+// one soft crimson light: x,y centre, w,h size, k strength
+const AUR=(x,y,w,h,k=1)=>`<div class="a" style="left:${f1(x-w/2)}px;top:${f1(y-h/2)}px;width:${f1(w)}px;height:${f1(h)}px;background:radial-gradient(closest-side,rgba(214,28,58,${f3(.80*k)}) 0%,rgba(181,18,42,${f3(.60*k)}) 28%,rgba(128,0,32,${f3(.32*k)}) 56%,rgba(70,0,20,${f3(.11*k)}) 80%,rgba(40,0,12,0) 100%)"></div>`;
+// blurred cards far behind: [x,y,w,h,tilt,blur,opacity]
+const GHOST=(L,t)=>L.map(([x,y,w,h,q,b,o],i)=>`<div class="a" style="left:${f1(x-w/2+Math.sin(t*.42+i*2.1)*26)}px;top:${f1(y-h/2+Math.cos(t*.36+i*1.7)*30-t*3)}px;width:${w}px;height:${h}px;border-radius:${Math.min(w,h)*.24}px;transform:rotate(${f1(q+Math.sin(t*.3+i)*2.5)}deg);filter:blur(${b}px);opacity:${o};background:radial-gradient(70% 90% at 100% 100%,rgba(190,24,50,.8),rgba(120,8,32,.2) 60%,transparent 80%),linear-gradient(160deg,#393234,#1a1718);box-shadow:inset 0 0 0 2px rgba(255,235,230,.2)"><div class="a" style="left:12%;top:26%;width:46%;height:13%;border-radius:20px;background:rgba(245,240,230,.55)"></div><div class="a" style="left:12%;top:52%;width:${30+i*7%25}%;height:9%;border-radius:20px;background:rgba(245,240,230,.25)"></div></div>`).join('');
 // ---------- plate ----------
 // 12/24 «бүх зүйл хэтэрхий улаан байна»: the glass is clear and white; red is only a thin light along ONE edge of the main plate.
 const HOT={d:.58,b:.74,a:.96,out:.42,far:.16,sat:.22};   // d depth, b softness, a strength of the inner light · out/far glow outside · sat share of it on the small plates
@@ -54,11 +59,15 @@ const rgb=(c,i,al)=>`rgba(${c[i*3].toFixed(0)},${c[i*3+1].toFixed(0)},${c[i*3+2]
 const plate=(s,under='',over='',o={})=>{
   if(s.o<.004||s.w<4||s.h<4)return '';
   const m=Math.min(s.w,s.h),L=Math.max(s.w,s.h),cap=m<240&&L/m>1.45,R=(cap?m/2:Math.min(m*.27,150)).toFixed(1),k=cap?1:1.45,rad=`border-radius:${R}px;--k:${k}`,sm=clamp(m/700,.25,1);
-  const body=o.body||(o.frost?'linear-gradient(180deg,rgba(96,94,92,.62),rgba(62,61,60,.62))':'linear-gradient(180deg,#403f3e 0%,#302f2f 55%,#292828 100%)');
+  const ph=(s.a*.35+GT*46+(o.ph||0))%360,lit=clamp(.55+.35*s.p,0,1.05);   // the spark travels along the rim
+  const glow=o.dim?'':`radial-gradient(${o.frost?'95% 120%':'88% 74%'} at 100% 104%,rgba(214,30,60,${f3(.78*lit)}) 0%,rgba(150,12,40,${f3(.46*lit)}) 38%,rgba(90,4,26,.12) 72%,transparent 90%),radial-gradient(70% 60% at 0% 0%,rgba(190,30,56,${f3(.30*lit)}) 0%,transparent 85%),`;
+  const body=o.body||(o.frost?glow+'linear-gradient(180deg,rgba(66,56,59,.62),rgba(34,28,30,.66))':glow+'linear-gradient(165deg,#2c2628 0%,#1b1819 48%,#131011 100%)');
+  const edge=`conic-gradient(from ${f1(ph)}deg,rgba(255,240,236,.16) 0deg,rgba(255,240,236,.12) 190deg,rgba(214,30,60,.55) 270deg,rgba(255,96,120,.95) 322deg,#FFF1EC 340deg,rgba(255,96,120,.5) 348deg,rgba(255,240,236,.16) 360deg)`;
   return `<div class="a" style="left:${f1(s.x-s.w/2)}px;top:${f1(s.y-s.h/2)}px;width:${f1(s.w)}px;height:${f1(s.h)}px;opacity:${f3(s.o)};transform:rotate(${s.rot.toFixed(3)}deg)${s.sc?` scale(${s.sc.toFixed(4)})`:''};${s.b>.2?`filter:blur(${f1(s.b)}px);`:''}">
-   <div class="sq" style="inset:0;${rad};box-shadow:0 ${f1(34*sm)}px ${f1(90*sm)}px rgba(0,0,0,.5),0 ${f1(6*sm)}px ${f1(18*sm)}px rgba(0,0,0,.3);${o.frost?'backdrop-filter:blur(34px) saturate(1.5);':''}"></div>
+   <div class="sq" style="inset:0;${rad};box-shadow:0 ${f1(34*sm)}px ${f1(90*sm)}px rgba(0,0,0,.6),0 ${f1(6*sm)}px ${f1(18*sm)}px rgba(0,0,0,.35);${o.frost?'backdrop-filter:blur(30px) saturate(1.4);':''}"></div>
+   ${o.frost?'':`<div class="sq rim" style="${rad};border-width:12px;filter:blur(14px);opacity:1;background:${edge.replace(/rgba\(255,240,236,[.\d]+\)/g,'transparent')} border-box"></div>`}
    <div class="sq" style="inset:0;${rad};background:${body};overflow:hidden;isolation:isolate">${under}${over}</div>
-   <div class="sq rim" style="${rad};border-width:2px;background:linear-gradient(180deg,rgba(255,252,246,.38) 0%,rgba(255,252,246,.10) 34%,rgba(255,252,246,.07) 100%) border-box"></div></div>`;};
+   <div class="sq rim" style="${rad};border-width:${o.frost?2:3}px;background:${edge} border-box"></div></div>`;};
 // ---------- text blocks ----------
 // IN(t, delay, dx, dy): a line that glides in out of a blur
 const IN=(t,at=0,dx=0,dy=34)=>{const k=eo((t-at)/.5);return `opacity:${f3(eo((t-at)/.32))};transform:translate(${f1((1-k)*dx)}px,${f1((1-k)*dy)}px);filter:blur(${f1((1-k)*12)}px)`;};
@@ -66,7 +75,7 @@ const LN=(tx,fs,cls='g',st='')=>`<div class="ln" style="font-size:${fs}px;${st}"
 const COL=(inner,st='')=>`<div class="col" style="${st}">${inner}</div>`;
 const GROW=(W0,H0,k,inner)=>`<div class="a" style="left:50%;top:50%;width:${W0}px;height:${H0}px;transform:translate(-50%,-50%) scale(${f3(k)})">${inner}</div>`;
 // fitted font size for one line of the given width (weight 600 Inter Display)
-const _fs={};const FIT=(tx,w,max=400,wt=600,ls=-.04)=>{const k=tx+w+max+wt+ls;if(_fs[k])return _fs[k];const e=document.createElement('span');e.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:200px;font-weight:800;letter-spacing:-.025em`;e.innerHTML=tx;document.body.append(e);const q=e.offsetWidth;e.remove();return _fs[k]=Math.min(max,Math.floor(w/q*200));};
+const _fs={};const FIT=(tx,w,max=400,wt=600,ls=-.04)=>{const k=tx+w+max+wt+ls;if(_fs[k])return _fs[k];const e=document.createElement('span');e.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:200px;font-weight:600;letter-spacing:-.035em`;e.innerHTML=tx;document.body.append(e);const q=e.offsetWidth;e.remove();return _fs[k]=Math.min(max,Math.floor(w/q*200));};
 // photo inside a plate: slow push-in; blend = screen for pictures on black, multiply for pictures on white
 const PHOTO=(src,t,d,o={})=>{const z=o.z||[1.04,1.14],k=clamp(t/Math.max(.2,d));return `<img src="${/^(\.\.|assets)/.test(src)?src:'../episodes/'+S.id+'/'+src}" style="position:absolute;left:${o.l??0}px;top:${o.tp??0}px;width:${o.w?o.w+'px':'100%'};height:${o.h?o.h+'px':'100%'};object-fit:${o.fit||'cover'};object-position:${o.at||'50% 50%'};transform:translate(${f1((o.dx||0)*k)}px,${f1((o.dy||0)*k)}px) scale(${f3(lerp(z[0],z[1],k))});transform-origin:${o.o||'50% 50%'};opacity:${f3((o.op??1)*eo((t+.05)/.35))};${o.blend?`mix-blend-mode:${o.blend};`:''}${o.css||''}">`;};
 // a picture placed so that its point (cx,cy) sits in the middle of the plate: iw = picture width in the units of cx,cy; s = px per unit; k = extra zoom
@@ -78,13 +87,13 @@ const ODO=(v,fs,o={})=>{const n=o.n||String(Math.floor(v+1e-6)).length,w=o.cw||.
     const f=clamp(fr);h+=`<div style="position:relative;width:${w}em;height:1em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 13%,#000 88%,transparent)"><div style="position:absolute;left:0;right:0;top:${f3(-f)}em;line-height:1;text-align:center">${dg}<br>${(dg+1)%10}</div></div>`;}
   return `<div style="display:flex;font-size:${fs}px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:0;${o.blur?`filter:blur(${f1(o.blur)}px);`:''}">${h}</div>`;};
 // four-point chrome star with red edges
-const STAR=(size,t,o={})=>`<svg width="${size}" height="${size}" viewBox="-110 -110 220 220" style="overflow:visible;transform:rotate(${(o.rot||0).toFixed(2)}deg)"><path d="M0 -96C7 -34 34 -7 96 0C34 7 7 34 0 96C-7 34 -34 7 -96 0C-34 -7 -7 -34 0 -96Z" fill="#C61D37" stroke="#C61D37" stroke-width="10" stroke-linejoin="round"/></svg>`;
+const STAR=(size,t,o={})=>`<svg width="${size}" height="${size}" viewBox="-110 -110 220 220" style="overflow:visible;filter:drop-shadow(0 0 ${f1(size*.13)}px rgba(220,36,69,.6));transform:rotate(${(o.rot||0).toFixed(2)}deg)"><path d="M0 -96C7 -34 34 -7 96 0C34 7 7 34 0 96C-7 34 -34 7 -96 0C-34 -7 -7 -34 0 -96Z" fill="url(#stg)" stroke="url(#stg)" stroke-width="10" stroke-linejoin="round"/><defs><linearGradient id="stg" gradientUnits="userSpaceOnUse" x1="-50" y1="-90" x2="50" y2="90"><stop offset="0" stop-color="#FF8093"/><stop offset=".45" stop-color="#DC2445"/><stop offset="1" stop-color="#8E0826"/></linearGradient></defs></svg>`;
 // ---------- closing card: glass top with the star and the logo, black foot with the button ----------
 const CTAP={w:860,h:830,y:826,r:.2,a:270,p:0,t:1.25,k:1.35};
 const CTA=(t,d,at)=>{const k=eo((t-.1)/.5),pr=clamp(1-Math.abs(t-at-.12)/.16),on=t>at+.12;
   return `<div class="a" style="left:0;right:0;top:0;height:400px;display:flex;align-items:center;justify-content:center"><div style="${IN(t,.08,0,60)}">${STAR(250,t,{rot:lerp(-60,0,spr(t-.05,.5,7))+Math.sin(t*1.3)*4})}</div></div>
    <div class="a" style="left:64px;right:64px;top:446px;text-align:center"><div style="display:flex;flex-direction:column;align-items:center">${`<div style="${IN(t,.28)}">${LN('Биднийг дагаарай',FIT('Биднийг дагаарай',724,96),'g')}</div>`}<div style="margin-top:14px;font-size:42px;font-weight:700;color:#CFC8BB;letter-spacing:-.02em;${IN(t,.38)}">@mongolmag</div></div></div>
-   <div class="a" style="left:64px;right:64px;bottom:60px;height:128px;border-radius:64px;background:${on?'#C61D37':'#F5F0E6'};color:${on?'#F5F0E6':'#111111'};display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;letter-spacing:-.01em;transform:scale(${(1-.05*pr).toFixed(4)});opacity:${f3(eo((t-.45)/.35))}"><span style="transform:translateY(-2px)">Дагаарай</span></div>`;};
+   <div class="a" style="left:64px;right:64px;bottom:60px;height:128px;border-radius:64px;background:${on?'linear-gradient(180deg,#F04562,#B5122A)':'#F5F0E6'};${on?'box-shadow:0 0 60px rgba(214,30,60,.55),inset 0 2px 0 rgba(255,210,214,.55);':''}color:${on?'#F5F0E6':'#111111'};display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;letter-spacing:-.01em;transform:scale(${(1-.05*pr).toFixed(4)});opacity:${f3(eo((t-.45)/.35))}"><span style="transform:translateY(-2px)">Дагаарай</span></div>`;};
 // ---------- timeline ----------
 const W=(k,prefix,n=0)=>{const si=T.scenes.findIndex(s=>s.k===k),a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));if(!a.length)console.log('NO WORD',k,prefix);return a.length?a[Math.min(n,a.length-1)].r:0;};
 window.setup=(script,timing)=>{S=script;T=timing;T.end=T.duration+(T.tail||.8);
@@ -124,6 +133,9 @@ window.render=t=>{GT=t;let i=K.length-1;while(i>0&&t<K[i].t)i--;const b=K[i],pv=
     let r=mix(fr,P,spr(st,z.z||.6,z.om||9.5),eo(st/.22));const ph=n*1.7;r={...r,x:r.x+Math.sin(t*1.1+ph)*6*calm,y:r.y+Math.sin(t*1.4+ph)*7*calm+DY,rot:r.rot};if(ex!=null){const e=eo(ex/.24);r.o*=1-e;r.sc=1-.18*e;r.b=e*12;}
     return plate(r,z.u?z.u(st,r):'',z.c?`<div class="a" style="left:${f1(r.w/2-P.w/2)}px;top:${f1(r.h/2-P.h/2)}px;width:${f1(P.w)}px;height:${f1(P.h)}px;${Math.min(P.w,P.h)<240&&Math.max(P.w,P.h)/Math.min(P.w,P.h)>1.45?'transform:scale(.88)':''}">${z.c(st,r)}</div>`:'',{run:.6,ph:n*70,frost:true});}).join('');
   if(pv&&lt<.26)h+=sat(pv,t-pv.t,lt);h+=sat(b,lt);
+  const br=1+.06*Math.sin(t*1.7),sz=SIZE(t);
+  document.getElementById('streak').innerHTML=AUR(v.x+Math.sin(t*.5)*60,lerp(840,v.y,.7)+v.h*.22*sz,Math.max(1500,v.w*2.05)*br,Math.max(1050,v.h*1.75)*br,.95)+AUR(540,-170,1700,760,.6);
+  document.getElementById('amb').innerHTML=GHOST([[80,520,460,220,-14,15,.5],[1010,1120,520,240,12,13,.5],[150,1240,420,200,9,19,.42],[960,440,380,190,15,20,.4],[610,1760,560,240,-8,17,.4]],t);
   const pe=document.getElementById('pl');pe.style.transform=`scale(${SIZE(t).toFixed(4)})`;pe.innerHTML=h;
   const ct=K.find(x=>x.cta),ck=ct?eo((t-ct.t)/.6):0;
   document.getElementById('logo').style.transform=`translateX(-50%) scale(${f3(1+.2*ck)})`;
