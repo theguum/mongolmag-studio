@@ -1,5 +1,5 @@
 {
- "chars": 230762,
+ "chars": 231293,
  "log": [
   {
    "date": "2026-12-14",
@@ -1985,6 +1985,11 @@
    "date": "2026-12-23",
    "chars": 686,
    "what": "episodes/N003-gang"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 531,
+   "what": "episodes/040-zul-sar"
   }
  ]
 }

@@ -1,0 +1,44 @@
+{
+ "id": "040-zul-sar",
+ "series": "Яагаад?",
+ "label": "Зул сар · Түүх",
+ "engine": "v3",
+ "title": "Хубилай хаан Зул сарын баярыг тэмдэглэдэг байсан",
+ "voice_id": "18uJLPsGganM22ae3bs8",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "similarity_boost": 0.75
+ },
+ "scenes": [
+  {
+   "k": "hook",
+   "text": "Хубилай хаан Зул сарын баярыг тэмдэглэдэг байсан. Энэ тухай Марко Поло бичжээ."
+  },
+  {
+   "k": "s1",
+   "text": "Баярын өдөр хаан христийн шашинтнуудыг ордондоо дуудаж, ариун судрыг нь авчруулдаг байв."
+  },
+  {
+   "k": "s2",
+   "text": "Судрыг хүжээр утаж, өөрөө үнсээд, ноёддоо ч үнсүүлдэг байжээ."
+  },
+  {
+   "k": "s3",
+   "text": "Гэхдээ тэр христийн шашинтан байгаагүй. Лалын, еврей, буддын шашны баярыг ч яг ингэж хүндэтгэдэг байв."
+  },
+  {
+   "k": "s4",
+   "text": "Учрыг нь асуухад: Би дөрвүүлэнг нь хүндэлдэг. Тэнгэрт хамгийн агуу нь аль нь байна, тэр надад туслаг, гэж хариулжээ."
+  },
+  {
+   "k": "cta",
+   "text": "Зул сарын баярын мэнд хүргэе. Өдөр бүр ийм нэг түүх мэдмээр бол биднийг дагаарай."
+  }
+ ],
+ "sources": [
+  "Marco Polo, The Travels (Ramusio-гийн хувилбар; Marsden/Wright 1854): «This was his usual practice upon each of the principal Christian festivals, such as Easter and Christmas; and he observed the same at the festivals of the Saracens, Jews, and idolaters» (tota.world/article/603 — WebSearch-ээр 12/24-нд шалгасан)",
+  "Мөн тэнд: «There are four great Prophets who are reverenced and worshipped by the different classes of mankind… I do honour and show respect to all the four, and invoke to my aid whichever amongst them is in truth supreme in heaven.»",
+  "Дөрвөн Сайн мэдээний номыг авчруулж, хүжээр утуулж, өөрөө үнсээд ноёддоо үнсүүлсэн: мөн бүлэг (Наяныг дарсны дараа Ханбалиг руу буцсан, 1287–1288)",
+  "Анхаарах: энэ хэсэг зөвхөн Рамузиогийн (1559) хувилбарт бий → «Марко Поло бичжээ» гэж эх сурвалжийг нь хэлнэ"
+ ]
+}
