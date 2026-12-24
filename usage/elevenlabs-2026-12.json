@@ -1,5 +1,5 @@
 {
- "chars": 266002,
+ "chars": 268947,
  "log": [
   {
    "date": "2026-12-14",
@@ -2500,6 +2500,66 @@
    "date": "2026-12-24",
    "chars": 289,
    "what": "episodes/L041-redbull"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 288,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 304,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 231,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 215,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 134,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 404,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 389,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 228,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 126,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 179,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 214,
+   "what": "episodes/L042-rom"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 233,
+   "what": "episodes/L042-rom"
   }
  ]
 }
