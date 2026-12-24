@@ -1,40 +1,47 @@
 {
- "takenAt": "2026-12-24T06:23+08:00",
+ "takenAt": "2026-12-24T09:21+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "_qgH3AvASOo",
+   "title": "Монгол бөхчүүд Японы сүмог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
+   "views": 4,
+   "views_text": "4",
+   "ago": "20 min ago"
+  },
+  {
    "id": "ggJ3YyBHdfk",
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ? 🥶",
-   "views": 1500,
-   "views_text": "1.5K",
-   "ago": "12h ago"
+   "views": 1600,
+   "views_text": "1.6K",
+   "ago": "15h ago"
   },
   {
    "id": "m__ftszTmm0",
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
    "views": 1800,
    "views_text": "1.8K",
-   "ago": "21h ago"
+   "ago": "1d ago"
   },
   {
    "id": "qSMhrnsitvI",
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
-   "views": 3200,
-   "views_text": "3.2K",
+   "views": 3300,
+   "views_text": "3.3K",
    "ago": "1d ago"
   },
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 549,
-   "views_text": "549",
+   "views": 553,
+   "views_text": "553",
    "ago": "1d ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 745,
-   "views_text": "745",
+   "views": 749,
+   "views_text": "749",
    "ago": "2d ago"
   },
   {
@@ -47,22 +54,22 @@
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 781,
-   "views_text": "781",
-   "ago": "2d ago"
+   "views": 791,
+   "views_text": "791",
+   "ago": "3d ago"
   },
   {
    "id": "TInPGQ3u7JA",
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
-   "views": 933,
-   "views_text": "933",
+   "views": 935,
+   "views_text": "935",
    "ago": "3d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
-   "views": 3200,
-   "views_text": "3.2K",
+   "views": 3300,
+   "views_text": "3.3K",
    "ago": "3d ago"
   },
   {
@@ -117,30 +124,30 @@
   {
    "id": "npua_LQNX8Y",
    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 406,
-   "views_text": "406",
+   "views": 409,
+   "views_text": "409",
    "ago": "6d ago"
   },
   {
    "id": "EyoyT17eVFY",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 🧠",
-   "views": 235,
-   "views_text": "235",
+   "views": 238,
+   "views_text": "238",
    "ago": "7d ago"
   },
   {
    "id": "n_YX-QUHgmU",
    "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 886,
-   "views_text": "886",
-   "ago": "7d ago"
+   "views": 898,
+   "views_text": "898",
+   "ago": "8d ago"
   },
   {
    "id": "a82JnZSm00g",
    "title": "Монгол Улс далайд гарцтай байсан бол? 🌊",
    "views": 16000,
    "views_text": "16K",
-   "ago": "9d ago"
+   "ago": "10d ago"
   }
  ],
  "shorts": [
@@ -153,8 +160,8 @@
   {
    "id": "oHpd70lz6OY",
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
-   "views": 56,
-   "views_text": "56 views"
+   "views": 57,
+   "views_text": "57 views"
   },
   {
    "id": "6ibjEi22B9w",
