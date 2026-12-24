@@ -1,5 +1,5 @@
 {
- "chars": 271678,
+ "chars": 273937,
  "log": [
   {
    "date": "2026-12-14",
@@ -2610,6 +2610,46 @@
    "date": "2026-12-24",
    "chars": 240,
    "what": "episodes/L043-internet"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 257,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 242,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 402,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 286,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 326,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 284,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 276,
+   "what": "episodes/L044-tsag"
+  },
+  {
+   "date": "2026-12-24",
+   "chars": 186,
+   "what": "episodes/L044-tsag"
   }
  ]
 }

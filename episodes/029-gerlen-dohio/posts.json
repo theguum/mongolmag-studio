@@ -1,14 +1,15 @@
 {
- "caption": "Гэрлэн дохионы өнгийг төмөр замаас авсан. Анх «яв» гэсэн дохио цагаан байсан.\n\nЧи мэддэг байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #дизайн #мэдлэг",
- "buffer": {
-  "status": "ready"
- },
- "facebook": {
-  "type": "reel"
- },
- "instagram": {
-  "type": "reel",
-  "shouldShareToFeed": true,
-  "isAiGenerated": true
- }
+  "caption": "Гэрлэн дохионы өнгийг төмөр замаас авсан. Анх «яв» гэсэн дохио цагаан байсан.\n\nЧи мэддэг байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #дизайн #мэдлэг",
+  "buffer": {
+    "status": "ready",
+    "dueAt": "2026-12-29T18:00:00+08:00"
+  },
+  "facebook": {
+    "type": "reel"
+  },
+  "instagram": {
+    "type": "reel",
+    "shouldShareToFeed": true,
+    "isAiGenerated": true
+  }
 }

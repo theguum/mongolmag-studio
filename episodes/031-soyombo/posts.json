@@ -1,14 +1,15 @@
 {
- "caption": "Соёмбын хэсэг бүр утгатай: гал, нар, сар, жад, загас, хэрэм.\n\nХадгалаад аваарай. Аль утгыг нь мэддэг байсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #соёмбо",
- "buffer": {
-  "status": "ready"
- },
- "facebook": {
-  "type": "reel"
- },
- "instagram": {
-  "type": "reel",
-  "shouldShareToFeed": true,
-  "isAiGenerated": true
- }
+  "caption": "Соёмбын хэсэг бүр утгатай: гал, нар, сар, жад, загас, хэрэм.\n\nХадгалаад аваарай. Аль утгыг нь мэддэг байсан бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #монгол #соёмбо",
+  "buffer": {
+    "status": "ready",
+    "dueAt": "2026-12-26T06:00:00+08:00"
+  },
+  "facebook": {
+    "type": "reel"
+  },
+  "instagram": {
+    "type": "reel",
+    "shouldShareToFeed": true,
+    "isAiGenerated": true
+  }
 }

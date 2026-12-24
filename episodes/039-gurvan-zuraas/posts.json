@@ -1,14 +1,15 @@
 {
- "caption": "Гурван зураастай цэсийн дүрсийг 1981 онд Норм Кокс Xerox Star компьютерт зориулж зурсан.\n\nЧи энэ дүрсийг юу гэж нэрлэдэг вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: leighklotz · Wikimedia Commons, CC BY 2.0\n\n#mongolmag #мэдлэг #дизайн",
- "buffer": {
-  "status": "ready"
- },
- "facebook": {
-  "type": "reel"
- },
- "instagram": {
-  "type": "reel",
-  "shouldShareToFeed": true,
-  "isAiGenerated": true
- }
+  "caption": "Гурван зураастай цэсийн дүрсийг 1981 онд Норм Кокс Xerox Star компьютерт зориулж зурсан.\n\nЧи энэ дүрсийг юу гэж нэрлэдэг вэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: leighklotz · Wikimedia Commons, CC BY 2.0\n\n#mongolmag #мэдлэг #дизайн",
+  "buffer": {
+    "status": "ready",
+    "dueAt": "2026-12-28T06:00:00+08:00"
+  },
+  "facebook": {
+    "type": "reel"
+  },
+  "instagram": {
+    "type": "reel",
+    "shouldShareToFeed": true,
+    "isAiGenerated": true
+  }
 }

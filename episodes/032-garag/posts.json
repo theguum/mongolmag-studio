@@ -1,14 +1,15 @@
 {
- "caption": "Даваа = сар, Мягмар = Ангараг, Лхагва = Буд, Пүрэв = Бархасбадь, Баасан = Сугар, Бямба = Санчир, Ням = нар.\n\nХадгалаад аваарай. Чи аль гарагт төрсөн бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: Gregory H. Revera (CC BY-SA 3.0), ESA & MPS for OSIRIS Team (CC BY-SA 3.0 IGO), Ricardo Nunes, NASA · Wikimedia Commons\n\n#mongolmag #монгол #мэдлэг",
- "buffer": {
-  "status": "ready"
- },
- "facebook": {
-  "type": "reel"
- },
- "instagram": {
-  "type": "reel",
-  "shouldShareToFeed": true,
-  "isAiGenerated": true
- }
+  "caption": "Даваа = сар, Мягмар = Ангараг, Лхагва = Буд, Пүрэв = Бархасбадь, Баасан = Сугар, Бямба = Санчир, Ням = нар.\n\nХадгалаад аваарай. Чи аль гарагт төрсөн бэ? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: Gregory H. Revera (CC BY-SA 3.0), ESA & MPS for OSIRIS Team (CC BY-SA 3.0 IGO), Ricardo Nunes, NASA · Wikimedia Commons\n\n#mongolmag #монгол #мэдлэг",
+  "buffer": {
+    "status": "ready",
+    "dueAt": "2026-12-29T06:00:00+08:00"
+  },
+  "facebook": {
+    "type": "reel"
+  },
+  "instagram": {
+    "type": "reel",
+    "shouldShareToFeed": true,
+    "isAiGenerated": true
+  }
 }
