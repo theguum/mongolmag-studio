@@ -10,7 +10,7 @@ const LET=(ch,fs,cls='g')=>COL(`<div class="ln" style="font-size:${fs}px;line-he
 const ROW='QWERTYUIOP',WORD='TYPEWRITER',ta=W('s4','бичгийн')-W('s4','англиар'),tb=W('s4','бичиж')-W('s4','англиар'),tz=W('s4','болно')-W('s4','англиар');
 const at=i=>lerp(ta,tb,i/9);
 // clear glass key; k = 0 unlit .. 1 red
-const KEY=(c,w,h,rad,fs,k,st='',red=false)=>{const m=(a,b)=>lerp(a,b,k).toFixed(0),top=red?[m(238,30),m(234,56)]:[238,234],bot=red?[m(238,14),m(234,38)]:[m(238,206),m(234,198)];return `<div style="width:${w}px;height:${h}px;border-radius:${rad}px;${rad*2>=w?'':'corner-shape:superellipse(1.5);'}background:linear-gradient(180deg,rgba(${red?m(244,204):244},${top[0]},${top[1]},${f3(lerp(.24,1,k))}),rgba(${red?m(244,168):m(244,214)},${bot[0]},${bot[1]},${f3(lerp(.08,.95,k))}));box-shadow:inset 0 2px 0 rgba(244,238,234,.5),inset 0 0 0 1.5px rgba(244,238,234,.16),0 0 ${f1(k*(red?30:22))}px rgba(${red?'181,18,42':'244,238,234'},${f3(k*(red?.6:.3))});color:${red||k<.5?'#F5F0E6':'#111111'};display:flex;align-items:center;justify-content:center;font-size:${fs}px;letter-spacing:0;${st}">${c}</div>`;};
+const KEY=(c,w,h,rad,fs,k,st='',red=false)=>{const m=(a,b)=>lerp(a,b,k).toFixed(0),top=red?[m(238,30),m(234,56)]:[238,234],bot=red?[m(238,14),m(234,38)]:[m(238,206),m(234,198)];return `<div style="width:${w}px;height:${h}px;border-radius:${rad}px;${rad*2>=w?'':'corner-shape:superellipse(1.5);'}background:linear-gradient(180deg,rgba(${red?m(244,204):244},${top[0]},${top[1]},${f3(lerp(.24,1,k))}),rgba(${red?m(244,168):m(244,214)},${bot[0]},${bot[1]},${f3(lerp(.08,.95,k))}));box-shadow:inset 0 2px 0 rgba(244,238,234,.5),inset 0 0 0 1.5px rgba(244,238,234,.16);color:${red||k<.5?'#F5F0E6':'#111111'};display:flex;align-items:center;justify-content:center;font-size:${fs}px;letter-spacing:0;${st}">${c}</div>`;};
 // a whole keyboard; the first row lights up when "it stayed the same" is said
 const KB=(rows,rd,t,k)=>COL(rows.map((q,j)=>`<div style="display:flex;gap:11px;margin-top:${j?11:0}px;transform:translateX(${[-12,12,rd?-44:4][j]}px)">${q.split('').map((c,i)=>KEY(c,72,72,rd?36:22,42,j?0:k,IN(t,.05+i*.025+j*.07,0,24))).join('')}</div>`).join(''));
 const same=(t,w)=>eo((t-W('s3','хэвээрээ')+W('s3',w))/.4);
@@ -18,8 +18,8 @@ return [
 // ---------- cover: complete at t = 0 ----------
 {k:'hook',p:{y:858,w:900,h:930,p:1.05,th:1.35,r:.52},c:(t,d)=>`
   ${DIAL(450,980,620,lerp(-6,10,t/2),{deg:2.6,len:36,span:24,nd:150})}
-  <div class="col" style="justify-content:flex-start;padding-top:96px">${LN('Гарын үсгүүд',78,'g')}${LN('яагаад ABC биш вэ?',78,'gd','margin-top:4px')}</div>
-  <div class="col" style="justify-content:flex-end;padding-bottom:74px"><div class="ln melt" style="font-size:372px;line-height:1;font-weight:600;letter-spacing:-.075em;color:#F5F0E6;transform:translateX(-8px)">QWE</div></div>`},
+  <div class="col" style="justify-content:flex-start;padding-top:96px">${LN('Гарын үсгүүд',78,'g')}${LN('яагаад <span style="color:#E0304C">ABC</span> биш вэ?',78,'gd','margin-top:4px')}</div>
+  <div class="col" style="justify-content:flex-end;padding-bottom:74px"><div class="ln melt" style="font-size:320px;line-height:1;font-weight:900;color:#F5F0E6;transform:translateX(-8px)">QWE</div></div>`},
 // six keys: the alphabet, then the real order
 {k:'hook',w:'цагаан',p:KEYP(0),c:KEYC(0),sat:[1,2,3,4,5].map(i=>({p:KEYP(i),c:KEYC(i),at:.04*i})),hit:[tSwap+.12]},
 // ---------- 150 years ago ----------

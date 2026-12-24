@@ -1,7 +1,7 @@
-// 035 OK: a newspaper joke of 1839 (design v7, red glass)
+// 035 OK: a newspaper joke of 1839 (design v7)
 window.EP=()=>{
 const LET=(ch,fs,cls='g',st='')=>COL(`<div class="ln" style="font-size:${fs}px;line-height:1;${st}"><span class="${cls}" style="display:inline-block">${ch}</span></div>`);
-const RED='background:linear-gradient(180deg,#E5667C,#C61D37 60%);-webkit-background-clip:text;background-clip:text;color:transparent';
+const RED='background:linear-gradient(#D92B47,#D92B47);-webkit-background-clip:text;background-clip:text;color:transparent';
 // "all correct" -> "oll korrect": a wrong letter pushes the right one out
 const tw=W('s2','буруу'),te=W('s2','эхний'),tk=W('s2','товчлов');
 const SWAP=(from,to,t,fs)=>`<div class="ln" style="font-size:${fs}px;line-height:1.02;display:flex;letter-spacing:-.045em">${from.split('').map((c,i)=>{const d=c!==to[i],k=eo((t-tw)/.28),dim=lerp(1,.16,eo((t-te)/.5));
@@ -33,7 +33,7 @@ return [
 // ---------- the nickname that made it famous ----------
 {k:'s3',p:{x:445,y:785,w:730,h:850,a:180,p:.9,th:1},u:(t,d)=>PHOTO('img/vanburen.jpg',t,d,{at:'50% 12%',z:[1.02,1.1],o:'50% 30%'}),
   sat:[{at:W('s3','нэр')-.05,p:{x:770,y:1125,w:520,h:200,r:.5,a:0,p:.85,th:.8},c:()=>COL(LN('Мартин Ван Бюрен',FIT('Мартин Ван Бюрен',430,60),'g')+LN('1840 оны сонгууль',40,'gd','margin-top:8px'))},
-   {at:W('s3','хоч')-.05,from:{x:560,y:800,w:200,h:120},p:{x:790,y:845,w:470,h:290,r:.5,a:0,p:1.15,th:1.05},c:()=>COL(`<div class="ln" style="font-size:88px;line-height:1.02;color:#F5F0E6"><span style="${RED}">O</span>ld</div><div class="ln" style="font-size:76px;line-height:1.05;color:#F5F0E6"><span style="${RED}">K</span>inderhook</div>`)}],pop:[W('s3','нэр'),W('s3','хоч')]},
+   {at:W('s3','хоч')-.05,from:{x:560,y:800,w:200,h:120},p:{x:790,y:845,w:470,h:290,r:.5,a:0,p:1.15,th:1.05},c:()=>COL(`<div class="ln" style="font-size:76px;line-height:1.02;color:#F5F0E6"><span style="${RED}">O</span>ld</div><div class="ln" style="font-size:66px;line-height:1.05;color:#F5F0E6"><span style="${RED}">K</span>inderhook</div>`)}],pop:[W('s3','нэр'),W('s3','хоч')]},
 // it spreads over the whole country
 {k:'s3',w:'сонгуулийн',p:t=>{const k=spr(t-(W('s3','улс')-W('s3','сонгуулийн'))+.1,.6,9);return {x:540,y:800,w:lerp(560,276,k),h:lerp(560,276,k),r:.5,a:90,p:1.15,th:1.2};},c:t=>{const k=spr(t-(W('s3','улс')-W('s3','сонгуулийн'))+.1,.6,9);return GROW(560,560,lerp(1,.49,k),LET('O.K.',210,'g','letter-spacing:-.06em'));},
   sat:[[0,-1],[1,0],[0,1],[-1,0],[1,-1],[1,1],[-1,1],[-1,-1]].map(([a,b],i)=>({at:W('s3','улс')-W('s3','сонгуулийн')+.03+i*.085,from:{x:540+a*150,y:800+b*150,w:120,h:120},p:{x:540+a*300,y:800+b*300,w:276,h:276,r:.5,a:90,p:lerp(1,.6,i/7),th:1},c:()=>LET('O.K.',104,'g','letter-spacing:-.06em')})),pop:[0,1,2,3,4,5,6,7].map(i=>W('s3','улс')-W('s3','сонгуулийн')+.03+i*.085)},
