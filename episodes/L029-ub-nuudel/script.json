@@ -1,6 +1,7 @@
 {
  "id": "L029-ub-nuudel",
  "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
+ "engine": "v8",
  "series": "МонголМааг",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",

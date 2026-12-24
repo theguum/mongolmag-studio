@@ -83,3 +83,9 @@ const CITY3=T=>{const g=new T.Group(),L=[],bs=new T.Mesh(new T.CylinderGeometry(
  g.userData.set=q=>{L.forEach(([t,h,d],i)=>{const k=clamp(q*4.6-d+.55+((i*.31)%1)*.3-.0),H=Math.max(.5,h*eo(k)*(.45+.55*q));t.visible=k>.01;t.scale.y=H;t.position.y=H/2;});return g;};g.userData.set(1);return g;};
 // MEDX3(T): a medical cross
 const MEDX3=T=>{const g=new T.Group(),m=MAT.orange(T);g.add(new T.Mesh(SOLID(T,PATHS(T,'M120 0H240V120H360V240H240V360H120V240H0V120H120Z'),{cx:180,cy:180,depth:70,bevel:16,seg:8,curve:6}),m));return g;};
+// MGER3(T): a small simple ger for maps and camps, floor at y 0, about 200 wide
+const MGER3=(T,o={})=>{const g=new T.Group(),iv=MAT.ivory(T,{roughness:.6}),or=MAT.orange(T,o.c?{color:o.c}:{}),P=[[106,0],[108,4],[108,68],[104,74],[62,104],[30,120],[24,124]].map(([x,y])=>new T.Vector2(x,y)),b=new T.Mesh(new T.LatheGeometry(P,56),iv);g.add(b);
+ const c=new T.Mesh(new T.CylinderGeometry(24,28,14,40),or),r1=new T.Mesh(new T.TorusGeometry(108.5,3.4,10,70),or),r2=r1.clone(),d=new T.Mesh(RBOX(T,42,58,12,5,2),or);c.position.y=127;r1.rotation.x=r2.rotation.x=Math.PI/2;r1.position.y=66;r2.position.y=22;d.position.set(0,30,106);g.add(c,r1,r2,d);return g;};
+// CAMP3(T): a ger city: one big ger in the middle and rings of small ones; userData.set(q) 0 = only the first, 1 = all
+const CAMP3=(T,rings=[8,14,20])=>{const g=new T.Group(),L=[],m=MGER3(T);m.scale.setScalar(1.5);g.add(m);rings.forEach((n,r)=>{for(let i=0;i<n;i++){const a=(i+.5*(r%2))/n*Math.PI*2,R=255+r*150,s=MGER3(T);s.scale.setScalar(.52+.1*((i*.618)%1));s.position.set(Math.sin(a)*R,0,Math.cos(a)*R);s.rotation.y=0;g.add(s);L.push([s,s.scale.x,(r+((i*.618)%1))/rings.length]);}});
+ g.userData.set=q=>{L.forEach(([s,k,a])=>{const v=clamp((q*1.12-a)*7);s.visible=v>.06;s.scale.setScalar(k*Math.max(.01,eo(v)));});return g;};return g;};
