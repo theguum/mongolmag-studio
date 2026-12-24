@@ -157,5 +157,21 @@
   "orig_size": "450x635",
   "date": "1920",
   "reused_from": "N002-rinchen"
+ },
+ {
+  "key": "stele",
+  "file": "img/stele-cut.webp",
+  "subject": "Чингисийн чулууны бичиг (Есүнхэйн хөшөө), Эрмитаж (дэвсгэр авсан)",
+  "beat": "c6b0 чулууны бичиг",
+  "credit_line": "Зураг: Wikimedia Commons · Netelo · CC BY-SA 4.0",
+  "commons_title": "File:Hermitage hall 366 - 06.jpg",
+  "author": "Netelo",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "date": "2020-08-18",
+  "orig_size": "2184x4000",
+  "used_width": 1280,
+  "source": "https://commons.wikimedia.org/wiki/File:Hermitage_hall_366_-_06.jpg",
+  "source_curid": "https://commons.wikimedia.org/?curid=93748796"
  }
 ]

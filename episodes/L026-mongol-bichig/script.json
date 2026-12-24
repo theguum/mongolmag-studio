@@ -1,7 +1,7 @@
 {
  "id": "L026-mongol-bichig",
  "title": "Монгол бичиг яагаад дээрээс доош бичигддэг вэ?",
- "series": "МонголМааг",
+ "engine": "v8", "series": "МонголМааг",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",
  "voice_settings": {
