@@ -2,7 +2,7 @@
 <!-- МонголМааг short-video design v8 (12/24, chosen by the channel owner): one long poster. Orange light flowing over a dark plum canvas, two soft waves, ONE huge
      headline whose letters move, a REAL object standing in front of it, small rounded tags, running captions. Logo always top centre. No grain.
      Used when script.json has "engine":"v8"; beats live in <ep>/poster.js. Shared pieces: brand/v8/look.{css,js}. Everything is a pure function of the time t. -->
-<html><head><meta charset="utf-8"><link rel="stylesheet" href="../brand/v8/look.css"><style>
+<html><head><script>/* poster.html?long = 1920x1080 for YouTube, otherwise 1080x1920 */const LONG=/long/.test(location.search),VW=LONG?1920:1080,VH=LONG?1080:1920;if(LONG)document.documentElement.className='long';</script><meta charset="utf-8"><link rel="stylesheet" href="../brand/v8/look.css"><style>
 @font-face{font-family:'Special Elite';font-display:block;src:url(assets/fonts/special-elite-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Old Standard';font-weight:400;font-display:block;src:url(assets/fonts/old-standard-latin-400.woff2) format('woff2')}
 @font-face{font-family:'Old Standard';font-weight:700;font-display:block;src:url(assets/fonts/old-standard-latin-700.woff2) format('woff2')}
@@ -24,10 +24,20 @@ html,body{width:1080px;height:1920px;position:relative}
 #cap span{color:rgba(255,232,220,.42)}
 #cap .on{color:#FFF6F0}
 .rk{position:absolute;border-radius:50%}
+html.long,html.long body{width:1920px;height:1080px}
+.long #logo{top:36px;height:92px}
+.long #cap{left:160px;right:160px;top:944px;height:84px;font-size:47px;line-height:1.1;text-wrap:nowrap;white-space:nowrap}
+#chp{position:absolute;left:64px;top:52px;display:none}.long #chp{display:block}
+#chp div{display:flex;align-items:center;gap:.6em;font-size:27px;font-weight:600;letter-spacing:-.02em;color:#FFE2D2;white-space:nowrap}
+#chp i{font-style:normal;display:grid;place-items:center;min-width:1.9em;height:1.9em;border-radius:.6em;background:linear-gradient(180deg,#FF7650,#E4482A);color:#fff;font-weight:700}
+.crd{position:absolute;right:44px;bottom:26px;font-size:21px;font-weight:500;letter-spacing:-.01em;color:rgba(255,236,226,.62);white-space:nowrap}
+.long #cap:empty{display:none}
+.long #cap{left:50%;right:auto;transform:translateX(-50%);top:946px;height:80px;padding:0 38px;border-radius:26px;background:rgba(24,10,16,.66);box-shadow:0 14px 34px rgba(20,4,8,.35),inset 0 0 0 1.5px rgba(255,226,210,.14);display:flex;align-items:center;justify-content:center}
+.long #cap:empty{display:none}
 </style></head><body>
-<div id="bg"></div><div id="st"></div><div id="top"><img id="logo" src="../brand/logo/logo-mark-orange.svg"></div><div id="cap"></div>
+<div id="bg"></div><div id="st"></div><div id="top"><img id="logo" src="../brand/logo/logo-mark-orange.svg"></div><div id="chp"></div><div id="cap"></div>
 <div class="a" style="opacity:0;left:0;top:0">ӨөҮү Аб Abc №1 <b>Өө</b><span style="font-family:'Special Elite'">abc</span><span style="font-family:'Old Standard';font-weight:400">abc Абв өү <b>abc Абв өү</b></span><span style="font-family:'Unifraktur';font-weight:700">abc</span><span style="font-family:'World';font-weight:700">오케이 オーケー أوكي ओके โอเค</span></div>
-<script>const ROOT='../';</script><script src="../brand/v8/look.js"></script><script src="long/geo.js"></script><script src="assets/lib/three.bundle.js"></script><script src="gl.js"></script>
+<script>const ROOT='../';</script><script src="../brand/v8/look.js"></script><script src="long/geo.js"></script><script src="assets/lib/three.bundle.js"></script><script src="gl.js"></script><script src="ger3d.js"></script>
 <script>
 // ---------- maths ----------
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
@@ -38,10 +48,10 @@ const f3=x=>(+x).toFixed(3),bump=(t,at,w=.3)=>{const q=(t-at)/w;return q<=0||q>=
 let S,T,K=[],chunks,trig,GT=0,EV=[];window.__ev=EV;
 const PIC=s=>/^(\.\.|assets|file:)/.test(s)?s:`../episodes/${S.id}/img/${s}`;
 // ---------- the light: the same pieces as the stills, but alive. ph = time that jumps ahead with every change of scene ----------
-const MESHF=(ph,L)=>{const w=1080,h=1920,s=Math.sin(ph*.5),c=Math.cos(ph*.4)-1,A=2.4,x=L.x*w,y=L.y*h,k=L.k;
+const MESHF=(ph,L)=>{const w=VW,h=VH,s=Math.sin(ph*.5),c=Math.cos(ph*.4)-1,A=2.4,x=L.x*w,y=L.y*h,k=L.k;
  return `<div class="a" style="inset:0;background:#1A0C12"></div>`+blob(w*.42+x*.6,h*(.86+.02*A*s)+y*.6,w*2.5,h*1.35,'#6D261F',1)+blob(w*(.06+.04*A*c)+x,h*(.62+.03*A*s)+y,w*1.5,h*1.0,'#F9572F',k)+blob(w*(.30+.05*A*s)+x*.7,h*1.06+y*.5,w*1.9,h*.72,'#F9572F',k)
  +blob(w*(.01+.03*A*c)+x,h*(.80+.02*A*s)+y,w*1.0,h*.62,'#FF9B77',.8*k)+blob(w*1.05+x*.4,h*(.97+.02*A*c)+y*.4,w*.9,h*.5,'#F15A3A',.55*k);};
-const WAVEF=ph=>{const w=1080,h=1920,o=(i,a=1)=>(Math.sin(ph*.55+i*1.7)-Math.sin(i*1.7))*h*.03*a,X=(i,a=1)=>(Math.sin(ph*.4+i*2.1)-Math.sin(i*2.1))*w*.05*a,p=(x,y)=>f1(x)+' '+f1(y);
+const WAVEF=ph=>{const w=VW,h=VH,o=(i,a=1)=>(Math.sin(ph*.55+i*1.7)-Math.sin(i*1.7))*h*.03*a,X=(i,a=1)=>(Math.sin(ph*.4+i*2.1)-Math.sin(i*2.1))*w*.05*a,p=(x,y)=>f1(x)+' '+f1(y);
  return `<svg class="a" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="left:0;top:0"><defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#1A0C12" stop-opacity=".5"/><stop offset="1" stop-color="#1A0C12" stop-opacity=".05"/></linearGradient><linearGradient id="w2" x1="1" y1="0" x2="0" y2=".6"><stop offset="0" stop-color="#FF9B77" stop-opacity=".34"/><stop offset="1" stop-color="#F15A3A" stop-opacity="0"/></linearGradient></defs>
  <path fill="url(#w2)" d="M0 ${f1(h*.56+o(1))}C${p(w*.25+X(1),h*.5+o(2,1.3))} ${p(w*.45+X(2),h*.66+o(3,1.3))} ${p(w*.7+X(3),h*.56+o(4))}S${p(w,h*.42+o(5))} ${p(w,h*.42+o(5))}V${f1(h*.62+o(6))}C${p(w*.8+X(4),h*.62+o(6))} ${p(w*.6+X(5),h*.76+o(7,1.3))} ${p(w*.38+X(6),h*.68+o(8))}S${p(0,h*.66+o(9))} ${p(0,h*.66+o(9))}Z"/>
  <path fill="url(#w1)" d="M0 ${f1(h*.70+o(10))}C${p(w*.2+X(7),h*.82+o(11,1.3))} ${p(w*.42+X(8),h*.72+o(12,1.3))} ${p(w*.62+X(9),h*.78+o(13))}S${p(w,h*.92+o(14))} ${p(w,h*.80+o(14))}V${f1(h*.9+o(15))}C${p(w*.8+X(10),h*1.0+o(15))} ${p(w*.5+X(11),h*.86+o(16,1.3))} ${p(w*.3+X(12),h*.89+o(17))}S${p(0,h*.80+o(18))} ${p(0,h*.80+o(18))}Z"/></svg>`;};
@@ -67,6 +77,9 @@ const THING=(src,x,y,w,ar,o={})=>{const h=w*ar,op=o.o??1;if(op<.004||w<2)return 
   return `<div class="a" style="left:${f1(x-w/2)}px;top:${f1(y)}px;width:${f1(w)}px;height:${f1(h)}px;transform:${o.tf||'none'};transform-origin:${o.to||'50% 50%'};opacity:${f3(op)};${o.b>.3?`filter:blur(${f1(o.b)}px);`:''}">${o.under||''}<img src="${u}" class="a" style="left:0;top:0;width:100%;height:100%;filter:drop-shadow(-1.5px 1px 0 rgba(255,155,119,.5)) drop-shadow(1.5px -1px 0 rgba(255,170,140,.3))${sh?` drop-shadow(0 ${f1(40*sh)}px ${f1(50*sh)}px rgba(20,4,8,.55))`:''}${o.fx?' '+o.fx:''}">${g>0&&g<1?`<div class="a" style="inset:0;-webkit-mask:url('${u}') 0 0/100% 100% no-repeat;mask:url('${u}') 0 0/100% 100% no-repeat;mix-blend-mode:screen;background:linear-gradient(112deg,transparent ${f1(g*150-42)}%,rgba(255,196,170,.10) ${f1(g*150-34)}%,rgba(255,232,220,.55) ${f1(g*150-25)}%,rgba(255,196,170,.10) ${f1(g*150-16)}%,transparent ${f1(g*150-8)}%)"></div>`:''}${o.over||''}</div>`;};
 // a photo inside an oval or a circle: cx,cy centre
 const OVAL=(src,cx,cy,w,h,o={})=>`<div class="a" style="left:${f1(cx-w/2)}px;top:${f1(cy-h/2)}px;width:${f1(w)}px;height:${f1(h)}px;filter:drop-shadow(0 40px 60px rgba(20,4,8,.6));transform:${o.tf||'none'};opacity:${f3(o.o??1)}"><div class="a" style="inset:0;clip-path:ellipse(50% 50% at 50% 50%);background:#1A0C12"><img src="${PIC(src)}" class="a" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${o.at||'50% 50%'};transform:${o.ptf||'none'};transform-origin:${o.po||'50% 50%'}">${o.over||''}</div>${o.ring?`<svg class="a" style="left:0;top:0;overflow:visible" width="${f1(w)}" height="${f1(h)}"><ellipse cx="${f1(w/2)}" cy="${f1(h/2)}" rx="${f1(w/2)}" ry="${f1(h/2)}" fill="none" stroke="#FFC2A8" stroke-opacity="${o.ring}" stroke-width="3"/></svg>`:''}</div>`;
+// a photo in a rounded frame: x,y centre; o: at, z0 z1 slow zoom, t, d, tf, r radius
+const PHOTO=(src,x,y,w,h,o={})=>`<div class="a" style="left:${f1(x-w/2)}px;top:${f1(y-h/2)}px;width:${f1(w)}px;height:${f1(h)}px;border-radius:${o.r??54}px;overflow:hidden;transform:${o.tf||'none'};opacity:${f3(o.o??1)};box-shadow:0 50px 90px rgba(20,4,8,.6),0 0 0 2px rgba(255,226,210,.22)"><img src="${PIC(src)}" class="a" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${o.at||'50% 50%'};transform:scale(${f3(lerp(o.z0??1.02,o.z1??1.1,clamp((o.t||0)/(o.d||6))))});transform-origin:${o.po||'50% 50%'}">${o.over||''}</div>`;
+const CRED=s=>`<div class="crd">Зураг: ${s}</div>`;
 // ---------- tags that pop out, float a little and stay ----------
 let _tg=0;
 const POPT=(t,at,o={})=>{const a=t-at,k=o.st0?1:spr(a,.52,13),p=o.ph??at*3;return `opacity:${o.st0?1:f3(clamp(a/.09))};transform:translate(-50%,-50%) translate(${f1(Math.sin(GT*1.05+p)*5)}px,${f1(Math.sin(GT*1.35+p*1.7)*7+(1-k)*(o.dy??50))}px) scale(${f3(.45+.55*k)}) rotate(${f1((1-k)*(o.r??-12)+Math.sin(GT*.9+p)*.7+(o.rot||0))}deg);`;};
@@ -84,11 +97,24 @@ const RK=(ch,x,y,d,o={})=>{const p=clamp(o.p||0),l=clamp(o.l||0),dm=o.dim||0,op=
    <div class="rk" style="left:${f1(d*.15)}px;top:${f1(d*.085)}px;width:${f1(d*.55)}px;height:${f1(d*.30)}px;transform:rotate(-14deg);background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,0))"></div></div>`;};
 // place of a letter on the keyboard, in key steps from its centre
 const ROWS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],KP=c=>{const r=ROWS.findIndex(q=>q.includes(c)),i=ROWS[r].indexOf(c);return {x:i-4.5+[0,.28,.82][r],y:r-1};};
+// ---------- helpers for the long films ----------
+// where a point of a 3D object (its own units) is seen on the stage; o = what was given to G.put with ord:'XYZ' (turned on its own foot, then tilted)
+const PRJ=(o,[x,y,z])=>{const r=Math.PI/180,s=o.s??1;x*=s;y*=s;z*=s;const c=Math.cos,n=Math.sin,rz=-(o.rz||0)*r,rx=(o.rx||0)*r,ry=(o.ry||0)*r;[x,y]=[x*c(rz)-y*n(rz),x*n(rz)+y*c(rz)];[x,z]=[x*c(ry)+z*n(ry),-x*n(ry)+z*c(ry)];[y,z]=[y*c(rx)-z*n(rx),y*n(rx)+z*c(rx)];const X=(o.x??VW/2)-VW/2+x,Y=VH/2-(o.y??VH/2)+y,Z=(o.z||0)+z,f=3000/(3000-Z);return [VW/2+X*f,VH/2-Y*f];};
+// a full-stage drawing
+const SVG=(h,st='')=>`<svg class="a" style="left:0;top:0;overflow:visible;${st}" width="${VW}" height="${VH}" viewBox="0 0 ${VW} ${VH}">${h}</svg>`;
+// a round-ended arrow that grows; k 0..1
+const ARW=(x1,y1,x2,y2,w,c,k=1,o=1)=>{if(k<=.02)return '';const X=lerp(x1,x2,k),Y=lerp(y1,y2,k),a=Math.atan2(y2-y1,x2-x1),h=w*2.1,p=s=>`${f1(X-h*Math.cos(a-s*.62))} ${f1(Y-h*Math.sin(a-s*.62))}`;return `<g opacity="${f3(o)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${f1(x1)} ${f1(y1)}L${f1(X)} ${f1(Y)}M${p(1)}L${f1(X)} ${f1(Y)}L${p(-1)}"/></g>`;};
+// headlines that replace one another: L = [[time, text, small line], …]
+const SEQ=(t,L,x,y,w,max,o={})=>{let i=-1;L.forEach((q,j)=>{if(t>=q[0]-.05)i=j;});if(i<0)return '';const sf=o.sf||42,one=(q,f,sm)=>{const fs=FITW(q[1],w,max);return (sm&&q[2]?sm(q):'')+BIG(q[1],x,y,fs,{f});};let h='';const q=L[i],z=t-q[0]+.05;if(i&&z<.4){const p=L[i-1];h+=one(p,SINK(z,0,.012),p[2]&&p[2]!==q[2]?u=>TX(u[2],x,y-sf*1.5,sf,'sm',`opacity:${f3(1-clamp(z/.16))}`):null);}
+ return h+one(q,q[0]<=0&&o.st0?undefined:RISE(t,q[0]+(i?.04:0),.028),u=>i&&L[i-1][2]===u[2]?TX(u[2],x,y-sf*1.5,sf,'sm'):SMALL(u[2],x,y-sf*1.5,sf,t,q[0]));};
+// a beat that knows the time of its own words: BT(scene, word|0, r=>({...})), r(word,n) = seconds from the start of the beat
+const BT=(k,w,f,off=-.06,n=0)=>{const t0=(w?W(k,w,n):0)+off,r=(p,m=0)=>W(k,p,m)-t0;return {k,w:w||undefined,n,off,...f(r)};};
 // ---------- timeline ----------
 const W=(k,prefix,n=0)=>{const si=T.scenes.findIndex(s=>s.k===k),a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));if(!a.length)console.log('NO WORD',k,prefix);return a.length?a[Math.min(n,a.length-1)].r:0;};
+window.__stingKey=()=>window.STING||(LONG?'':'c0b1');
 window.setup=(script,timing)=>{if(window.EPGL)window.EPGL();S=script;T=timing;T.end=T.duration+(T.tail||.8);
   trig=T.scenes.map((sc,i)=>{const e=i+1<T.scenes.length?T.scenes[i+1].start:T.end;return T.words.filter(w=>w.s>=sc.start-.01&&w.s<e).map(w=>({w:w.w,r:w.s-sc.start,s:w.s}));});
-  chunks=[];let c=[];T.words.forEach((w,i)=>{c.push(i);const len=c.map(j=>T.words[j].w).join(' ').length,n=T.words[i+1];if(/[.?!:]$/.test(w.w)||(/,$/.test(w.w)&&len>13)||c.length>=6||(n&&len+1+n.w.length>36)||!n){chunks.push(c);c=[];}});
+  chunks=[];let c=[];T.words.forEach((w,i)=>{c.push(i);const len=c.map(j=>T.words[j].w).join(' ').length,n=T.words[i+1];if(/[.?!:]$/.test(w.w)||(/,$/.test(w.w)&&len>(LONG?30:13))||c.length>=(LONG?10:6)||(n&&len+1+n.w.length>(LONG?62:36))||!n){chunks.push(c);c=[];}});
   for(let i=1;i<chunks.length;i++){const q=chunks[i],pv=chunks[i-1];if(q.length===1&&!/[.?!:,]$/.test(T.words[pv[pv.length-1]].w)&&pv.length>3){q.unshift(pv.pop());}}
   // beats: {k scene, w word (n-th), off shift, L light {x,y,k}, l(t,d) light layer, c(t,d) content, x exit 'up'|'left'|'zoom'|'down'|'none', xd exit time, nocap, pop/hit/keys/clank/ding: sound times inside the beat}
   K=window.EP().map(b=>{const sc=T.scenes.find(s=>s.k===b.k),t0=sc.start+(b.w?W(b.k,b.w,b.n||0):0)+(b.off||0);return {x:'up',xd:.3,...b,L:{x:0,y:0,k:1,...(b.L||{})},t:Math.max(0,t0)};}).sort((a,b)=>a.t-b.t);
@@ -105,13 +131,14 @@ window.render=t=>{GT=t;GL.reset();let i=K.length-1;while(i>0&&t<K[i].t)i--;const
   let sx=0,sy=0,fl=0;(window.__hits||[]).forEach((h,j)=>{const q=t-h;if(q>0&&q<.8){const e=Math.exp(-7*q);sx+=e*Math.sin(q*48+j)*9;sy+=e*Math.cos(q*41+j)*12;fl+=Math.exp(-9*q);}});
   const lay=(q,tt,o)=>q&&q.l&&o>.003?`<div class="a" style="inset:0;opacity:${f3(o)}">${q.l(tt,q.d)}</div>`:'';
   const lk=i?eo(lt/.45):1;
-  document.getElementById('bg').innerHTML=MESHF(ph,L)+(b.nowave?'':WAVEF(ph))+(lk<1?lay(pv,t-pv.t,1-lk):'')+lay(b,lt,lk)+(t>T.end-.6?`<div class="a" style="inset:0;opacity:${f3(eio((t-T.end+.6)/.55))}">${MESHF(0,K[0].L)+WAVEF(0).replace(/w1|w2/g,m=>m+'z')}${K[0].l?K[0].l(0,K[0].d):''}</div>`:'')+(fl>.01?`<div class="a" style="inset:0;opacity:${f3(Math.min(1,fl*.5))};background:radial-gradient(60% 40% at 50% 46%,rgba(255,196,160,.85),rgba(255,120,70,.35) 55%,transparent)"></div>`:'');
+  document.getElementById('bg').innerHTML=MESHF(ph,L)+(b.nowave?'':WAVEF(ph))+(lk<1?lay(pv,t-pv.t,1-lk):'')+lay(b,lt,lk)+(!LONG&&t>T.end-.6?`<div class="a" style="inset:0;opacity:${f3(eio((t-T.end+.6)/.55))}">${MESHF(0,K[0].L)+WAVEF(0).replace(/w1|w2/g,m=>m+'z')}${K[0].l?K[0].l(0,K[0].d):''}</div>`:'')+(fl>.01?`<div class="a" style="inset:0;opacity:${f3(Math.min(1,fl*.5))};background:radial-gradient(60% 40% at 50% 46%,rgba(255,196,160,.85),rgba(255,120,70,.35) 55%,transparent)"></div>`:'');
   let h='';
-  if(pv&&lt<pv.xd&&pv.x!=='none'){const e=lt/pv.xd,k=ei(e),m={up:`translateY(${f1(-900*k)}px)`,down:`translateY(${f1(1100*k)}px)`,left:`translateX(${f1(-1150*k)}px)`,right:`translateX(${f1(1150*k)}px)`,zoom:`scale(${f3(1+1.5*k)})`}[pv.x];h+=`<div class="a" style="inset:0;transform:${m};transform-origin:50% 46%;opacity:${f3(1-clamp((e-.18)/.5))}">${pv.c(t-pv.t,pv.d)}</div>`;}
+  if(pv&&lt<pv.xd&&pv.x!=='none'){const e=lt/pv.xd,k=ei(e),m={up:`translateY(${f1(-VH*.47*k)}px)`,down:`translateY(${f1(VH*.57*k)}px)`,left:`translateX(${f1(-(VW+70)*k)}px)`,right:`translateX(${f1((VW+70)*k)}px)`,zoom:`scale(${f3(1+1.5*k)})`}[pv.x];h+=`<div class="a" style="inset:0;transform:${m};transform-origin:50% 46%;opacity:${f3(1-clamp((e-.18)/.5))}">${pv.c(t-pv.t,pv.d)}</div>`;}
   h+=b.c(lt,b.d);
   const st=document.getElementById('st');st.style.transform=`translate(${f1(sx)}px,${f1(sy)}px)`;st.innerHTML=h;GL.flush(st);
   const ct=K.find(x=>x.cta),ck=ct?spr(t-ct.t-.1,.7,8):0;
-  document.getElementById('logo').style.transform=`translateX(-50%) scale(${f3(1+.0*ck)})`;
+  const lg=document.getElementById('logo');lg.style.transform=`translateX(-50%)`;lg.style.opacity=b.nologo?f3(1-clamp(lt/.2)):pv&&pv.nologo?f3(clamp(lt/.3)):1;
+  if(LONG){const C=T.chapters||[],ci=C.reduce((a,c,j)=>t>=c.start-.05?j:a,0),q=C[ci]?t-C[ci].start:0,on=ci>0&&!b.nochap;document.getElementById('chp').innerHTML=on?`<div style="opacity:${f3(eo(q/.4))};transform:translateX(${f1((1-eo(q/.5))*-60)}px)"><i>${ci}</i>${C[ci].title}</div>`:'';}
   // captions: waiting words are pale, spoken words are solid
   let cx='',co=1;const nx=K[i+1];if(b.nocap)co=0;
   if(co){const q=chunks.find((c,j)=>{const a=T.words[c[0]].s-.05,e=j+1<chunks.length?T.words[chunks[j+1][0]].s-.05:T.end;return t>=a&&t<e;});if(q){const a=Math.min(t-(T.words[q[0]].s-.05),pv&&pv.nocap?lt:9);cx=`<div style="opacity:${f3(eo(a/.16))};transform:translateY(${f1((1-eo(a/.24))*22)}px)">`+q.map(j=>`<span class="${t>=T.words[j].s-.04?'on':''}">${T.words[j].w}</span>`).join(' ')+'</div>';}}

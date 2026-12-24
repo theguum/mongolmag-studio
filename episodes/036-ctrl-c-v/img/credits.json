@@ -6,5 +6,13 @@
   "license": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Larry_Tesler_Smiles_at_Whisper_(cropped).jpeg",
   "changes": "cropped"
+ },
+ {
+  "file": "img/alto-cut.webp",
+  "title": "Xerox Alto.jpg",
+  "author": "Martin Pittenauer",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_Alto.jpg",
+  "changes": "background removed, own text on the empty screen"
  }
 ]

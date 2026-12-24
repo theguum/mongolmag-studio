@@ -7,7 +7,7 @@ const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
   const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json'))), timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
   timing.tail = tail;
   const b = await chromium.launch(script.engine === 'v8' ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] } : {}); const p = await b.newPage({ viewport: long ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, long ? 'long/long.html' : script.engine === 'v8' ? 'poster.html' : script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html'));
+  await p.goto('file://' + path.join(__dirname, long && script.engine !== 'v8' ? 'long/long.html' : script.engine === 'v8' ? 'poster.html' : script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html') + (long && script.engine === 'v8' ? '?long' : ''));
   const sc = path.join(ep, script.engine === 'v8' ? 'poster.js' : script.engine === 'v7' ? 'plate.js' : 'scenes.js'); if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   const end = timing.duration + tail, fps = 30;

@@ -18,3 +18,4 @@ usage/.commons.*
 # photo of Ганг and the tribute-concert poster supplied by the user: author/permission not confirmed, keep them out of the public repo
 episodes/N003-gang/img/gang-*
 out/N003/thumbnail-gang.*
+episodes/*/.segs/
