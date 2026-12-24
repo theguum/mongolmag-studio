@@ -1,0 +1,4 @@
+// L032 cover in the v8 look. Real photo: wrestlers side by side, 15.07.2013, Gereltuv Dashdoorov (uploaded by Ulaanbaatour), CC BY-SA 4.0, Wikimedia Commons; only cropped and faded into the background.
+window.ART=()=>({light:blob(960,420,1700,900,'#F9572F',.95)+RAY(1500,300,1200,18,-22,.5),
+ html:`<div class="a" style="left:-20px;top:330px;width:1960px;height:923px;background:url('${PIC('thumb-crowd.webp')}') center/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 30%)"></div><div class="a" style="left:0;top:880px;width:1920px;height:200px;background:linear-gradient(180deg,transparent,rgba(26,8,14,.8))"></div>`
+  +BIG('10 сая',640,150,FITW('10 сая',1080,400))+TG('хүнтэй Монгол',1500,300,92,'d',9,0,{st0:1,r:3})+TG('Багтах уу?',1500,475,84,'o',9,0,{st0:1,r:-3})+CRED('Gereltuv Dashdoorov / Ulaanbaatour · CC BY-SA 4.0')});
