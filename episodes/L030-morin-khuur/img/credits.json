@@ -96,5 +96,21 @@
   "source": "https://commons.wikimedia.org/wiki/File:Head_of_morinkhuur_mongolia.jpg",
   "credit_line": "Зураг: Wikimedia Commons · MN5 · CC0",
   "derived_from": "img/head.jpg"
+ },
+ {
+  "file": "img/saddle.webp",
+  "subject": "Эмээлтэй монгол морь, Өвөрхангай, 2005",
+  "author": "Latebird",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mongolian-horse.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · Latebird · CC BY-SA 3.0"
+ },
+ {
+  "file": "img/gallop.webp",
+  "subject": "«The Horse in Motion», 1878 (дүрс болгож зурсан)",
+  "author": "Eadweard Muybridge",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg",
+  "credit_line": "Зураг: Wikimedia Commons · Eadweard Muybridge · Public domain"
  }
 ]

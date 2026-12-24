@@ -89,3 +89,30 @@ const MGER3=(T,o={})=>{const g=new T.Group(),iv=MAT.ivory(T,{roughness:.6}),or=M
 // CAMP3(T): a ger city: one big ger in the middle and rings of small ones; userData.set(q) 0 = only the first, 1 = all
 const CAMP3=(T,rings=[8,14,20])=>{const g=new T.Group(),L=[],m=MGER3(T);m.scale.setScalar(1.5);g.add(m);rings.forEach((n,r)=>{for(let i=0;i<n;i++){const a=(i+.5*(r%2))/n*Math.PI*2,R=255+r*150,s=MGER3(T);s.scale.setScalar(.52+.1*((i*.618)%1));s.position.set(Math.sin(a)*R,0,Math.cos(a)*R);s.rotation.y=0;g.add(s);L.push([s,s.scale.x,(r+((i*.618)%1))/rings.length]);}});
  g.userData.set=q=>{L.forEach(([s,k,a])=>{const v=clamp((q*1.12-a)*7);s.visible=v>.06;s.scale.setScalar(k*Math.max(.01,eo(v)));});return g;};return g;};
+// KHUUR3(T): a morin khuur, about 940 tall, centred. userData.set({x:0..1 taken apart, skin:0..1, hi:'head'|'pegs'|'neck'|'body'|'str'|'bridge'|0, hk:0..1, vib:0..1, t})
+const SPL=(T,P,n=90,closed=true)=>new T.CatmullRomCurve3(P.map(([x,y])=>new T.Vector3(x,y,0)),closed,'centripetal').getPoints(n).slice(0,closed?-1:undefined).map(v=>[v.x,v.y]);
+const KHUUR3=T=>{const g=new T.Group(),PM=(c,o={})=>new T.MeshPhysicalMaterial({color:c,metalness:0,roughness:.3,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.9,emissive:0xff5a24,emissiveIntensity:0,...o}),G={};
+ const add=(k,x,y,...m)=>{const h=new T.Group();h.add(...m);h.position.set(x,y,0);h.userData.y=y;g.add(h);G[k]=h;return h;};
+ const box=(w0,w1,h,d,b,m)=>new T.Mesh(SOLID(T,[POLY(T,[[-w0/2,-h/2],[w0/2,-h/2],[w1/2,h/2],[-w1/2,h/2]])],{depth:d,bevel:b,seg:5}),m);
+ const side=PM(0x5a1d14),wood=PM(0xe88d43),skin=PM(0xe9dcc4,{roughness:.7,clearcoat:.15}),dark=PM(0x35120f),iv=PM(0xfff0e2),hd=PM(0xa8451f),mane=PM(0x35120f),st=PM(0xfff6ea,{roughness:.5});
+ // body
+ const b0=box(214,300,330,78,10,side),b1=box(196,280,308,8,3,wood),b2=box(196,280,308,8,3,skin);b1.position.z=48;b2.position.z=48;const F=[-1,1].map(s=>{const c=new T.CatmullRomCurve3([[14,62],[2,70],[-6,56],[0,30],[8,0],[0,-32],[-10,-56],[0,-70],[12,-60]].map(([x,y])=>new T.Vector3(s*(x+74),y-6,0))),m=new T.Mesh(new T.TubeGeometry(c,60,5.5,12),dark);m.scale.z=.35;m.position.z=55;return m;});
+ const tail=box(26,40,96,10,3,dark);tail.position.set(0,-104,56);add('body',0,-290,b0,b1,b2,...F,tail);
+ // neck and pegs
+ const nk=box(26,38,470,34,6,dark);nk.position.z=18;add('neck',0,100,nk);
+ const pegs=[-1,1].map(s=>{const p=new T.Group(),a=new T.Mesh(new T.CylinderGeometry(8,10,70,24),iv),b=new T.Mesh(new T.SphereGeometry(20,32,24),iv);a.rotation.z=b.rotation.z=Math.PI/2;a.position.x=s*48;b.position.x=s*92;b.scale.set(1,1.6,1);p.add(a,b);p.position.set(0,s*26,16);return p;});add('pegs',0,290,...pegs);
+ // horse head (looks to the right)
+ const H=SPL(T,[[-26,6],[-44,-40],[-46,-90],[-26,-134],[6,-160],[32,-158],[56,-132],[84,-96],[108,-66],[112,-46],[98,-34],[80,-38],[66,-52],[46,-66],[32,-62],[28,-40],[36,-8],[24,8]],140),hm=new T.Mesh(SOLID(T,[POLY(T,H)],{depth:44,bevel:12,seg:8,dome:.5}),hd);
+ const M=SPL(T,[[-32,4],[-60,-38],[-64,-94],[-42,-146],[2,-178],[30,-170],[8,-150],[-20,-124],[-34,-86],[-32,-40]],90),mm=new T.Mesh(SOLID(T,[POLY(T,M)],{depth:22,bevel:7,seg:6}),mane);
+ const ears=[-1,1].map(s=>{const e=new T.Mesh(new T.ConeGeometry(12,46,20),hd);e.position.set(20,184,s*14);e.rotation.z=-.12;return e;}),eyes=[-1,1].map(s=>{const e=new T.Mesh(new T.SphereGeometry(7,20,16),dark);e.position.set(42,118,s*24);return e;});
+ const hg=new T.Group();hg.add(hm,mm,...ears,...eyes);hg.position.z=16;hg.scale.setScalar(1.05);add('head',0,332,hg);
+ // bridge and two strings
+ const bm=PM(0xfff0e2),br=box(66,84,18,20,4,bm);br.position.z=66;add('bridge',0,-268,br);
+ const S2=[-1,1].map(s=>{const m=new T.Mesh(new T.CylinderGeometry(s<0?3.4:2.4,s<0?3.4:2.4,700,10),st);m.position.set(s*9,0,74);return m;});add('str',0,0,...S2);
+ const OFF={head:[0,70],pegs:[0,40],neck:[-150,0],body:[0,-10],bridge:[250,-10],str:[150,40]};
+ g.userData={G,mats:{body:[side,wood,skin],neck:[dark],pegs:[iv],head:[hd,mane],bridge:[bm],str:[st]},set:({x=0,sk=0,hi=0,hk=1,vib=0,t=0}={})=>{for(const k in G){const [dx,dy]=OFF[k];G[k].position.x=dx*x;G[k].position.y=G[k].userData.y+dy*x;const on=hi===k?hk:0;G[k].scale.setScalar(1+.16*on);const dm=hi&&hi!==k?1-.62*clamp(hk):1;g.userData.mats[k].forEach(m=>{m.userData.c=m.userData.c||m.color.clone();m.color.copy(m.userData.c).multiplyScalar(dm);m.emissiveIntensity=on>0?.16*on:0;});}
+  b1.visible=sk<.5;F.forEach(f=>f.visible=sk<.5);b2.visible=sk>=.5;S2.forEach((m,i)=>{m.position.x=(i?9:-9)+vib*5*Math.sin(t*(i?83:71));});return g;}};g.userData.set();return g;};
+// KBOW3(T): the fiddle bow, lying, 520 long
+const KBOW3=T=>{const g=new T.Group(),c=new T.CatmullRomCurve3([[-270,0],[-150,26],[0,34],[150,28],[262,6]].map(p=>new T.Vector3(...p,0))),r=new T.Mesh(new T.TubeGeometry(c,60,7,14),MAT.plum(T,{color:0x4a1a14})),h=new T.Mesh(RBOX(T,520,7,16,3,1),MAT.ivory(T,{roughness:.6})),k=new T.Mesh(RBOX(T,46,26,22,8,3),MAT.orange(T));h.position.set(-4,-4,0);k.position.set(-222,4,0);g.add(r,h,k);return g;};
+// WING3(T): one wing of layered feathers, root at the origin, spreads up and to the left
+const WING3=T=>{const g=new T.Group(),m=MAT.ivory(T,{roughness:.45}),o=MAT.orange(T,{color:0xff9b6a});[[9,300,m,0],[8,210,m,16],[6,130,o,30]].forEach(([n,L,mt,z])=>{for(let i=0;i<n;i++){const u=i/(n-1),l=L*(1-.42*u),w=30,P=SPL(T,[[0,0],[-w,-l*.45],[-w*.7,-l*.88],[0,-l],[w*.7,-l*.8],[w*.8,-l*.35]],40),f=new T.Mesh(SOLID(T,[POLY(T,P)],{depth:8,bevel:4,seg:4}),mt);f.rotation.z=lerp(.15,1.75,u);f.position.set(-u*34,u*10,z-i*2.2);g.add(f);}});return g;};

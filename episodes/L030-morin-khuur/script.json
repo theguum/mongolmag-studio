@@ -1,6 +1,7 @@
 {
  "id": "L030-morin-khuur",
  "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
+ "engine": "v8",
  "series": "МонголМааг",
  "voice_id": "18uJLPsGganM22ae3bs8",
  "model_id": "eleven_v4",
