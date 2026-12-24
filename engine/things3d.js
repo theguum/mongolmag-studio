@@ -12,7 +12,7 @@ const CELL3=T=>{const g=new T.Group(),dr=new T.Group(),st=new T.MeshPhysicalMate
  for(let i=0;i<6;i++)cy(-W/2+50+i*(W-100)/5,15,H-60,st);[-1,0,1].forEach(k=>{const b=new T.Mesh(RBOX(T,W-20,34,30,6,3),st);b.position.y=k*(H/2-40);dr.add(b);});[-1,1].forEach(k=>{const b=new T.Mesh(RBOX(T,34,H-40,34,6,3),st);b.position.x=k*(W/2-22);dr.add(b);});
  const lk=new T.Mesh(RBOX(T,92,132,56,12,5),MAT.orange(T,{metalness:.5}));lk.position.set(W/2-58,0,18);dr.add(lk);const kh=new T.Mesh(new T.CylinderGeometry(11,11,8,20),new T.MeshBasicMaterial({color:0x1a0c12}));kh.rotation.x=Math.PI/2;kh.position.set(W/2-58,8,52);dr.add(kh);
  dr.position.x=W/2;const pv=new T.Group();pv.position.x=-W/2;pv.add(dr);g.add(pv);[-1,1].forEach(k=>{const b=new T.Mesh(RBOX(T,46,H+90,60,8,4),MAT.plum(T,{roughness:.6}));b.position.x=k*(W/2+28);g.add(b);});const tp=new T.Mesh(RBOX(T,W+104,50,62,8,4),MAT.plum(T,{roughness:.6}));tp.position.y=H/2+34;g.add(tp);
- g.userData.set=q=>{pv.rotation.y=-q*1.75;return g;};return g;};
+ g.userData.set=q=>{pv.rotation.y=q*1.5;return g;};return g;};
 // REEL3: a film reel
 const REEL3=T=>{const g=new T.Group(),R=250,h=[ARCP(0,0,26,0,360,30).reverse()];for(let i=0;i<5;i++){const a=i*72*Math.PI/180;h.push(ARCP(Math.cos(a)*140,Math.sin(a)*140,62,0,360,36).reverse());}[1,-1].forEach(s=>{const d=new T.Mesh(SOLID(T,[POLY(T,ARCP(0,0,R,0,360,90),h)],{depth:12,bevel:4,seg:4,curve:1,dome:.12}),MAT.gold(T,{color:0xf0a56a,roughness:.3}));d.position.z=s*38;g.add(d);});
  const f=new T.Mesh(new T.CylinderGeometry(214,214,58,80),new T.MeshPhysicalMaterial({color:0x2a1218,roughness:.35,clearcoat:1}));f.rotation.x=Math.PI/2;g.add(f);return g;};
