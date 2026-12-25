@@ -50,3 +50,9 @@ an object arrives by `OBJ9` (the held picture fades in), a slow light sweep can 
 - The globe (`GLOBE9`) is the object for «the whole world» frames: matt paper seas, clay land, one region in orange, a brass dish, the brand light. It turns once and then rests (one drawing, then a held picture).
 - Kit: `MGL1294` (the empire about 1294, rough), `KHAN1294` (the four uluses), `LAEA9`, `LAND9`, `RING9`, `ONLAND9`, `IMG9` (a canvas drawn once, used as a picture), `GLOBE9`.
 - Second film in this look: `episodes/L046-ezent-guren-unuudur/`.
+
+## Time on screen (checked on every film before the render)
+- Print each beat with its word times and read how long the last thing to arrive stays: a new line of type or a number rests at least 1.5 s, a chart at least 1.5 s after its last row has grown, names on a map at least 2 s after the last one landed.
+- When the sentence that names things comes late in a beat, the picture leads the voice: the rows or names start with the sentence (up to about a second before their own word), not on the word itself.
+- Nothing lies on anything else: the note line (top 902–926, right) and the caption pill stay clear of objects, cut-outs and cards; name pills on a map never touch.
+- A change after the render costs only its own 10-second pieces: delete `episodes/<ep>/.segs/sNNN.mp4` for the changed seconds and run the renderer again with `--resume`, then the sound steps.
