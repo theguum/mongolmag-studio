@@ -88,6 +88,13 @@ for t in E.get("clank") or []: place(clank(), t, 0.6)
 for t in E.get("ding") or []: place(ding(), t, 0.75)
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8 if FULL else 0); place(chime(), E["cta"] + 0.05, 0.9 if FULL else 0.4)
+# silent Like / Share / Subscribe reminder in the corner (engine/remind): three soft taps, a small chime on the last one
+import os
+if os.path.exists(f"{ep}/remind.json"):
+    r = json.load(open(f"{ep}/remind.json"))["t"]
+    place(W_up, r - 0.1, 0.18, 0.5)
+    for q, f in ((1.35, 659), (2.35, 784), (3.4, 988)): place(pop(f), r + q, 0.55, 0.4); place(click(), r + q, 0.3, 0.4)
+    place(chime(), r + 3.46, 0.42, 0.3)
 out = np.tanh(out * 1.1) * 0.9   # fixed gains, soft-limit (no peak normalisation)
 wf.write(OUT, SR, (out.T * 32767).astype(np.int16))
 print(ep, "sfx ok")

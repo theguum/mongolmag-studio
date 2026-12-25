@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="../../brand/v8/look.css"><style>
+/* Silent reminder: a small panel in the top right corner; a pointer taps Like, Share, Subscribe. Everything is a function of t (seconds). 520x180, see-through. */
+html,body{background:transparent!important;width:520px;height:180px}
+#p{position:absolute;right:40px;top:26px;height:92px;padding:0 13px;display:flex;align-items:center;gap:11px;border-radius:30px;background:linear-gradient(180deg,#FFFAF6,#FFEADD);box-shadow:0 12px 26px rgba(20,4,6,.42),inset 0 2px 0 #fff}
+.b{height:66px;border-radius:21px;display:grid;place-items:center;position:relative;overflow:hidden;background:#F6D9CA;color:#4A1D1B}
+.b svg{width:35px;height:35px;position:relative}.b.i{width:70px}.b.s{width:206px;font-size:27px;font-weight:750;letter-spacing:-.01em}
+.b .f{position:absolute;inset:0;background:linear-gradient(180deg,#FF7650,#E4482A)}
+.b span{position:relative;display:flex;gap:9px;align-items:center;white-space:nowrap}.b span svg{width:27px;height:27px}
+#c{position:absolute;width:44px;height:44px;left:0;top:0;filter:drop-shadow(0 4px 6px rgba(20,4,6,.45))}
+</style><body><div id="p"></div><svg id="c" viewBox="0 0 24 24"><path d="M5 2.5l14.5 8.6-6.4 1.5-3 6.2z" fill="#1A0C12" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><script>
+const DUR=6,TAP=[1.35,2.35,3.4],cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3),eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const spr=(x,z=.62,w=9)=>{if(x<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*x)*(Math.cos(d*x)+z*w/d*Math.sin(d*x))};
+const I=d=>`<svg viewBox="0 0 24 24"><path fill="currentColor" d="${d}"/></svg>`,
+ LIKE=I('M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z'),
+ SHARE=I('M14 9V4.5L21.5 12 14 19.5v-4.6c-5 0-8.5 1.6-11 5.1 1-5 4-10 11-11z'),OK=I('M9 16.2L4.8 12l-1.8 1.8L9 19.8 21.2 7.6l-1.8-1.8z');
+function render(t){
+ const P=document.getElementById('p'),k=i=>eo((t-TAP[i])/.28),sq=i=>{const q=(t-TAP[i]+.07)/.5;return q<=0||q>=1?1:1-.13*Math.sin(Math.PI*cl(q/.35))+.09*Math.sin(Math.PI*cl((q-.35)/.65))};
+ const B=(i,c,h)=>`<div class="b ${c}" style="transform:scale(${sq(i)});color:${k(i)>.5?'#fff':'#4A1D1B'}"><div class="f" style="clip-path:circle(${k(i)*120}% at 50% 60%)"></div>${h}</div>`;
+ P.innerHTML=B(0,'i',LIKE)+B(1,'i',SHARE)+B(2,'s',k(2)>.5?`<span>${OK}ДАГАСАН</span>`:'<span>ДАГААРАЙ</span>');
+ const inn=spr(t-.05,.72,8.5),out=eio((t-DUR+.55)/.5),y=(1-inn)*-170+out*-170;P.style.transform=`translateY(${y}px)`;
+ // pointer: comes from below right, taps, leaves with the panel
+ const pr=[...P.children].map(e=>[P.offsetLeft+e.offsetLeft+e.offsetWidth*.56,P.offsetTop+e.offsetTop+e.offsetHeight*.5]),pts=[[500,215],...pr,[pr[2][0]+62,pr[2][1]+22]],tm=[.55,...TAP.map(x=>x-.04),4.3];
+ let j=0;while(j<tm.length-2&&t>tm[j+1])j++;const h=j?.38:0,q=eio((t-tm[j]-h)/(tm[j+1]-tm[j]-h)),a=pts[j],b=pts[j+1],press=Math.max(...TAP.map(x=>{const z=(t-x+.1)/.28;return z<=0||z>=1?0:Math.sin(Math.PI*z)}));
+ const c=document.getElementById('c');c.style.transform=`translate(${a[0]+(b[0]-a[0])*q}px,${a[1]+(b[1]-a[1])*q+out*-170}px) scale(${1-.2*press})`;c.style.opacity=eo((t-.55)/.25)*(1-eo((t-4.5)/.4));
+}</script>
