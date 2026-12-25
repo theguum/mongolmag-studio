@@ -41,3 +41,12 @@ v8-ийн 28 урт видеоны 737 кадрын 597-д (81 %) 3D эд зүй
 ## Cost of 3D in a film (software renderer, 32 samples)
 ≈6 s per drawn frame for wall objects, ≈11 s with a floor. Keep objects still and move one thing at a time: a clock whose second hand jumps once a second is drawn once a second;
 an object arrives by `OBJ9` (the held picture fades in), a slow light sweep can be drawn 15 times a second.
+
+## Maps and the globe (added with L046)
+- A map is a data frame: one flat paper card (`CARD9`, 876×640 at x=932, y=214) with the land in a soft clay tone and the one region that matters in orange. No relief, no rainbow: regions of one whole are tones of the same orange family, with paper lines between them.
+- One equal-area view (`LAEA9`) stays in place through every map frame of a chapter; only what lies on it changes (a route, today's borders, names). The frame before it leaves at once (`x:'none'`) and the next one starts with the same card, so the map never blinks.
+- Names on a map are dark pills that arrive on the spoken word; the heading with the number stands left of the card as in every other frame.
+- Two outlines compared by size are drawn at one scale in two cards of the same size, name and number under each card.
+- The globe (`GLOBE9`) is the object for «the whole world» frames: matt paper seas, clay land, one region in orange, a brass dish, the brand light. It turns once and then rests (one drawing, then a held picture).
+- Kit: `MGL1294` (the empire about 1294, rough), `KHAN1294` (the four uluses), `LAEA9`, `LAND9`, `RING9`, `ONLAND9`, `IMG9` (a canvas drawn once, used as a picture), `GLOBE9`.
+- Second film in this look: `episodes/L046-ezent-guren-unuudur/`.
