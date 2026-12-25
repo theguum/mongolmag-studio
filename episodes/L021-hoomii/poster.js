@@ -1,11 +1,11 @@
 // L021 Хөөмий (design v8, 16:9): a cut-away head that sings, a 3D ladder of harmonics, vocal folds, a scanner, a guitar, maps and real photos
-const CRS={p1:"Harald Krichel · CC BY-SA 3.0",p4:"B. Batsukh · нийтийн өмч"};
+const CRSM={p1:"Harald Krichel · CC BY-SA 3.0",p4:"B. Batsukh · нийтийн өмч"};
 window.BTNEXT=1;window.STING='c0b3';
 window.EPGL=()=>{GL.obj('hm',T=>HARM3(T));GL.obj('fd',T=>FOLD3(T));GL.obj('mri',T=>MRI3(T));GL.obj('gt',T=>GTR3(T));GL.obj('gt2',T=>GTR3(T,{c:0x3a1512}));GL.obj('mic',T=>MIC3(T));GL.obj('md',T=>MEDAL3(T));GL.obj('gl',T=>GLOBE3(T,300,{hi:/^Mongolia/}));GL.obj('mn',T=>MAP3(T,AIMAGS,{s:1.25}));GL.obj('pin0',T=>MPIN3(T,0xff4a1c));GL.obj('pin1',T=>MPIN3(T,0xffb48a));};
 window.EP=()=>{
 const {DK,OB,LABX,STINGB,BTN,cl,SH,sw,RAYS,L0,GL0,PH,PC,GP,MO,ML,PIN,DOT,LIKE,END}=KIT();
 const S=(t,L,m=250)=>SEQ(t,L,410,390,680,m);
-const CR=CRS,CRD=q=>q?CRED(q):'';
+const CR=CRSM,CRD=q=>q?CRED(q):'';
 const TALL=(src,t,d,o={})=>PH(src,1330,530,600,770,t,d,{z1:1.06,...o});
 const ONE=(nm,t,o={})=>{const k=spr(t-(o.at===undefined?.05:o.at),.7,7);return k<=.01?'':OB(G=>{const {at,st,...r}=o,g=G.put(nm,{x:1330,y:540,rx:5+sw(t,2,.6),ry:-16+sw(t,8,.5)+(1-k)*-90,...r,s:(o.s||1)*k+.001});if(st)st(g);});};
 // the singing head: slides in, then keeps singing
