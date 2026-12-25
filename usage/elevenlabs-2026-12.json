@@ -1,5 +1,5 @@
 {
- "chars": 278502,
+ "chars": 278554,
  "log": [
   {
    "date": "2026-12-14",
@@ -2744,6 +2744,11 @@
   {
    "date": "2026-12-25",
    "chars": 51,
+   "what": "episodes/039-gurvan-zuraas"
+  },
+  {
+   "date": "2026-12-25",
+   "chars": 52,
    "what": "episodes/039-gurvan-zuraas"
   }
  ]
