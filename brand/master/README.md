@@ -23,13 +23,21 @@ v8-ийн 28 урт видеоны 737 кадрын 597-д (81 %) 3D эд зүй
 ## Files
 - `engine/gl9.js`: the lighting. Loaded after `engine/gl.js` by `engine/poster9.html`; replaces the renderer inside `GL` (same API), leaves every v8 file untouched.
   One soft key light (az −40°, el 44°), a weak sky light, shadow catchers on a wall behind the objects or on a floor under them (`G.put(name,{fl:true})`),
-  every frame = average of `window.GLN` jittered renders (16 by default; 32 for stills). `G.light({az,el,soft,key,sky,env,ks,ss,dark})`, `G.wall(z|false)`.
+  every frame = average of `window.GLN` jittered renders (16 by default; 32 for stills and for films: at 12 the soft shadow shows steps).
+  `G.light({az,el,soft,key,sky,env,ks,ss,dark})`, `G.wall(z|false)`.
   Lacquer of the old objects is toned down to satin; a material with `userData.keep = true` is left as it is.
-- `engine/poster9.html` = `engine/poster.html` + `gl9.js`. `engine/still9.js` = `engine/still.js` for that page (`--n <samples>`).
-- `brand/master/kit9.js`: colours, type helpers (`BL`, `BC`, `SL`, `SC`), backdrop `BG9`, caption/chapter mock-ups, cards `CARD9`, objects `CLOCK9`, `SUNDIAL9`.
+  A layer in which nothing changed is not drawn again: the picture is held (`window.GLHOLD=false` switches that off, `userData.dyn=true` on an object = always draw).
+- `engine/poster9.html`: the film page of this look (`"engine": "v9"` in `script.json`; `engine/long/render_long.js` and `engine/events.js` pick it, the rest of the pipeline is the v8 one).
+  Calm wall, a glow that glides to the next main thing and dims on the way, dissolves between beats, caption pill, chapter chip, credit line.
+  Beat fields: `k, w, n, off`, `g` glow `{x,y,w,k}` (presets `G9.obj/type/data/card/mid/none`), `l(t,d)` photo layer over the whole stage, `c(t,d)` content,
+  `fd`, `xd`, `nocap, nochap, nologo, cta`, sound times `pop/hit/keys/clank/ding`.
+- `engine/still9.js`: stills on that page (`--n <samples>`, `--tall`, `--scale`). Preview of a film: `node engine/long/render_long.js <ep> --preview t1,t2`.
+- `brand/master/kit9.js` (loaded by the page): colours, type (`BL`, `BC`, `SL`, `SC`), backdrop `BG9`, cards `CARD9`, objects `CLOCK9`, `SUNDIAL9`, and the film pieces:
+  `HEAD9` words at the left, `TYPE9` words alone in the middle, `PHOTO9` photo over the whole stage, `PCARD9` photo as a card, `OBJ9` a 3D object that arrives as a held picture,
+  `LBL9`, `NUM9`, `PILL9`, `TAG9`, `LIKE9` like + follow, `STING9` the logo, `END9` the end screen. An episode file must not declare a top-level name that the kit or the engine already uses.
 - `brand/master/frames/*.js` + `brand/master/render.sh <frame> <out.png>`: the sample frames. `brand/master/samples/`: the rendered samples.
+- First film in this look: `episodes/L045-tsag-hugatsaa/` (`poster.js` scenes, `thumb.js` cover).
 
-## Not done yet
-- Film rendering with gl9 (an `"engine": "v9"` switch in the render scripts); ≈4–6 s per 3D frame at 16 samples on the software renderer,
-  so hold frames should reuse the previous picture.
-- Cover (thumbnail) template in this look.
+## Cost of 3D in a film (software renderer, 32 samples)
+≈6 s per drawn frame for wall objects, ≈11 s with a floor. Keep objects still and move one thing at a time: a clock whose second hand jumps once a second is drawn once a second;
+an object arrives by `OBJ9` (the held picture fades in), a slow light sweep can be drawn 15 times a second.
