@@ -27,4 +27,20 @@ thumb=page(1280,720,
  +img('logo-plum-accent.svg',586,18,108,'','monmag')
  +'<div class="a" style="left:1046px;top:372px;padding:9px 22px 12px;border-radius:40px;background:#1A0C12;color:#FFF6EC;font-weight:800;font-size:38px;letter-spacing:-.02em;box-shadow:0 16px 30px -8px rgba(40,12,8,.55)">см өндөр</div>'
  +'<div class="a i" style="left:46px;top:692px;font-weight:600;font-size:13px;opacity:.85">Bfreeproductions · CC BY-SA 4.0</div>')
+
+# ---- second colour (chosen 12/25): blue sky ground, orange 3D ----
+SKY='radial-gradient(90% 70% at 30% 18%,#8CCBF5 0%,#4C9DE6 50%,#2A74CC 100%)';ORA='radial-gradient(90% 70% at 30% 18%,#FFA25A 0%,#F8743A 48%,#E9552F 100%)'
+blue=lambda h: h.replace(ORA,SKY).replace('num-128.png','num-128-orange.png')
+def tx(l,t,s,fs,al='left',w=700,wt=700): return f'<div class="a i" style="{al}:{l}px;top:{t}px;width:{w}px;text-align:{al};font-weight:{wt};font-size:{fs}px;letter-spacing:-.02em">{s}</div>'
+SR='filter:drop-shadow(0 -4px 16px rgba(10,30,70,.22));'
+out={}
+out['blue-cover-1080x1350']=blue(cover);out['blue-thumb-1280x720']=blue(thumb)
+out['blue-profile-1080x1080']=blue(page(1080,1080,img('logo3d-orange.png',-179,195,1467,'','monmag')))
+out['blue-facebook-1640x924']=blue(page(1640,924,img('logo3d-orange.png',404,105,849,'','monmag')+img('herd-row.webp',-236,312,2112,SR,'Монгол адуу')+scrim(330,.75)+tx(300,790,'Өдөр бүр нэг шинэ мэдлэг',34)+tx(300,790,'@mongolmag',34,'right')+tx(60,890,'Bfreeproductions · CC BY-SA 4.0',14,'right',500,500)))
+out['blue-youtube-2560x1440']=blue(page(2560,1440,img('logo3d-orange.png',958,512,656,'','monmag')+img('herd-row.webp',0,528,2560,SR,'Монгол адуу')+scrim(560,.8)+tx(540,524,'Өдөр бүр нэг шинэ мэдлэг',32)+tx(540,524,'@mongolmag',32,'right')+tx(540,1380,'Bfreeproductions · CC BY-SA 4.0',18,'right',500,500)))
+out['blue-reel-1080x1920']=blue(page(1080,1920,img('logo-plum-accent.svg',430,262,220,'','monmag')+tx(56,280,'№ 22',27)+tx(56,280,'2026 · 12-р сар',27,'right')
+ +img('num-128.png',-62,392,1204,FD,'128')+img('herd-cut.webp',-34,588,1214,SH,'Монгол адуу')+'<div class="a" style="left:0;right:0;top:1720px;bottom:0;background:#16090E"></div><div class="a" style="left:0;right:0;top:1000px;height:721px;background:linear-gradient(to top,#16090E 4%,rgba(22,9,14,.72) 42%,rgba(22,9,14,0))"></div>'
+ +'<h1 class="a i h" style="left:52px;top:1322px;font-size:160px;white-space:nowrap">Монгол морь</h1>'+tx(58,1476,'Жижигхэн мөртлөө дэлхийг яаж эзэлсэн бэ?',37,'left',960)+tx(58,1560,'Bfreeproductions · CC BY-SA 4.0',18,'left',500,500)
+ +'<div class="a" style="right:44px;top:736px;padding:13px 26px 15px;border-radius:40px;background:#1A0C12;color:#FFF6EC;font-weight:800;font-size:32px;letter-spacing:-.02em;box-shadow:0 16px 30px -8px rgba(40,12,8,.55)">см өндөр</div>'))
+for k,v in out.items(): open(O+k+'.html','w').write(v)
 open(O+'cover-1080x1350.html','w').write(cover);open(O+'thumb-1280x720.html','w').write(thumb)
