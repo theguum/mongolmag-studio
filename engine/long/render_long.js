@@ -10,11 +10,11 @@ const fps = +opt('fps', 30), workers = +opt('workers', 3), preview = opt('previe
 const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json')));
 const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json'))); timing.tail = +opt('tail', 0.8);
 
-const V8 = script.engine === 'v8';   // "engine":"v8" in script.json -> the orange look (engine/poster.html + <ep>/poster.js)
+const V9 = script.engine === 'v9', V8 = script.engine === 'v8' || V9;   // "engine":"v8" in script.json -> the orange look (engine/poster.html + <ep>/poster.js); "v9" -> the master look (engine/poster9.html), same pipeline
 async function openPage() {
   const b = await chromium.launch(V8 ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] } : {});
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto('file://' + (V8 ? path.join(__dirname, '../poster.html') + '?long' : path.join(__dirname, 'long.html')));
+  await p.goto('file://' + (V8 ? path.join(__dirname, V9 ? '../poster9.html' : '../poster.html') + '?long' : path.join(__dirname, 'long.html')));
   const sc = path.join(ep, V8 ? 'poster.js' : 'scenes.js');
   if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });   // episode-specific scenes
   await p.evaluate(() => document.fonts.ready);

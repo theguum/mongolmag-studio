@@ -1,7 +1,8 @@
 <!doctype html>
-<!-- МонголМааг short-video design v8 (12/24, chosen by the channel owner): one long poster. Orange light flowing over a dark plum canvas, two soft waves, ONE huge
-     headline whose letters move, a REAL object standing in front of it, small rounded tags, running captions. Logo always top centre. No grain.
-     Used when script.json has "engine":"v8"; beats live in <ep>/poster.js. Shared pieces: brand/v8/look.{css,js}. Everything is a pure function of the time t. -->
+<!-- МонголМааг «эх загвар» (master look, 12/25) for the films: engine "v9" in script.json. A calm dark wall, an orange glow that glides to stand behind the main thing,
+     white headlines from the left margin, full-bleed real photos, flat rounded cards, few 3D objects lit by ONE light from the upper left with real shadows (gl9.js).
+     Motion is calm: one thing moves at a time, beats dissolve into one another. Logo top centre, chapter chip top left, caption pill bottom centre.
+     Beats live in <ep>/poster.js (window.EP), helpers in brand/master/kit9.js. Everything is a pure function of the time t. The v8 page (poster.html) is not touched. -->
 <html><head><script>/* poster.html?long = 1920x1080 for YouTube, otherwise 1080x1920 */const LONG=/long/.test(location.search),VW=LONG?1920:1080,VH=LONG?1080:1920;if(LONG)document.documentElement.className='long';</script><meta charset="utf-8"><link rel="stylesheet" href="../brand/v8/look.css"><style>
 @font-face{font-family:'Noto Sans Mongolian';src:url(assets/fonts/NotoSansMongolian-Regular.woff2) format('woff2')}
 @font-face{font-family:'Special Elite';font-display:block;src:url(assets/fonts/special-elite-latin-400-normal.woff2) format('woff2')}
@@ -35,11 +36,18 @@ html.long,html.long body{width:1920px;height:1080px}
 .long #cap:empty{display:none}
 .long #cap{left:50%;right:auto;transform:translateX(-50%);top:946px;height:80px;padding:0 38px;border-radius:26px;background:rgba(24,10,16,.66);box-shadow:0 14px 34px rgba(20,4,8,.35),inset 0 0 0 1.5px rgba(255,226,210,.14);display:flex;align-items:center;justify-content:center}
 .long #cap:empty{display:none}
+/* master look */
+html,body{background:#190B11}
+.long #cap{height:80px;padding:0 38px;border-radius:40px;background:rgba(16,7,10,.7);box-shadow:none;font-size:44px;text-shadow:none}
+#chp{left:64px;top:60px}
+#chp div{gap:14px;color:rgba(255,236,226,.74)}
+#chp i{min-width:0;width:42px;height:42px;border-radius:13px;background:#F15A3A;display:flex;align-items:center;justify-content:center;font-weight:800}
+.crd{right:64px;top:902px;bottom:auto;font-size:20px;font-weight:500;letter-spacing:0;color:rgba(255,236,226,.55)}
 </style></head><body>
 <div id="bg"></div><div id="st"></div><div id="top"><img id="logo" src="../brand/logo/logo-mark-orange.svg"></div><div id="chp"></div><div id="cap"></div>
 <div class="a" style="opacity:0;left:0;top:0">ӨөҮү Аб Abc №1 <b>Өө</b><span style="font-family:'Noto Sans Mongolian'">ᠮᠣᠩᠭᠣᠯ</span><span style="font-family:'Special Elite'">abc</span><span style="font-family:'Old Standard';font-weight:400">abc Абв өү <b>abc Абв өү</b></span><span style="font-family:'Unifraktur';font-weight:700">abc</span><span style="font-family:'World';font-weight:700">오케이 オーケー أوكي ओके โอเค</span></div>
 <script>const ROOT='../';</script><script src="../brand/v8/look.js"></script><script src="long/geo.js"></script><script src="assets/lib/three.bundle.js"></script><script src="gl.js"></script><script src="gl9.js"></script><script src="ger3d.js"></script><script src="horse3d.js"></script><script src="assets/mn-aimags.js"></script><script src="map3d.js"></script><script src="things3d.js"></script>
-<script src="music3d.js"></script><script src="war3d.js"></script><script src="time3d.js"></script><script src="voice3d.js"></script><script src="script3d.js"></script><script src="feast3d.js"></script><script src="govi3d.js"></script><script src="assets/relief.js"></script><script src="earth3d.js"></script><script src="memory3d.js"></script><script src="tech3d.js"></script><script src="egypt3d.js"></script><script src="work3d.js"></script><script src="deep3d.js"></script><script src="space3d.js"></script><script src="life3d.js"></script><script src="drink3d.js"></script><script src="rome3d.js"></script><script src="net3d.js"></script><script src="zone3d.js"></script><script src="film_kit.js"></script>
+<script src="music3d.js"></script><script src="war3d.js"></script><script src="time3d.js"></script><script src="voice3d.js"></script><script src="script3d.js"></script><script src="feast3d.js"></script><script src="govi3d.js"></script><script src="assets/relief.js"></script><script src="earth3d.js"></script><script src="memory3d.js"></script><script src="tech3d.js"></script><script src="egypt3d.js"></script><script src="work3d.js"></script><script src="deep3d.js"></script><script src="space3d.js"></script><script src="life3d.js"></script><script src="drink3d.js"></script><script src="rome3d.js"></script><script src="net3d.js"></script><script src="zone3d.js"></script><script src="film_kit.js"></script><script src="../brand/master/kit9.js"></script>
 <script>
 // ---------- maths ----------
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,x)=>a+(b-a)*x;
@@ -113,37 +121,32 @@ const SEQ=(t,L,x,y,w,max,o={})=>{let i=-1;L.forEach((q,j)=>{if(t>=q[0]-.05)i=j;}
 const BT=(k,w,f,off=-.06,n=0)=>{const t0=(w?W(k,w,n):0)+off,r=(p,m)=>{const v=W(k,p,m||0)-t0;if(m===undefined&&window.BTNEXT&&v<-.05)for(let i=1;i<9;i++){const u=W(k,p,i)-t0;if(u>-.05){if(window.BTLOG)console.log('LATER',k,w,p,v.toFixed(2),'->',u.toFixed(2));return u;}}return v;};return {k,w:w||undefined,n,off,...f(r)};};   // window.BTNEXT=1 in poster.js: r('word') is the first such word inside this beat, not inside the whole scene
 // ---------- timeline ----------
 const W=(k,prefix,n=0)=>{const si=T.scenes.findIndex(s=>s.k===k),a=trig[si].filter(w=>w.w.toLowerCase().startsWith(prefix.toLowerCase()));if(!a.length)console.log('NO WORD',k,prefix);return a.length?a[Math.min(n,a.length-1)].r:0;};
-window.__stingKey=()=>window.STING||(LONG?'':'c0b1');
+window.__stingKey=()=>window.STING||'';
 window.setup=(script,timing)=>{if(window.EPGL)window.EPGL();S=script;T=timing;T.end=T.duration+(T.tail||.8);
   trig=T.scenes.map((sc,i)=>{const e=i+1<T.scenes.length?T.scenes[i+1].start:T.end;return T.words.filter(w=>w.s>=sc.start-.01&&w.s<e).map(w=>({w:w.w,r:w.s-sc.start,s:w.s}));});
   chunks=[];let c=[];T.words.forEach((w,i)=>{c.push(i);const len=c.map(j=>T.words[j].w).join(' ').length,n=T.words[i+1];if(/[.?!:]$/.test(w.w)||(/,$/.test(w.w)&&len>(LONG?30:13))||c.length>=(LONG?10:6)||(n&&len+1+n.w.length>(LONG?62:36))||!n){chunks.push(c);c=[];}});
   for(let i=1;i<chunks.length;i++){const q=chunks[i],pv=chunks[i-1];if(q.length===1&&!/[.?!:,]$/.test(T.words[pv[pv.length-1]].w)&&pv.length>3){q.unshift(pv.pop());}}
-  // beats: {k scene, w word (n-th), off shift, L light {x,y,k}, l(t,d) light layer, c(t,d) content, x exit 'up'|'left'|'zoom'|'down'|'none', xd exit time, nocap, pop/hit/keys/clank/ding: sound times inside the beat}
-  K=window.EP().map(b=>{const sc=T.scenes.find(s=>s.k===b.k),t0=sc.start+(b.w?W(b.k,b.w,b.n||0):0)+(b.off||0);return {x:'up',xd:.3,...b,L:{x:0,y:0,k:1,...(b.L||{})},t:Math.max(0,t0)};}).sort((a,b)=>a.t-b.t);
+  // beats: {k scene, w word (n-th), off shift, g glow {x,y,w,k,v,c} behind the main thing (k:0 = none), l(t,d) full-stage layer under everything (a photo), c(t,d) content,
+  //  x:'none' = leave at once, xd time to fade away, fd time for the layer to dissolve in, nocap, nochap, nologo, cta, mv (a soft slide sound), pop/hit/keys/clank/ding: sound times inside the beat}
+  K=window.EP().map(b=>{const sc=T.scenes.find(s=>s.k===b.k),t0=sc.start+(b.w?W(b.k,b.w,b.n||0):0)+(b.off||0);return {x:'fade',xd:.3,...b,g:{...G9.none,...(b.g||(b.l?{}:G9.type))},t:Math.max(0,t0)};}).sort((a,b)=>a.t-b.t);
   K.forEach((b,i)=>{b.d=(i+1<K.length?K[i+1].t:T.end)-b.t;});
   const all=q=>K.flatMap(b=>(typeof b[q]==='function'?b[q](b.d):b[q]||[]).map(x=>+(b.t+x).toFixed(3))).sort((a,b)=>a-b);
-  window.__mv=K.filter(b=>b.t>.05&&!b.still).map(b=>+b.t.toFixed(3));window.__hits=all('hit');window.__keys=all('keys');window.__clank=all('clank');window.__ding=all('ding');
+  window.__mv=K.filter(b=>b.t>.05&&b.mv).map(b=>+b.t.toFixed(3));window.__hits=all('hit');window.__keys=all('keys');window.__clank=all('clank');window.__ding=all('ding');
   EV.length=0;all('pop').forEach(x=>EV.push(x));};
-// how many moments to draw inside one frame (motion blur): most around every change and every jolt, 0 = a still moment
-window.__fast=t=>{let n=0;K.forEach(b=>{if(b.t>.05&&t>b.t-.04&&t<b.t+(b.fd||.62))n=Math.max(n,t<b.t+.36?10:5);(b.fast||[]).forEach(([a,e])=>{if(t>b.t+a&&t<b.t+e)n=Math.max(n,7);});});(window.__hits||[]).forEach(h=>{if(t>h-.05&&t<h+.3)n=Math.max(n,t<h+.14?9:5);});return n;};
-const ease2=(t,a,d)=>eio((t-a)/d);
-window.render=t=>{GT=t;GL.reset();let i=K.length-1;while(i>0&&t<K[i].t)i--;const b=K[i],pv=i?K[i-1]:null,lt=t-b.t;
-  // light: flows all the time, runs ahead at every change
-  let ph=t;const L={...K[0].L};K.forEach((q,j)=>{if(!j)return;const k=ease2(t,q.t-.12,.85);ph+=2.6*k;if(k>0)for(const z of ['x','y','k'])L[z]=lerp(L[z],q.L[z],k);});
-  let sx=0,sy=0,fl=0;(window.__hits||[]).forEach((h,j)=>{const q=t-h;if(q>0&&q<.8){const e=Math.exp(-7*q);sx+=e*Math.sin(q*48+j)*9;sy+=e*Math.cos(q*41+j)*12;fl+=Math.exp(-9*q);}});
-  const lay=(q,tt,o)=>q&&q.l&&o>.003?`<div class="a" style="inset:0;opacity:${f3(o)}">${q.l(tt,q.d)}</div>`:'';
-  const lk=i?eo(lt/.45):1;
-  document.getElementById('bg').innerHTML=MESHF(ph,L)+(b.nowave?'':WAVEF(ph))+(lk<1?lay(pv,t-pv.t,1-lk):'')+lay(b,lt,lk)+(!LONG&&t>T.end-.6?`<div class="a" style="inset:0;opacity:${f3(eio((t-T.end+.6)/.55))}">${MESHF(0,K[0].L)+WAVEF(0).replace(/w1|w2/g,m=>m+'z')}${K[0].l?K[0].l(0,K[0].d):''}</div>`:'')+(fl>.01?`<div class="a" style="inset:0;opacity:${f3(Math.min(1,fl*.5))};background:radial-gradient(60% 40% at 50% 46%,rgba(255,196,160,.85),rgba(255,120,70,.35) 55%,transparent)"></div>`:'');
-  let h='';
-  if(pv&&lt<pv.xd&&pv.x!=='none'){const e=lt/pv.xd,k=ei(e),m={up:`translateY(${f1(-VH*.47*k)}px)`,down:`translateY(${f1(VH*.57*k)}px)`,left:`translateX(${f1(-(VW+70)*k)}px)`,right:`translateX(${f1((VW+70)*k)}px)`,zoom:`scale(${f3(1+1.5*k)})`}[pv.x];h+=`<div class="a" style="inset:0;transform:${m};transform-origin:50% 46%;opacity:${f3(1-clamp((e-.18)/.5))}">${pv.c(t-pv.t,pv.d)}</div>`;}
+window.__fast=()=>0;   // one moment per frame; also tells engine/events.js that the sound times are known without playing the film
+window.render=t=>{GT=t;GL.reset();let i=K.length-1;while(i>0&&t<K[i].t)i--;const b=K[i],pv=i?K[i-1]:null,lt=t-b.t,$=id=>document.getElementById(id);
+  // the wall and its glow: the glow glides to where the next main thing stands and breathes a little
+  const mix=(a,z,q)=>a.k<.01?{...z,k:z.k*q}:z.k<.01?{...a,k:a.k*(1-q)}:{x:lerp(a.x,z.x,q),y:lerp(a.y,z.y,q),w:lerp(a.w,z.w,q),k:lerp(a.k,z.k,q)*(1-(Math.hypot(a.x-z.x,a.y-z.y)>260?.6:0)*Math.sin(Math.PI*q)),v:lerp(a.v,z.v,q),c:q<.5?a.c:z.c};   // a glow that travels far dims on the way, so it never burns behind the words
+  const g=pv?mix(pv.g,b.g,eio(lt/1.1)):b.g,lk=pv?eio(lt/(b.fd??.6)):1,lay=(z,tt,o)=>z&&z.l&&o>.003?`<div class="a" style="inset:0;opacity:${f3(o)}">${z.l(tt,z.d)}</div>`:'';
+  $('bg').innerHTML=BG9({...g,x:g.x+14*Math.sin(t*.23),y:g.y+10*Math.cos(t*.19)})+(lk<1?lay(pv,t-pv.t,b.l?1:1-lk):'')+lay(b,lt,lk);
+  // the beat before fades away as it stood; the new one arrives with its own moves
+  let h='';if(pv&&lt<pv.xd&&pv.x!=='none'){const e=lt/pv.xd;h+=`<div class="a" style="inset:0;opacity:${f3(1-eo(e))};transform:translateY(${f1(-14*eio(e))}px)">${pv.c(pv.d,pv.d)}</div>`;}
   h+=b.c(lt,b.d);
-  const st=document.getElementById('st');st.style.transform=`translate(${f1(sx)}px,${f1(sy)}px)`;st.innerHTML=h;GL.flush(st);
-  const ct=K.find(x=>x.cta),ck=ct?spr(t-ct.t-.1,.7,8):0;
-  const lg=document.getElementById('logo');lg.style.transform=`translateX(-50%)`;lg.style.opacity=b.nologo?f3(1-clamp(lt/.2)):pv&&pv.nologo?f3(clamp(lt/.3)):1;
-  if(LONG){const C=T.chapters||[],ci=C.reduce((a,c,j)=>t>=c.start-.05?j:a,0),q=C[ci]?t-C[ci].start:0,on=ci>0&&!b.nochap;document.getElementById('chp').innerHTML=on?`<div style="opacity:${f3(eo(q/.4))};transform:translateX(${f1((1-eo(q/.5))*-60)}px)"><i>${ci}</i>${C[ci].title}</div>`:'';}
+  const st=$('st');st.innerHTML=h;GL.flush(st);
+  const lg=$('logo');lg.style.opacity=b.nologo?f3(1-clamp(lt/.25)):pv&&pv.nologo?f3(clamp(lt/.4)):1;
+  if(LONG){const C=T.chapters||[],ci=C.reduce((a,c,j)=>t>=c.start-.05?j:a,0),q=C[ci]?t-C[ci].start:0,on=ci>0&&!b.nochap;$('chp').innerHTML=on?`<div style="opacity:${f3(eo(q/.5))};transform:translateX(${f1((1-eo(q/.6))*-24)}px)"><i>${ci}</i>${C[ci].title}</div>`:'';}
   // captions: waiting words are pale, spoken words are solid
-  let cx='',co=1;const nx=K[i+1];if(b.nocap)co=0;
-  if(co){const q=chunks.find((c,j)=>{const a=T.words[c[0]].s-.05,e=j+1<chunks.length?T.words[chunks[j+1][0]].s-.05:T.end;return t>=a&&t<e;});if(q){const a=Math.min(t-(T.words[q[0]].s-.05),pv&&pv.nocap?lt:9);cx=`<div style="opacity:${f3(eo(a/.16))};transform:translateY(${f1((1-eo(a/.24))*22)}px)">`+q.map(j=>`<span class="${t>=T.words[j].s-.04?'on':''}">${T.words[j].w}</span>`).join(' ')+'</div>';}}
-  document.getElementById('cap').innerHTML=cx;
+  let cx='';if(!b.nocap){const q=chunks.find((c,j)=>{const a=T.words[c[0]].s-.05,e=j+1<chunks.length?T.words[chunks[j+1][0]].s-.05:T.end;return t>=a&&t<e;});if(q){const a=Math.min(t-(T.words[q[0]].s-.05),pv&&pv.nocap?lt:9);cx=`<div style="opacity:${f3(eo(a/.2))}">`+q.map(j=>`<span class="${t>=T.words[j].s-.04?'on':''}">${T.words[j].w}</span>`).join(' ')+'</div>';}}
+  $('cap').innerHTML=cx;
 };
 </script></body></html>

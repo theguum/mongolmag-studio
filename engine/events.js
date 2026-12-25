@@ -5,10 +5,11 @@ const args = process.argv.slice(2), ep = path.resolve(args[0]), long = args.incl
 const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
 (async () => {
   const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json'))), timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
+  const V9 = script.engine === 'v9', V8 = script.engine === 'v8' || V9;   // v9 = the master look: engine/poster9.html, otherwise handled like v8
   timing.tail = tail;
-  const b = await chromium.launch(script.engine === 'v8' ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] } : {}); const p = await b.newPage({ viewport: long ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, long && script.engine !== 'v8' ? 'long/long.html' : script.engine === 'v8' ? 'poster.html' : script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html') + (long && script.engine === 'v8' ? '?long' : ''));
-  const sc = path.join(ep, script.engine === 'v8' ? 'poster.js' : script.engine === 'v7' ? 'plate.js' : 'scenes.js'); if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });
+  const b = await chromium.launch(V8 ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] } : {}); const p = await b.newPage({ viewport: long ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
+  await p.goto('file://' + path.join(__dirname, long && !V8 ? 'long/long.html' : V9 ? 'poster9.html' : V8 ? 'poster.html' : script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html') + (long && V8 ? '?long' : ''));
+  const sc = path.join(ep, V8 ? 'poster.js' : script.engine === 'v7' ? 'plate.js' : 'scenes.js'); if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });
   await p.evaluate(() => Promise.resolve(window.EPWAIT).then(() => 0));   // photos used as 3D textures
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   const end = timing.duration + tail, fps = 30;

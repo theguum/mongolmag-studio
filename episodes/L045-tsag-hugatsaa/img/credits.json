@@ -1,0 +1,115 @@
+[
+ {
+  "key": "stars",
+  "file": "../L020-mongol-ger/img/thumb-night-ger.jpg",
+  "subject": "Гэрийн дээгүүр одод эргэх тэнгэр",
+  "beat": "c1b0",
+  "credit_line": "Зураг: Sergio Tittarini · CC BY 2.0",
+  "author": "Sergio Tittarini",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "episodes/L020-mongol-ger/img/credits.json"
+ },
+ {
+  "key": "toono",
+  "file": "img/toono.jpg",
+  "subject": "Монгол гэрийн тооно, дотроос (2023)",
+  "beat": "c1b1",
+  "credit_line": "Зураг: Orgio89 · CC0 1.0",
+  "author": "Orgio89",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "commons_title": "File:20230626 18 Mongolian yurt roof section.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:20230626_18_Mongolian_yurt_roof_section.jpg"
+ },
+ {
+  "key": "atom",
+  "file": "img/atom-clock.jpg",
+  "subject": "NIST-F2 цезийн атомын цаг, АНУ (2014)",
+  "beat": "c2b1",
+  "credit_line": "Зураг: NIST · нийтийн өмч",
+  "author": "NIST",
+  "license": "нийтийн өмч (АНУ-ын засгийн газрын бүтээл)",
+  "commons_title": "File:NIST-F2 cesium fountain atomic clock.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:NIST-F2_cesium_fountain_atomic_clock.jpg"
+ },
+ {
+  "key": "newton",
+  "file": "img/newton.jpg",
+  "subject": "Исаак Ньютон, Годфри Неллерийн зураг (1689)",
+  "beat": "c3b0",
+  "credit_line": "Зураг: Godfrey Kneller · нийтийн өмч",
+  "author": "Godfrey Kneller",
+  "license": "нийтийн өмч",
+  "commons_title": "File:Portrait of Sir Isaac Newton, 1689.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg"
+ },
+ {
+  "key": "einstein",
+  "file": "img/einstein.jpg",
+  "subject": "Альберт Эйнштейн, Берн (1904–1905)",
+  "beat": "c3b1",
+  "credit_line": "Зураг: Lucien Chavan · нийтийн өмч",
+  "author": "Lucien Chavan",
+  "license": "нийтийн өмч",
+  "commons_title": "File:Einstein patentoffice.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Einstein_patentoffice.jpg"
+ },
+ {
+  "key": "gps",
+  "file": "img/gps.jpg",
+  "subject": "GPS Block IIF хиймэл дагуул (зураачийн дүрслэл)",
+  "beat": "c4b0",
+  "credit_line": "Зураг: NASA · нийтийн өмч",
+  "author": "NASA",
+  "license": "нийтийн өмч",
+  "commons_title": "File:GPS Satellite NASA art-iif.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GPS_Satellite_NASA_art-iif.jpg"
+ },
+ {
+  "key": "iss",
+  "file": "img/iss.jpg",
+  "subject": "Олон улсын сансрын станц (2010)",
+  "beat": "c4b2",
+  "credit_line": "Зураг: NASA · нийтийн өмч",
+  "author": "NASA",
+  "license": "нийтийн өмч",
+  "commons_title": "File:International Space Station after undocking of STS-132.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:International_Space_Station_after_undocking_of_STS-132.jpg"
+ },
+ {
+  "key": "sun",
+  "file": "img/sun.jpg",
+  "subject": "Нар, 304 ангстрем (2010)",
+  "beat": "c5b0",
+  "credit_line": "Зураг: NASA/SDO · нийтийн өмч",
+  "author": "NASA/SDO",
+  "license": "нийтийн өмч",
+  "commons_title": "File:The Sun by the Atmospheric Imaging Assembly of NASA's Solar Dynamics Observatory - 20100819.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA's_Solar_Dynamics_Observatory_-_20100819.jpg"
+ },
+ {
+  "key": "andromeda",
+  "file": "img/andromeda.jpg",
+  "subject": "Андромедын галактик (M31)",
+  "beat": "c5b1",
+  "credit_line": "Зураг: Adam Evans · CC BY 2.0",
+  "author": "Adam Evans",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "commons_title": "File:Andromeda Galaxy (with h-alpha).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Andromeda_Galaxy_(with_h-alpha).jpg"
+ },
+ {
+  "key": "egg",
+  "file": "img/egg.jpg",
+  "subject": "Хагарсан өндөг",
+  "beat": "c6b0",
+  "credit_line": "Зураг: UnknownNet Photography · CC BY-SA 2.0",
+  "author": "UnknownNet Photography",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "commons_title": "File:Day 017 - Photo365 - Eggs (16299675421).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Day_017_-_Photo365_-_Eggs_(16299675421).jpg"
+ }
+]

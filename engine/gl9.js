@@ -5,10 +5,12 @@
    - every frame is the average of N slightly different renders: soft shadow edges, smooth outlines (window.GLN, default 16)
    - lacquer is toned down to satin when an object is registered, so the old objects lose their toy shine (userData.keep = leave as is)
    Extra: G.wall(z|false, darkness) · G.light({az,el,soft,key,sky,env,exp}) · G.put(name,{fl:true|dy}) · MAT9.* materials
+   Hold frames: a layer in which nothing changed since it was drawn (same places, turns, hands, light) is shown again without drawing it anew;
+   a film where the object stands still costs one render, not one per frame. userData.dyn=true on an object = always draw. window.GLHOLD=false switches it off.
    Everything is still a pure function of the time: the same sample pattern in every frame, so nothing flickers. */
 (()=>{
  const T=THREE,W=typeof VW>'u'?1080:VW,H=typeof VH>'u'?1920:VH,D=3000,rad=Math.PI/180;
- let R,cam,sc,key,sky,rtA,rtS,qsc,qcam,mAdd,mOut,wall,floor,ready=false,q=[];const pool=[],O={};
+ let R,cam,sc,key,sky,rtA,rtS,qsc,qcam,mAdd,mOut,wall,floor,ready=false,q=[],fno=0;const kept=[],O={};   // kept = drawn layers {s what was in it, c canvas, f frame it was last shown in}
  // the brand light: from the upper left, in front. az = degrees to the left (-) of the camera, el = height, soft = size of the lamp in degrees
  const BRAND={az:-40,el:44,soft:5,key:3.8,sky:.8,env:.42,ks:.82,ss:.6,exp:1,dark:.62,gap:40};let L={...BRAND},wz=null,won=true,fon=false;
  const hal=(i,b)=>{let f=1,x=0;while(i>0){f/=b;x+=f*(i%b);i=Math.floor(i/b);}return x;};
@@ -42,10 +44,20 @@
    if(p.fl!==undefined&&p.fl!==false){o.updateMatrixWorld(true);const b=o.userData._bb;floor.position.set((b.min.x+b.max.x)/2,b.min.y+(p.fl===true?0:p.fl),(b.min.z+b.max.z)/2).applyMatrix4(o.matrixWorld);floor.quaternion.copy(o.quaternion).multiply(QX);floor.visible=true;fon=true;}return o;},
   get env(){return sc.environment;},env0:i=>{sc.environmentIntensity=i*L.env;},spin:(y,x=0)=>{sc.environmentRotation.set(x,y,0);},
   wall:(z,dark)=>{if(z===false)won=false;else{won=true;wz=z??null;if(dark!==undefined)L.dark=dark;}},light:o=>{Object.assign(L,o);sc.environmentIntensity=L.env;}};
- const flush=root=>{const E=root.querySelectorAll('[data-gl]');if(!E.length)return;init();const N=window.GLN||16,V=T.Vector3;
+ // everything that decides how a layer looks, as one string: the light, the wall and the floor, every visible part's place, colour and picture
+ const sigOf=N=>{const a=[N,JSON.stringify(L),wz,won,fon,sc.environmentRotation.x,sc.environmentRotation.y,sc.environmentIntensity];let dyn=false;
+  for(const n in O){const o=O[n];if(!o.visible)continue;a.push(n);if(o.userData.dyn)dyn=true;o.traverseVisible(m=>{const e=m.matrixWorld.elements;for(let i=0;i<16;i++)a.push(Math.round(e[i]*1e3));
+   if(m.isMesh)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(!x)return;a.push(Math.round((x.opacity??1)*1e3));if(x.color)a.push(x.color.getHex());if(x.emissive)a.push(x.emissive.getHex(),x.emissiveIntensity);if(x.map)a.push(x.map.version);});});}
+  return dyn?null:a.join(',');};
+ // a canvas no kept layer needs: the one shown longest ago, never one that is on the stage in this frame
+ const spare=()=>{let j=-1;if(kept.length>=4)kept.forEach((z,i)=>{if(z.f!==fno&&(j<0||z.f<kept[j].f))j=i;});if(j>=0)return kept.splice(j,1)[0].c;
+  const c=document.createElement('canvas');c.width=W;c.height=H;c.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px';return c;};
+ const flush=root=>{const E=root.querySelectorAll('[data-gl]');if(!E.length)return;init();fno++;const N=window.GLN||16,V=T.Vector3;
   E.forEach((e,i)=>{const t0=performance.now();Object.values(O).forEach(o=>{o.visible=false;});L={...BRAND};wz=null;won=true;fon=false;floor.visible=false;sc.environmentRotation.set(0,0,0);sc.environmentIntensity=L.env;q[+e.dataset.gl](G);
    const box=new T.Box3(),b1=new T.Box3();Object.values(O).forEach(o=>{if(!o.visible)return;o.updateMatrixWorld(true);box.union(b1.copy(o.userData._bb).applyMatrix4(o.matrixWorld));});
-   let c=pool[i];if(!c){c=pool[i]=document.createElement('canvas');c.width=W;c.height=H;c.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px';}const x=c.getContext('2d');x.clearRect(0,0,W,H);e.append(c);if(box.isEmpty())return;
+   const sg=window.GLHOLD===false?null:sigOf(N),old=sg&&kept.find(z=>z.s===sg);
+   if(old){if(old.f===fno){const c2=spare(),x2=c2.getContext('2d');x2.clearRect(0,0,W,H);x2.drawImage(old.c,0,0);kept.push({s:null,c:c2,f:fno});e.append(c2);}else{old.f=fno;e.append(old.c);}if(window.GLT)console.log('GL9 layer',i,'held');return;}
+   const c=spare(),x=c.getContext('2d');x.clearRect(0,0,W,H);kept.push({s:sg,c,f:fno});e.append(c);if(box.isEmpty())return;
    const ctr=box.getCenter(new V()),br=box.getSize(new V()).length()/2;
    wall.visible=won&&!(fon&&wz===null);wall.position.set(0,0,wz??(box.min.z-L.gap));wall.material.opacity=floor.material.opacity=L.dark;
    const fit=(l,ext)=>{const s=l.shadow.camera;s.left=-ext;s.right=ext;s.top=ext;s.bottom=-ext;s.near=10;s.far=br*8+4000;s.updateProjectionMatrix();l.target.position.copy(ctr);l.target.updateMatrixWorld();};

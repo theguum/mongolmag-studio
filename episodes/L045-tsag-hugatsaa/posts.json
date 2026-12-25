@@ -1,0 +1,25 @@
+{
+ "dueAt": "товлоогүй",
+ "youtube": {
+  "type": "regularVideo",
+  "title": "Цаг хугацаа үнэхээр байдаг уу?",
+  "categoryId": "27",
+  "privacy": "public",
+  "madeForKids": false,
+  "isAiGenerated": true,
+  "text": "Таны толгой хөлөөсөө хурдан хөгширдөг. Энэ бол онигоо биш, 2010 онд хэмжсэн баримт. Тэгвэл цаг хугацаа гэж яг юу вэ? Нарны цаг болдог Монгол гэрээс атомын цаг, Эйнштейн, таны утасны GPS, тэгээд «цаг хугацаа огт байхгүй» тэгшитгэл хүртэл гурван минутад.\n\n0:00 Эхлэл\n0:15 Анхны цаг бол тэнгэр\n0:32 Секунд гэж юу вэ?\n0:52 Хүн бүрийн цаг өөр\n1:17 Таны утас үүнийг мэднэ\n1:45 Нийтийн «одоо» гэж байхгүй\n1:59 Яагаад ганц тийш урсдаг вэ?\n2:16 Тэгээд байдаг юм уу?\n2:36 Нэг зүйл тодорхой\n\nЭх сурвалж: Chou, Hume, Rosenband, Wineland, Optical Clocks and Relativity, Science 329 (2010), NIST (33 см) · BIPM, SI Brochure (секунд = цезий-133-ын 9 192 631 770 үе) · NIST: NIST-F2 цаг, 300 сая жилд 1 секунд (2014) · Newton, Principia (1687) · Einstein (1905, 1915) · Hafele, Keating, Science 177 (1972): −59 нс, +273 нс · N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003): өдөрт +38 мкс, ≈10 км · NASA (нарны гэрэл 8 мин 20 с, Андромеда ≈2,5 сая гэрлийн жил) · Eddington, The Nature of the Physical World (1928) · DeWitt, Quantum Theory of Gravity I, Physical Review 160 (1967) · C. Rovelli, The Order of Time (2018) · L. Smolin, Time Reborn (2013)\nТэмдэглэл: Дэлгэц дээрх хоёр цагийн зөрүүг томруулж үзүүлсэн. Бодит зөрүү маш бага: 33 см өндөрт байгаа цаг 79 жилийн турш ердөө 90 орчим наносекундээр түрүүлнэ. Сансрын станцын тоо (жилд ≈0,01 секунд) бол бидний тооцоо: хурд 7,66 км/с, өндөр 400 км. Онгоцтой туршилтыг 1971 онд хийж, үр дүнг 1972 онд хэвлэсэн.\n\nЗургийн эх сурвалж (Wikimedia Commons): Одот тэнгэр ба гэр: Sergio Tittarini, CC BY 2.0 · Андромеда: Adam Evans, CC BY 2.0 https://commons.wikimedia.org/?curid=12654493 · Хагарсан өндөг: UnknownNet Photography, CC BY-SA 2.0 https://commons.wikimedia.org/?curid=87527545 · Тооно: Orgio89, CC0 https://commons.wikimedia.org/?curid=134266370 · Атомын цаг NIST-F2: NIST · Ньютон: Godfrey Kneller, 1689 · Эйнштейн: Lucien Chavan, 1904 · GPS хиймэл дагуул, сансрын станц: NASA · Нар: NASA/SDO (сүүлийн тав нь нийтийн өмч). Зургуудыг тайрсан.\n\nТаны бодлоор цаг хугацаа үнэхээр байдаг уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #цаг #физик",
+  "tags": "mongolmag, монгол, цаг хугацаа, физик, эйнштейн, харьцангуйн онол, атомын цаг, gps, энтропи, орчлон, сонирхолтой баримт, time",
+  "file": "youtube-final.mp4",
+  "thumbnail": "thumbnail.png"
+ },
+ "facebook_link": {
+  "type": "post",
+  "dueAt": "товлоогүй",
+  "text": "Таны толгой хөлөөсөө хурдан хөгширдөг. Онигоо биш, хэмжсэн баримт.\n\nТэгвэл цаг хугацаа гэж үнэхээр байдаг юм уу? 👇\n\n▶️ YouTube: {YOUTUBE_LINK}\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\n#mongolmag #цаг #физик",
+  "linkAttachment": {
+   "url": "{YOUTUBE_LINK}"
+  },
+  "rule": "ХЭРЭГЛЭГЧ 12/17: FB-д бүтэн видео БИШ, зөвхөн YouTube линк"
+ },
+ "look": "эх загвар (v9)"
+}

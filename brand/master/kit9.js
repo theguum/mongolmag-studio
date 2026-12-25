@@ -45,3 +45,53 @@ const SUNDIAL9=T=>{const g=new T.Group(),K=o=>{const m=new T.MeshPhysicalMateria
  const L=178,Hh=L*Math.tan(LAT),s=new T.Shape();s.moveTo(0,0);s.lineTo(L,0);s.lineTo(L,Hh*.2);s.quadraticCurveTo(L*.84,Hh*.56,L*.985,Hh);s.lineTo(0,0);
  const gm=new T.Mesh(new T.ExtrudeGeometry(s,{depth:14,bevelEnabled:true,bevelThickness:1.8,bevelSize:1.8,bevelSegments:3,curveSegments:24}),K({color:0xc09450,metalness:1,roughness:.34}));
  gm.rotation.y=Math.PI/2;gm.position.set(-7,43.3,FZ);g.add(gm);return g;};
+
+// ================= film helpers (engine/poster9.html, "engine":"v9" in script.json) =================
+// where the glow stands for each kind of frame; none = the bare wall (under a photo)
+const G9={none:{x:960,y:620,w:1500,k:0,v:.5},obj:{x:1340,y:520,w:1500,k:1,v:.5},type:{x:960,y:1180,w:1700,k:.9,v:.3},data:{x:1400,y:560,w:1300,k:.8,v:.5},card:{x:1380,y:540,w:1300,k:.7,v:.5},mid:{x:960,y:560,w:1500,k:1,v:.5}};
+// --- motion: calm. Letters arrive as one soft wave and leave together ---
+const SOFT9=(t,at=0,st=.013)=>i=>{const a=t-at-i*st,k=eo(a/.6);return {y:(1-k)*.2,o:clamp(a/.34),b:(1-k)*.03};};
+const GONE9=(t,at=0)=>()=>{const a=Math.max(0,t-at),k=ei(a/.26);return {y:-k*.1,o:1-clamp(a/.22),b:k*.02};};
+const _sm9=(s,x,y,fs,c,a,ctr)=>s?`<div class="a${ctr?'':' n'}" style="${ctr?'left:0;right:0;text-align:center':`left:${x}px`};top:${f1(y+(1-eo(a/.5))*16)}px;font-size:${fs}px;font-weight:600;letter-spacing:-.02em;color:${c};opacity:${f3(clamp(a/.35))}">${s}</div>`:'';
+const _pick9=(t,S)=>{let i=-1;S.forEach((q,j)=>{if(t>=q[0])i=j;});return i;},_eq9=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// any block arrives: fades in and rises a little. h = html with stage coordinates
+const IN9=(t,at,h,o={})=>{const a=t-at,d=o.d??.6;if(a<=0)return '';return a>=d?h:`<div class="a" style="inset:0;opacity:${f3(clamp(a/(d*.55)))};transform:translateY(${f1((1-eo(a/d))*(o.dy??34))}px)">${h}</div>`;};
+// words from the left margin: a small line, then one to three big lines. S=[[time, small, line | [lines]], …]: a later entry takes the place of the one before it.
+// o: x left edge (112), w widest line (860), fs biggest size (160), cy middle of the block (500), sf small size (40)
+const HEAD9=(t,S,o={})=>{const x=o.x??112,w=o.w??860,max=o.fs??160,cy=o.cy??500,sf=o.sf??40,i=_pick9(t,S);if(i<0)return '';
+ const lay=q=>{const ls=[].concat(q[2]),fs=Math.min(...ls.map(s=>FITW(s,w,max))),top=q[1]?sf+12:0,y=cy-(top+ls.length*fs*1.05)/2;return {ls,fs,y,by:y+top};};
+ const q=S[i],A=lay(q),a=t-q[0],p=i?S[i-1]:null,B=p&&lay(p),sb=p&&_eq9(p[2],q[2]),ss=p&&p[1]===q[1]&&Math.abs(B.y-A.y)<1,d=p?.14:0;let h='';
+ if(p&&a<.3){if(!ss&&p[1])h+=`<div class="a" style="inset:0;opacity:${f3(1-clamp(a/.2))}">${_sm9(p[1],x,B.y,sf,PEACH,9)}</div>`;if(!sb)h+=B.ls.map((s,n)=>BL(s,x-6,B.by+n*B.fs*1.05,B.fs,{f:GONE9(a)})).join('');}
+ return h+_sm9(q[1],x,A.y,sf,PEACH,ss?9:a-d)+A.ls.map((s,n)=>BL(s,x-6,A.by+n*A.fs*1.05,A.fs,sb?{}:{f:SOFT9(a,d+.08+n*.1)})).join('');};
+// words alone in the middle: S=[[time, small, line | [lines], line under], …]. o: w (1560), fs (200), cy (474), sf (44)
+const TYPE9=(t,S,o={})=>{const w=o.w??1560,max=o.fs??200,cy=o.cy??474,sf=o.sf??44,i=_pick9(t,S);if(i<0)return '';
+ const lay=q=>{const ls=[].concat(q[2]),fs=Math.min(...ls.map(s=>FITW(s,w,max))),top=q[1]?sf+12:0,H=top+ls.length*fs*1.05+(q[3]?38+sf:0),y=cy-H/2;return {ls,fs,y,by:y+top,sy:y+top+ls.length*fs*1.05+38};};
+ const q=S[i],A=lay(q),a=t-q[0],p=i?S[i-1]:null,B=p&&lay(p),sb=p&&_eq9(p[2],q[2])&&Math.abs(B.by-A.by)<1,k1=sb&&p[1]===q[1],k3=sb&&p[3]===q[3],d=p?.14:0;let h='';
+ if(p&&a<.3){h+=`<div class="a" style="inset:0;opacity:${f3(1-clamp(a/.2))}">${k1?'':_sm9(p[1],0,B.y,sf,PEACH,9,1)}${k3?'':_sm9(p[3],0,B.sy,sf,DIM,9,1)}</div>`;if(!sb)h+=B.ls.map((s,n)=>BC(s,B.by+n*B.fs*1.05,B.fs,{f:GONE9(a)})).join('');}
+ return h+_sm9(q[1],0,A.y,sf,PEACH,k1?9:a-d,1)+A.ls.map((s,n)=>BC(s,A.by+n*A.fs*1.05,A.fs,sb?{}:{f:SOFT9(a,d+.08+n*.1)})).join('')+_sm9(q[3],0,A.sy,sf,DIM,k3?9:a-d-(sb?0:.5),1);};
+// a real photo over the whole stage, slowly coming closer; dark on the side where the words stand, under the logo and under the captions.
+// o: at 'x% y%' the part to keep, side 'l' | 'r' | '' where the words are, z0 zs zoom, po centre of the zoom, dk darkness of the side, wd how far it reaches (1 = 64 % of the stage), fx css filter
+const SHADE9=(sd='l',dk=.9,wd=1)=>`<div class="a" style="inset:0;background:${sd?`linear-gradient(${sd==='l'?90:270}deg,rgba(13,6,9,${dk}) 0%,rgba(13,6,9,${f3(dk*.71)}) ${f1(32*wd)}%,rgba(13,6,9,0) ${f1(64*wd)}%),`:''}linear-gradient(180deg,rgba(13,6,9,.62) 0,rgba(13,6,9,0) 20%),linear-gradient(0deg,rgba(13,6,9,.9) 0,rgba(13,6,9,0) 30%)"></div>`;
+const PHOTO9=(src,t,o={})=>`<div class="a" style="inset:0;overflow:hidden;background:#0d0609"><img src="${PIC(src)}" class="a" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${o.at||'50% 50%'};transform:scale(${f3((o.z0??1.02)+(o.zs??.007)*t)});transform-origin:${o.po||'62% 50%'};${o.fx?`filter:${o.fx};`:''}"></div>`+SHADE9(o.side??'l',o.dk??.9,o.wd??1);
+// a photo as a card on the wall (portraits, small pictures): the brand shadow falls down-right. o: at time, pos object-position, po zoom centre, r radius
+const PCARD9=(src,x,y,w,h,t,o={})=>{const a=t-(o.at||0);if(a<=0)return '';const k=eo(a/.7);return `<div class="a" style="left:${x}px;top:${f1(y+(1-k)*40)}px;width:${w}px;height:${h}px;border-radius:${o.r??40}px;overflow:hidden;background:#120709;opacity:${f3(clamp(a/.4))};${SHD}"><img src="${PIC(src)}" class="a" style="left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:${o.pos||'50% 50%'};transform:scale(${f3(1.02+.006*a)});transform-origin:${o.po||'50% 40%'}"></div>`;};
+// a 3D object: it is drawn once and held; it arrives as a picture (fades in, rises a little). fn(G) places it, o: at, ox oy centre of the move in %
+const OBJ9=(t,fn,o={})=>{const a=t-(o.at||0);if(a<=0)return '';const k=eo(a/.8);return GLS(fn,a>=.8?'':`opacity:${f3(clamp(a/.45))};transform:translateY(${f1((1-k)*30)}px) scale(${f3(.975+.025*k)});transform-origin:${o.ox??70}% ${o.oy??50}%`);};
+// pieces for the data cards
+const LBL9=(s,op=.62)=>`<div style="font-size:32px;font-weight:600;letter-spacing:-.02em;opacity:${op};margin-bottom:20px">${s}</div>`;
+const NUM9=(a,b,hot,fs=84)=>`<div style="font-size:${fs}px;font-weight:800;letter-spacing:-.05em;line-height:1;display:flex;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap">${a}${b?`<span style="margin-left:${a?10:0}px;padding:6px 14px 8px;border-radius:20px;${hot?`background:${ORG};color:#fff`:'background:rgba(34,18,26,.08)'}">${b}</span>`:''}</div>`;
+// a round-ended button
+const PILL9=(s,o={})=>{const h=o.h??150;return `<div style="height:${h}px;min-width:${o.mw??0}px;padding:0 ${f1(h*.44)}px;border-radius:${h/2}px;background:${o.bg??PAPER};color:${o.c??PLUM};display:flex;align-items:center;justify-content:center;gap:${f1(h*.15)}px;font-size:${o.fs??64}px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;${SHD}transform:scale(${f3(o.s??1)})">${s}</div>`;};
+const THUMB9='<svg width=".95em" height=".95em" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10h4v11H2zM8 21V10l5-8c1.6 0 2.6 1.3 2.2 2.9L14 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8C19.8 20.4 19 21 18 21z"/></svg>';
+// «Лайк дараад, манай сувгийг дагаарай»: two buttons, each pressed when its word is spoken
+const LIKE9=(k,o={})=>BT(k,0,r=>{const a=r(o.w1||'лайк'),b=r(o.w2||'дагаарай'),pr=(t,at)=>1-.07*bump(t,at,.28),row=(t,d,h)=>`<div style="opacity:${f3(clamp((t-d)/.3))};transform:translateY(${f1((1-eo((t-d)/.6))*30)}px)">${h}</div>`;
+ return {nochap:true,g:G9.mid,keys:[a+.06,b+.06],c:t=>{const on1=t>a+.1,on2=t>b+.1;return `<div class="a" style="left:0;right:0;top:455px;display:flex;justify-content:center;gap:48px">`
+  +row(t,0,PILL9(THUMB9+'Лайк',{bg:on1?ORG:PAPER,c:on1?'#fff':PLUM,s:pr(t,a),mw:430}))+row(t,.12,PILL9(on2?'Дагалаа':'+ Дагах',{bg:on2?ORG:PAPER,c:on2?'#fff':PLUM,s:pr(t,b),mw:430}))+'</div>'+_sm9('@mongolmag',0,664,40,DIM,t-.3,1);}};});
+// the logo between the hook and chapter 1 (also set window.STING='<scene>' for its sound)
+const STING9=k=>({k,nocap:true,nologo:true,nochap:true,g:{...G9.mid,y:600,w:1700},c:t=>`<img src="../brand/logo/logo-mark-orange.svg" class="a" style="left:960px;top:262px;height:300px;transform:translateX(-50%) scale(${f3(.94+.06*eo(t/.9)+.004*t)});opacity:${f3(clamp(t/.45))}">`+BC('Өдөр бүр нэг шинэ мэдлэг',640,84,{f:SOFT9(t,.55,.012)})});
+// the last beat of every long film: «Дагаарай», the button, then two empty cards where YouTube puts its end-screen videos (740×416 at x 560 and 1360, top 560)
+const END9=(k,word='биднийг',w2='дагаарай')=>BT(k,word,r=>({cta:true,nocap:true,nochap:true,nologo:true,g:{x:960,y:380,w:1500,k:.9,v:.5},pop:[2.9,3.2],keys:[r(w2)+.3],c:t=>{const on=t>r(w2)+.35,z=eio((t-2.2)/1.1),
+ card=(x,at,s)=>{const a=t-at;if(a<=0)return '';const q=eo(a/.7),op=f3(clamp(a/.35));return `<div class="a" style="left:${x-370}px;top:${f1(560+(1-q)*40)}px;width:740px;height:416px;border-radius:40px;background:#2B161D;opacity:${op};${SHD}"></div><div class="a" style="left:${x-370}px;width:740px;top:${f1(496+(1-q)*40)}px;text-align:center;font-size:34px;font-weight:600;letter-spacing:-.02em;color:${PEACH};opacity:${op}">${s}</div>`;};
+ return `<img src="../brand/logo/logo-mark-orange.svg" class="a" style="left:960px;top:${f1(lerp(120,36,z))}px;height:${f1(lerp(200,92,z))}px;transform:translateX(-50%);opacity:${f3(clamp(t/.3))}">`+BC('Дагаарай',lerp(390,164,z),Math.round(lerp(230,150,z)),{f:SOFT9(t,.1,.02)})
+  +(z<1?`<div class="a" style="left:0;right:0;top:690px;display:flex;justify-content:center;opacity:${f3((1-z)*clamp((t-.5)/.3))}">${PILL9(on?'Дагалаа':'+ Дагах',{bg:on?ORG:PAPER,c:on?'#fff':PLUM,s:1-.07*bump(t,r(w2)+.25,.28),h:130,fs:58,mw:400})}</div>`:'')
+  +`<div class="a" style="left:0;right:0;top:${f1(lerp(880,346,z))}px;text-align:center;font-size:38px;font-weight:600;letter-spacing:-.02em;color:${DIM};opacity:${f3(clamp((t-.7)/.4))}">@mongolmag · Өдөр бүр нэг шинэ мэдлэг</div>`+card(560,2.9,'Үзээд үзээрэй')+card(1360,3.2,'Үргэлжлүүлэн үзээрэй');}}));
