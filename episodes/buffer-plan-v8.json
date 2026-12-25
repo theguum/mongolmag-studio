@@ -155,17 +155,17 @@
    "handed": "2026-12-25 08:37 UB (видео, нүүр зураг)"
   },
   {
-   "episode": "L021-hoomii",
-   "hand": "13 Хөөмий",
-   "dueAt": "2026-12-26T21:00:00+08:00",
-   "by": "user, YouTube Studio"
-  },
-  {
    "episode": "L026-mongol-bichig",
    "hand": "14 Монгол бичиг",
-   "dueAt": "2026-12-27T21:00:00+08:00",
+   "dueAt": "2026-12-26T21:00:00+08:00",
    "by": "user, YouTube Studio",
    "handed": "2026-12-25 09:46 UB (видео, нүүр зураг)"
+  },
+  {
+   "episode": "L021-hoomii",
+   "hand": "13 Хөөмий",
+   "dueAt": "2026-12-27T21:00:00+08:00",
+   "by": "user, YouTube Studio"
   },
   {
    "episode": "L033-delkhii-zogsvol",
