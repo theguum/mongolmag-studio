@@ -1,7 +1,14 @@
 {
- "takenAt": "2026-12-25T21:24+08:00",
+ "takenAt": "2026-12-25T21:30+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
+  {
+   "id": "7qjB9L_fiVM",
+   "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
+   "views": 0,
+   "views_text": "0",
+   "ago": "35s ago"
+  },
   {
    "id": "o27wlzX2_CY",
    "title": "Бямбын Ринчен: Сталины хөшөө байсан газарт яагаад түүний хөшөөг босгосон бэ? | Намтар №2",
@@ -182,8 +189,8 @@
   {
    "id": "-zzzGdMgtUc",
    "title": "Далай яагаад давстай вэ? 🌊",
-   "views": 67,
-   "views_text": "67 views"
+   "views": 69,
+   "views_text": "69 views"
   },
   {
    "id": "oHpd70lz6OY",
