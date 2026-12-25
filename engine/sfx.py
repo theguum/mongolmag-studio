@@ -1,9 +1,15 @@
 """Procedural (royalty-free) sound design: whoosh on scene changes, soft pops on element entrances,
 impact on the hook, shimmer on the brand sting, chime+click on the follow CTA.
-usage: python3 sfx.py <episodeDir>  -> <ep>/sfx.wav (stereo, 44.1k)"""
+usage: python3 sfx.py <episodeDir> [out.wav] [--full]  -> <ep>/sfx.wav (stereo, 44.1k)
+Default is CALM (viewer comment 2026-12-25: the sound at every new text is annoying): nothing sounds when words or objects appear,
+only a soft air at chapter changes, the brand sting and one quiet chime at the CTA. --full = the old dense set."""
 import json, sys, numpy as np, scipy.signal as sg, scipy.io.wavfile as wf
 SR = 44100; rng = np.random.default_rng(3)
-ep = sys.argv[1]; E = json.load(open(f"{ep}/sfx_events.json"))
+A = [a for a in sys.argv[1:] if a != "--full"]; FULL = "--full" in sys.argv
+ep = A[0]; OUT = A[1] if len(A) > 1 else f"{ep}/sfx.wav"; E = json.load(open(f"{ep}/sfx_events.json"))
+if not FULL:
+    for k in ("pops", "moves", "hits", "keys", "clank", "ding"): E[k] = []
+    ch = [c for c in (E.get("chapters") or []) if c > 1]; E["scenes"] = [0] + ch
 N = int((E["duration"] + 1) * SR); out = np.zeros((2, N))
 def place(x, t, g=1.0, pan=0.0):
     i = int(t * SR)
@@ -57,13 +63,13 @@ def ding():   # the little bell at the end of the line
     return sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f, a, d in [(2217,1,3.6),(4434,.32,6),(6100,.2,9),(1108,.12,4)])*0.26
 W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
 # hook impact
-place(impact(), 0.0, 0.55)
+place(impact(), 0.0, 0.55 if FULL else 0.3)
 # scene transitions (skip first), alternating direction/pan
 for i, s in enumerate(E["scenes"][1:]):
     big = s in (E.get("chapters") or [])
-    place(W_up if i % 2 == 0 else W_dn, s - 0.32, 1.0 if big else 0.75, -0.3 if i % 2 else 0.3)
+    place(W_up if i % 2 == 0 else W_dn, s - 0.32, (1.0 if big else 0.75) if FULL else 0.32, -0.3 if i % 2 else 0.3)
 # brand sting
-if E.get("sting") is not None: place(shimmer(), E["sting"] - 0.2, 0.8)
+if E.get("sting") is not None: place(shimmer(), E["sting"] - 0.2, 0.8 if FULL else 0.4)
 # entrance pops: thin out (min gap 0.22 s), skip ones riding on a scene whoosh
 last = -9; notes = [784, 880, 988, 1175, 1319]
 sc = E["scenes"]
@@ -81,7 +87,7 @@ for j, t in enumerate(E.get("keys") or []): place(key(j), t, 0.38, ((j * 5) % 7 
 for t in E.get("clank") or []: place(clank(), t, 0.6)
 for t in E.get("ding") or []: place(ding(), t, 0.75)
 # CTA follow
-if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8); place(chime(), E["cta"] + 0.05, 0.9)
+if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8 if FULL else 0); place(chime(), E["cta"] + 0.05, 0.9 if FULL else 0.4)
 out = np.tanh(out * 1.1) * 0.9   # fixed gains, soft-limit (no peak normalisation)
-wf.write(f"{ep}/sfx.wav", SR, (out.T * 32767).astype(np.int16))
+wf.write(OUT, SR, (out.T * 32767).astype(np.int16))
 print(ep, "sfx ok")
