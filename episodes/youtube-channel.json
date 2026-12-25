@@ -1,54 +1,61 @@
 {
- "takenAt": "2026-12-25T09:25+08:00",
+ "takenAt": "2026-12-25T11:05+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "o27wlzX2_CY",
+   "title": "Бямбын Ринчен: Сталины хөшөө байсан газарт яагаад түүний хөшөөг босгосон бэ? | Намтар №2",
+   "views": 0,
+   "views_text": "0",
+   "ago": "2 min ago"
+  },
+  {
    "id": "p3izXFKk55c",
    "title": "Монгол гэр яагаад дугуй вэ? Хоёр цагт босдог байшингийн нууц",
-   "views": 11,
-   "views_text": "11",
-   "ago": "37 min ago"
+   "views": 117,
+   "views_text": "117",
+   "ago": "2h ago"
   },
   {
    "id": "XGOvu9KOho8",
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
    "views": 360,
    "views_text": "360",
-   "ago": "12h ago"
+   "ago": "14h ago"
   },
   {
    "id": "yepegowRU0E",
    "title": "Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх",
-   "views": 1500,
-   "views_text": "1.5K",
-   "ago": "18h ago"
+   "views": 1600,
+   "views_text": "1.6K",
+   "ago": "20h ago"
   },
   {
    "id": "_qgH3AvASOo",
    "title": "Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
-   "views": 2700,
-   "views_text": "2.7K",
+   "views": 2800,
+   "views_text": "2.8K",
    "ago": "1d ago"
   },
   {
    "id": "ggJ3YyBHdfk",
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ? 🥶",
-   "views": 5000,
-   "views_text": "5K",
+   "views": 5200,
+   "views_text": "5.2K",
    "ago": "1d ago"
   },
   {
    "id": "m__ftszTmm0",
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
-   "views": 4800,
-   "views_text": "4.8K",
+   "views": 4900,
+   "views_text": "4.9K",
    "ago": "2d ago"
   },
   {
    "id": "qSMhrnsitvI",
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
-   "views": 4800,
-   "views_text": "4.8K",
+   "views": 4900,
+   "views_text": "4.9K",
    "ago": "2d ago"
   },
   {
@@ -56,13 +63,13 @@
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
    "views": 675,
    "views_text": "675",
-   "ago": "2d ago"
+   "ago": "3d ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 899,
-   "views_text": "899",
+   "views": 902,
+   "views_text": "902",
    "ago": "3d ago"
   },
   {
@@ -124,16 +131,16 @@
   {
    "id": "B9cnR_ph7tw",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 167,
-   "views_text": "167",
-   "ago": "6d ago"
+   "views": 168,
+   "views_text": "168",
+   "ago": "7d ago"
   },
   {
    "id": "XCtJH4cO5ww",
    "title": "Монгол төгрөг яагаад сулардаг вэ? 💵",
    "views": 2800,
    "views_text": "2.8K",
-   "ago": "6d ago"
+   "ago": "7d ago"
   },
   {
    "id": "sCZ7Xtg2U0s",
@@ -145,8 +152,8 @@
   {
    "id": "npua_LQNX8Y",
    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 458,
-   "views_text": "458",
+   "views": 460,
+   "views_text": "460",
    "ago": "7d ago"
   },
   {
