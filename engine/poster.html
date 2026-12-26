@@ -146,4 +146,4 @@ window.render=t=>{GT=t;GL.reset();let i=K.length-1;while(i>0&&t<K[i].t)i--;const
   if(co){const q=chunks.find((c,j)=>{const a=T.words[c[0]].s-.05,e=j+1<chunks.length?T.words[chunks[j+1][0]].s-.05:T.end;return t>=a&&t<e;});if(q){const a=Math.min(t-(T.words[q[0]].s-.05),pv&&pv.nocap?lt:9);cx=`<div style="opacity:${f3(eo(a/.16))};transform:translateY(${f1((1-eo(a/.24))*22)}px)">`+q.map(j=>`<span class="${t>=T.words[j].s-.04?'on':''}">${T.words[j].w}</span>`).join(' ')+'</div>';}}
   document.getElementById('cap').innerHTML=cx;
 };
-</script></body></html>
+</script><script src="photoreel.js"></script></body></html>

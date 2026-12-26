@@ -1,0 +1,15 @@
+// 046 Монгол бичиг: the page that was turned 90 degrees. Photos from L026.
+const B='../episodes/L026-mongol-bichig/img/';
+// the letter of Arghun Khan: only the lower strip of the picture; q = 0 lying, 1 upright
+const LET=(t,q,o={})=>{const w=o.w??900,h=w*.68,s=lerp(.72,1,q);return `<div class="a" style="left:${f1(540-w/2)}px;top:${f1(1096-h/2)}px;width:${w}px;height:${f1(h)}px;border-radius:44px;overflow:hidden;transform:perspective(1900px) rotateY(${f1(Math.sin(t*.7)*3)}deg) rotate(${f1(lerp(90,0,q)+(o.r||0))}deg) scale(${f3(s*(o.s??1))});box-shadow:0 50px 90px rgba(20,4,8,.6),0 0 0 2px rgba(255,226,210,.22)"><img src="${B}arghun.jpg" class="a" style="left:50%;top:-44.5%;height:151%;width:auto;max-width:none;transform:translateX(${f1(-50+Math.sin(t*.35)*3)}%)"></div>`;};
+const AC=()=>CRED('Аргун хааны захидал, 1289 · нийтийн өмч');
+window.EP=PHOTOREEL({q:'Монгол бичиг яагаад',h:'Босоо вэ?',cred:'Аргун хааны захидал, 1289 · нийтийн өмч',
+hero:a=>(t,st)=>{const k=st?1:spr(t-.05,.72,6.6);return `<div style="transform:translateY(${f1((1-k)*1500)}px)">${LET(t,1,{w:940})}</div>`;},
+tags:(t,at,st0)=>TG('1289 оны захидал',340,1665,54,'d',t,at,{st0,ph:1})+TG('90°',850,1665,66,'o',t,at+(st0?0:.05),{st0,ph:2}),
+scenes:a=>[
+a.Z('s1',{pop:[a.W('s1','бороо')]},t=>a.HD(t,[[0,'Дээрээс доош','Монгол бичиг'],[a.W('s1','бороо')-.08,'Бороо шиг','Дээрээс доош']])+[[540-390,.3,'ᠪᠢᠴᠢᠭ'],[540-130,1,'ᠮᠣᠩᠭᠣᠯ'],[540+130,1,'ᠪᠢᠴᠢᠭ'],[540+390,.3,'ᠮᠣᠩᠭᠣᠯ']].map(([x,o,w],i)=>{const q=eio((t-.1-i*.3)/1.6);return `<div class="a" style="left:${x-125}px;top:755px;height:690px;width:250px;opacity:${o};-webkit-mask:linear-gradient(180deg,#000 ${f1(q*112-12)}%,transparent ${f1(q*112)}%);mask:linear-gradient(180deg,#000 ${f1(q*112-12)}%,transparent ${f1(q*112)}%)"><div style="writing-mode:vertical-lr;font-family:'Noto Sans Mongolian';font-size:245px;line-height:250px;white-space:nowrap;color:${i%2?'#fff':'#FFD9C2'};filter:drop-shadow(0 18px 18px rgba(20,4,8,.5))">${w}</div></div>`;}).join('')),
+a.Z('s2',{pop:[a.W('s2','хэвтээ')]},t=>a.HD(t,[[0,'Согд бичиг','Өвөг нь'],[a.W('s2','хэвтээ')-.08,'Хэвтээ байв','Согд бичиг'],[a.W('s2','баруунаас')-.08,'Баруунаас','Зүүн тийш бичдэг']])+LET(t,0,{s:spr(t,.74,6.8)*.98})+SVG(ARW(900,1500-60,180,1500-60,12,'#FFF3EB',eio((t-a.W('s2','баруунаас'))/.8)))+(t>.8?TG('Дүрслэл',540,1665,48,'d',t,.9,{ph:1}):'')+AC()),
+a.Z('s3',{hit:[a.W('s3','эргүүлж')]},t=>{const e=a.W('s3','ерэн')-.08;return a.HD(t,[[0,'Хуудсаа','Согд, уйгур бичээчид'],[e,'90° эргүүлэв','Хуудсаа'],[a.W('s3','босоогоор')-.08,'Босоо болов','Тэгээд бичиг']])+LET(t,spr(t-e,.62,5.5))+a.RING(540,1060,t-e-.35,620)+(t>.5?TG('Дүрслэл',540,1665,48,'d',t,.6,{ph:1}):'')+AC();}),
+a.Z('s4',{},t=>a.HD(t,[[0,'Зүүнээс баруун','Мөр нь цувна'],[a.W('s4','эргүүлсэн')-.08,'Ул мөр','Эргүүлсэн хуудасны']])+a.CUT(B+'stele-cut.webp',2.6606,t,{w:256,yb:1438})+TG('Чингисийн<br>чулууны бичиг',850,1000,46,'d',t,.8,{ph:1})+CRED('Netelo · CC BY-SA 4.0')),
+a.Z('s5',{},t=>a.HD(t,[[0,'Нэрээ бичээд үз','Чи чадах уу?']])+a.PC(B+'calligrapher.jpg',t,{w:660,at:'50% 45%'})+CRED('Генос · CC BY-SA 4.0')),
+]});
