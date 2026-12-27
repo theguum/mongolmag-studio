@@ -22,8 +22,11 @@ const F0=FITW(C.h,980,C.hs||400),HERO=C.hero(A),TAGS=C.tags||(()=>''),CR=C.cred?
 return [
 {k:'hook',st0:true,L:{x:0,y:0,k:1},x:'none',l:R1,...(C.hook||{}),c:(t,d)=>C.hookc?C.hookc(A,t,d,()=>TX(C.q,540,YS,58,'sm')+BIG(C.h,540,YH,F0)+HERO(t,1)+TAGS(t,0,1)+CR):TX(C.q,540,YS,58,'sm')+BIG(C.h,540,YH,F0)+HERO(t,1)+TAGS(t,0,1)+CR},
 ...C.scenes(A),
-{k:'cta',off:-.05,cta:true,nocap:true,L:{x:0,y:0,k:1},fast:[[0,.7]],pop:[.95],keys:[W('cta','дагаарай')+.12],l:R1,
- c:(t,d)=>{const tap=W('cta','дагаарай')+.12,out=t>d-.8,on=t>tap,pr=bump(t,tap-.1,.26);return (out?`<div style="opacity:${f3(1-clamp((t-d+.8)/.2))}">`:'')+SMALL(C.follow||'Өдөр бүр нэг шинэ мэдлэг',540,YS,58,t,.05)+(out?'</div>'+`<div style="opacity:${f3(clamp((t-d+.6)/.25))}">${TX(C.q,540,YS,58,'sm')}</div>`:'')
-  +(t<d-.2?BIG('Дагаарай',540,YH,FITW('Дагаарай',960),{f:out?SINK(t,d-.8,.02):RISE(t,.08,.03)}):'')+(out?BIG(C.h,540,YH,F0,{f:RISE(t,d-.6,.02)}):'')+HERO(t,0)
-  +(out?`<div style="opacity:${f3(1-clamp((t-d+.8)/.15))}">`:'')+TG(on?'Дагалаа <svg width=".8em" height=".8em" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5.5 5.5L20 7"/></svg>':'+ Дагах',540,1590,68,on?'d':'o',t,.95,{ph:1,r:0,css:`scale:${f3(1-.1*pr)};`})+(out?'</div>':'')+(on?RING(540,1590,t-tap,300):'')+(t>d-.6?TAGS(t,d-.6,0):'')+CR;}},
+...(()=>{const YT=T.scenes.some(x=>x.k==='cta')&&T.words.some(w=>w.w==='YouTube'&&w.s>=T.scenes[T.scenes.length-1].start),f0=YT?W('cta','биднийг')-.12:0,tap=W('cta','дагаарай')+.12;
+ const PLAY='<svg width=".78em" height=".78em" viewBox="0 0 24 24" fill="#fff" style="vertical-align:-.06em;margin-right:.3em"><path d="M5 3.2v17.6a1.4 1.4 0 0 0 2.1 1.2L22 13.2a1.4 1.4 0 0 0 0-2.4L7.1 2A1.4 1.4 0 0 0 5 3.2z"/></svg>';
+ return [{k:'cta',off:-.05,cta:true,nocap:true,L:{x:0,y:0,k:1},fast:[[0,.7]],pop:YT?[.75,f0+.5]:[.95],keys:[tap],l:R1,
+ c:(t,d)=>{if(t<f0)return SMALL('Бүтэн бичлэг нь',540,YS,58,t,.05)+BIG('YouTube',540,YH,FITW('YouTube',960,230),{f:RISE(t,.12,.03)})+HERO(t,0)+TG(PLAY+'Бүтнээр нь үзэх',540,1590,64,'o',t,.75,{ph:1,r:0})+CR;
+  const q=t-f0,at=YT?.5:.95,out=t>d-.8,on=t>tap,pr=bump(t,tap-.1,.26);return (out?`<div style="opacity:${f3(1-clamp((t-d+.8)/.2))}">`:'')+SMALL(C.follow||'Өдөр бүр нэг шинэ мэдлэг',540,YS,58,q,.05)+(out?'</div>'+`<div style="opacity:${f3(clamp((t-d+.6)/.25))}">${TX(C.q,540,YS,58,'sm')}</div>`:'')
+  +(t<d-.2?BIG('Дагаарай',540,YH,FITW('Дагаарай',960),{f:out?SINK(t,d-.8,.02):RISE(q,.08,.03)}):'')+(out?BIG(C.h,540,YH,F0,{f:RISE(t,d-.6,.02)}):'')+HERO(t,0)
+  +(out?`<div style="opacity:${f3(1-clamp((t-d+.8)/.15))}">`:'')+TG(on?'Дагалаа <svg width=".8em" height=".8em" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5.5 5.5L20 7"/></svg>':'+ Дагах',540,1590,68,on?'d':'o',q,at,{ph:1,r:0,css:`scale:${f3(1-.1*pr)};`})+(out?'</div>':'')+(on?RING(540,1590,t-tap,300):'')+(t>d-.6?TAGS(t,d-.6,0):'')+CR;}}];})(),
 ];};
