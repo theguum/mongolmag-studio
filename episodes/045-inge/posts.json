@@ -1,8 +1,11 @@
 {
   "caption": "Говийн малчид ботгоо голсон ингийг дуулж, хуур тоглож аргаддаг. Үүнийг ингэ хөөслөх гэдэг.\n\nЧи ингэ хөөслөхийг харж байсан уу? 👇\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: Rob Oo, Pauloleong2002, DAriunbolor, Zazaa Mongolia · Wikimedia Commons, CC BY 2.0 / CC BY-SA 4.0\n\n#mongolmag #говь #монголёсзаншил",
   "buffer": {
-    "status": "ready",
-    "dueAt": "2026-12-30T09:00:00+08:00"
+    "status": "scheduled",
+    "dueAt": "2026-12-30T09:00:00+08:00",
+    "asset": "6b30e302f18b2803f4db5f4c",
+    "fb": "6b30e35bbdeb193644a4507a",
+    "ig": "6b30e35b099bea9d03f51415"
   },
   "facebook": {
     "type": "reel"
@@ -11,5 +14,7 @@
     "type": "reel",
     "shouldShareToFeed": true,
     "isAiGenerated": true
-  }
+  },
+  "caption_fb": "Говийн малчид ботгоо голсон ингийг дуулж, хуур тоглож аргаддаг. Үүнийг ингэ хөөслөх гэдэг.\n\nЧи ингэ хөөслөхийг харж байсан уу? 👇\n\n▶ Бүтэн бичлэг нь YouTube дээр: МонголМааг\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: Rob Oo, Pauloleong2002, DAriunbolor, Zazaa Mongolia · Wikimedia Commons, CC BY 2.0 / CC BY-SA 4.0\n\n#mongolmag #говь #монголёсзаншил",
+  "caption_ig": "Говийн малчид ботгоо голсон ингийг дуулж, хуур тоглож аргаддаг. Үүнийг ингэ хөөслөх гэдэг.\n\nЧи ингэ хөөслөхийг харж байсан уу? 👇\n\n▶ Бүтэн бичлэг YouTube дээр. 🔗 Холбоос профайл дээр (bio) 👆\n\nӨдөр бүр нэг шинэ мэдлэг · @mongolmag\n\nЗураг: Rob Oo, Pauloleong2002, DAriunbolor, Zazaa Mongolia · Wikimedia Commons, CC BY 2.0 / CC BY-SA 4.0\n\n#mongolmag #говь #монголёсзаншил"
 }
