@@ -50,10 +50,11 @@
    "dueAt": "2026-12-31T09:06:00+08:00"
   },
   {
-   "code": "L032",
-   "post": "6b2aabc7a43febbcaf81a205",
+   "episode": "L036-piramid",
+   "code": "L036",
    "dueAt": "2027-01-01T09:09:00+08:00",
-   "asset": "6b2e7ffb1d8c8e1d2d30c1e9"
+   "asset": "6b31b9eb99ac07dd4d3e8981",
+   "post": "6b31ba05cd21efd262d4841d"
   },
   {
    "code": "L029",
@@ -214,7 +215,7 @@
   }
  ],
  "next_long": [
-  "L036, L037, L038, L039 (01-07 09:27-оос өглөө, өдөрт нэг; рендер бэлэн)",
+  "L037, L038, L039 (01-07 09:27-оос өглөө, өдөрт нэг; рендер бэлэн)",
   "L041",
   "L042",
   "L043",
@@ -295,7 +296,7 @@
    "dueAt": "2026-12-26T21:00:00+08:00",
    "by": "user, YouTube Studio",
    "handed": "2026-12-26 06:22 UB (сануулгатай видео; нүүр зураг, бичвэр 04:35)",
-   "buffer_backup": "6b2aabc7a43febbcaf81a205"
+   "published": "https://youtu.be/xmHGjDp6Hy0"
   },
   {
    "episode": "L030-morin-khuur",
