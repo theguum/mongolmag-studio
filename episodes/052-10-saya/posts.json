@@ -9,5 +9,10 @@
   "type": "reel",
   "shouldShareToFeed": true,
   "isAiGenerated": true
+ },
+ "buffer": {
+  "status": "ready",
+  "asset": "6b31bec2141a24e05fe44cfa",
+  "dueAt": "2026-12-31T12:00:00+08:00"
  }
 }

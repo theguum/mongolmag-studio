@@ -9,5 +9,12 @@
   "type": "reel",
   "shouldShareToFeed": true,
   "isAiGenerated": true
+ },
+ "buffer": {
+  "status": "scheduled",
+  "asset": "6b31bec33f34ab12283073c5",
+  "dueAt": "2026-12-29T12:00:00+08:00",
+  "fb": "6b31bed231208f43e1cb0e95",
+  "ig": "6b31bed3463a1e3678a800cc"
  }
 }
