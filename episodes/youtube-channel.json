@@ -1,55 +1,62 @@
 {
- "takenAt": "2026-12-29T10:14+08:00",
+ "takenAt": "2026-12-29T16:33+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "g4tOZkqODzI",
+   "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
+   "views": 4,
+   "views_text": "4",
+   "ago": "12 min ago"
+  },
+  {
    "id": "d-K-ZpMPgDw",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "views": 475,
-   "views_text": "475",
+   "views": 495,
+   "views_text": "495",
    "ago": "1d ago"
   },
   {
    "id": "xmHGjDp6Hy0",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
-   "views": 20000,
-   "views_text": "20K",
+   "views": 22000,
+   "views_text": "22K",
    "ago": "1d ago"
   },
   {
    "id": "toMpYBbi6fw",
    "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
-   "views": 592,
-   "views_text": "592",
+   "views": 605,
+   "views_text": "605",
    "ago": "1d ago"
   },
   {
    "id": "cOTejtcKEio",
    "title": "Архангай: Хархорумаас өмнөх нийслэл хаана байсан бэ? | 21 аймаг №2",
-   "views": 1700,
-   "views_text": "1.7K",
+   "views": 1800,
+   "views_text": "1.8K",
    "ago": "2d ago"
   },
   {
    "id": "dpF6JhKtfRU",
    "title": "Монгол морь яагаад жижигхэн мөртлөө дэлхийг байлдан дагуулсан бэ?",
-   "views": 11000,
-   "views_text": "11K",
+   "views": 12000,
+   "views_text": "12K",
    "ago": "3d ago"
   },
   {
    "id": "7qjB9L_fiVM",
    "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
-   "views": 607,
-   "views_text": "607",
+   "views": 625,
+   "views_text": "625",
    "ago": "3d ago"
   },
   {
    "id": "o27wlzX2_CY",
    "title": "Бямбын Ринчен: Сталины хөшөө байсан газарт яагаад түүний хөшөөг босгосон бэ? | Намтар №2",
-   "views": 975,
-   "views_text": "975",
-   "ago": "3d ago"
+   "views": 980,
+   "views_text": "980",
+   "ago": "4d ago"
   },
   {
    "id": "p3izXFKk55c",
@@ -61,16 +68,16 @@
   {
    "id": "XGOvu9KOho8",
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
-   "views": 645,
-   "views_text": "645",
+   "views": 648,
+   "views_text": "648",
    "ago": "4d ago"
   },
   {
    "id": "yepegowRU0E",
    "title": "Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх",
-   "views": 4700,
-   "views_text": "4.7K",
-   "ago": "4d ago"
+   "views": 4900,
+   "views_text": "4.9K",
+   "ago": "5d ago"
   },
   {
    "id": "_qgH3AvASOo",
@@ -103,9 +110,9 @@
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 1200,
-   "views_text": "1.2K",
-   "ago": "6d ago"
+   "views": 1300,
+   "views_text": "1.3K",
+   "ago": "7d ago"
   },
   {
    "id": "EjkOW_v1p8k",
@@ -119,7 +126,7 @@
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
    "views": 1200,
    "views_text": "1.2K",
-   "ago": "7d ago"
+   "ago": "8d ago"
   },
   {
    "id": "lRcyXeZ3ea8",
@@ -154,7 +161,7 @@
    "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
    "views": 28000,
    "views_text": "28K",
-   "ago": "9d ago"
+   "ago": "10d ago"
   },
   {
    "id": "uv0cQ8Ad0Lc",
@@ -175,7 +182,7 @@
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
    "views": 205,
    "views_text": "205",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "XCtJH4cO5ww",
@@ -189,27 +196,20 @@
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
    "views": 5500,
    "views_text": "5.5K",
-   "ago": "11d ago"
+   "ago": "12d ago"
   },
   {
    "id": "npua_LQNX8Y",
    "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 532,
-   "views_text": "532",
-   "ago": "11d ago"
+   "views": 536,
+   "views_text": "536",
+   "ago": "12d ago"
   },
   {
    "id": "EyoyT17eVFY",
    "title": "Допамин чамайг хэрхэн удирддаг вэ? 🧠",
-   "views": 291,
-   "views_text": "291",
-   "ago": "12d ago"
-  },
-  {
-   "id": "n_YX-QUHgmU",
-   "title": "Мөнгө хэвлээд баяжих уу? 💸",
-   "views": 1200,
-   "views_text": "1.2K",
+   "views": 293,
+   "views_text": "293",
    "ago": "13d ago"
   }
  ],
