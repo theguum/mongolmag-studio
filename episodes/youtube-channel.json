@@ -1,7 +1,14 @@
 {
- "takenAt": "2026-12-30T14:27+08:00",
+ "takenAt": "2026-12-30T14:32+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
+  {
+   "id": "t8ygxDUM37w",
+   "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
+   "views": 2,
+   "views_text": "2",
+   "ago": "2 min ago"
+  },
   {
    "id": "Me5egTUqw6A",
    "title": "Монголын эзэнт гүрэн өнөөдөр байсан бол?",
@@ -203,13 +210,6 @@
    "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
    "views": 5600,
    "views_text": "5.6K",
-   "ago": "12d ago"
-  },
-  {
-   "id": "npua_LQNX8Y",
-   "title": "Сингапур хэрхэн баян улс болсон бэ? 🇸🇬",
-   "views": 539,
-   "views_text": "539",
    "ago": "12d ago"
   }
  ],
