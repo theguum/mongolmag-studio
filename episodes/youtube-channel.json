@@ -1,26 +1,33 @@
 {
- "takenAt": "2026-12-30T20:24+08:00",
+ "takenAt": "2026-12-30T21:25+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "dxXrY6C418M",
+   "title": "Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3",
+   "views": 3,
+   "views_text": "3",
+   "ago": "19 min ago"
+  },
+  {
    "id": "t8ygxDUM37w",
    "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
-   "views": 160,
-   "views_text": "160",
-   "ago": "5h ago"
+   "views": 220,
+   "views_text": "220",
+   "ago": "6h ago"
   },
   {
    "id": "Me5egTUqw6A",
    "title": "Монголын эзэнт гүрэн өнөөдөр байсан бол?",
    "views": 905,
    "views_text": "905",
-   "ago": "23h ago"
+   "ago": "1d ago"
   },
   {
    "id": "g4tOZkqODzI",
    "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
-   "views": 768,
-   "views_text": "768",
+   "views": 797,
+   "views_text": "797",
    "ago": "1d ago"
   },
   {
@@ -35,7 +42,7 @@
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
    "views": 25000,
    "views_text": "25K",
-   "ago": "2d ago"
+   "ago": "3d ago"
   },
   {
    "id": "toMpYBbi6fw",
@@ -84,7 +91,7 @@
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
    "views": 682,
    "views_text": "682",
-   "ago": "5d ago"
+   "ago": "6d ago"
   },
   {
    "id": "yepegowRU0E",
@@ -204,13 +211,6 @@
    "views": 3500,
    "views_text": "3.5K",
    "ago": "12d ago"
-  },
-  {
-   "id": "sCZ7Xtg2U0s",
-   "title": "Монголчууд яагаад цөөхүүлээ вэ? 🇲🇳",
-   "views": 5600,
-   "views_text": "5.6K",
-   "ago": "13d ago"
   }
  ],
  "shorts": [
