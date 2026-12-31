@@ -30,7 +30,7 @@ spk = np.interp(TH, np.linspace(-math.pi, math.pi, 1441), np.clip(G(rng.normal(0
 halo = np.exp(-(R / 250) ** 2) * (1 - dig) * spk
 ray = drag(sky) * 2.6 + drag(halo, far=6.0, dec=1.6) * .62
 ray = G(ray, 1.2 * K) * sm(R, 150, 330) * (.35 + .65 * spk); ray *= (1 - .94 * dig) * (1 - too)
-im = im * (1 + 1.05 * ray[..., None] * np.array([1, 1.10, 1.06], np.float32)) + ray[..., None] * (np.array([1, .31, .085], np.float32) * .23)
+im = im * (1 + 1.05 * ray[..., None] * np.array([1, 1.10, 1.06], np.float32)) + ray[..., None] * (np.array([1, .17, .05], np.float32) * .23)
 
 # 2b. the shade between the poles is deep wine red, not brown; the lit side of a pole stays clean orange
 lu = im.max(2, keepdims=True); far = (sm(R, 300, 430) * back)[..., None]; sat = im / np.maximum(lu, 1e-5); dk = 1 - sm(lu, .03, .34)
@@ -38,7 +38,7 @@ deep = lu * np.clip(lu / .24, .02, 1.25) ** .42 * sat ** (1 + dk * np.array([0, 
 
 # 3. glow round the bright parts
 br = np.clip(im - .72, 0, 2.0); gl = G(br, (14 * K, 14 * K, 0)) * .14 + G(br, (46 * K, 46 * K, 0)) * .20; im = im + gl * (1 - .75 * dig - .6 * too - .5 * sky)[..., None]
-im = im * (1 + .10 * dig + .20 * too)[..., None]
+im = im * (1 + .10 * dig + .16 * too)[..., None]; im = im * (1 + .55 * too * (1 - sm(im.max(2), .12, .80)))[..., None]       # the ring has to read as a digit: its shaded side is lifted
 
 def sun(x, y, r, col=np.array([1, .80, .52], np.float32)):
     u, v = X - x, Y - y; q = np.hypot(u, v) + 1e-3; a = np.arctan2(v, u); g = np.exp(-(q / (r * .16)) ** 2) * 3.2 + np.exp(-q / (r * .30)) * .85 + np.exp(-q / (r * 1.1)) * .16
@@ -59,11 +59,11 @@ for i in range(nf):
     yi, xi = min(max(int(y * K), 0), H - 1), min(max(int(x * K), 0), W - 1)
     if d > 1.40 and dig[yi, xi] > .2: continue                                            # behind a digit
     r = F * rng.uniform(.0022, .0046) / d; b = .5 + 5.2 * max(0, .95 - d) ** 1.25 * 1.6; flake(x, y, r, b, rng.uniform(.55, .95) * (r / (r + b * .75)) * (.0 if dig[yi, xi] > .3 else 1))
-im = im * (1 - sn[..., None]) + sn[..., None] * np.array([1.0, .93, .86], np.float32)
+im = im * (1 - sn[..., None]) + sn[..., None] * np.array([1.0, .90, .81], np.float32)
 
 # 5. calm places for the logo (top) and the words (below)
 lo = {'feed': (985, 1215), 'story': (1330, 1580)}[FMT]
-top = (1 - sm(Y, 10, {'feed': 215, 'story': 420}[FMT])) * .62; top = np.maximum(top, .90 * np.exp(-(((X - 540) / 215) ** 2 + ((Y - 82) / 105) ** 2) ** 1.5) if FMT == 'feed' else .90 * np.exp(-(((X - 540) / 260) ** 2 + ((Y - 290) / 150) ** 2) ** 1.5)); bot = sm(Y, *lo) * .93
+top = (1 - sm(Y, 10, {'feed': 215, 'story': 420}[FMT])) * .62; top = np.maximum(top, .92 * np.exp(-(((X - 548) / 235) ** 2 + ((Y - 84) / 116) ** 2) ** 1.5) if FMT == 'feed' else .92 * np.exp(-(((X - 548) / 265) ** 2 + ((Y - 290) / 150) ** 2) ** 1.5)); bot = sm(Y, *lo) * .93
 for k, c in ((top, PLUM), (bot, PLUM + ORA * .018)): k = (k * (1 - dig) * (1 - .85 * too * (Y > 150)))[..., None]; im = im * (1 - k) + c * k
 fire = np.exp(-(((X - 200) / 760) ** 2 + ((Y - HC - 40) / 200) ** 2)); im = im + fire[..., None] * ORA * .34                       # embers under the words
 

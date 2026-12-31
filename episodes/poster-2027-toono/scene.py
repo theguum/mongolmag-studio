@@ -1,10 +1,12 @@
 # New Year poster 2027 «Шинэ оны мэнд хүргэе»: the 0 of 2027 is the toono (crown) of a ger, seen from inside, straight up.
 # The painted roof poles (uni) are the rays. Everything is modelled here, no photo.
-#   python scene.py <feed|story> <out.exr> [--scale 100] [--samples 256] [--mask]      needs: pip install bpy shapely fonttools
+#   python textures.py  (once: uni.png, sky.png)
+#   python scene.py <feed|story> <out.exr> [--scale 100] [--samples 48] [--mask] [--crop x0,y0,x1,y1]      final: --scale 200, mask at the same scale
+#   python comp.py ... , node shot.js ...      needs: pip install bpy==5.3.1 shapely fonttools mapbox_earcut numpy scipy pillow OpenEXR
 # Space: camera at the origin looking along -Z (= up to the sky), picture plane = XY. d = distance from the camera, so z = -d.
 # Layout numbers are pixels on a 1080 px wide canvas; PX() turns them into metres at a given d.
 import bpy, os, sys, math, numpy as np
-from shapely.geometry import Polygon, LineString, MultiPolygon
+from shapely.geometry import Polygon, LineString, MultiPolygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from fontTools.ttLib import TTFont
@@ -13,7 +15,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 HERE = os.path.dirname(os.path.abspath(__file__)); A = sys.argv[1:]
 FMT, OUT = A[0], A[1]
 opt = lambda k, d: type(d)(A[A.index(k) + 1]) if k in A else d
-SCALE, SAMPLES, MASK = opt('--scale', 100), opt('--samples', 256), '--mask' in A
+SCALE, SAMPLES, MASK = opt('--scale', 100), opt('--samples', 48), '--mask' in A
 FONT = '/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf'
 W = 1080
 #            canvas   toono centre  focal  digits: (glyph, centre x, baseline y), cap height
@@ -97,7 +99,7 @@ def tube(name, pts, r, mat, closed=True, res=3):
         s = cu.splines.new('POLY'); s.points.add(len(P) - 1); s.points.foreach_set('co', np.c_[np.asarray(P, float), np.ones(len(P))].ravel()); s.use_cyclic_u = closed
     cu.materials.append(mat); return add(bpy.data.objects.new(name, cu))
 
-# ---------- the digits: Inter Display, ivory lacquer with a gold line let into the face ----------
+# ---------- the digits: Inter Display, white to peach face, rounded copper edge, a thin red line let into the face ----------
 _f = TTFont(FONT); _gs, _cm, UPM, CAP = _f.getGlyphSet(), _f.getBestCmap(), _f['head'].unitsPerEm, _f['OS/2'].sCapHeight
 def glyph(ch, n=26):
     pen = DecomposingRecordingPen(_gs); _gs[_cm[ord(ch)]].draw(pen); out, cur, p0 = [], [], None
@@ -125,13 +127,12 @@ for r, q in ((RI + .036, .0062), (RI + .056, .0030), (RO - .036, .0062), (RO - .
 # алхан хээ (hammer meander) round the ring, let into the wood in red
 KEY = [(0, 0), (0, 3), (3, 3), (3, 1), (2, 1), (2, 2), (1, 2), (1, 0), (4, 0)]
 def meander(r0, r1, n, w):
-    pts = [(u + 4 * i, v) for i in range(n) for u, v in KEY[:-1]] + [(4 * n, 0)]; fine = []
+    pts = [(u + 4 * i, v) for i in range(-1, n + 1) for u, v in KEY[:-1]] + [(4 * n + 4, 0)]; fine = []
     for (a, b), (c, e) in zip(pts, pts[1:]): m = max(1, int(abs(c - a) * 5)); fine += [(a + (c - a) * j / m, b + (e - b) * j / m) for j in range(m)]
-    fine.append(pts[-1]); L = LineString(fine).buffer(w / 2, cap_style=2, join_style=2)
+    fine.append(pts[-1]); L = LineString(fine).buffer(w / 2, cap_style=2, join_style=2).intersection(box(2.5, -1, 4 * n + 2.5, 4))      # exactly one turn, cut across straight pieces: no seam
     to = lambda x, y: ((r0 + (r1 - r0) * y / 3) * math.sin(x / (4 * n) * TAU), (r0 + (r1 - r0) * y / 3) * math.cos(x / (4 * n) * TAU))
     return L, to
 L, to = meander(RI + .082, RO - .082, 36, .44)
-TOO.append(relief('meander', [L], .0042, .0012, RED, lambda x, y, h: (*to(x, y), -(D0 + .0005) + h), 2) if 0 else None)
 def polar(L, to, thick, mat, name, d):               # the meander is cut in strip space, then bent round the ring
     import mapbox_earcut as ec
     V, Fc = [], []; g = L.segmentize(.25)
@@ -141,7 +142,7 @@ def polar(L, to, thick, mat, name, d):               # the meander is cut in str
         for r in R:
             m = len(r); Fc += [(b + s + i, b + s + (i + 1) % m, b + n + s + (i + 1) % m, b + n + s + i) for i in range(m)]; s += m
     return mesh(name, V, Fc, mat)
-TOO[-1] = polar(L, to, .0035, RED, 'meander', D0 + .0005)
+TOO.append(polar(L, to, .0035, RED, 'meander', D0 + .0005))
 # eight arched spokes (даага)
 HUB, RISE = .118, .20
 dome = lambda r: D0 + .035 + RISE * math.cos(min(1, r / (RI + .02)) * math.pi / 2)
@@ -160,7 +161,7 @@ def spoke(a):
 for i in range(8): spoke(i / 8 * TAU)
 hd = dome(0) - .012
 TOO.append(lathe('hub', [(0, hd), (HUB - .022, hd), (HUB - .008, hd + .006), (HUB, hd + .020), (HUB, hd + .07)], IVORY, 128)); TOO.append(tube('hub-line', circ(HUB - .022, hd, 160), .0036, GOLD))
-star = lambda R, q=.30, p=1.0: Polygon([(math.cos(t) * r, math.sin(t) * r) for t in np.linspace(0, TAU, 240, endpoint=False) for r in [R * (abs(math.cos(t)) ** (2 / .62 * .31) * 0 + 1) * q / ((abs(math.cos(t)) ** .55 + abs(math.sin(t)) ** .55) ** (1 / .55)) / q]])
+def star(R, e=.55): return Polygon([(R * k * math.cos(t), R * k * math.sin(t)) for t in np.linspace(0, TAU, 240, endpoint=False) for k in [(abs(math.cos(t)) ** e + abs(math.sin(t)) ** e) ** (-1 / e)]])
 TOO.append(relief('star', [star(.082)], .010, .003, RED, lambda x, y, h: (x, y, -(hd + .001) + h), 3))     # the star of the logo sits in the o, here it sits in the 0
 
 # ---------- the roof: painted poles in front of a dark cloth ----------
