@@ -1,26 +1,26 @@
 {
- "takenAt": "2026-12-31T16:33+08:00",
+ "takenAt": "2026-12-31T20:24+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
    "id": "Kc1rbNeSZ0M",
    "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
-   "views": 6,
-   "views_text": "6",
-   "ago": "12 min ago"
+   "views": 123,
+   "views_text": "123",
+   "ago": "4h ago"
   },
   {
    "id": "dxXrY6C418M",
    "title": "Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3",
-   "views": 158,
-   "views_text": "158",
-   "ago": "19h ago"
+   "views": 181,
+   "views_text": "181",
+   "ago": "23h ago"
   },
   {
    "id": "t8ygxDUM37w",
    "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
-   "views": 504,
-   "views_text": "504",
+   "views": 515,
+   "views_text": "515",
    "ago": "1d ago"
   },
   {
@@ -33,22 +33,22 @@
   {
    "id": "g4tOZkqODzI",
    "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
-   "views": 826,
-   "views_text": "826",
+   "views": 832,
+   "views_text": "832",
    "ago": "2d ago"
   },
   {
    "id": "d-K-ZpMPgDw",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "views": 870,
-   "views_text": "870",
+   "views": 874,
+   "views_text": "874",
    "ago": "3d ago"
   },
   {
    "id": "xmHGjDp6Hy0",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
-   "views": 25000,
-   "views_text": "25K",
+   "views": 26000,
+   "views_text": "26K",
    "ago": "3d ago"
   },
   {
@@ -56,7 +56,7 @@
    "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
    "views": 839,
    "views_text": "839",
-   "ago": "3d ago"
+   "ago": "4d ago"
   },
   {
    "id": "cOTejtcKEio",
@@ -75,8 +75,8 @@
   {
    "id": "7qjB9L_fiVM",
    "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
-   "views": 690,
-   "views_text": "690",
+   "views": 694,
+   "views_text": "694",
    "ago": "5d ago"
   },
   {
@@ -119,7 +119,7 @@
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ? 🥶",
    "views": 23000,
    "views_text": "23K",
-   "ago": "7d ago"
+   "ago": "8d ago"
   },
   {
    "id": "m__ftszTmm0",
@@ -133,21 +133,21 @@
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
    "views": 7900,
    "views_text": "7.9K",
-   "ago": "8d ago"
+   "ago": "9d ago"
   },
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
-   "views": 1400,
-   "views_text": "1.4K",
+   "views": 1500,
+   "views_text": "1.5K",
    "ago": "9d ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
-   "views": 2500,
-   "views_text": "2.5K",
-   "ago": "9d ago"
+   "views": 2600,
+   "views_text": "2.6K",
+   "ago": "10d ago"
   },
   {
    "id": "ihPVqgneubw",
@@ -168,21 +168,21 @@
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
    "views": 1400,
    "views_text": "1.4K",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
    "views": 4700,
    "views_text": "4.7K",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
    "views": 8900,
    "views_text": "8.9K",
-   "ago": "11d ago"
+   "ago": "12d ago"
   },
   {
    "id": "I9O6AnMi7y0",
@@ -196,24 +196,30 @@
    "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
    "views": 3100,
    "views_text": "3.1K",
-   "ago": "12d ago"
+   "ago": "13d ago"
   },
   {
    "id": "LOne4UgE9Ww",
    "title": "Улаанбаатар яагаад ийм түгжрэлтэй болсон бэ? 🚗",
    "views": 2100,
    "views_text": "2.1K",
-   "ago": "12d ago"
+   "ago": "13d ago"
   },
   {
    "id": "B9cnR_ph7tw",
    "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 209,
-   "views_text": "209",
+   "views": 210,
+   "views_text": "210",
    "ago": "13d ago"
   }
  ],
  "shorts": [
+  {
+   "id": "jrAelNf8Tko",
+   "title": "Apple-ийн 10 хувийг 800 доллараар өгсөн хүн",
+   "views": 1,
+   "views_text": "1 view"
+  },
   {
    "id": "-zzzGdMgtUc",
    "title": "Далай яагаад давстай вэ? 🌊",
