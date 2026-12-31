@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- Words and logo over the finished picture. poster.html?f=feed|story&bg=<file>   Brand type and colours: brand/v8/look.css -->
+<html lang="mn"><head><meta charset="utf-8"><title>Шинэ оны мэнд хүргэе! · 2027</title><link rel="stylesheet" href="../../brand/v8/look.css"><style>
+html,body{position:relative;width:1080px}
+#bg{left:0;top:0;width:100%;height:100%}
+#logo{left:50%;transform:translateX(-50%);filter:drop-shadow(0 3px 18px rgba(26,12,18,.75))}
+h1{left:0;width:1080px;text-align:center;font-size:var(--fs);line-height:var(--lh);filter:drop-shadow(0 6px 22px rgba(26,8,12,.55)) drop-shadow(0 2px 3px rgba(26,8,12,.35))}
+h1 span{display:block;width:max-content;margin:0 auto;line-height:1;padding:.06em .06em .3em .02em;letter-spacing:-.05em}h1 span+span{margin-top:calc(var(--lh) - 1.36em)}
+.feed{height:1350px;--fs:134px;--lh:133px}.feed #logo{top:38px;height:100px}.feed h1{top:1028px}
+.story{height:1920px;--fs:146px;--lh:145px}.story #logo{top:236px;height:112px}.story h1{top:1368px}
+</style></head><body><img id="bg" class="a"><img id="logo" class="a" src="../../brand/logo/logo-mark-orange.svg" alt="МонголМааг">
+<h1 class="a"><span class="big">Шинэ оны</span><span class="big">мэнд хүргэе!</span></h1>
+<script>const q=new URLSearchParams(location.search);document.body.className=q.get('f')||'feed';document.getElementById('bg').src=q.get('bg');</script></body></html>
