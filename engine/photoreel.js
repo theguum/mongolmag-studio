@@ -1,6 +1,7 @@
 // Photo reels in the v8 look: real photographs as heroes, big words, few tags. Loaded by poster.html.
 // poster.js:  window.EP=PHOTOREEL({q,h,hs,follow,cred,hero:(t,st0,out)=>html,tags:(t,at,st0)=>html,scenes:a=>[a.Z('s1',{…},(t,d)=>html),…]})
-window.PHOTOREEL=C=>()=>{
+// the shared pieces (also used by storyreel.js)
+const PRK=(()=>{
 const YS=420,YH=512,sw=(t,a=.7,f=.8,p=0)=>Math.sin(t*f+p)*a,ep=(id,f)=>`../episodes/${id}/img/${f}`;
 const RAYS=(x,y,t,o,n=6)=>Array.from({length:n},(_,i)=>RAY(x,y,1700,10+i%3*3,i*180/n+t*9,.34*o)).join(''),R1=()=>RAY(930,560,900,16,-24,.5);
 const RING=(x,y,q,R=430)=>q<=0||q>=.55?'':`<div class="a" style="left:${f1(x-R*eo(q/.5))}px;top:${f1(y-R*eo(q/.5))}px;width:${f1(2*R*eo(q/.5))}px;height:${f1(2*R*eo(q/.5))}px;border-radius:50%;box-shadow:inset 0 0 0 ${f1(12*(1-q/.55))}px rgba(255,226,210,${f3(.8*(1-q/.55))})"></div>`;
@@ -17,7 +18,8 @@ const GAL=(t,x,yb,w,c='#FFE9DC')=>{const h=w*500/860,n=Math.floor(t*15)%11,m=`ur
 const DUST=(t,x,y,n=10)=>SVG(Array.from({length:n},(_,i)=>{const q=(t*.9+i/n)%1;return `<circle cx="${f1(x-q*330-rnd(i,2)*60)}" cy="${f1(y-q*70-rnd(i,3)*24)}" r="${f1(12+q*70)}" fill="#FFD9C2" opacity="${f3(.5*(1-q)*Math.min(1,q*5))}"/>`;}).join(''),'filter:blur(13px)');
 const HD=(t,L,o={})=>SEQ(t,L,540,YH,980,o.max||230,{sf:58});
 const Z=(k,o,draw)=>({k,x:'zoom',L:{x:0,y:0,k:1.05},l:t=>RAYS(540,1060,t,.6),c:draw,...o});
-const A={YS,YH,sw,ep,RAYS,R1,RING,PC,CUT,FADE,GAL,DUST,HD,Z,W};
+return {YS,YH,sw,ep,RAYS,R1,RING,PC,CUT,FADE,GAL,DUST,HD,Z,W};})();
+window.PHOTOREEL=C=>()=>{const A=PRK,{YS,YH,R1,RING}=A;
 const F0=FITW(C.h,980,C.hs||400),HERO=C.hero(A),TAGS=C.tags||(()=>''),CR=C.cred?CRED(C.cred):'';
 return [
 {k:'hook',st0:true,L:{x:0,y:0,k:1},x:'none',l:R1,...(C.hook||{}),c:(t,d)=>C.hookc?C.hookc(A,t,d,()=>TX(C.q,540,YS,58,'sm')+BIG(C.h,540,YH,F0)+HERO(t,1)+TAGS(t,0,1)+CR):TX(C.q,540,YS,58,'sm')+BIG(C.h,540,YH,F0)+HERO(t,1)+TAGS(t,0,1)+CR},
