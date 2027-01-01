@@ -1,26 +1,33 @@
 {
- "takenAt": "2026-12-31T20:24+08:00",
+ "takenAt": "2027-01-01T09:20+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "gG09TUYeyBo",
+   "title": "Хөөмий: нэг хүн яаж хоёр дуугаар дуулдаг вэ?",
+   "views": 158,
+   "views_text": "158",
+   "ago": "12h ago"
+  },
+  {
    "id": "Kc1rbNeSZ0M",
    "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
-   "views": 123,
-   "views_text": "123",
-   "ago": "4h ago"
+   "views": 350,
+   "views_text": "350",
+   "ago": "16h ago"
   },
   {
    "id": "dxXrY6C418M",
    "title": "Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3",
-   "views": 181,
-   "views_text": "181",
-   "ago": "23h ago"
+   "views": 222,
+   "views_text": "222",
+   "ago": "1d ago"
   },
   {
    "id": "t8ygxDUM37w",
    "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
-   "views": 515,
-   "views_text": "515",
+   "views": 624,
+   "views_text": "624",
    "ago": "1d ago"
   },
   {
@@ -28,56 +35,56 @@
    "title": "Монголын эзэнт гүрэн өнөөдөр байсан бол?",
    "views": 1000,
    "views_text": "1K",
-   "ago": "1d ago"
+   "ago": "2d ago"
   },
   {
    "id": "g4tOZkqODzI",
    "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
-   "views": 832,
-   "views_text": "832",
+   "views": 844,
+   "views_text": "844",
    "ago": "2d ago"
   },
   {
    "id": "d-K-ZpMPgDw",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "views": 874,
-   "views_text": "874",
-   "ago": "3d ago"
+   "views": 878,
+   "views_text": "878",
+   "ago": "4d ago"
   },
   {
    "id": "xmHGjDp6Hy0",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
    "views": 26000,
    "views_text": "26K",
-   "ago": "3d ago"
+   "ago": "4d ago"
   },
   {
    "id": "toMpYBbi6fw",
    "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
-   "views": 839,
-   "views_text": "839",
+   "views": 842,
+   "views_text": "842",
    "ago": "4d ago"
   },
   {
    "id": "cOTejtcKEio",
    "title": "Архангай: Хархорумаас өмнөх нийслэл хаана байсан бэ? | 21 аймаг №2",
-   "views": 2300,
-   "views_text": "2.3K",
-   "ago": "4d ago"
+   "views": 2400,
+   "views_text": "2.4K",
+   "ago": "5d ago"
   },
   {
    "id": "dpF6JhKtfRU",
    "title": "Монгол морь яагаад жижигхэн мөртлөө дэлхийг байлдан дагуулсан бэ?",
    "views": 14000,
    "views_text": "14K",
-   "ago": "5d ago"
+   "ago": "6d ago"
   },
   {
    "id": "7qjB9L_fiVM",
    "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
-   "views": 694,
-   "views_text": "694",
-   "ago": "5d ago"
+   "views": 699,
+   "views_text": "699",
+   "ago": "6d ago"
   },
   {
    "id": "o27wlzX2_CY",
@@ -91,20 +98,20 @@
    "title": "Монгол гэр яагаад дугуй вэ? Хоёр цагт босдог байшингийн нууц",
    "views": 3700,
    "views_text": "3.7K",
-   "ago": "6d ago"
+   "ago": "7d ago"
   },
   {
    "id": "XGOvu9KOho8",
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
-   "views": 693,
-   "views_text": "693",
-   "ago": "6d ago"
+   "views": 696,
+   "views_text": "696",
+   "ago": "7d ago"
   },
   {
    "id": "yepegowRU0E",
    "title": "Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх",
-   "views": 5100,
-   "views_text": "5.1K",
+   "views": 5200,
+   "views_text": "5.2K",
    "ago": "7d ago"
   },
   {
@@ -112,7 +119,7 @@
    "title": "Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
    "views": 14000,
    "views_text": "14K",
-   "ago": "7d ago"
+   "ago": "8d ago"
   },
   {
    "id": "ggJ3YyBHdfk",
@@ -126,7 +133,7 @@
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
    "views": 7700,
    "views_text": "7.7K",
-   "ago": "8d ago"
+   "ago": "9d ago"
   },
   {
    "id": "qSMhrnsitvI",
@@ -161,7 +168,7 @@
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
    "views": 1100,
    "views_text": "1.1K",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "TInPGQ3u7JA",
@@ -204,21 +211,14 @@
    "views": 2100,
    "views_text": "2.1K",
    "ago": "13d ago"
-  },
-  {
-   "id": "B9cnR_ph7tw",
-   "title": "Хүн яагаад ажлаа хойшлуулдаг вэ? ⏰",
-   "views": 210,
-   "views_text": "210",
-   "ago": "13d ago"
   }
  ],
  "shorts": [
   {
    "id": "jrAelNf8Tko",
    "title": "Apple-ийн 10 хувийг 800 доллараар өгсөн хүн",
-   "views": 1,
-   "views_text": "1 view"
+   "views": 8,
+   "views_text": "8 views"
   },
   {
    "id": "-zzzGdMgtUc",
@@ -229,20 +229,20 @@
   {
    "id": "oHpd70lz6OY",
    "title": "Сонгино хэрчихэд яагаад нулимс гардаг вэ? 🧅",
-   "views": 85,
-   "views_text": "85 views"
+   "views": 86,
+   "views_text": "86 views"
   },
   {
    "id": "6ibjEi22B9w",
    "title": "Хүйтэнд хэл яагаад төмөрт наалддаг вэ? 🥶",
-   "views": 79,
-   "views_text": "79 views"
+   "views": 80,
+   "views_text": "80 views"
   },
   {
    "id": "S2amDQKdmTY",
    "title": "Ангараг дээр нар жаргалт яагаад цэнхэр вэ? 🪐",
-   "views": 75,
-   "views_text": "75 views"
+   "views": 76,
+   "views_text": "76 views"
   },
   {
    "id": "HnW6kABFvsw",

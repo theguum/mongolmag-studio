@@ -1,0 +1,10 @@
+[
+ {"file":"engine/assets/earth.jpg","subject":"Дэлхий (Blue Marble)","author":"NASA","license":"Public domain","source":"https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg"},
+ {"file":"img/miat.jpg","subject":"МИАТ-ын Boeing 737-800","author":"Alan Wilson","license":"CC BY-SA 2.0","source":"Wikimedia Commons"},
+ {"file":"img/window.jpg","subject":"Онгоцны цонхоор: далавч, үүл","author":"Arman Barseghyan","license":"CC BY-SA 4.0","source":"Wikimedia Commons"},
+ {"file":"img/bowl.webp","subject":"Будаатай цай (дэвсгэрийг нь авсан)","author":"takoradee","license":"CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Tsai.JPG"},
+ {"file":"img/steppe.jpg","subject":"Монголын тал нутаг, Өвөрхангай","author":"Bernard Gagnon","license":"CC0","source":"https://commons.wikimedia.org/wiki/File:Landscape_of_Mongolia_01.jpg"},
+ {"file":"img/camel.webp","subject":"Тэмээ (дэвсгэрийг нь авсан)","author":"Rob Oo","license":"CC BY 2.0","source":"Wikimedia Commons"},
+ {"file":"img/yak.webp","subject":"Сарлаг (дэвсгэрийг нь авсан)","author":"Bernard Gagnon","license":"CC0","source":"https://commons.wikimedia.org/wiki/File:Yak_in_%C3%96v%C3%B6rkhangai_Province.jpg"},
+ {"file":"img/horse.webp","subject":"Эмээлтэй морь (дэвсгэрийг нь авсан)","author":"Latebird","license":"CC BY-SA 3.0","source":"https://commons.wikimedia.org/wiki/File:Mongolian-horse.jpg"}
+]
