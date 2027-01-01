@@ -19,3 +19,4 @@ usage/.commons.*
 episodes/N003-gang/img/gang-*
 out/N003/thumbnail-gang.*
 episodes/*/.segs/
+episodes/*/voice.orig.mp3
