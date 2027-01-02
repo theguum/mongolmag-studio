@@ -1,40 +1,47 @@
 {
- "takenAt": "2027-01-01T20:24+08:00",
+ "takenAt": "2027-01-02T09:21+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "jcRLINjnGP4",
+   "title": "Монгол бичиг яагаад дээрээс доош бичигддэг вэ?",
+   "views": 1100,
+   "views_text": "1.1K",
+   "ago": "12h ago"
+  },
+  {
    "id": "IZqvEediSh0",
    "title": "Египетийн пирамидуудыг хэрхэн барьсан бэ?",
-   "views": 364,
-   "views_text": "364",
-   "ago": "4h ago"
+   "views": 1800,
+   "views_text": "1.8K",
+   "ago": "17h ago"
   },
   {
    "id": "gG09TUYeyBo",
    "title": "Хөөмий: нэг хүн яаж хоёр дуугаар дуулдаг вэ?",
-   "views": 481,
-   "views_text": "481",
-   "ago": "23h ago"
+   "views": 649,
+   "views_text": "649",
+   "ago": "1d ago"
   },
   {
    "id": "Kc1rbNeSZ0M",
    "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
-   "views": 464,
-   "views_text": "464",
+   "views": 605,
+   "views_text": "605",
    "ago": "1d ago"
   },
   {
    "id": "dxXrY6C418M",
    "title": "Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3",
-   "views": 235,
-   "views_text": "235",
-   "ago": "1d ago"
+   "views": 264,
+   "views_text": "264",
+   "ago": "2d ago"
   },
   {
    "id": "t8ygxDUM37w",
    "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
-   "views": 717,
-   "views_text": "717",
+   "views": 804,
+   "views_text": "804",
    "ago": "2d ago"
   },
   {
@@ -42,34 +49,34 @@
    "title": "Монголын эзэнт гүрэн өнөөдөр байсан бол?",
    "views": 1000,
    "views_text": "1K",
-   "ago": "2d ago"
+   "ago": "3d ago"
   },
   {
    "id": "g4tOZkqODzI",
    "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
-   "views": 863,
-   "views_text": "863",
+   "views": 876,
+   "views_text": "876",
    "ago": "3d ago"
   },
   {
    "id": "d-K-ZpMPgDw",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "views": 887,
-   "views_text": "887",
-   "ago": "4d ago"
+   "views": 900,
+   "views_text": "900",
+   "ago": "5d ago"
   },
   {
    "id": "xmHGjDp6Hy0",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
    "views": 27000,
    "views_text": "27K",
-   "ago": "4d ago"
+   "ago": "5d ago"
   },
   {
    "id": "toMpYBbi6fw",
    "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
-   "views": 846,
-   "views_text": "846",
+   "views": 855,
+   "views_text": "855",
    "ago": "5d ago"
   },
   {
@@ -77,21 +84,21 @@
    "title": "Архангай: Хархорумаас өмнөх нийслэл хаана байсан бэ? | 21 аймаг №2",
    "views": 2400,
    "views_text": "2.4K",
-   "ago": "5d ago"
+   "ago": "6d ago"
   },
   {
    "id": "dpF6JhKtfRU",
    "title": "Монгол морь яагаад жижигхэн мөртлөө дэлхийг байлдан дагуулсан бэ?",
-   "views": 14000,
-   "views_text": "14K",
-   "ago": "6d ago"
+   "views": 15000,
+   "views_text": "15K",
+   "ago": "7d ago"
   },
   {
    "id": "7qjB9L_fiVM",
    "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
-   "views": 713,
-   "views_text": "713",
-   "ago": "6d ago"
+   "views": 723,
+   "views_text": "723",
+   "ago": "7d ago"
   },
   {
    "id": "o27wlzX2_CY",
@@ -103,16 +110,16 @@
   {
    "id": "p3izXFKk55c",
    "title": "Монгол гэр яагаад дугуй вэ? Хоёр цагт босдог байшингийн нууц",
-   "views": 3700,
-   "views_text": "3.7K",
-   "ago": "7d ago"
+   "views": 3800,
+   "views_text": "3.8K",
+   "ago": "8d ago"
   },
   {
    "id": "XGOvu9KOho8",
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
-   "views": 696,
-   "views_text": "696",
-   "ago": "7d ago"
+   "views": 702,
+   "views_text": "702",
+   "ago": "8d ago"
   },
   {
    "id": "yepegowRU0E",
@@ -126,7 +133,7 @@
    "title": "Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
    "views": 14000,
    "views_text": "14K",
-   "ago": "8d ago"
+   "ago": "9d ago"
   },
   {
    "id": "ggJ3YyBHdfk",
@@ -140,7 +147,7 @@
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
    "views": 7700,
    "views_text": "7.7K",
-   "ago": "9d ago"
+   "ago": "10d ago"
   },
   {
    "id": "qSMhrnsitvI",
@@ -175,7 +182,7 @@
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
    "views": 1100,
    "views_text": "1.1K",
-   "ago": "11d ago"
+   "ago": "12d ago"
   },
   {
    "id": "TInPGQ3u7JA",
@@ -204,21 +211,14 @@
    "views": 29000,
    "views_text": "29K",
    "ago": "13d ago"
-  },
-  {
-   "id": "uv0cQ8Ad0Lc",
-   "title": "Монголын газар доорх баялаг хэр их вэ? ⛏️",
-   "views": 3200,
-   "views_text": "3.2K",
-   "ago": "2w ago"
   }
  ],
  "shorts": [
   {
    "id": "jrAelNf8Tko",
    "title": "Apple-ийн 10 хувийг 800 доллараар өгсөн хүн",
-   "views": 11,
-   "views_text": "11 views"
+   "views": 12,
+   "views_text": "12 views"
   },
   {
    "id": "-zzzGdMgtUc",
