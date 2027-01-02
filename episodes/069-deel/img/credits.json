@@ -28,17 +28,17 @@
   "source": "https://commons.wikimedia.org/wiki/File:Ice_crystals_on_a_windowpane_(Unsplash).jpg"
  },
  {
-  "file": "img/felt.jpg",
-  "subject": "Эсгий",
-  "author": "Rob Oo",
-  "license": "CC BY 2.0",
-  "source": "Wikimedia Commons (L020)"
- },
- {
   "file": "img/bg.jpg",
   "subject": "Монголын өвөл (тайрсан)",
   "author": "Alex Ang",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Mong_winter1_-_panoramio.jpg"
+ },
+ {
+  "file": "img/layers.webp",
+  "subject": "Гутлын үе давхарга: мөс, цас, арьс, эсгий, өөрсдөө зурсан (real.py); материал, гэрэл нь Poly Haven",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/fabric_leather_02 https://polyhaven.com/a/curly_teddy_natural https://polyhaven.com/a/wooden_studio_15"
  }
 ]

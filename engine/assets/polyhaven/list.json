@@ -13,6 +13,21 @@
    1000
   ]
  },
+ "curly_teddy_natural": {
+  "name": "Curly Teddy Natural",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rico Cilliers",
+   "colormass"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/curly_teddy_natural",
+  "mm": [
+   335.804452696631,
+   330.90004324913025
+  ]
+ },
  "fabric_leather_02": {
   "name": "Fabric Leather 02",
   "kind": "textures",
@@ -27,6 +42,30 @@
    499.9999403953552
   ]
  },
+ "horse_statue_01": {
+  "name": "Horse Statue 01",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/horse_statue_01"
+ },
+ "oak_veneer_03": {
+  "name": "Oak Veneer 03",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/oak_veneer_03",
+  "mm": [
+   1000,
+   1000
+  ]
+ },
  "plains_sunset": {
   "name": "Plains Sunset",
   "kind": "hdris",
@@ -37,6 +76,16 @@
   ],
   "license": "CC0",
   "source": "https://polyhaven.com/a/plains_sunset"
+ },
+ "rubber_boots": {
+  "name": "Rubber Boots",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "L"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/rubber_boots"
  },
  "snow_02": {
   "name": "Snow 02",

@@ -86,10 +86,18 @@ class R:
         bg.inputs['Color'].default_value, bg.inputs['Strength'].default_value = lin(color), power
         t.links.new(bg.outputs['Background'], out.inputs['Surface'])
 
-    def soft(s, at, size=2, power=200, color='#FFFFFF', aim=(0, 0, .4)):
+    def soft(s, at, size=2, power=200, color='#FFFFFF', aim=(0, 0, .4), shine=True, only=None):
+        """a soft lamp; shine=False: it lights, but is not mirrored on shiny things; only=[objects]: it lights just these"""
         d = bpy.data.lights.new('soft', 'AREA')
         d.shape, d.size, d.energy, d.color = 'DISK', size, power, lin(color)[:3]
-        return s._aim(s._add('soft', d, at), aim)
+        o = s._aim(s._add('soft', d, at), aim)
+        o.visible_glossy = shine
+        if only:
+            c = bpy.data.collections.new('only')
+            for x in only:
+                c.objects.link(x)
+            o.light_linking.receiver_collection = c
+        return o
 
     def sun(s, turn=-60, height=14, power=4, color='#FFB37A', soft=1.5):
         """the sun: turn = where it stands (0 = behind the camera, 90 = right, 180 = behind the object), height in degrees above the ground"""

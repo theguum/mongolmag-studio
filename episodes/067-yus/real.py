@@ -42,7 +42,7 @@ def metal(R, color, rough, hammer=0, pattern=None, dark='#2A1710', frost=0):
     if pattern:
         im = N('ShaderNodeTexImage'); im.image = pattern
         mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'
-        from real import lin
+        from real3d import lin
         mx.inputs[6].default_value, mx.inputs[7].default_value = lin(dark), lin(color)
         L(im.outputs['Color'], mx.inputs[0]); L(mx.outputs[2], b.inputs['Base Color'])
         bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = .9, .012
@@ -133,7 +133,7 @@ def ice(R, seed):
 
 def snow(R, X):
     """snow with its real relief (height picture of snow_02), pressed down under the bowls"""
-    import real
+    import real3d as real
     im = bpy.data.images.load(next(p for e in ('jpg', 'png') if os.path.exists(p := os.path.join(real.PH, 'snow_02', 'height.' + e))))
     w, h = im.size
     H = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(H); H = H.reshape(h, w, 4)[:, :, 0]; H -= H.mean()
