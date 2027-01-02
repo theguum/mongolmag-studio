@@ -1,0 +1,23 @@
+[
+ {
+  "file": "img/moon.webp",
+  "subject": "Тэргэл сар, 2010 (тайрсан)",
+  "author": "Gregory H. Revera",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"
+ },
+ {
+  "file": "img/globe.webp",
+  "subject": "Дэлхий: NASA Blue Marble (Reto Stöckli, Robert Simmon) зургаар хийсэн бөмбөрцөг, алтан тэнхлэгтэй (real.py)",
+  "author": "NASA Goddard Space Flight Center · МонголМааг",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg"
+ },
+ {
+  "file": "img/stake.webp, night.webp",
+  "subject": "Алтан гадас, эсгий морь, шөнийн гэр, өөрсдөө хийсэн (real.py); гэрэл нь Poly Haven: wooden_studio_15",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_studio_15"
+ }
+]

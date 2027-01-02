@@ -5,19 +5,21 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 
 const args = process.argv.slice(2);
 const ep = path.resolve(args[0]);
+const PRE = require('./preload.js');
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i > 0 ? args[i + 1] : def; };
 const fps = +opt('fps', 30), workers = +opt('workers', 3), preview = opt('preview', null);
 const script = JSON.parse(fs.readFileSync(path.join(ep, 'script.json')));
 const timing = JSON.parse(fs.readFileSync(path.join(ep, 'timing.json')));
 
 async function openPage() {
-  const b = await chromium.launch(script.engine === 'v8' ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'] } : {});   // v8 can hold real 3D objects (WebGL)
+  const b = await chromium.launch(script.engine === 'v8' ? { args: ['--allow-file-access-from-files', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', ...PRE.FLAGS] } : {});   // v8 can hold real 3D objects (WebGL)
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.join(__dirname, script.engine === 'v8' ? 'poster.html' : script.engine === 'v7' ? 'plate.html' : script.engine === 'v3' ? 'short3.html' : 'short.html'));   // "engine":"v3" in script.json -> design v3
   const sc = path.join(ep, script.engine === 'v8' ? 'poster.js' : script.engine === 'v7' ? 'plate.js' : 'scenes.js');
   if (fs.existsSync(sc)) await p.addScriptTag({ path: sc });   // episode-specific scenes
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => Promise.resolve(window.EPWAIT).then(() => 0));   // photos used as 3D textures
+  await PRE.preload(p, ep);
   await p.evaluate(([s, t]) => setup(s, t), [script, timing]);
   return { b, p };
 }
