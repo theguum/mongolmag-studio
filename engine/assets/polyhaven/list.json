@@ -368,6 +368,16 @@
   "license": "CC0",
   "source": "https://polyhaven.com/a/vintage_oil_lamp"
  },
+ "vintage_suitcase": {
+  "name": "Vintage Suitcase",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "Maximilian Schuster"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/vintage_suitcase"
+ },
  "wooden_broom": {
   "name": "Wooden Broom",
   "kind": "models",

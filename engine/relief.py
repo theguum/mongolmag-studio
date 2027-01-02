@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Real heights for a piece of land: AWS Terrain Tiles (USGS SRTM / GMTED, Mapzen; credit «Өндөр: USGS, Mapzen»).
-   python3 engine/relief.py <lon> <lat> <width km> <height km> <step km> <out.npz>
+   python3 engine/relief.py <lon> <lat> <width km> <height km> <step km> <out.npz> [smallest lake, km²]
 The middle of the picture is (lon, lat); equal-area (Lambert azimuthal) like engine/shapes.py, so outlines made with the same middle fit on it. out.npz: z (metres, row 0 = south), step, mid. P.relief (props3d) makes the land of it."""
 import math, os, sys, time, urllib.request
 import cv2, numpy as np
@@ -30,7 +30,13 @@ def main():
                     time.sleep(2 + 3 * k)
             t = cv2.imdecode(np.frombuffer(q, np.uint8), cv2.IMREAD_COLOR).astype(np.float32); M[(j - c) * 256:(j - c + 1) * 256, (i - a) * 256:(i - a + 1) * 256] = t[..., 2] * 256 + t[..., 1] + t[..., 0] / 256 - 32768
     H = cv2.remap(M, (px - a * 256 - .5).astype(np.float32), (py - c * 256 - .5).astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); np.savez_compressed(out, z=np.round(H).astype(np.int16), step=step, mid=(lon, lat)); print(out, os.path.getsize(out) // 1024, 'KB', int(H.min()), '…', int(H.max()), 'm')
+    more = {}
+    if len(sys.argv) > 7:                                                  # still water is perfectly flat in these heights
+        Z = np.round(H).astype(np.float32); k3 = np.ones((3, 3), np.uint8); flat = ((cv2.dilate(Z, k3) - cv2.erode(Z, k3)) < .5).astype(np.uint8); num, lab, st, _ = cv2.connectedComponentsWithStats(flat, connectivity=4)
+        big = [i for i in range(1, num) if st[i, 4] * step * step >= float(sys.argv[7])]; W = np.isin(lab, big).astype(np.uint8)
+        for i in big: m = cv2.dilate((lab == i).astype(np.uint8), k3, iterations=2); W |= (m > 0) & (np.abs(Z - np.median(Z[lab == i])) < .8)
+        more['water'] = W.astype(bool); print('lakes', [(round(st[i, 4] * step * step, 1), int(np.median(Z[lab == i]))) for i in big])
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True); np.savez_compressed(out, z=np.round(H).astype(np.int16), step=step, mid=(lon, lat), **more); print(out, os.path.getsize(out) // 1024, 'KB', int(H.min()), '…', int(H.max()), 'm')
 
 
 main()

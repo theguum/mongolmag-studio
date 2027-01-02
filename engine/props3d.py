@@ -673,8 +673,9 @@ def fromabove(R, width, tilt=28, aim=(0, 0, 0)):
     return o
 
 
-def relief(R, npz, width, lift=18, ramp=((0, '#B98E5C'), (.5, '#9C6B45'), (1, '#F0E4D2')), lo=None, hi=None, cut=None, base=.06, at=(0, 0, 0), rough=.9, sm=0):
-    """real land from engine/relief.py: width = units across, lift = how many times the heights are stretched, ramp = colours from the lowest to the highest place, cut = parts of an outline (engine/shapes.py, same middle; km), base = thickness below the lowest place.
+def relief(R, npz, width, lift=18, ramp=((0, '#B98E5C'), (.5, '#9C6B45'), (1, '#F0E4D2')), lo=None, hi=None, cut=None, base=.06, at=(0, 0, 0), rough=.9, sm=0, paint=None, water='#3E7C9E', side=None):
+    """real land from engine/relief.py: width = units across, lift = how many times the heights are stretched, ramp = colours from the lowest to the highest place, cut = parts of an outline (engine/shapes.py, same middle; km), base = thickness below the lowest place,
+    paint(z, slope, X, Y) -> (ny, nx, 3) = own colours (0…1 as on the screen) instead of the ramp, water = the colour of the lakes, if the file knows them, side = the colour of the cut edge.
     Gives (object, f): f(x km, y km) -> the place on the land (x, y, z)"""
     import numpy as np
     d = np.load(npz); z, st = d['z'].astype('f'), float(d['step']); ny, nx = z.shape; k = width / ((nx - 1) * st)
@@ -704,8 +705,18 @@ def relief(R, npz, width, lift=18, ramp=((0, '#B98E5C'), (.5, '#9C6B45'), (1, '#
     me = bpy.data.meshes.new('land'); al = np.concatenate([F, S]); me.vertices.add(len(V2)); me.vertices.foreach_set('co', V2.astype('f').ravel()); me.loops.add(al.size); me.loops.foreach_set('vertex_index', al.ravel().astype('i')); me.polygons.add(len(al)); me.polygons.foreach_set('loop_start', np.arange(len(al)) * 4)
     sm_ = np.ones(len(al), bool); sm_[len(F):] = False; me.polygons.foreach_set('use_smooth', sm_); me.update(); me.validate()
     h = np.clip((z.ravel()[use] - lo) / (hi - lo), 0, 1); h = np.concatenate([h, np.zeros(len(rim))]); col = np.array([lin(c) for _, c in ramp]); ps = [p for p, _ in ramp]; rgba = np.stack([np.interp(h, ps, col[:, j]) for j in range(4)], 1)
+    if paint:
+        gy, gx = np.gradient(z, st * 1000); c = np.clip(np.asarray(paint(z, np.hypot(gx, gy), X, Y), 'f'), 0, 1).reshape(-1, 3)[use]; c = np.concatenate([c, c[rim]]); rgba[:, :3] = np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
     at_ = me.attributes.new('Col', 'FLOAT_COLOR', 'POINT'); at_.data.foreach_set('color', rgba.astype('f').ravel()); m = R.paint('#FFFFFF', rough); N = m.node_tree.nodes.new('ShaderNodeVertexColor'); N.layer_name = 'Col'; m.node_tree.links.new(N.outputs[0], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
     me.materials.append(bumpy(m, 60, .25, .004, 4)); o = R._add('land', me, at)
+    if side: me.materials.append(bumpy(bumpy(R.paint(side, .95), 9, .9, .03, 7, (1, 1, .25)), 3, .4, .02, 4, (1, 1, 6))); mi = np.zeros(len(al), 'i'); mi[len(F):] = 1; me.polygons.foreach_set('material_index', mi)
+    if 'water' in d.files:
+        W = d['water']; lv = np.where(W, Z, -9.)                                                                                       # the mirror of a lake reaches a little under its shores: so the land itself draws the shoreline
+        for _ in range(4): n_ = np.pad(lv, 1, constant_values=-9.); n_ = np.maximum.reduce([n_[1 + a:n_.shape[0] - 1 + a, 1 + b:n_.shape[1] - 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)]); lv = np.where(lv > -5, lv, n_)
+        i, j = np.nonzero(q & (lv[:-1, :-1] > -5) & (lv[1:, :-1] > -5) & (lv[:-1, 1:] > -5) & (lv[1:, 1:] > -5))
+        if len(i):
+            c = [np.stack([X[i + a, j + b] * k, Y[i + a, j + b] * k, lv[i, j] + .0022], 1) for a, b in ((0, 0), (0, 1), (1, 1), (1, 0))]; VV = np.stack(c, 1).reshape(-1, 3)
+            s = R.grid('water', VV.tolist(), [tuple(range(4 * t, 4 * t + 4)) for t in range(len(i))], mat=[bumpy(R.paint(water, .10, coat=.5), 30, .08, .002, 3)], smooth=False); s.parent = o
 
     def f(x, y):
         i = min(ny - 1, max(0, round(y / st + (ny - 1) / 2))); j = min(nx - 1, max(0, round(x / st + (nx - 1) / 2))); return (x * k + at[0], y * k + at[1], float(Z[i, j]) + at[2])
