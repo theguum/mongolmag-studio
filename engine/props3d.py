@@ -228,12 +228,12 @@ def clear(R, tint='#FFFFFF', rough=0, ior=1.45):
 
 
 def crisp(prof, e=.005):
-    """more points next to the corners of a lathe profile: long walls stay straight in the light (needed for glass)"""
+    """more points next to the corners of a lathe profile: long walls stay straight in the light (needed for glass); the points may carry a material number"""
     out = [prof[0]]
     for a, b in zip(prof, prof[1:]):
         d = math.hypot(b[0] - a[0], b[1] - a[1])
         if d > 4 * e:
-            out += [(a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q) for q in (e / d, .5, 1 - e / d)]
+            out += [(a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q) + tuple(a[2:]) for q in (e / d, .5, 1 - e / d)]
         out.append(b)
     return out
 

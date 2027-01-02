@@ -66,6 +66,21 @@
   "license": "CC0",
   "source": "https://polyhaven.com/a/horse_statue_01"
  },
+ "knitted_fleece": {
+  "name": "Knitted Fleece",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rico Cilliers",
+   "colormass"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/knitted_fleece",
+  "mm": [
+   266.35669526830077,
+   270.3999876976013
+  ]
+ },
  "oak_veneer_03": {
   "name": "Oak Veneer 03",
   "kind": "textures",
