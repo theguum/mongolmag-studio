@@ -391,6 +391,12 @@ BEASTS = dict(                                                             # len
         + [[(x, .085 * s, .40, .050), (x - .02 * (x < 0), .085 * s, .235, .030), (x, .085 * s, .10, .021), (x + .006, .085 * s, .048, .025)] for x in (-.265, .185) for s in (1, -1)],
         hoof=[(-.258, .085), (.192, .085)], ears=[(.405, .058, .800, .020), (.388, .120, .770, .032, .5), (.380, .168, .728, .010)], ear_dark=1, eye=(.515, .0560, .775), coat='#DCCDB2', dark='#2E1C14',
         hair=[], tuft=(.03, (0, 0, 0)), fur=(.042, (0, 0, -.12)), curly=1),
+    lamb=dict(                                                             # a few days old: long legs, short body, a big head with hanging ears
+        body=[[(-.235, 0, .560, .118, 1), (-.08, 0, .562, .136, 1), (.09, 0, .568, .134, 1), (.19, 0, .595, .115, .95)], [(.20, 0, .640, .098, .88), (.275, 0, .765, .078, .9), (.305, 0, .845, .088, 1.0)], [(-.335, 0, .545, .060, 1.15), (-.372, 0, .450, .040, 1.1), (-.372, 0, .345, .030, 1)]],
+        legs=[], face=[[(.335, 0, .865, .090, .95), (.430, 0, .812, .070, .90), (.505, 0, .772, .052, 1.0)]]
+        + [[(x, .070 * s, .46, .046), (x - .022 * (x < 0), .072 * s, .27, .030), (x, .072 * s, .115, .022), (x + .006, .072 * s, .050, .027)] for x in (-.205, .155) for s in (1, -1)],
+        hoof=[(-.198, .072), (.162, .072)], ears=[(.315, .066, .895, .022), (.290, .140, .858, .040, .5), (.275, .190, .795, .012)], ear_dark=1, eye=(.415, .0640, .860), eye_r=.0160, coat='#F2E8D8', dark='#3A241A',
+        hair=[], tuft=(.03, (0, 0, 0)), fur=(.030, (0, 0, -.10)), curly=1),
     goat=dict(
         body=[[(-.33, 0, .565, .122, .86), (-.12, 0, .555, .146, .92), (.10, 0, .555, .146, .92), (.25, 0, .580, .124, .80)], [(.27, 0, .625, .098, .70), (.385, 0, .775, .070, .70), (.440, 0, .855, .060, .72)],
               [(.465, 0, .880, .062, .78), (.555, 0, .832, .047, .76), (.630, 0, .788, .034, .84)]],
@@ -407,6 +413,7 @@ RIG = dict(                                                                # sho
     bull=dict(S=(.30, .70), H=(.545, .735), k=1.3, a=50, b=36, neck=[1, 3], head=[2], hn=[], hh=[1]),
     camel=dict(S=(.25, .73), H=(.615, .965), k=1.55, a=82, b=48, neck=[3], head=[4], hn=[2], hh=[3]),
     sheep=dict(S=(.25, .56), H=(.400, .775), k=1.42, a=109, b=41, neck=[1], head=[], hn=[], hh=[]),
+    lamb=dict(S=(.19, .62), H=(.310, .845), k=1.42, a=109, b=41, neck=[1], head=[], hn=[], hh=[]),
     goat=dict(S=(.25, .62), H=(.450, .860), k=1.45, a=110, b=40, neck=[1], head=[2], hn=[], hh=[0]))
 
 
@@ -448,7 +455,7 @@ def _again(parts):
 
 
 def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graze=0, step=None, thin=1):
-    """a hand-felted horse, cow, bull, camel, sheep or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
+    """a hand-felted horse, cow, bull, camel, sheep, lamb or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
     graze 0…1 = the head goes down to the grass, step 0…1 = one round of walking legs, thin < 1 = a hungry one, fine < 1 = fewer fibres for a crowd"""
     b = _posed(kind, graze, step); coat, dark = coat or b['coat'], dark or b['dark']; key = (kind, coat, dark, graze, step, thin); b['body'][0] = [(x, y, z, r * (.35 + .65 * thin), w * thin) for x, y, z, r, w in b['body'][0]]; made = R.__dict__.setdefault('_beasts', {})
     if key not in made:
@@ -483,7 +490,7 @@ def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graz
             q = [foot(x, y, s) for s in (1, -1)]; o = felted(R, [[(f[0] - .022, f[1], f[2] + .032, .030, 1.15), (f[0] + .030, f[1], f[2] + .030, .032, 1.2)] for f in q], D, .007, 2, 'pad'); P.append(o)
         x, y, z = b['eye'][:3]
         for s in (1, -1):
-            P.append(R.mesh('uv_sphere', E, segments=24, ring_count=12, radius=.0125)); P[-1].location = (x, y * s, z)
+            P.append(R.mesh('uv_sphere', E, segments=24, ring_count=12, radius=b.get('eye_r', .0125))); P[-1].location = (x, y * s, z)
             if 'nostril' in b:
                 q = b['nostril']; P.append(R.mesh('uv_sphere', H, segments=20, ring_count=10, radius=.0105)); P[-1].location = (q[0], q[1] * s, q[2])
         made[key] = parts = P
