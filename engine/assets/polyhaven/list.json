@@ -165,6 +165,26 @@
   "license": "CC0",
   "source": "https://polyhaven.com/a/lemon"
  },
+ "magnifying_glass_01": {
+  "name": "Magnifying Glass 01",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "Nazar Borodavka"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/magnifying_glass_01"
+ },
+ "modern_ceiling_lamp_01": {
+  "name": "Modern Ceiling Lamp 01",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/modern_ceiling_lamp_01"
+ },
  "oak_veneer_03": {
   "name": "Oak Veneer 03",
   "kind": "textures",
@@ -209,6 +229,16 @@
   ],
   "license": "CC0",
   "source": "https://polyhaven.com/a/rubber_duck_toy"
+ },
+ "small_plastic_torch": {
+  "name": "Small Plastic Torch",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "Abiyyu Panggalih (Abiyyu_xyz)"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/small_plastic_torch"
  },
  "snow_02": {
   "name": "Snow 02",
@@ -287,6 +317,16 @@
   ],
   "license": "CC0",
   "source": "https://polyhaven.com/a/wooden_bucket_02"
+ },
+ "wooden_display_shelves_01": {
+  "name": "Wooden Display Shelves 01",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_display_shelves_01"
  },
  "wooden_hammer_01": {
   "name": "Wooden Hammer 01",

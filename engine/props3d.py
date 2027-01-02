@@ -671,3 +671,85 @@ def fromabove(R, width, tilt=28, aim=(0, 0, 0)):
     r = R.sc.render
     if r.resolution_y > r.resolution_x: d.ortho_scale = width * r.resolution_y / r.resolution_x
     return o
+
+
+def relief(R, npz, width, lift=18, ramp=((0, '#B98E5C'), (.5, '#9C6B45'), (1, '#F0E4D2')), lo=None, hi=None, cut=None, base=.06, at=(0, 0, 0), rough=.9, sm=0):
+    """real land from engine/relief.py: width = units across, lift = how many times the heights are stretched, ramp = colours from the lowest to the highest place, cut = parts of an outline (engine/shapes.py, same middle; km), base = thickness below the lowest place.
+    Gives (object, f): f(x km, y km) -> the place on the land (x, y, z)"""
+    import numpy as np
+    d = np.load(npz); z, st = d['z'].astype('f'), float(d['step']); ny, nx = z.shape; k = width / ((nx - 1) * st)
+    if sm:
+        g = np.exp(-np.arange(-int(3 * sm), int(3 * sm) + 1) ** 2 / 2 / sm ** 2); g /= g.sum(); pad = len(g) // 2
+        for ax in (0, 1): z = np.apply_along_axis(lambda v: np.convolve(np.pad(v, pad, 'edge'), g, 'valid'), ax, z)
+    lo = float(np.percentile(z, 1)) if lo is None else lo; hi = float(np.percentile(z, 99.7)) if hi is None else hi; z = np.maximum(z, lo - 60)
+    X, Y = np.meshgrid((np.arange(nx) - (nx - 1) / 2) * st, (np.arange(ny) - (ny - 1) / 2) * st); Z = (z - lo) / 1000 * k * lift + base
+    ok = np.ones((ny, nx), bool)
+    if cut:
+        ok[:] = False
+        for part in cut:
+            for j, ring in enumerate(part):
+                p = np.array(ring, 'f'); q = np.roll(p, -1, 0); ins = np.zeros((ny, nx), bool)
+                for (x0, y0), (x1, y1) in zip(p, q):
+                    c = (y0 > Y) != (y1 > Y); ins ^= c & (X < (x1 - x0) * (Y - y0) / (y1 - y0 + 1e-9) + x0)
+                ok = ok & ~ins if j else ok | ins
+    n = np.arange(nx * ny).reshape(ny, nx); q = ok[:-1, :-1] & ok[1:, :-1] & ok[:-1, 1:] & ok[1:, 1:]; F = np.stack([n[:-1, :-1][q], n[:-1, 1:][q], n[1:, 1:][q], n[1:, :-1][q]], 1)
+    use = np.zeros(nx * ny, bool); use[F.ravel()] = True; new = np.cumsum(use) - 1; V = np.stack([X.ravel() * k, Y.ravel() * k, Z.ravel()], 1)[use]; F = new[F]
+    E = np.concatenate([F[:, [i, (i + 1) % 4]] for i in range(4)]); key = np.sort(E, 1); _, i, cnt = np.unique(key[:, 0].astype('i8') * len(V) + key[:, 1], return_index=True, return_counts=True); B = E[i[cnt == 1]]          # the cut edge goes down to the ground
+    rim = np.unique(B)
+    if cut:                                                                                                                                   # … and follows the outline itself, not the steps of the grid
+        P0 = np.concatenate([np.array(r, 'f') for p in cut for r in p]); D_ = np.concatenate([np.roll(np.array(r, 'f'), -1, 0) for p in cut for r in p]) - P0; L2 = (D_ ** 2).sum(1) + 1e-9
+        for a in range(0, len(rim), 400):
+            r = rim[a:a + 400]; c = V[r, :2] / k; t = np.clip(((c[:, None] - P0) * D_).sum(-1) / L2, 0, 1); near = P0 + t[..., None] * D_; d2 = ((near - c[:, None]) ** 2).sum(-1); j = d2.argmin(1); ii = np.arange(len(r)); g = d2[ii, j] < (1.7 * st) ** 2; V[r[g], :2] = near[ii, j][g] * k
+    dn = np.zeros(len(V), 'i8'); dn[rim] = np.arange(len(rim)) + len(V); V2 = np.concatenate([V, V[rim] * [1, 1, 0]]); S = np.stack([B[:, 1], B[:, 0], dn[B[:, 0]], dn[B[:, 1]]], 1)
+    me = bpy.data.meshes.new('land'); al = np.concatenate([F, S]); me.vertices.add(len(V2)); me.vertices.foreach_set('co', V2.astype('f').ravel()); me.loops.add(al.size); me.loops.foreach_set('vertex_index', al.ravel().astype('i')); me.polygons.add(len(al)); me.polygons.foreach_set('loop_start', np.arange(len(al)) * 4)
+    sm_ = np.ones(len(al), bool); sm_[len(F):] = False; me.polygons.foreach_set('use_smooth', sm_); me.update(); me.validate()
+    h = np.clip((z.ravel()[use] - lo) / (hi - lo), 0, 1); h = np.concatenate([h, np.zeros(len(rim))]); col = np.array([lin(c) for _, c in ramp]); ps = [p for p, _ in ramp]; rgba = np.stack([np.interp(h, ps, col[:, j]) for j in range(4)], 1)
+    at_ = me.attributes.new('Col', 'FLOAT_COLOR', 'POINT'); at_.data.foreach_set('color', rgba.astype('f').ravel()); m = R.paint('#FFFFFF', rough); N = m.node_tree.nodes.new('ShaderNodeVertexColor'); N.layer_name = 'Col'; m.node_tree.links.new(N.outputs[0], m.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
+    me.materials.append(bumpy(m, 60, .25, .004, 4)); o = R._add('land', me, at)
+
+    def f(x, y):
+        i = min(ny - 1, max(0, round(y / st + (ny - 1) / 2))); j = min(nx - 1, max(0, round(x / st + (nx - 1) / 2))); return (x * k + at[0], y * k + at[1], float(Z[i, j]) + at[2])
+    return o, f
+
+
+# joints of a felt figure of height 1 that looks to +x: hip, knee, ankle, toe | shoulder, elbow, hand (right side y < 0; a second list = the left side, if it is different), pelvis, chest, head, where the face looks (degrees below the horizon)
+POSE = {
+    'stand': dict(leg=[(0, .052, .46), (.008, .056, .25), (0, .058, .055), (.085, .062, .032)], arm=[(0, .112, .685), (.005, .158, .56), (.035, .160, .435)], body=((0, .47), (0, .70)), head=(.012, .865), look=0),
+    'wave': dict(leg=[(0, .052, .46), (.008, .056, .25), (0, .058, .055), (.085, .062, .032)], arm=[(0, .112, .690), (.02, .205, .72), (.03, .225, .875)], arm2=[(0, .112, .685), (.005, .158, .56), (.035, .160, .435)], body=((0, .47), (0, .70)), head=(.012, .865), look=-4),
+    'step': dict(leg=[(0, .052, .45), (.085, .056, .26), (.055, .058, .065), (.135, .062, .045)], leg2=[(0, .052, .45), (-.05, .056, .245), (-.155, .058, .085), (-.095, .062, .030)], arm=[(.01, .112, .680), (-.06, .158, .57), (-.03, .165, .455)], arm2=[(.01, .112, .680), (.07, .158, .575), (.16, .150, .52)], body=((0, .46), (.02, .695)), head=(.045, .86), look=4),
+    'sit': dict(leg=[(-.085, .060, .135), (.085, .078, .285), (.070, .078, .055), (.150, .082, .032)], arm=[(.02, .112, .375), (.135, .135, .295), (.165, .050, .225)], body=((-.085, .15), (.01, .385)), head=(.065, .545), look=16),
+    'cover': dict(leg=[(-.150, .058, .165), (.030, .078, .060), (-.150, .070, .045), (-.230, .068, .036)], arm=[(.085, .108, .250), (.215, .168, .225), (.205, .045, .372)], body=((-.145, .175), (.080, .255)), head=(.205, .265), look=62),
+    'hold': dict(leg=[(-.110, .058, .185), (.070, .078, .060), (-.110, .070, .045), (-.190, .068, .036)], arm=[(.020, .108, .345), (.135, .145, .300), (.262, .088, .285)], arm2=[(.020, .108, .345), (.120, .165, .360), (.110, .050, .470)], body=((-.105, .200), (.015, .355)), head=(.090, .420), look=34),
+    'lie': dict(leg=[(-.06, .052, .085), (-.27, .060, .080), (-.46, .064, .070), (-.53, .066, .050)], arm=[(.15, .112, .100), (.26, .185, .100), (.33, .060, .190)], body=((-.06, .10), (.15, .115)), head=(.325, .115), look=80),
+}
+
+
+def figure(R, pose='stand', at=(0, 0), size=1, turn=0, top='#E4642F', pants='#33415E', hair='#2A1A14', skin='#D9A27E', shoes='#F0E4D2', long=False, fine=1, z=0):
+    """a little felt person in everyday clothes (no face, nobody in particular); size = the height when it stands, looks to +x. Copies of the same clothes and pose cost nothing"""
+    key = ('figure', pose, top, pants, hair, shoes, long); made = R.__dict__.setdefault('_beasts', {})
+    if key not in made:
+        J = POSE[pose]; T, B, H, K, S = (wool(R, c) for c in (top, pants, hair, skin, shoes)); hp = lambda c: R.paint(c, .6, Sheen_Weight=.15); P = []
+        side = lambda n, s: [(x, y * s, zz) for x, y, zz in (J.get(n + '2', J[n]) if s > 0 else J[n])]
+        (px, pz), (cx, cz) = J['body']; hx, hz = J['head']; a = math.radians(J['look']); fx, fz = math.cos(a), -math.sin(a); ux, uz = math.sin(a), math.cos(a)                   # where the face looks, where the top of the head is
+        dx, dz = cx - px, cz - pz; L = math.hypot(dx, dz); dx, dz = dx / L, dz / L
+        legs = [[(*p, r) for p, r in zip(side('leg', s), (.066, .056, .050))] for s in (1, -1)] + [[(px, 0, pz, .082, 1.22), (px + dx * .05, 0, pz + dz * .05, .086, 1.18)]]
+        arms = [[(*p, r) for p, r in zip(side('arm', s), (.050, .046, .043))] for s in (1, -1)]
+        body = [[(px + dx * .045, 0, pz + dz * .045, .094, 1.18), (px + dx * L * .55, 0, pz + dz * L * .55, .093, 1.15), (cx, 0, cz - .01, .086, 1.25), (cx + dx * .045, 0, cz + dz * .045, .055, 1.1)]]
+        nx_, nz_ = cx + (hx - cx) * .42, cz + (hz - cz) * .42
+        hm = [(hx - fx * .030 + ux * .020, 0, hz - fz * .030 + uz * .020, .108), (hx - fx * .012 + ux * .045, 0, hz - fz * .012 + uz * .045, .092)]
+        locks = [hm, [(hx - fx * .055 - ux * .035, 0, hz - fz * .055 - uz * .035, .078, 1.1)], [(hx + fx * .058 + ux * .072, .045, hz + fz * .058 + uz * .072, .036), (hx + fx * .070 + ux * .062, -.030, hz + fz * .070 + uz * .062, .034)]]
+        if long: locks += [[(hx - fx * .060, 0, hz - fz * .060, .085, 1.15), (hx - fx * .085 - ux * .10, 0, hz - fz * .085 - uz * .10, .070, 1.25), (hx - fx * .090 - ux * .19, 0, hz - fz * .090 - uz * .19, .050, 1.3)]]
+        for bones, m, c, n, Ln, vx in ((legs, B, pants, 9000, .009, .0085), (arms + body, T, top, 14000, .012, .0085),
+                                       ([[(nx_, 0, nz_, .042), (hx, 0, hz - .02 * uz, .05)], [(hx, 0, hz, .100, .97), (hx + fx * .012 - ux * .020, 0, hz + fz * .012 - uz * .020, .094, .97)]] + [[(*side('arm', s)[2], .036), tuple(b + (b - a_) * .16 for a_, b in zip(side('arm', s)[1], side('arm', s)[2])) + (.030,)] for s in (1, -1)], K, skin, 3000, .006, .0075),
+                                       (locks, H, hair, 9000, .020, .0075), ([[(*side('leg', s)[2], .047), (*side('leg', s)[3], .034, 1.15)] for s in (1, -1)], S, shoes, 2500, .008, .0075)):
+            o = felted(R, bones, m, vx, 3, 'part')
+            if c == shoes and pose in ('stand', 'wave', 'sit'):
+                for v in o.data.vertices: v.co.z = max(v.co.z, .004)
+            P += [o, fuzz(R, o, hp(c), int(n * fine), Ln, .0007, (0, 0, -.1), .6)]
+        made[key] = parts = P
+    else:
+        parts = _again(made[key])
+    for o in parts:
+        o.parent = None
+    h = _hold(R, 'figure', parts, at, size, turn, 1); h.location.z = z
+    return h
