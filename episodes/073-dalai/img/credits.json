@@ -1,0 +1,23 @@
+[
+ {
+  "file": "img/tianjin.jpg",
+  "subject": "Тяньжин боомтын чингэлэг (тайрсан)",
+  "author": "Arrorro",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:TianjinPortContainerTerminalandOrientContainerTerminal.jpg"
+ },
+ {
+  "file": "img/train.jpg",
+  "subject": "УБТЗ-ын ачааны галт тэрэг, Цагаан хад – Сүмангийн зоо (тайрсан)",
+  "author": "Kabelleger / David Gubler",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:UBTZ_2TE116UM-022_Cagaan_Had_-_Sumangijn_Zoo.jpg"
+ },
+ {
+  "file": "img/map.webp, sea.webp",
+  "subject": "Газрын зураг, өөрсдөө зурсан (map.py, Natural Earth 1:50m)",
+  "author": "МонголМааг · Natural Earth",
+  "license": "Public domain",
+  "source": "map.py"
+ }
+]

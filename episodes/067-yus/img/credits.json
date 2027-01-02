@@ -1,0 +1,30 @@
+[
+ {
+  "file": "img/ox.jpg",
+  "subject": "Цасан дээрх бух (тайрсан)",
+  "author": "akial",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taureau_sous_la_neige.jpg"
+ },
+ {
+  "file": "img/tree.jpg",
+  "subject": "Цан хүүрэгтсэн мод, Монголын өвөл, 2008 (тайрсан)",
+  "author": "Alex Ang",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mong_winter2_-_panoramio.jpg"
+ },
+ {
+  "file": "img/rice.jpg",
+  "subject": "Аягатай будаа (дэвсгэрийг нь бараантуулсан)",
+  "author": "Douglas Perkins",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_white_rice_01.jpg"
+ },
+ {
+  "file": "img/frost.webp",
+  "subject": "Цонхны цан хээ, өөрсдөө зурсан (frost.py)",
+  "author": "МонголМааг",
+  "license": "—",
+  "source": "frost.py"
+ }
+]
