@@ -367,6 +367,14 @@ BEASTS = dict(                                                             # len
         hoof=[(-.385, .100), (.258, .100)], ears=[(.520, .070, .775, .026), (.490, .135, .775, .040, .6), (.470, .205, .755, .030, .5), (.462, .235, .745, .010)], eye=(.625, .0665, .745), coat='#7E3F22', dark='#23130F',
         nose=[[(.700, 0, .632, .058, 1.0), (.745, 0, .598, .053, 1.05)]], horn=[(.545, .055, .815, .023), (.535, .125, .850, .020), (.550, .172, .915, .013), (.572, .180, .965, .005)],
         hair=[[(-.565, 0, .69, .020), (-.610, 0, .58, .015), (-.618, 0, .36, .013), (-.615, 0, .27, .032), (-.612, 0, .18, .010)], [(.535, 0, .825, .038, 1.3), (.585, 0, .795, .024, 1.3)]], tuft=(.035, (0, 0, -.5)), fur=(.014, (-.5, 0, -.3))),
+    bull=dict(
+        body=[[(-.43, 0, .60, .150, .95), (-.22, 0, .585, .188, 1), (.05, 0, .60, .216, 1.02), (.27, 0, .655, .222, .95)], [(.33, 0, .74, .180, .80), (.47, 0, .745, .140, .82)],
+              [(.56, 0, .735, .106, .98), (.655, 0, .655, .082, .94)], [(.31, 0, .44, .080, .34), (.43, 0, .50, .068, .34), (.52, 0, .585, .050, .4)]],
+        legs=[[(-.36, .092, .47, .118, .68), (-.41, .100, .31, .062), (-.42, .100, .25, .049), (-.40, .100, .11, .039), (-.392, .100, .064, .045)],
+              [(.235, .098, .47, .112, .70), (.245, .108, .30, .062), (.247, .108, .24, .049), (.240, .108, .11, .038), (.248, .108, .064, .045)]],
+        hoof=[(-.382, .100), (.258, .108)], ears=[(.530, .085, .775, .026), (.505, .150, .765, .038, .6), (.488, .210, .738, .028, .5), (.480, .235, .722, .010)], eye=(.650, .0760, .735), coat='#3A241C', dark='#150C0A', nose_color='#54403A', horn_color='#CDB99A', nostril=(.800, .030, .600),
+        nose=[[(.715, 0, .610, .066, 1.05), (.765, 0, .572, .060, 1.1)]], horn=[(.560, .070, .825, .034), (.556, .150, .858, .030), (.580, .225, .915, .021), (.625, .255, .985, .011), (.650, .252, 1.030, .004)],
+        hair=[[(-.565, 0, .69, .020), (-.610, 0, .58, .015), (-.618, 0, .36, .013), (-.615, 0, .27, .032), (-.612, 0, .18, .010)], [(.545, 0, .850, .046, 1.4), (.600, 0, .815, .032, 1.3)]], tuft=(.035, (0, 0, -.5)), fur=(.014, (-.5, 0, -.3))),
     camel=dict(
         body=[[(-.34, 0, .735, .132, .95), (-.16, 0, .715, .166, .95), (.07, 0, .710, .170, .92), (.23, 0, .725, .140, .85)], [(.110, 0, .820, .135, .78), (.132, 0, .935, .092, .74), (.146, 0, 1.040, .046, .74)],
               [(-.200, 0, .820, .135, .78), (-.210, 0, .935, .090, .74), (-.216, 0, 1.032, .044, .74)], [(.27, 0, .725, .108, .72), (.41, 0, .665, .080, .72), (.52, 0, .700, .068, .75), (.585, 0, .820, .060, .80), (.612, 0, .955, .056, .80)],
@@ -396,6 +404,7 @@ BEASTS = dict(                                                             # len
 RIG = dict(                                                                # shoulder and head joints (x, z), how far the neck goes down and the head turns when the animal eats, which chains belong to the neck and the head
     horse=dict(S=(.25, .68), H=(.515, .975), k=1.22, a=103, b=42, neck=[1], head=[2, 3], hn=[0], hh=[1]),
     cow=dict(S=(.30, .66), H=(.530, .735), k=1.62, a=72, b=32, neck=[1, 3], head=[2], hn=[], hh=[1]),
+    bull=dict(S=(.30, .70), H=(.545, .735), k=1.3, a=50, b=36, neck=[1, 3], head=[2], hn=[], hh=[1]),
     camel=dict(S=(.25, .73), H=(.615, .965), k=1.55, a=82, b=48, neck=[3], head=[4], hn=[2], hh=[3]),
     sheep=dict(S=(.25, .56), H=(.400, .775), k=1.42, a=109, b=41, neck=[1], head=[], hn=[], hh=[]),
     goat=dict(S=(.25, .62), H=(.450, .860), k=1.45, a=110, b=40, neck=[1], head=[2], hn=[], hh=[0]))
@@ -424,6 +433,7 @@ def _posed(kind, graze=0, step=None):
         for q in ('ears', 'horn'):
             if q in b: b[q] = [hd(c) for c in b[q]]
         b['eye'] = hd(b['eye'])
+        if 'nostril' in b: b['nostril'] = hd(b['nostril'])
     b['swing'] = (lambda front, side: 0) if step is None else (lambda front, side: 2 * math.pi * (step + (.5 if (side > 0) == front else 0)))
     b['moves'] = step is not None
     return b
@@ -438,11 +448,11 @@ def _again(parts):
 
 
 def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graze=0, step=None, thin=1):
-    """a hand-felted horse, cow, camel, sheep or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
+    """a hand-felted horse, cow, bull, camel, sheep or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
     graze 0…1 = the head goes down to the grass, step 0…1 = one round of walking legs, thin < 1 = a hungry one, fine < 1 = fewer fibres for a crowd"""
     b = _posed(kind, graze, step); coat, dark = coat or b['coat'], dark or b['dark']; key = (kind, coat, dark, graze, step, thin); b['body'][0] = [(x, y, z, r * (.35 + .65 * thin), w * thin) for x, y, z, r, w in b['body'][0]]; made = R.__dict__.setdefault('_beasts', {})
     if key not in made:
-        A, D = R.skin('curly_teddy_natural', .5, tint=coat, bump=1.2) if b.get('curly') else wool(R, coat), wool(R, dark); H, E, K = R.paint('#241915', .55), R.paint('#0B0706', .06, coat=1), bumpy(R.paint('#6B5A49', .45, coat=.2), 60, .5, .004, 3)
+        A, D = R.skin('curly_teddy_natural', .5, tint=coat, bump=1.2) if b.get('curly') else wool(R, coat), wool(R, dark); H, E, K = R.paint('#241915', .55), R.paint('#0B0706', .06, coat=1), bumpy(R.paint(b.get('horn_color', '#6B5A49'), .45, coat=.2), 60, .5, .004, 3)
         hA, hD = R.paint(coat, .65, Sheen_Weight=.15), R.paint(dark, .55, Sheen_Weight=.15); P = []
 
         def leg(c, top, front, side):                                      # a leg swings from its hip; the foot is lifted while it goes forward
@@ -461,7 +471,7 @@ def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graz
         if b['hair']:
             h = felted(R, b['hair'], D, .0075, 2, 'hair'); tl, ty = b['tuft']; P += [h, fuzz(R, h, hD, int(11000 * fine), tl, .0008, ty, .35)]
         if 'nose' in b:
-            q = felted(R, b['nose'], wool(R, '#C7A08A'), .007, 3, 'nose'); P += [q, fuzz(R, q, R.paint('#C7A08A', .6), int(1500 * fine), .007, .0006)]
+            nc = b.get('nose_color', '#C7A08A'); q = felted(R, b['nose'], wool(R, nc), .007, 3, 'nose'); P += [q, fuzz(R, q, R.paint(nc, .6), int(1500 * fine), .007, .0006)]
         if 'horn' in b:
             P.append(felted(R, _two(b['horn']), K, .005, 2, 'horn'))
         tops = [l[0] for l in b['legs']] or [l[0] for l in b['face'][1::2]]
@@ -474,6 +484,8 @@ def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graz
         x, y, z = b['eye'][:3]
         for s in (1, -1):
             P.append(R.mesh('uv_sphere', E, segments=24, ring_count=12, radius=.0125)); P[-1].location = (x, y * s, z)
+            if 'nostril' in b:
+                q = b['nostril']; P.append(R.mesh('uv_sphere', H, segments=20, ring_count=10, radius=.0105)); P[-1].location = (q[0], q[1] * s, q[2])
         made[key] = parts = P
     else:
         parts = _again(made[key])
@@ -524,8 +536,8 @@ def sole(t):
     return x, w * math.copysign(abs(math.sin(a)) ** .72, math.sin(a))
 
 
-def boot(R, at=(0, 0), size=1, turn=0, felt='#7C4530', trim='#E6D3B4', hide='#2A1712'):
-    """a winter boot of felt with a leather rand, a sole and edging; size = its height, looks to +x"""
+def boot(R, at=(0, 0), size=1, turn=0, felt='#7C4530', trim='#E6D3B4', hide='#2A1712', dense=1):
+    """a winter boot of felt with a leather rand, a sole and edging; size = its height, looks to +x; dense = 14 for close pictures: many more and finer fibres"""
     F, T, H = wool(R, felt), wool(R, trim), R.skin('fabric_leather_02', .5, tint=hide); P = []
     chain = [(-.085, 0, .92, .190, .94), (-.085, 0, .62, .168, .94), (-.080, 0, .38, .160, .95), (-.062, 0, .22, .172, .90), (.10, 0, .185, .160, .92), (.28, 0, .150, .142, 1.0), (.40, 0, .135, .112, 1.15)]
     o = felted(R, [chain], F, .0085, 4, 'boot')
@@ -533,14 +545,14 @@ def boot(R, at=(0, 0), size=1, turn=0, felt='#7C4530', trim='#E6D3B4', hide='#2A
         v.co.z = min(max(v.co.z, .055), .985)
     top = lambda x: .118 + .030 * math.exp(-((x + .26) / .10) ** 2) + .040 * math.exp(-((x - .50) / .13) ** 2)
     m = bmesh.new(); m.from_mesh(o.data); bmesh.ops.delete(m, geom=[f for f in m.faces if all(v.co.z < top(v.co.x) - .012 for v in f.verts)], context='FACES'); m.to_mesh(o.data); m.free()
-    P += [o, fuzz(R, o, R.paint(felt, .65, Sheen_Weight=.2), 26000, .013, .0006, (0, 0, -.1), .9, lock=.3)]
+    P += [o, fuzz(R, o, R.paint(felt, .65, Sheen_Weight=.2), 26000 * dense, .013 / dense ** .12, .0006 / dense ** .45, (0, 0, -.1), .9 + .25 * (dense > 1), lock=.3)]
     out = [sole(i / 120) for i in range(120)]; V, N = [], 120                                                     # the leather rand follows the sole
     for k, up in ((1.030, lambda x: .030), (1.050, lambda x: .050), (1.045, lambda x: top(x) * .75), (1.022, lambda x: top(x) - .008), (1.000, lambda x: top(x)), (.965, lambda x: top(x) - .004), (.900, lambda x: top(x) - .030)):
         V += [(.135 + (x - .135) * k, y * (k + (k - 1) * 1.2), up(x)) for x, y in out]
     P.append(R.grid('rand', V, [(j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i) for j in range(6) for i in range(N)], mat=[H]))
     P.append(R.lathe([(0, .9875, 0), (.166, .9875, 0), (.166, .97, 0), (0, .97, 0)], [R.paint('#1A0E0B', 1)], seg=64)); P[-1].location = (-.085, 0, 0); P[-1].scale.y = .94
     for z, r, c in ((.978, .186, T), (.800, .188, T)):
-        q = felted(R, [[(-.085 + r * .985 * math.cos(a), r * .94 * math.sin(a), z, .020) for a in [2 * math.pi * i / 36 for i in range(37)]]], c, .007, 2, 'band'); P += [q, fuzz(R, q, R.paint(trim, .6), 2500, .008, .0006)]
+        q = felted(R, [[(-.085 + r * .985 * math.cos(a), r * .94 * math.sin(a), z, .020) for a in [2 * math.pi * i / 36 for i in range(37)]]], c, .007, 2, 'band'); P += [q, fuzz(R, q, R.paint(trim, .6), 2500 * dense, .008, .0006 / dense ** .45)]
     c = bpy.data.curves.new('sole', 'CURVE'); c.dimensions, c.fill_mode, c.extrude, c.bevel_depth, c.bevel_resolution = '2D', 'BOTH', .009, .012, 4
     sp = c.splines.new('POLY'); sp.points.add(N - 1); sp.use_cyclic_u = True
     for (x, y), p in zip(out, sp.points):
@@ -615,3 +627,24 @@ def coin(R, sign, at=(0, 0), size=1, font='/usr/share/fonts/opentype/inter/Inter
 
 def Vector3(v):
     return (v[0], v[1], v[2])
+
+
+def piece(R, parts, k, h, mat, bevel=.008, at=(0, 0, 0), mid=(0, 0)):
+    """a flat piece cut from a board: parts = [[outline, hole, ...], ...] (engine/shapes.py), k = units for one of its lengths, h = thickness, mid = the point of the outline that lands on at.
+    The round edge grows outwards by bevel: give shapes.py the same width (bevel / k) as shrink, then the piece keeps its true size"""
+    c = bpy.data.curves.new('piece', 'CURVE'); c.dimensions, c.fill_mode, c.extrude, c.bevel_depth, c.bevel_resolution = '2D', 'BOTH', max(.0005, h / 2 - bevel), bevel, 3
+    for part in parts:
+        for ring in part:
+            sp = c.splines.new('POLY'); sp.points.add(len(ring) - 1); sp.use_cyclic_u = True
+            sp.points.foreach_set('co', [v for x, y in ring for v in ((x - mid[0]) * k, (y - mid[1]) * k, 0, 1)])
+    t = bpy.data.objects.new('t', c); R.sc.collection.objects.link(t); bpy.context.view_layer.update()
+    m = bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(t); m.materials.clear(); m.materials.append(mat)
+    return R._add('piece', m, (at[0], at[1], at[2] + h / 2))
+
+
+def fromabove(R, width, tilt=28, aim=(0, 0, 0)):
+    """a camera without perspective, looking down; width = units across the picture. A point (x, y, z) lands at x/width and (y cos tilt + z sin tilt)/width from the middle of the picture"""
+    a = math.radians(tilt); o = R.cam((aim[0], aim[1] - 20 * math.sin(a), aim[2] + 20 * math.cos(a)), aim=aim); d = o.data; d.type, d.ortho_scale = 'ORTHO', width; d.clip_end = 100
+    r = R.sc.render
+    if r.resolution_y > r.resolution_x: d.ortho_scale = width * r.resolution_y / r.resolution_x
+    return o

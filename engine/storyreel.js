@@ -13,8 +13,8 @@ const FL=C.fl||76,YA=C.ya||404,YP=C.yp||412,YB=C.yb||586,YL=YB-FL*1.5,BW=C.bw||9
 const bare=s=>String(s).replace(/<[^>]+>/g,''),LF=(s,max=FL)=>Math.min(max,FITW(bare(s),940,max,-.03));
 // a small orange chip inside a line: «Хариулт», «1», «2»
 const CH=s=>`<span style="display:inline-block;vertical-align:.16em;margin-right:.42em;padding:.24em .62em .28em;border-radius:.56em;font-size:.58em;font-weight:700;letter-spacing:0;line-height:1.05;color:#fff;background:linear-gradient(180deg,#FF7650,#E4482A);box-shadow:inset 0 2px 0 rgba(255,226,210,.45)">${s}</span>`;
-// headlines of a beat: L = [[time,'Big words' (or 'two\nlines'),'small line'],…]; a first item at time -9 is the headline the beat before ended on (it sinks away)
-const fsz=(q,max)=>Math.min(...String(q[1]).split('\n').map(s=>FITW(s,BW,max)));
+// headlines of a beat: L = [[time,'Big words' (or 'two\nlines'),'small line'[, largest size]],…]; a first item at time -9 is the headline the beat before ended on (it sinks away)
+const fsz=(q,max)=>Math.min(...String(q[1]).split('\n').map(s=>FITW(s,BW,q[3]||max)));
 const HD=(t,L,o={})=>{const max=o.max||200;let i=-1;L.forEach((q,j)=>{if(t>=q[0]-.05)i=j;});if(i<0)return '';
  const big=(q,f)=>{const fs=fsz(q,max);return String(q[1]).split('\n').map((s,n)=>BIG(s,540,YB+n*fs*.9,fs,{f})).join('');},
   ld=(q,css='')=>q[2]?TX(q[2],540,YL+(FL-LF(q[2]))*.55,LF(q[2]),'sm',css):'';

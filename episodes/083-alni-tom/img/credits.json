@@ -1,0 +1,23 @@
+[
+ {
+  "file": "img/nuur.webp, lux.webp, khuvsgul.webp, iceland.webp, ub.webp, london.webp, mongolia.webp, trio.webp",
+  "subject": "Модон хэлтэрхийнүүд, өөрсдөө хийсэн (real.py, engine/shapes.py); мод, гэрэл нь Poly Haven",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/oak_veneer_03 https://polyhaven.com/a/black_walnut_veneer_02 https://polyhaven.com/a/wooden_studio_15"
+ },
+ {
+  "file": "img/ub.webp",
+  "subject": "Улаанбаатарын хүрээ",
+  "author": "© OpenStreetMap (geoBoundaries)",
+  "license": "ODbL",
+  "source": "https://www.geoboundaries.org/"
+ },
+ {
+  "file": "img/nuur.webp, lux.webp, khuvsgul.webp, iceland.webp, london.webp, mongolia.webp, trio.webp",
+  "subject": "Улс, аймаг, нуурын хүрээ",
+  "author": "Natural Earth",
+  "license": "Public domain",
+  "source": "https://www.naturalearthdata.com/"
+ }
+]

@@ -70,6 +70,14 @@ def crunch(i):   # a boot on cold snow: many tiny cracks close together, a dull 
     press = bp(r.standard_normal(n), 90, 420)*.5
     y = (bp(y, 1100, 6800)*1.5 + creak + press)*np.sin(np.pi*np.clip(t/.46, 0, 1))**.8
     return y/np.abs(y).max()*.5
+def tick(i):   # quiz reels: a soft tap on wood for 3, 2, 1 (the calm set plays it too)
+    n = int(.16*SR); t = np.arange(n)/SR; f = (587, 587, 659)[i % 3]
+    return (np.sin(2*np.pi*f*t)*np.exp(-t*46) + .35*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*90) + bp(rng.standard_normal(n), 500, 2600)*np.exp(-t*190)*.25)*.5
+def good():   # quiz reels: two soft thumb-piano notes when the answer comes
+    n = int(1.3*SR); t = np.arange(n)/SR; y = 0
+    for f, dl in ((784, 0), (1174.7, .11)):
+        q = np.clip(t - dl, 0, None); y = y + (np.sin(2*np.pi*f*q)*np.exp(-q*5.2) + .22*np.sin(2*np.pi*f*3.01*q)*np.exp(-q*14))*(t >= dl)*np.clip(q/.004, 0, 1)
+    return y*.3
 W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
 # hook impact
 place(impact(), 0.0, 0.55 if FULL else 0.3)
@@ -96,6 +104,8 @@ for j, t in enumerate(E.get("keys") or []): place(key(j), t, 0.38, ((j * 5) % 7 
 for t in E.get("clank") or []: place(clank(), t, 0.6)
 for t in E.get("ding") or []: place(ding(), t, 0.75)
 for j, t in enumerate(E.get("crunch") or []): place(crunch(j), t, 0.42, (-.2, .2)[j % 2])
+for j, t in enumerate(E.get("tick") or []): place(tick(j), t, 0.34)
+for t in E.get("good") or []: place(good(), t, 0.42)
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8 if FULL else 0); place(chime(), E["cta"] + 0.05, 0.9 if FULL else 0.4)
 # silent Like / Share / Subscribe reminder in the corner (engine/remind): three soft taps, a small chime on the last one
