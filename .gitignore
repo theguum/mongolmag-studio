@@ -20,3 +20,6 @@ episodes/N003-gang/img/gang-*
 out/N003/thumbnail-gang.*
 episodes/*/.segs/
 episodes/*/voice.orig.mp3
+# Blender (engine/real3d.sh installs it) and the Poly Haven files (python3 engine/polyhaven.py sync brings them back)
+engine/.blender/
+engine/assets/polyhaven/*/

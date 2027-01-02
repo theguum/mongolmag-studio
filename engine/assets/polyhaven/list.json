@@ -1,0 +1,65 @@
+{
+ "black_walnut_veneer_02": {
+  "name": "Black Walnut Veneer 02",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Jenelle van Heerden"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/black_walnut_veneer_02",
+  "mm": [
+   1000,
+   1000
+  ]
+ },
+ "fabric_leather_02": {
+  "name": "Fabric Leather 02",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/fabric_leather_02",
+  "mm": [
+   500,
+   499.9999403953552
+  ]
+ },
+ "plains_sunset": {
+  "name": "Plains Sunset",
+  "kind": "hdris",
+  "res": "2k",
+  "authors": [
+   "Dimitrios Savva",
+   "Jarod Guest"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/plains_sunset"
+ },
+ "snow_02": {
+  "name": "Snow 02",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/snow_02",
+  "mm": [
+   2000,
+   2000
+  ]
+ },
+ "wooden_studio_15": {
+  "name": "Wooden Studio 15",
+  "kind": "hdris",
+  "res": "2k",
+  "authors": [
+   "Alexander Scholten"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_studio_15"
+ }
+}
