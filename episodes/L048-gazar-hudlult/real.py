@@ -404,7 +404,7 @@ OTHERS = [dict(top='#33506B', pants='#8C5A40', hair='#20140F', shoes='#F0E4D2', 
 
 def stove(R):
     """the little steel stove of a ger: on = it burns, off = the fire is out"""
-    on = KIND != 'off'; studio(R, .92, (0, 0, .6)); R.soft((0, -5.4, 2.4), size=2.4, power=60, color='#FFF6EA', aim=(0, 0, .6)); st = P.bumpy(R.paint('#5A5350', .40, metal=.85), 24, .14, .006, 4); dk = R.paint('#171112', .9); pl = P.bumpy(R.paint('#8E8782', .30, metal=1), 30, .10, .004, 3); W, D, H, z0 = .98, .64, .54, .17
+    on = KIND != 'off'; studio(R, .92, (0, 0, .6)); R.soft((-.6, -6.4, 2.2), size=4.2, power=330, color='#FFF2E2', aim=(0, 0, .6)); R.soft((3.6, -3.2, 1.6), size=2.4, power=130, color='#FFD9B8', aim=(0, 0, .6)); R.soft((-4.2, -.6, 1.6), size=2.4, power=120, color='#FFF1E0', aim=(0, 0, .6)); st = P.bumpy(R.paint('#9A918B', .44, metal=.8), 24, .14, .006, 4); dk = R.paint('#171112', .9); pl = P.bumpy(R.paint('#C9C3BD', .34, metal=.95), 30, .10, .004, 3); W, D, H, z0 = .98, .64, .54, .17
     P.box(R, (W, D, .05), (0, 0, z0 + .025), st, .015); P.box(R, (W, .03, H), (0, D / 2 - .015, z0 + H / 2), st, .01)
     for x in (-1, 1): P.box(R, (.03, D, H), (x * (W / 2 - .015), 0, z0 + H / 2), st, .01)
     dx, dw, dh, dz = -.13, .40, .32, z0 + .09                                                                                    # the front has an opening
@@ -416,7 +416,7 @@ def stove(R):
     L = R._add('leaf', None, (dx - dw / 2, -D / 2 - .012, dz + dh / 2)); g = [P.box(R, (dw + .03, .022, dh + .03), (dw / 2, 0, 0), pl, .01), P.line(R, [(dw - .05, -.03, -.06), (dw - .05, -.06, -.04), (dw - .05, -.06, .04), (dw - .05, -.03, .06)], .011, R.paint('#B88A3E', .3, metal=1))]
     for q in g: q.parent = L
     L.rotation_euler.z = math.radians(-118); rn = random.Random(4); P.box(R, (W - .08, D - .08, .01), (0, 0, z0 + .055), dk, .002)
-    hot = [R.paint(c, .8, Emission_Color=(*e, 1), Emission_Strength=q) for c, e, q in (('#FF7A2A', (1, .24, .03), 7), ('#FFB347', (1, .48, .10), 10), ('#C23A12', (1, .10, .01), 3))] if on else [P.bumpy(R.paint(c, .95), 30, .8, .01, 5) for c in ('#4A4341', '#6E6662', '#2C2625')]
+    hot = [R.paint(c, .8, Emission_Color=(*e, 1), Emission_Strength=q) for c, e, q in (('#FF7A2A', (1, .20, .02), 2.6), ('#FFB347', (1, .38, .06), 3.8), ('#C23A12', (1, .08, .01), 1.3))] if on else [P.bumpy(R.paint(c, .95), 30, .8, .01, 5) for c in ('#4A4341', '#6E6662', '#2C2625')]
     for k in range(70): q = R.mesh('ico_sphere', rn.choice(hot), subdivisions=2, radius=rn.uniform(.024, .042)); q.location = (dx + rn.uniform(-.24, .24), rn.uniform(-D / 2 + .07, .12), z0 + .085 + rn.uniform(0, .05)); q.scale = (1, rn.uniform(.7, 1.1), rn.uniform(.6, .9))
     bark = P.bumpy(R.paint('#3A2118' if on else '#2A2423', .9), 30, 1, .012, 6)
     for a, x, y, z in ((8, 0, -.14, .17), (-14, .02, .0, .20), (22, -.02, -.07, .245)): r = math.radians(a); P.line(R, [(dx + x - .19 * math.cos(r), y - .19 * math.sin(r), z0 + z), (dx + x + .19 * math.cos(r), y + .19 * math.sin(r), z0 + z + .01)], .032, bark)
@@ -429,7 +429,9 @@ def bed(R):
     studio(R, 1, (0, 0, .4)); planks(R, 2.5, 1.5, 8); oak = P.vary(R.skin('oak_veneer_03', tile=.9, tint='#D9A066', bump=1.2), .1); z = .44
     for y in (-.49, .49): P.box(R, (2.10, .05, .17), (0, y, .255), oak, .012)
     P.box(R, (.06, 1.04, .84), (1.06, 0, .42), oak, .02); P.box(R, (.06, 1.04, .46), (-1.06, 0, .23), oak, .02); P.box(R, (2.04, .92, .19), (0, 0, z - .095), R.paint('#F6ECDD', .9), .05)
-    k = 1.42; x0 = -.02 - .30; J = P.POSE['lie']; P.figure(R, 'lie', at=(x0, -.02), size=k, turn=0, z=z, **ME); hx, hz = J['head']; q = plump(R, .50, .62, .17, P.bumpy(R.paint('#FFF8EC', .9), 7, .5, .02, 4), .85, .45); q.location = (x0 + k * hx + .03, -.02, z + k * (hz + .135)); q.rotation_euler = (.04, .10, .1)
+    k = 1.42; J = P.POSE['lie']; x0 = .66 - k * J['head'][0]; P.figure(R, 'lie', at=(x0, -.02), size=k, turn=0, z=z, **ME); hx, hz = J['head']; q = plump(R, .56, .74, .25, P.bumpy(R.paint('#FFF8EC', .9), 7, .5, .02, 4), .95, .55)
+    for v in q.data.vertices: r = math.hypot(v.co.x / .28, v.co.y / .37); v.co.z += .075 * math.exp(-(r / .62) ** 2) - .085 * r ** 2                # it bends over the head
+    q.location = (x0 + k * hx + .05, -.02, z + k * (hz + .085)); q.rotation_euler = (.03, .10, .08)
     n, m = 90, 60; V = []; X0, X1 = -1.02, .02                                                                                 # the blanket lies over the legs
     for j in range(m + 1):
         for i in range(n + 1):
@@ -453,23 +455,23 @@ def boots(R):
     """felt boots stand ready beside broken glass"""
     studio(R, 1, (0, 0, .3)); R.soft((.5, 3.4, 2.4), size=2.4, power=120, color='#FFE9D2', aim=(0, 0, .1)); planks(R, 2.3, 1.45, 8)
     for x, y, t in ((-.44, .16, -58), (-.06, .24, -66)): P.boot(R, at=(x, y), size=.66, turn=t, dense=5)
-    gl, rn = P.clear(R, '#E4F6F0', 0, 1.5), random.Random(9); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16
-    for k in range(26):
-        x, y = rn.uniform(.18, 1.02), rn.uniform(-.60, .34); r = rn.uniform(.045, .15) * (1 if k < 15 else .45); m = rn.choice((3, 4, 4, 5)); A = sorted(rn.uniform(0, 2 * math.pi) for _ in range(m)); pts = [(r * math.cos(a) * rn.uniform(.6, 1.2), r * math.sin(a) * rn.uniform(.6, 1.2)) for a in A]
+    gl, rn = P.clear(R, '#C8EBDD', 0, 1.52), random.Random(9); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16
+    for k in range(54):
+        x, y = rn.uniform(.16, 1.04), rn.uniform(-.62, .40); r = rn.uniform(.07, .19) * (1 if k < 26 else .40); m = rn.choice((3, 4, 4, 5)); A = sorted(rn.uniform(0, 2 * math.pi) for _ in range(m)); pts = [(r * math.cos(a) * rn.uniform(.6, 1.2), r * math.sin(a) * rn.uniform(.6, 1.2)) for a in A]
         if max(b - a for a, b in zip(A, A[1:] + [A[0] + 2 * math.pi])) > 2.9: continue
-        q = R.grid('shard', [(*p, .012) for p in pts] + [(*p, 0) for p in pts], [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)], mat=[gl], smooth=False); b = q.modifiers.new('b', 'BEVEL'); b.width = .002; b.segments = 2; q.location = (x, y, .003); q.rotation_euler = (rn.uniform(0, .35) * (k % 3 == 0), 0, rn.uniform(0, 6))
+        q = R.grid('shard', [(*p, .012) for p in pts] + [(*p, 0) for p in pts], [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)], mat=[gl], smooth=False); b = q.modifiers.new('b', 'BEVEL'); b.width = .002; b.segments = 2; q.location = (x, y, .003); q.rotation_euler = (rn.uniform(.25, .75) * (k % 4 == 0), rn.uniform(0, .12), rn.uniform(0, 6)); q.location.z += r * .5 * abs(math.sin(q.rotation_euler.x))
     R.gr.location.z = -.13; R.cam((-.8, -7.4, 3.0), aim=(.04, 0, .20), lens=92)
 
 
 def plug(R):
     """the plug is out of the socket"""
     studio(R, 1, (0, 0, .6)); white, dark, steel, org = R.paint('#FBF6EC', .28, coat=.5), R.paint('#1A1214', .7), R.paint('#D8D5D0', .22, metal=1), R.paint('#F4512C', .34, coat=.4); P.box(R, (1.24, .09, 1.24), (0, .045, .62), plaster(R), .012); P.box(R, (1.28, .30, .05), (0, -.06, -.025), P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .1), .01); P.box(R, (1.24, .022, .11), (0, -.011, .055), white, .006)
-    P.box(R, (.40, .035, .40), (-.10, -.012, .72), white, .035); q = R.lathe(P.crisp([(.150, .050, 0), (.142, .050, 0), (.132, .012, 0), (0, .012, 0)]), [white]); q.rotation_euler.x = math.radians(90); q.location = (-.10, .012, .72); q = R.lathe([(.158, .0, 0), (.158, .046, 0), (.150, .050, 0)], [white]); q.rotation_euler.x = math.radians(90); q.location = (-.10, .012, .72)
-    for x in (-.048, .048): q = R.lathe([(0, 0, 0), (.013, 0, 0), (.013, .0015, 0), (0, .0015, 0)], [dark], seg=32); q.rotation_euler.x = math.radians(90); q.location = (-.10 + x, .0005, .72)
-    for z in (-1, 1): P.box(R, (.018, .03, .012), (-.10, -.012, .72 + z * .122), steel, .003)
-    g = R._add('plug', None, (.22, -.42, .60)); body = R.lathe(P.crisp([(0, 0, 0), (.108, 0, 0), (.114, .008, 0), (.114, .055, 0), (.092, .085, 0), (.052, .135, 0), (.030, .150, 0), (.026, .215, 0), (0, .215, 0)]), [org]); body.parent = g                 # +z of the plug = away from the wall
+    P.box(R, (.40, .035, .40), (-.10, -.0125, .72), white, .035); q = R.lathe(P.crisp([(.162, 0, 0), (.162, .024, 0), (.154, .032, 0), (.144, .030, 0), (.136, .004, 0), (0, .004, 0)]), [white]); q.rotation_euler.x = math.radians(90); q.location = (-.10, -.030, .72)
+    for x in (-.048, .048): q = R.lathe([(0, .0015, 0), (.015, .0015, 0), (.015, 0, 0), (0, 0, 0)], [dark], seg=40); q.rotation_euler.x = math.radians(90); q.location = (-.10 + x, -.0342, .72)
+    for z in (-1, 1): P.box(R, (.020, .020, .014), (-.10, -.042, .72 + z * .122), steel, .003)
+    g = R._add('plug', None, (.20, -.40, .56)); body = R.lathe(P.crisp([(0, 0, 0), (.108, 0, 0), (.114, .008, 0), (.114, .055, 0), (.092, .085, 0), (.052, .135, 0), (.030, .150, 0), (.026, .215, 0), (0, .215, 0)]), [org]); body.parent = g                 # +z of the plug = away from the wall
     for x in (-.048, .048): q = R.lathe(P.crisp([(0, -.105, 0), (.009, -.10, 0), (.0115, -.09, 0), (.0115, 0, 0), (0, 0, 0)]), [steel], seg=40); q.location.x = x; q.parent = g
-    g.rotation_euler = (math.radians(78), 0, math.radians(20)); bpy.context.view_layer.update(); e = g.matrix_world @ Vector((0, 0, .21)); d = (g.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); p1, p2, p3 = e + d * .22, Vector((.56, -.62, .18)), Vector((.66, -.14, .018)); pts = [e * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3 for t in [i / 40 for i in range(41)]]; P.line(R, [tuple(v) for v in pts], .019, org)
+    g.rotation_euler = Vector((.80, -.56, -.10)).to_track_quat('Z', 'Y').to_euler(); bpy.context.view_layer.update(); e = g.matrix_world @ Vector((0, 0, .21)); d = (g.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); p1, p2, p3 = e + d * .26, Vector((.80, -.50, .06)), Vector((.58, -.16, .019)); pts = [e * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3 for t in [i / 40 for i in range(41)]]; P.line(R, [tuple(v) for v in pts], .019, org)
     R.gr.location.z = -.05; R.cam((-2.7, -7.2, 1.7), aim=(.02, 0, .60), lens=112)
 
 
@@ -486,7 +488,7 @@ def stairs(R):
 def square(R):
     """an open place: everybody is out"""
     outdoor(R); turf(R, 1.55, .26, 6, 8000, lambda x, y: not (abs(x + 1.02) < .36 and abs(y - .62) < .24)); panel(R, at=(-1.02, .62), size=.80, turn=14, fl=5, n=4)
-    for k, (p, x, y, t, z, c) in enumerate((('wave', .10, -.52, -74, .62, ME), ('stand', -.34, -.30, -52, .60, OTHERS[0]), ('sit', .58, -.48, -112, .60, OTHERS[3]), ('stand', .46, .10, -98, .60, OTHERS[4]), ('stand', .80, -.06, -120, .42, OTHERS[1]), ('sit', .06, .06, -70, .56, OTHERS[2]))): P.figure(R, p, at=(x, y), size=z, turn=t, **c)
+    for k, (p, x, y, t, z, c) in enumerate((('wave', .10, -.52, -74, .62, ME), ('stand', -.34, -.30, -52, .60, OTHERS[0]), ('sit', .58, -.48, -112, .60, OTHERS[3]), ('stand', .46, .10, -98, .60, OTHERS[4]), ('stand', .80, -.06, -120, .42, OTHERS[1]), ('sit', 1.04, -.36, -118, .56, OTHERS[2]))): P.figure(R, p, at=(x, y), size=z, turn=t, **c)
     R.ground('#7A3018').location.z = -.26; R.cam((0, -7.4, 2.9), aim=(0, 0, .20), lens=84)
 
 
@@ -497,16 +499,16 @@ def rounded(w, h, r, n=14):
 def phone(R):
     """a telephone with one short message: 0 = nothing yet, 1 = sent, 2 = the answer"""
     studio(R, .9, (0, 0, .8)); g = R._add('phone', None, (0, 0, .78)); W, H = .76, 1.56; F1, F2 = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', '/usr/share/fonts/opentype/inter/Inter-Medium.otf'; lay = lambda o, z, x=0, y=0: (setattr(o, 'parent', g), setattr(o, 'rotation_euler', (math.radians(90), 0, 0)), setattr(o, 'location', (x, -z, y)), o)[3]
-    body = P.piece(R, [[rounded(W, H, .125)]], 1, .070, R.paint('#3A3336', .28, metal=1), .022); lay(body, -.035); scr = P.piece(R, [[rounded(W - .045, H - .045, .105)]], 1, .004, R.paint('#2A0D10', .30, coat=.15, Emission_Color=(.10, .018, .016, 1), Emission_Strength=1.0), .002); lay(scr, .0355)
+    body = P.piece(R, [[rounded(W, H, .125)]], 1, .070, R.paint('#D9D2CC', .26, metal=1), .022); lay(body, -.035); scr = P.piece(R, [[rounded(W - .045, H - .045, .105)]], 1, .004, R.paint('#2A0D10', .30, coat=.15, Emission_Color=(.10, .018, .016, 1), Emission_Strength=1.0), .002); lay(scr, .0355)
     lay(P.piece(R, [[rounded(.17, .030, .0149)]], 1, .003, R.paint('#050304', .3), .001), .040, 0, H / 2 - .075); glow = lambda c, e, q: R.paint(c, .6, Emission_Color=(*e, 1), Emission_Strength=q)
     wh = glow('#FFF6EC', (1, .93, .86), .85); dim = glow('#C9A79C', (.60, .42, .38), .5); org = glow('#F4512C', (1, .13, .035), .80); crm = glow('#F3E2D0', (1, .80, .64), .55); ink = glow('#3A1210', (.03, .006, .006), .3)
 
     def words(t, x, y, k, m, f=F1): o = R.text(t, (0, 0, 0), k, m, font=f, depth=.0006, center=False); o.parent = g; o.location = (x, -.0455, y); return o
-    top = [words('Гэр бүл', -.10, H / 2 - .175, .058, wh), lay(P.piece(R, [[rounded(.105, .105, .0524)]], 1, .003, org, .001), .040, -.20, H / 2 - .157), lay(P.piece(R, [[[(-.33, -.0012), (.33, -.0012), (.33, .0012), (-.33, .0012)]]], 1, .001, dim, .0001), .040, 0, H / 2 - .245)]
-    one = [lay(P.piece(R, [[rounded(.50, .235, .060)]], 1, .004, org, .0015), .040, .075, .245), words('Би зүгээр.', -.130, .270, .058, wh), words('Талбай дээр байна.', -.130, .188, .0435, wh, F2)]
-    two = [lay(P.piece(R, [[rounded(.42, .150, .060)]], 1, .004, crm, .0015), .040, -.115, .005), words('За, очлоо.', -.280, -.012, .052, ink)]
-    lay(P.piece(R, [[rounded(.62, .105, .0520)]], 1, .003, glow('#4A2422', (.16, .05, .045), .6), .001), .040, 0, -H / 2 + .125); words('Мессеж бичих', -.255, -H / 2 + .110, .040, dim, F2)
-    g.rotation_euler = (math.radians(-7), 0, math.radians(-15)); R.cam((0, -8.4, 1.5), aim=(0, 0, .80), lens=124); return states([top, top + one, top + one + two]) if 0 else shown(one, two)
+    top = [words('Гэр бүл', -.11, H / 2 - .180, .070, wh), lay(P.piece(R, [[rounded(.105, .105, .0524)]], 1, .003, org, .001), .040, -.20, H / 2 - .157), lay(P.piece(R, [[[(-.33, -.0012), (.33, -.0012), (.33, .0012), (-.33, .0012)]]], 1, .001, dim, .0001), .040, 0, H / 2 - .245)]
+    one = [lay(P.piece(R, [[rounded(.62, .285, .070)]], 1, .004, org, .0015), .040, .025, .235), words('Би зүгээр.', -.245, .262, .076, wh), words('Талбай дээр байна.', -.245, .160, .0545, wh, F2)]
+    two = [lay(P.piece(R, [[rounded(.46, .165, .070)]], 1, .004, crm, .0015), .040, -.105, -.035), words('За, очлоо.', -.290, -.056, .066, ink)]
+    lay(P.piece(R, [[rounded(.62, .105, .0520)]], 1, .003, glow('#4A2422', (.16, .05, .045), .6), .001), .040, 0, -H / 2 + .125); words('Мессеж бичих', -.265, -H / 2 + .109, .046, dim, F2)
+    g.rotation_euler = (math.radians(-7), 0, math.radians(-15)); R.cam((0, -8.4, 1.5), aim=(0, 0, .80), lens=142); return shown(one, two)
 
 
 def shown(*later):
@@ -520,19 +522,19 @@ def shown(*later):
 def bracket(R):
     """a steel angle holds the cupboard to the wall"""
     studio(R, 1, (0, 0, .8)); oak = P.upright(R.skin('oak_veneer_03', tile=.9, tint='#DDA66C', bump=1.2)); steel, brass = P.bumpy(R.paint('#CFCBC6', .28, metal=1), 40, .08, .003, 3), R.paint('#C89B4A', .28, metal=1); org, dark = R.paint('#F4512C', .34, coat=.4), R.paint('#2A2022', .5); W, D, H = 1.20, .62, .92
-    P.box(R, (1.72, .09, 1.66), (0, .045, .83), plaster(R), .012); P.box(R, (1.76, D + .36, .06), (0, -D / 2 - .08, -.03), P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .1), .012)
+    P.box(R, (1.72, .09, 1.80), (0, .045, .90), plaster(R), .012); P.box(R, (1.76, D + .36, .06), (0, -D / 2 - .08, -.03), P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .1), .012)
     P.box(R, (W, D, H), (0, -D / 2 - .004, H / 2), oak, .010); P.box(R, (W + .05, D + .03, .045), (0, -D / 2 - .01, H + .022), R.skin('oak_veneer_03', tile=.9, tint='#D9A066', bump=1.2), .010)
     for x in (-.5, .5): P.box(R, (W / 2 - .05, .025, H - .12), (x * (W / 2 - .01) * 1.0, -D - .012, H / 2), oak, .010); q = R.mesh('uv_sphere', brass, segments=32, ring_count=20, radius=.026); q.location = (-.07 if x < 0 else .07, -D - .045, H * .56)
-    T = H + .045; bx, w, t, L = -.10, .17, .016, .36; P.box(R, (w, L, t), (bx, -L / 2 - .002, T + t / 2), steel, .004); P.box(R, (w, t, L), (bx, -t / 2 - .002, T + L / 2), steel, .004)
+    T = H + .045; bx, w, t, L = -.10, .25, .022, .52; P.box(R, (w, L, t), (bx, -L / 2 - .002, T + t / 2), steel, .004); P.box(R, (w, t, L), (bx, -t / 2 - .002, T + L / 2), steel, .004)
 
     def screw(at, up):
-        h = R._add('screw', None, at); q = R.lathe(P.crisp([(0, .012, 0), (.018, .012, 0), (.030, .008, 0), (.033, 0, 0)]), [brass], seg=64); q.parent = h
+        h = R._add('screw', None, at); h.scale = (1.45,) * 3; q = R.lathe(P.crisp([(0, .012, 0), (.018, .012, 0), (.030, .008, 0), (.033, 0, 0)]), [brass], seg=64); q.parent = h
         for a in (0, 90): c = P.box(R, (.040, .006, .006), (0, 0, .0118), dark, .001, turn=a); c.parent = h
         if not up: h.rotation_euler.x = math.radians(90)
         return h
-    for y in (-.13, -.27): screw((bx, y, T + t), 1)
-    screw((bx, -t - .002, T + .27), 0); screw((bx, -t - .016, T + .14), 0); g = R._add('driver', None, (bx, -t - .030, T + .14)); S_ = [(0, 0, 1), (.011, .004, 1), (.011, .36, 1), (.016, .37, 0), (.040, .40, 0), (.046, .46, 0), (.038, .50, 0), (.050, .56, 0), (.052, .68, 0), (.040, .74, 0), (0, .75, 0)]; q = R.lathe(P.crisp(S_), [org, steel], seg=96); q.parent = g
-    g.rotation_euler = (math.radians(90), 0, 0); R.gr.location.z = -.06; R.cam((-3.6, -6.2, 2.9), aim=(.0, -.16, .88), lens=100)
+    for y in (-.19, -.39): screw((bx, y, T + t), 1)
+    screw((bx, -t - .002, T + .40), 0); screw((bx, -t - .020, T + .20), 0); g = R._add('driver', None, (bx, -t - .036, T + .20)); g.scale = (1.35,) * 3; S_ = [(0, 0, 1), (.011, .004, 1), (.011, .36, 1), (.016, .37, 0), (.040, .40, 0), (.046, .46, 0), (.038, .50, 0), (.050, .56, 0), (.052, .68, 0), (.040, .74, 0), (0, .75, 0)]; q = R.lathe(P.crisp(S_), [org, steel], seg=96); q.parent = g
+    g.rotation_euler = (math.radians(90), 0, 0); R.gr.location.z = -.06; R.cam((-3.6, -6.2, 2.9), aim=(.0, -.16, .84), lens=96)
 
 
 def bag(R):
@@ -558,7 +560,7 @@ def bag(R):
 
 def mark(R, at, size=.5, c='#F4512C'):
     """a map pin that stands in the air"""
-    pr = [(0, 0, 0)] + [(.5 * math.sin(a) * (.62 + .0 * a) * 1, 0, 0) for a in ()] ; r, z = .31, .69; t0 = math.asin(r / z); pts = [(0, 0, 0), (.012, .010, 0)] + [(r * math.cos(t), z + r * math.sin(t), 0) for t in [-t0 + (math.pi / 2 + t0) * i / 40 for i in range(41)]]; o = R.lathe([(max(0, a), b, 0) for a, b, _ in pts], [R.paint(c, .28, coat=.6)], seg=120); q = R.lathe(P.crisp([(0, .018, 0), (.125, .018, 0), (.135, .008, 0), (.135, 0, 0)]), [R.paint('#FFF4E8', .35, coat=.4)]); q.rotation_euler.x = math.radians(90); q.location = (0, -r + .020, z); h = R._add('mark', None, at); o.parent = q.parent = h; h.scale = (size,) * 3; return h
+    pr = [(0, 0, 0)] + [(.5 * math.sin(a) * (.62 + .0 * a) * 1, 0, 0) for a in ()] ; r, z = .31, .69; t0 = math.asin(r / z); pts = [(0, 0, 0), (.012, .010, 0)] + [(r * math.cos(t), z + r * math.sin(t), 0) for t in [-t0 + (math.pi / 2 + t0) * i / 40 for i in range(41)]]; o = R.lathe([(max(0, a), b, 0) for a, b, _ in pts], [R.paint(c, .28, coat=.6)], seg=120); q = R.lathe(P.crisp([(0, .018, 0), (.125, .018, 0), (.135, .008, 0), (.135, 0, 0)]), [R.paint('#FFF4E8', .35, coat=.4)]); q.rotation_euler.x = math.radians(90); q.location = (0, -r + .004, z); h = R._add('mark', None, at); o.parent = q.parent = h; h.scale = (size,) * 3; return h
 
 
 def tree(R, at=(0, 0), size=1):
