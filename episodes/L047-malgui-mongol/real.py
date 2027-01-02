@@ -34,7 +34,7 @@ def states(groups):
 
 
 def walk(R):
-    warm(R); h = [P.beast(R, KIND, at=(-.02, 0), size=1, turn=-10, step=f / 6) for f in range(6)]
+    warm(R); h = [P.beast(R, KIND, at=(-.02, 0), size=1, turn=-10, step=f / 12) for f in range(12)]
     R.ground('#7A3018'); R.cam((0, -6.4, 1.5), aim=(.02, 0, .50 if KIND != 'camel' else .56), lens=132 if KIND in ('sheep', 'goat') else 116)
     return P.flip(h)
 
@@ -174,7 +174,7 @@ def corral(R):
     x, y, z = post[0]; g = [(x, y, z + .1), (x + .10, y - .62, z + .05)]                                                                                         # the gate stands open
     for lv in (.20, .42, .62): P.line(R, [(x, y, z + lv), (x + .52, y - .60, z + lv - .03)], .021, wood)
     P.line(R, [(x + .52, y - .60, z + .05), (x + .52, y - .60, z + .70)], .030, wood); P.line(R, [(x, y, z + .18), (x + .52, y - .60, z + .58)], .018, wood)
-    R.contrast('High Contrast', -.15); R.cam((-.5, -8.2, 3.3), aim=(.05, 0, .22), lens=62)
+    R.contrast('High Contrast', -.15); R.cam((-.5, -8.2, 3.2), aim=(.05, 0, .86), lens=52)
 
 
 def bare(R):
@@ -246,7 +246,8 @@ def land(R):
     def kids(o): return [o] + [c for k in o.children for c in kids(k)]
     sh = [k for s in S for k in kids(s)]; L = lambda g: list(g) if isinstance(g, (list, tuple)) else [g]
     R.ground('#7A3018').location.z = -.30; R.contrast('Medium High Contrast', -.05); R.cam((0, -7.0, 4.2), aim=(0, 0, -.02), lens=74)
-    return states([L(part), L(allg) + sh, L(stub) + sh, L(stub)])
+    few = [k for i in (2, 6, 10) for k in kids(S[i])]                       # 4: the same grass with only three animals
+    return states([L(part), L(allg) + sh, L(stub) + sh, L(stub), L(allg) + few])
 
 
 def scene(R):
