@@ -1,0 +1,14 @@
+// 041 Монгол морь: the small horse that wins by endurance. Photos from L022.
+const H='../episodes/L022-mongol-mori/img/';
+const RUL=(t,at,x,y0,y1,tx,c)=>{const k=eio((t-at)/.6);if(k<=0)return '';const y=lerp(y1,y0,k);return SVG(`<g stroke="#FFF3EB" stroke-width="7" stroke-linecap="round"><path d="M${x} ${y1}V${f1(y)}M${x-26} ${y1}h52M${x-26} ${f1(y)}h52"/></g>`)+(k>.9?TG(tx,x+(c||0),(y0+y1)/2,58,'o',t,at+.5,{ph:1}):'');};
+window.EP=PHOTOREEL({q:'Энэ морины өндөр',h:'<130 см',follow:'Өдөр бүр нэг шинэ мэдлэг',cred:'Marcin Konsek · CC BY-SA 4.0',
+hero:a=>(t,st)=>a.CUT(H+'rider.webp',.8838,t,{st0:st,w:890,yb:1440}),
+tags:(t,at,st0)=>TG('Одой морь уу?',330,1665,56,'d',t,at,{st0,ph:1})+TG('Үгүй!',790,1665,60,'o',t,at+(st0?0:.05),{st0,ph:2}),
+scenes:a=>[
+a.Z('s1',{pop:[a.W('s1','зуун')]},t=>a.HD(t,[[0,'Том морь','Уралдааны'],[a.W('s1','зуун')-.08,'160+ см','Уралдааны морь']])+a.CUT(H+'race.webp',.7415,t,{w:900,x:600,yb:1430,dx:-900,dy:0})+RUL(t,a.W('s1','зуун')-.1,150,925,1425,'160 см',0)+CRED('Tsaag Valren · CC BY-SA 4.0')),
+a.Z('s2',{pop:[a.W('s2','тэсвэр')]},t=>{const z=a.W('s2','зай')-.08,m=a.W('s2','монгол')-.08,x=a.W('s2','тэсвэр')-.08;return a.HD(t,[[0,'Том морь','Богино зайд түрүүлэх нь'],[z,'Эсрэгээрээ','Зай уртсах тусам'],[m,'Хурд биш','Монгол морины нууц'],[x,'Тэсвэр','Монгол морины нууц']])
+ +(t<m?`<div style="transform:translateX(${f1(-1500*ei((t-z+.1)/.6))}px)">${a.DUST(t,300,1400)+a.CUT(H+'race.webp',.7415,t,{w:900,yb:1420,dx:-1000,dy:0})}</div>`:'')+(t>z?a.PC(H+'naadam-riders.jpg',t,{at0:z,at:'50% 60%',z1:1.2}):'')+(t>x+.2?TG('Урт зайд хожно',540,1665,58,'o',t,x+.3,{ph:1}):'')+CRED(t<z?'Tsaag Valren · CC BY-SA 4.0':'Marcin Konsek · CC BY-SA 4.0');}),
+a.Z('s3',{pop:[a.W('s3','өвлийн')]},t=>{const w=a.W('s3','өвлийн')-.08,s=a.W('s3','саравч')-.08;return a.HD(t,[[0,'+30°','Зуны халуунд'],[w,'−40°','Өвлийн хүйтэнд'],[s,'Гадаа','Жилийн турш']])+a.PC(H+'horses-terelj.jpg',t,{at:'70% 60%',z0:1.25,z1:1.38,po:'70% 70%'})+a.PC(H+'winter-steppe.jpg',t,{at0:w,ph:1})+(t>s?TG('Саравч байхгүй',540,1665,58,'d',t,s+.05,{ph:1}):'')+CRED(t<w?'Marcin Konsek · CC BY-SA 4.0':'Alex Ang · CC BY-SA 3.0');}),
+a.Z('s4',{},t=>{const o=a.W('s4','өвсийг')-.1;return a.HD(t,[[0,'Цас малтана','Туурайгаараа'],[o,'Өвсөө олно','Өөрөө']])+a.PC(H+'winter-steppe.jpg',t,{over:'<div class="a" style="inset:0;background:linear-gradient(180deg,transparent 50%,rgba(240,246,255,.55) 82%)"></div>'})+a.CUT(H+'graze.webp',.6436,t,{at0:.15,w:760,yb:1410,sw:.25})+CRED('Alex Ang · CC BY-SA 3.0, Marcin Konsek · CC BY-SA 4.0');}),
+a.Z('s5',{hit:[a.W('s5','дэлхийн')]},t=>a.HD(t,[[0,'Жижигхэн','Хэдийгээр'],[a.W('s5','дэлхийн')-.08,'Дэлхийг','Өөрчилсөн морь']])+a.PC(H+'pursuit-diez.jpg',t,{z0:1.02,z1:1.25,po:'60% 25%'})+TG('XIV зууны зураг',300,1665,50,'d',t,.9,{ph:1})+CRED('XIV зуун · нийтийн өмч')),
+]});

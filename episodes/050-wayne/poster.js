@@ -1,0 +1,14 @@
+// 050 Ronald Wayne sold 10 % of Apple for $800. Photos from L035.
+const AI='../episodes/L035-apple/img/';
+const CW='Logg Tandy · CC BY 4.0';
+window.EP=()=>PHOTOREEL({q:'Apple-ийн 10 хувийг зарсан үнэ',h:'$800',hs:340,cred:CW,
+hero:a=>(t,st)=>a.FADE(a.CUT(AI+'wayne.webp',1.4083,t,{st0:st,w:590,yb:1590,noshadow:1})),
+tags:(t,at,st0)=>TG('1976 он',215,1080,58,'d',t,at,{st0,ph:1})+TG('Одоо бол?',870,1290,58,'o',t,at+(st0?0:.05),{st0,ph:2}),
+hook:{hit:[W('hook','таван')]},hookc:(a,t,d,first)=>{const g=a.W('hook','таван')-.1;if(t<g)return first();const q=t-g;
+ return a.HD(q,[[0,'$500 тэрбум','Өнөөдөр бол ойролцоогоор']])+a.RING(540,1060,q,520)+a.FADE(a.CUT(AI+'wayne.webp',1.4083,t,{st0:1,w:590,yb:1590,noshadow:1}))+TG('$800 биш',215,1080,58,'d',q,.15,{ph:1})+CRED(CW);},
+scenes:a=>[
+a.Z('s1',{pop:[a.W('s1','стив'),a.W('s1','возняк'),a.W('s1','рональд')]},t=>{const J=a.W('s1','стив')-.1,K=a.W('s1','возняк')-.35,Y=a.W('s1','рональд')-.1;return a.HD(t,[[0,'Гурван хүн','Apple-ийг байгуулсан']])+a.FADE(a.CUT(AI+'woz.webp',1.2902,t,{at0:K,x:215,w:400,yb:1470,noshadow:1})+a.CUT(AI+'wayne.webp',1.4083,t,{at0:Y,x:880,w:390,yb:1480,noshadow:1})+a.CUT(AI+'jobs.webp',1.6555,t,{at0:J,x:545,w:400,yb:1440,noshadow:1}))+TG('Возняк',200,1665,56,'d',t,K+.25)+TG('Жобс',540,1665,56,'d',t,J+.25,{ph:1})+TG('Уэйн',880,1665,56,'o',t,Y+.25,{ph:2})+CRED('B. Gotfryd · A. Light CC BY 2.0 · L. Tandy CC BY 4.0');}),
+a.Z('s2',{pop:[a.W('s2','найман')]},t=>a.HD(t,[[0,'12 хоног','Уэйн болоод гарчээ'],[a.W('s2','найман')-.1,'$800','Хувиа өгсөн үнэ']])+SVG(Array.from({length:12},(_,i)=>{const k=spr(t-.25-i*.09,.7,9);if(k<=0)return '';const x=186+i%4*236,y=880+Math.floor(i/4)*216,l=i===11;return `<g transform="translate(${x} ${y}) scale(${f3(k)})"><rect x="-100" y="-92" width="200" height="184" rx="38" fill="${l?'#FF6A3A':'#FFF1E8'}"/><rect x="-100" y="-92" width="200" height="46" rx="23" fill="${l?'#C93A18':'#FFB58F'}"/><text x="0" y="62" text-anchor="middle" font-family="Inter Tight,Inter,sans-serif" font-weight="800" font-size="96" fill="${l?'#fff':'#3B1518'}">${i+1}</text></g>`;}).join(''),'filter:drop-shadow(0 22px 24px rgba(20,4,8,.45))')),
+a.Z('s3',{},t=>a.HD(t,[[0,'Apple I','Анхны бүтээгдэхүүн'],[a.W('s3','ганцхан')-.08,'Ганц хавтан','Хайрцаг ч үгүй']])+a.PC(AI+'board.jpg',t,{at:'50% 38%',z0:1.1,z1:1.35,po:'50% 36%'})+CRED('Ходус Владимир · CC BY-SA 4.0')),
+a.Z('s4',{pop:[a.W('s4','тавин')]},t=>{const n=a.W('s4','тавин')-.1;return a.HD(t,[[0,'Нэг дэлгүүр','Тэгээд'],[n,'50 ширхэг','Захиалав'],[a.W('s4','жинхэнэ')-.08,'Бизнес','Жинхэнэ нь эхэлсэн']])+Array.from({length:50},(_,i)=>{const k=spr(t-n+.5-i*.022,.75,9);return k<=0?'':PHOTO(AI+'board.jpg',99+i%10*98,846+Math.floor(i/10)*126,88*k,112*k,{r:16,at:'50% 33%',t:0,z0:1.5,z1:1.5});}).join('')+CRED('Ходус Владимир · CC BY-SA 4.0');}),
+]})();

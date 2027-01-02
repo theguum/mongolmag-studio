@@ -1,5 +1,5 @@
 {
- "chars": 278451,
+ "chars": 280054,
  "log": [
   {
    "date": "2026-12-14",
@@ -2740,6 +2740,41 @@
    "date": "2026-12-25",
    "chars": 210,
    "what": "episodes/L046-ezent-guren-unuudur"
+  },
+  {
+   "date": "2026-12-25",
+   "chars": 51,
+   "what": "episodes/039-gurvan-zuraas"
+  },
+  {
+   "date": "2026-12-25",
+   "chars": 52,
+   "what": "episodes/039-gurvan-zuraas"
+  },
+  {
+   "date": "2026-12-27",
+   "chars": 30,
+   "what": "brand/sound/cta-youtube"
+  },
+  {
+   "date": "2026-12-30",
+   "chars": 336,
+   "what": "episodes/056-beejing-olgii"
+  },
+  {
+   "date": "2026-12-31",
+   "chars": 371,
+   "what": "episodes/057-ger-tsag"
+  },
+  {
+   "date": "2026-12-31",
+   "chars": 378,
+   "what": "episodes/058-daralt"
+  },
+  {
+   "date": "2026-12-31",
+   "chars": 385,
+   "what": "episodes/059-zuungar"
   }
  ]
 }

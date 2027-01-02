@@ -6,6 +6,7 @@ exec 8>.render.inner.lock; flock 8
 node engine/emoji_sync.js   # make sure every emoji used in scenes has its 3D image
 for e in "$@"; do
   E=episodes/$e
+  if grep -q '"mock": true' $E/timing.json; then echo "$e: practice timing (no voice yet): run engine/story_voice.py first"; exit 1; fi
   if [[ $e =~ ^[LNA][0-9]+- ]]; then   # 16:9 long video: L = regular, N = «Намтар», A = «21 аймаг» series (L001s-* = 9:16 summary short)
     (cd engine/long && node render_long.js ../../$E --workers 4 --tail 20)
     node engine/events.js $E --long --tail 20

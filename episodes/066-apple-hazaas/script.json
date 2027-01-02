@@ -1,0 +1,43 @@
+{
+ "engine": "v8",
+ "id": "066-apple-hazaas",
+ "title": "Apple-ийн алим яагаад хазагдсан байдаг вэ?",
+ "structure": "story",
+ "source": "Rob Janoff, 2009 CreativeBits interview; byte pun and Turing story came later (creativebloq, mentalfloss)",
+ "voice_id": "18uJLPsGganM22ae3bs8",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "similarity_boost": 0.75
+ },
+ "cta": "youtube",
+ "scenes": [
+  {
+   "k": "hook",
+   "text": "Эпплийн алим яагаад хазагдсан байдаг вэ?"
+  },
+  {
+   "k": "a",
+   "text": "Интоор шиг харагдахгүйн тулд."
+  },
+  {
+   "k": "s1",
+   "text": "Энэ логог Роб Яноф мянга есөн зуун далан долоон онд зуржээ."
+  },
+  {
+   "k": "s2",
+   "text": "Жижигхэн бүтэн алимыг интоортой андуурч мэднэ. Хазсан ором нь алим гэдгийг нь хэлж өгдөг."
+  },
+  {
+   "k": "s3",
+   "text": "Англиар хазах нь компьютерын байттай адил сонсогддог ч зүгээр л тохиолдол."
+  },
+  {
+   "k": "s4",
+   "text": "Сайн лого жижигхэн ч танигддаг."
+  },
+  {
+   "k": "cta",
+   "text": "Бүтэн бичлэг нь YouTube дээр бий. Биднийг дагаарай."
+  }
+ ]
+}

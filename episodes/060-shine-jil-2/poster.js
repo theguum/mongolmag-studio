@@ -1,0 +1,46 @@
+// 060 «Монголд шинэ жил яагаад хоёр удаа болдог вэ?» Story structure (engine/storyreel.js).
+// Facts: two time zones, UTC+8 and UTC+7 (Баян-Өлгий, Увс, Ховд; no summer time since 2017): en.wikipedia.org/wiki/Time_in_Mongolia. Width 87.74–119.9E = 32.2 degrees = 129 minutes of Earth's turning.
+// Three pictures: the relief map with two flip clocks, the turning Earth, one big flip clock.
+GLOBE.load();
+{const M=MAPREEL({hv:[91.64,48.0],ub:[106.92,47.92],w:[87.74,48.9],e:[119.93,46.7]},{yc:1204,m0:846,m1:1000,m2:1400,m3:1500}),C0=[842,470,1.02],C1=[520,415,1.75],WEST=['Баян-Өлгий','Увс','Ховд'],ALL=Object.keys(AIMAGS).filter(n=>!WEST.includes(n));
+const NOTE=s=>`<div class="crd">${s}</div>`,REL='Газрын зураг: Natural Earth, SRTM · аймгийн хил: TUBS, CC BY-SA 3.0',OR='#FF5A2A',CRM='#FFD9B8';
+// a flip clock: L = [[time,'23','59'],[time,'00','00'],…]; w: width of both cards together
+const HALF=(tx,top,cw,ch,css='')=>`<div class="a" style="left:0;${top?'top:0':`top:${f1(ch/2)}px`};width:${f1(cw)}px;height:${f1(ch/2)}px;overflow:hidden;border-radius:${top?`${f1(cw*.14)}px ${f1(cw*.14)}px 0 0`:`0 0 ${f1(cw*.14)}px ${f1(cw*.14)}px`};background:${top?'linear-gradient(180deg,#5A3A3E,#3B2126 88%,#2C161B)':'linear-gradient(180deg,#43272C,#241116)'};box-shadow:inset 0 ${top?2:0}px 0 rgba(255,236,224,${top?.34:0}),inset 0 ${top?0:-3}px 0 rgba(0,0,0,${top?0:.35});${css}"><div style="position:absolute;left:0;top:${f1(top?0:-ch/2)}px;width:100%;height:${f1(ch)}px;display:flex;align-items:center;justify-content:center;font-family:'Inter Display';font-weight:800;font-size:${f1(ch*.69)}px;letter-spacing:-.05em;text-indent:-.03em;color:#FFF4EA;line-height:1">${tx}</div></div>`;
+const CARD=(a,b,q,cw,ch)=>{const on=q>0&&q<1&&a!==b,u=q<=0||a===b?a:b,l=q>=1||a===b?b:a;
+ return `<div style="position:relative;width:${f1(cw)}px;height:${f1(ch)}px;perspective:${f1(cw*4)}px">${HALF(u,1,cw,ch)}${HALF(l,0,cw,ch)}`
+ +(on&&q<.5?HALF(a,1,cw,ch,`transform-origin:50% 100%;transform:rotateX(${f1(-180*q)}deg);filter:brightness(${f3(1-.9*q)});`):'')+(on&&q>=.5?HALF(b,0,cw,ch,`transform-origin:50% 0;transform:rotateX(${f1(180-180*q)}deg);filter:brightness(${f3(.55+.45*(2*q-1))});`):'')
+ +`<div class="a" style="left:0;top:${f1(ch/2-ch*.011)}px;width:100%;height:${f1(ch*.022)}px;background:#12070A"></div><div class="a" style="left:${f1(-cw*.018)}px;top:${f1(ch*.43)}px;width:${f1(cw*.045)}px;height:${f1(ch*.14)}px;border-radius:4px;background:linear-gradient(90deg,#F1D5C2,#8C6A5C)"></div><div class="a" style="right:${f1(-cw*.018)}px;top:${f1(ch*.43)}px;width:${f1(cw*.045)}px;height:${f1(ch*.14)}px;border-radius:4px;background:linear-gradient(90deg,#F1D5C2,#8C6A5C)"></div></div>`;};
+const FLIP=(t,x,y,w,L,o={})=>{const k=o.st0?1:spr(t-(o.at||0),.7,8);if(k<=0)return '';let i=0;L.forEach((v,j)=>{if(t>=v[0])i=j;});const c=L[i],p=i?L[i-1]:c,cw=w*.475,ch=cw*(o.r||.98),q=i?clamp((t-c[0])/.42):1,e=q<1?ei(q)*.35+q*.65:1;
+ return `<div class="a" style="left:${f1(x-w/2)}px;top:${f1(y-ch/2+(1-k)*700)}px;width:${f1(w)}px;height:${f1(ch)}px;display:flex;justify-content:space-between;transform:perspective(1600px) rotateY(${f1((o.ry||0)+Math.sin(t*.8+(o.ph||0))*2)}deg) rotateX(4deg);filter:drop-shadow(0 ${f1(w*.07)}px ${f1(w*.08)}px rgba(20,4,8,.6))${o.hot?` drop-shadow(0 0 ${f1(w*.11*o.hot)}px rgba(255,150,80,${f3(.9*o.hot)}))`:''}">${CARD(p[1],c[1],e,cw,ch)}${CARD(p[2],c[2],e,cw,ch)}</div>`;};
+// the two zones on the map, a pin with its name, and the thread from a clock to its place
+const LIT='#FFF1DF',ZONES=(c,w,r=0)=>M.map(c)+M.area(c,ALL,CRM,0,.5*r,{w:2})+M.area(c,WEST,LIT,.78*w,.95*w,{w:5,blend:''});
+const THREAD=(c,k,x,y,q)=>{const [X,Y]=M.at(c,k);return q<=0?'':`<path d="M${x} ${y}L${f1(lerp(x,X,clamp(q)))} ${f1(lerp(y,Y,clamp(q)))}" stroke="#FFF3EA" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13" opacity=".95"/>`;};
+const YC1=942,XW=262,XU=806,CW=344;
+const PAIR=(t,c,LW,LU,o={})=>SVG(THREAD(c,'hv',XW,YC1+84,o.q??1)+THREAD(c,'ub',XU,YC1+84,o.qu??1)+M.dot(c,'hv',t,o.at??-9,1)+M.dot(c,'ub',t+.4,(o.atu??-9)+.4,1))
+ +FLIP(t,XW,YC1,CW,LW,{st0:o.st0,at:o.at,ph:1,ry:5,hot:o.hw})+FLIP(t,XU,YC1,CW,LU,{st0:o.st0,at:o.atu,ph:2,ry:-5,hot:o.hu})
+ +M.lb(c,'hv','Ховд',0,74,'o',t,(o.at||0)+.1,{fs:50,st0:o.st0})+M.lb(c,'ub','Улаанбаатар',0,74,'d',t,(o.atu||0)+.1,{fs:50,ph:1,st0:o.st0});
+// the night over the map, its edge at screen x
+const NIGHT=(x,o)=>`<div class="a" style="inset:0;-webkit-mask-image:linear-gradient(180deg,transparent 846px,#000 1000px,#000 1400px,transparent 1500px)"><div class="a" style="inset:0;background:linear-gradient(90deg,rgba(14,6,20,${f3(.72*o)}) ${f1(x-190)}px,rgba(70,20,20,${f3(.4*o)}) ${f1(x-50)}px,rgba(255,150,70,${f3(.34*o)}) ${f1(x+40)}px,rgba(255,214,150,${f3(.16*o)}) ${f1(x+170)}px,transparent ${f1(x+420)}px)"></div></div>`;
+window.EP=()=>STORYREEL({ask:[['Монголд шинэ жил яагаад'],['Хоёр удаа',1],['болдог вэ?']],pin:'Монголд шинэ жил яагаад хоёр удаа болдог вэ?',cred:REL,
+hero:a=>(t,st)=>ZONES(C0,1,0)+PAIR(t,C0,[[0,'23','00']],[[0,'00','00']],{st0:1,hu:.8+.2*Math.sin(t*4)}),
+hook:{pop:[W('hook','хоёр')+.1]},
+// «twice»: an hour later midnight comes to Ховд too
+hookc:(a,t,d,first)=>{const g=W('hook','хоёр')-.05,q=clamp((t-g)/.5);return a.ASK()+ZONES(C0,1,0)+PAIR(t,C0,[[0,'23','00'],[g,'00','00']],[[0,'00','00'],[g,'01','00']],{st0:1,hu:(.8+.2*Math.sin(t*4))*(1-q),hw:q*(.8+.2*Math.sin(t*4))})+a.RING(XW,YC1,t-g-.3,330)+CRED(REL);},
+beats:a=>{const ub=W('a','Улаанбаатарт')-.1,hv=W('a','Ховдод')-.1;return [
+a.B('a',{x:'none',hit:[W('a','хоёр')+.1],pop:[ub+.1,hv+.1]},t=>a.HD(t,[[0,'2\u2004цагийн бүс',a.CH('Хариулт')+'Монгол улс'],[ub,'1\u2004цагийн зөрүү','Улаанбаатар, Ховд хоёр']])
+ +ZONES(C0,eo((t-W('a','хоёр'))/.4),eo((t-W('a','цагийн')-.1)/.5))
+ +(t<ub+.1?TG('1 цагаар хойно',300,1000,46,'o',t,W('a','хоёр')+.15,{r:0})+TG('Бусад нутаг',760,1000,46,'d',t,W('a','цагийн')+.15,{r:0,ph:1}):PAIR(t,C0,[[0,'23','00']],[[0,'00','00']],{at:hv,atu:ub,q:(t-hv-.15)/.3,qu:(t-ub-.15)/.3,hu:clamp((t-ub-.4)/.4)}))+NOTE(REL)),
+a.B('s1',{pop:[W('s1','арван')]},t=>{const d=590,x=540,y=1150,V=GLOBE.view(118-15*eio(clamp((t-.25)/1.9)),30),g=W('s1','арван')-.1,MER=(l,n=-80,m=80)=>GLOBE.line(x,y,d,V,Array.from({length:41},(_,i)=>[l,n+(m-n)*i/40])),sec=clamp((t-g)/.35),L=[97.5,112.5];
+ const wedge=[...Array.from({length:33},(_,i)=>[L[0],90-165*i/32]),...Array.from({length:33},(_,i)=>[L[1],-75+165*i/32])].map(([a1,b1])=>GLOBE.at(x,y,d,V,a1,b1,1.002)).map(p=>f1(p[0])+' '+f1(p[1])).join('L');
+ return a.HD(t,[[-9,'1\u2004цагийн зөрүү','Улаанбаатар, Ховд хоёр'],[0,'15° эргэдэг',a.CH('1')+'Дэлхий нэг цагт']])+GLOBE.img(x,y,d,V,{sun:[.5,.5,.7]})
+ +SVG(Array.from({length:24},(_,i)=>`<path d="${MER(7.5+i*15)}" stroke="#fff" stroke-width="2.5" fill="none" opacity=".34"/>`).join('')+`<path d="M${wedge}Z" fill="${OR}" fill-opacity="${f3(.62*sec)}"/><path d="${MER(L[0])}${MER(L[1])}" stroke="#FFF3EA" stroke-width="6" fill="none" opacity="${f3(sec)}" stroke-linecap="round"/>`)
+ +TG('15° = 1 цаг',540,1384,58,'o',t,g+.05,{r:0})+NOTE('Дэлхийн зураг: NASA Blue Marble');}),
+a.B('s2',{pop:[W('s2','өргөн')],hit:[W('s2','түрүүлж')]},t=>{const n=W('s2','нар')-.1,q=eo(clamp((t-W('s2','гучин')+.1)/.7)),[x0]=M.at(C0,'w'),[x1]=M.at(C0,'e'),y=936,xe=lerp(x0,x1,q),z=eio(clamp((t-n)/2.4));
+ return a.HD(t,[[-9,'15° эргэдэг',a.CH('1')+'Дэлхий нэг цагт'],[0,'32° өргөн',a.CH('2')+'Манай орон баруунаас зүүн тийш'],[n,'2\u2004цаг орчим','Нар зүүн хилд түрүүлж мандана']])+ZONES(C0,.35,.5)+(t>n-.1?NIGHT(lerp(1250,640,z),clamp((t-n+.1)/.3)):'')
+ +SVG(`<path d="M${f1(x0)} ${y}H${f1(xe)}" stroke="#FFF3EA" stroke-width="7" stroke-linecap="round"/><path d="M${f1(x0)} ${y-24}V${y+24}${q>.98?`M${f1(x1)} ${y-24}V${y+24}`:''}" stroke="#FFF3EA" stroke-width="7" stroke-linecap="round"/>`)
+ +TG(t<n+.3?'32°':'32° ≈ 2 цаг',540,y,56,'o',t,W('s2','гучин'),{r:0})+(t>n?`<div class="a" style="left:${f1(lerp(1180,930,eo((t-n)/.8))-70)}px;top:1010px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#FFFDF2,#FFD98A 58%,#FF9E3C);box-shadow:0 0 70px 30px rgba(255,190,90,.6)"></div>`:'')
+ +(t>n+.6?TG('Өглөө',906,1216,46,'l',t,n+.7,{r:0,ph:1})+TG('Шөнө хэвээр',286,1216,46,'d',t,n+1.3,{r:0,ph:2}):'')+NOTE(REL);}),
+a.B('s3',{x:'none',pop:[W('s3','Баян-Өлгий,'),W('s3','Увс,'),W('s3','Ховд')],hit:[W('s3','хойно')]},t=>{const c=M.go(C0,C1,(t+.1)/.9),N3=[['Баян-Өлгий',W('s3','Баян-Өлгий,'),194,1150],['Увс',W('s3','Увс,'),620,1075],['Ховд',W('s3','Ховд'),600,1300]];
+ return a.HD(t,[[-9,'2\u2004цаг орчим','Нар зүүн хилд түрүүлж мандана'],[0,'1\u2004цаг хойно',a.CH('3')+'Тиймээс энэ гурван аймаг']])+M.map(c)+M.area(c,ALL,CRM,0,.3,{w:2})+N3.map(([n,w])=>{const q=eo((t-w+.08)/.3);return M.area(c,[n],LIT,.82*q,.95*q,{w:5,blend:''});}).join('')+N3.map(([n,w,x,y],i)=>TG(n,x,y,i?50:46,'d',t,w,{r:0,ph:i})).join('')+NOTE(REL);}),
+a.B('s4',{hit:[W('s4','хасаарай')+.25]},t=>{const g=W('s4','нэгээр')-.05;return a.HD(t,[[-9,'1\u2004цаг хойно',a.CH('3')+'Тиймээс энэ гурван аймаг'],[0,'1\u2004цаг хасаарай','Тийшээ залгахдаа']])+FLIP(t,540,1140,760,[[0,'21','00'],[g,'20','00']],{at:.02,hot:clamp((t-g-.3)/.3)})+TG('−1 цаг',870,930,60,'o',t,g+.3,{r:0,ph:1})+TG(t<g+.2?'Улаанбаатарт':'Ховдод',t<g+.2?540:540,1386,52,'d',t,t<g+.2?.3:g+.25,{r:0});}),
+];}})();}

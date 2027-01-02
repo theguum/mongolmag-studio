@@ -1,0 +1,13 @@
+// 052 Монгол 10 сая хүнтэй бол. Photos and voice from L032.
+const H='../episodes/L032-10-saya-hun/img/';
+const PER=(x,y,k,s=1)=>k<=0?'':`<g transform="translate(${x} ${y}) scale(${f3(k*s)})" fill="#FFF3EB"><circle cy="-52" r="22"/><path d="M-30 40v-36a30 30 0 0 1 60 0v36z"/></g>`;
+window.EP=PHOTOREEL({q:'Монголын хүн ам',h:'10 сая',hs:230,cred:'Jonathan Konrath · CC BY 4.0',
+hero:a=>(t,st)=>a.PC(H+'square-evening-2025.jpg',t,{st0:st,z0:1.05,z1:1.2}),
+tags:(t,at,st0)=>TG('Одоо 3.6 сая',290,1665,56,'d',t,at,{st0,ph:1})+TG('Давчуу юу?',780,1665,58,'o',t,at+(st0?0:.05),{st0,ph:2}),
+scenes:a=>[
+a.Z('s1',{pop:[a.W('s1','гурав')],hit:[a.W('s1','үгүй')]},t=>a.HD(t,[[0,'≈3 дахин','Өнөөдрийнхөөс олон'],[a.W('s1','давчуу')-.08,'Давчуу?','Гурав дахин олуулаа'],[a.W('s1','үгүй')-.08,'Үгүй','Гайхалтай нь']])+a.PC(H+'ub-downtown.jpg',t,{z0:1.05,z1:1.2})+CRED('Zazaa Mongolia · CC BY-SA 4.0')),
+a.Z('s2',{pop:[a.W('s2','зургаан'),a.W('s2','хоёрхон')]},t=>{const b=a.W('s2','хоёрхон')-.1,z=a.W('s2','зургаан')-.3;return a.HD(t,[[0,'1 км²','Жигд тараавал'],[z,'6 хүн','10 сая болоход, 1 км²-д'],[b,'2 хүн','Өнөөдөр, 1 км²-д']])+a.PC(H+'arkhangai-view.jpg',t,{z0:1.05,z1:1.15})+SVG([0,1,2,3,4,5].map(i=>{const out=i>1?1-clamp((t-b)/.3):1;return PER(190+i*140+(i<2?280*eo(clamp((t-b)/.5)):0),1290,spr(t-z-i*.07,.6,9)*out,1.45);}).join(''),'filter:drop-shadow(0 16px 14px rgba(20,4,8,.6))')+CRED('François Philipp · CC BY 2.0');}),
+a.Z('s3',{pop:[a.W('s3','жар'),a.W('s3','хорин')]},t=>{const b=a.W('s3','хорин')-.1;return a.HD(t,[[0,'≈60 талбай','Нэг хүнд, өнөөдөр'],[b,'22 талбай','Нэг хүнд, 10 сая болоход']])+SVG(Array.from({length:60},(_,i)=>{const c=i%10,r=Math.floor(i/10),k=spr(t-.15-i*.012,.62,9),off=i>=22?clamp((t-b-(59-i)*.008)/.25):0;return k<=0?'':`<g transform="translate(${108+c*96} ${812+r*118}) scale(${f3(k*(1-.12*off))})" opacity="${f3(1-.8*off)}"><rect x="-38" y="-52" width="76" height="104" rx="12" fill="#FF7A45"/><g fill="none" stroke="#FFF3EB" stroke-width="4"><path d="M-38 0h76"/><circle r="13"/><path d="M-16 -50v14h32v-14M-16 50v-14h32v14"/></g></g>`;}).join(''),'filter:drop-shadow(0 12px 12px rgba(20,4,8,.45))')+TG('1 талбай = хөлбөмбөгийн талбай',540,1665,46,'d',t,.9,{ph:1});}),
+a.Z('s4',{pop:[a.W('s4','хаана')]},t=>a.HD(t,[[0,'Газар хүрнэ','Тэгэхээр'],[a.W('s4','асуудал')-.08,'Хаана?','Бүгд цуглах вэ']])+a.PC(H+'ovorkhangai-landscape.jpg',t,{z0:1.05,z1:1.2})+CRED('Bernard Gagnon · CC0')),
+a.Z('s5',{hit:[a.W('s5','5')]},t=>a.HD(t,[[0,'2 хүний 1','Улаанбаатарт амьдардаг'],[a.W('s5','ингээд')-.08,'5 сая','Нийслэлийн хүн ам']])+a.PC(H+'ger-district-highrise.jpg',t,{z0:1.05,z1:1.25})+CRED('«Номер один» сонин · CC0')),
+]});
