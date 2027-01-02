@@ -227,5 +227,359 @@ def fault(R):
     return frame
 
 
+def twin(R, o, parent=None):
+    """a copy of an object with everything that hangs on it; the shapes are shared"""
+    c = o.copy(); R.sc.collection.objects.link(c)
+    if parent is not None: c.parent = parent
+    for k in o.children: twin(R, k, c)
+    return c
+
+
+def windows(R, L, seed=1, lit=.18, dark='#3B4A5E', glow=1.3):
+    """one shape for the windows of many blocks: L = (x, y, z, width, depth, height, turn in degrees, floors, columns on the wide side, columns on the narrow side)"""
+    rn = random.Random(seed); V, F, w = [], [], []
+    for x, y, z, W, D, H, tu, fl, nx, ny in L:
+        a = math.radians(tu); ca, sa = math.cos(a), math.sin(a)
+        for wide, half, n, rot in ((W, D / 2, nx, 0), (D, W / 2, ny, 90), (W, D / 2, nx, 180), (D, W / 2, ny, 270)):
+            b = a + math.radians(rot); cb, sb = math.cos(b), math.sin(b); cw = wide / n
+            for f in range(fl):
+                for c in range(n):
+                    u = (c + .5) * cw - wide / 2; v = H * (f + .56) / fl; hu, hv = cw * .29, H / fl * .29; q = len(V)
+                    for du, dv in ((-hu, -hv), (hu, -hv), (hu, hv), (-hu, hv)): X, Y = u + du, -half - .0016; V.append((x + X * cb - Y * sb, y + X * sb + Y * cb, z + v + dv))
+                    F.append((q, q + 1, q + 2, q + 3)); w.append(1 if rn.random() < lit else 0)
+    return R.grid('windows', V, F, mat=[R.paint(dark, .22, coat=.4), R.paint('#FFC98E', .5, Emission_Color=(1, .55, .22, 1), Emission_Strength=glow)], which=w, smooth=False)
+
+
+def studio(R, k=1, aim=(0, 0, .5)):
+    """soft light from the left, warm edge from the right, a little glare from the studio"""
+    R.light('wooden_studio_15', power=.68 * k, turn=60, tint='#FFF3E8'); R.soft((-3.4, -3.6, 3.6), size=2.4, power=280 * k, color='#FFF1E0', aim=aim); R.soft((3.4, -1.4, 2.4), size=1.5, power=110 * k, color='#FFB98A', aim=aim, shine=False); R.gr = R.ground('#7A3018'); R.contrast('Medium High Contrast', -.05)
+
+
+def wave(R):
+    warm(R); P.figure(R, 'wave', size=1.5, turn=-70, **ME); R.ground('#7A3018'); R.cam((0, -8.4, 1.7), aim=(-.02, 0, .76), lens=150)
+
+
+def city(R):
+    """a small wooden town on a board, gers round it, felt hills behind"""
+    studio(R, 1, (0, 0, .2)); rn = random.Random(11); G = R._add('town', None); b4 = set(bpy.data.objects); wal = R.skin('black_walnut_veneer_02', tile=1.3, tint='#93694F'); R.lathe(P.crisp([(0, -.09, 0), (1.62, -.09, 0), (1.66, -.06, 0), (1.66, -.02, 0), (1.63, 0, 0), (0, 0, 0)]), [wal]); R.gr.location.z = -.09
+    for c, ridge in (('#7E7E4E', [(-1.18, .78, .02, .20), (-.92, .98, .10, .27), (-.60, 1.12, .20, .31), (-.28, 1.20, .17, .30), (.04, 1.22, .24, .33), (.36, 1.20, .16, .29), (.66, 1.10, .20, .30), (.94, .96, .10, .26), (1.18, .78, .02, .20)]), ('#96854F', [(-1.26, .62, .0, .15), (-.98, .76, .06, .19), (-.66, .90, .03, .16)]), ('#8E8A55', [(.62, .92, .02, .16), (.92, .78, .07, .20), (1.24, .60, .0, .15)])):
+        o = P.felted(R, [ridge], P.wool(R, c), .016, 5, 'hill')
+        for v in o.data.vertices: d = .030 * noise.fractal(v.co * 4, .9, 2.1, 4); v.co.z = max(0, v.co.z + d * (v.co.z > .03)); v.co.y += d * .6
+        P.fuzz(R, o, R.paint(c, .7), 16000, .020, .0008)
+    oak, cream, tan = P.vary(R.skin('oak_veneer_03', tile=.8, tint='#E8C08A', bump=1.1), .14), P.vary(R.paint('#F5E8D4', .6), .08), P.vary(R.paint('#D98A5C', .6), .12); L, used = [], []
+    for k in range(900):
+        if len(L) >= 46: break
+        r, a = .98 * math.sqrt(rn.random()), rn.uniform(0, 2 * math.pi); x, y = r * math.cos(a), r * math.sin(a) * .74 - .12; tall = math.exp(-((x * 1.15) ** 2 + (y + .1) ** 2) / .30); h = .13 + .46 * tall * rn.uniform(.55, 1); w, d = ((rn.uniform(.20, .30), .095) if rn.random() < .5 and tall < .75 else (.125, .125)); t = rn.choice((0, 90)); R0 = max(w, d) * .62 + .035
+        if any(math.hypot(x - X, y - Y) < R0 + Q for X, Y, Q in used): continue
+        used.append((x, y, R0)); P.box(R, (w, d, h), (x, y, h / 2), rn.choice((oak, cream, cream, tan)), .008, turn=t); L.append((x, y, 0, w, d, h, t, max(2, round(h / .058)), max(2, round(w / .05)), max(2, round(d / .05))))
+    windows(R, L, 3); g0 = None; n = 0
+    for k in range(4000):
+        if n >= 30: break
+        a = rn.uniform(0, 2 * math.pi); r = rn.uniform(1.12, 1.50); x, y = r * math.cos(a), r * math.sin(a)
+        if y > .55 or any(math.hypot(x - X, y - Y) < Q + .10 for X, Y, Q in used): continue
+        used.append((x, y, .10)); n += 1
+        if g0 is None: g0 = q = P.ger(R, size=.185, turn=0)
+        else: q = twin(R, g0)
+        q.location = (x, y, 0); q.rotation_euler.z = math.radians(rn.uniform(-30, 30))
+    for o in list(bpy.data.objects):
+        if o not in b4 and o.parent is None and o.type not in ('LIGHT', 'CAMERA'): o.parent = G
+    G.rotation_euler.z = math.radians(-20); R.cam((0, -7.6, 3.7), aim=(0, .02, .14), lens=76)
+
+
+def seismo(R):
+    """a standing drum with paper; the pen has drawn many small shakes and one strong one"""
+    studio(R, 1, (0, 0, .7)); R.soft((.6, -5.2, 2.6), size=2.6, power=90, color='#FFF6EA', aim=(0, 0, .7)); wal, brass, dark = R.skin('black_walnut_veneer_02', tile=.9, tint='#B98E74'), P.bumpy(R.paint('#B88A3E', .32, metal=1), 30, .10, .004, 3), R.paint('#3A1A16', .6); paper = P.bumpy(R.paint('#F4E8D2', .85), 120, .25, .003, 4); rn = random.Random(5); RR, z0, z1 = .56, .22, 1.36
+    P.box(R, (2.15, 1.34, .13), (.16, 0, .065), wal, .03); R.lathe(P.crisp([(0, .13, 0), (RR + .035, .13, 0), (RR + .035, .17, 0), (RR + .01, .19, 0), (RR, z0 - .02, 1), (RR, z1, 1), (RR + .01, z1 + .01, 0), (RR + .035, z1 + .03, 0), (RR + .035, z1 + .07, 0), (.10, z1 + .09, 0), (.07, z1 + .15, 0), (.03, z1 + .17, 0), (0, z1 + .17, 0)]), [brass, paper])
+    hit = {1: [(-2.0, .030, .10)], 2: [(-1.2, .022, .08)], 3: [(-2.4, .026, .07), (-.9, .03, .10)], 4: [(-1.7, .11, .34)], 5: [(-2.5, .03, .10), (-1.35, .022, .08)], 6: [(-1.9, .036, .12)], 7: [(-1.1, .028, .09)], 8: [(-2.3, .024, .08), (-1.5, .034, .10)]}; nz = 10
+    for i in range(nz):
+        pts = []; z = z1 - .09 - i * (z1 - z0 - .15) / (nz - 1); n = 900
+        for k in range(n):
+            a = -math.pi * 1.06 + math.pi * 1.06 * k / n; A = .0032
+            for a0, h, ta in hit.get(i, []): A += h * math.exp(-max(0, a - a0) / ta) * min(1, max(0, (a - a0) / .035))
+            if i == nz - 1 and a > -.92: break
+            pts.append(((RR + .002) * math.cos(a), (RR + .002) * math.sin(a), z + A * (math.sin(k * 1.17 + i) * .6 + rn.uniform(-.55, .55))))
+        P.line(R, pts, .0030 if i != 4 else .0042, R.paint('#E8481F', .6) if i == 4 else dark)
+    x, y, zz = pts[-1]; x *= 1.02; y *= 1.02; px, py = 1.02, -.30; R.lathe(P.crisp([(0, .13, 0), (.10, .13, 0), (.10, .16, 0), (.035, .18, 0), (.026, .22, 0), (.026, zz + .22, 0), (.036, zz + .23, 0), (.036, zz + .27, 0), (0, zz + .29, 0)]), [brass]).location = (px, py, 0)
+    P.line(R, [(px, py, zz + .10), (x + (px - x) * .25, y + (py - y) * .25 - .05, zz + .07), (x, y, zz)], .012, brass); q = R.mesh('uv_sphere', R.paint('#F4512C', .3, coat=.5), segments=40, ring_count=24, radius=.050); q.location = (px, py, zz + .10)
+    R.cam((.0, -8.2, 2.1), aim=(.16, 0, .74), lens=104)
+
+
+def calendar(R):
+    """a tear-off calendar: nobody knows which page"""
+    studio(R, 1, (0, 0, .7)); wal, brass, pap, org = R.skin('black_walnut_veneer_02', tile=.9, tint='#B98E74'), P.bumpy(R.paint('#B88A3E', .32, metal=1), 30, .1, .004, 3), R.paint('#FBF1E0', .8), R.paint('#E4552F', .55); W, H = 1.12, 1.30
+    P.box(R, (W + .22, .07, H + .30), (0, .07, H / 2 + .10), wal, .03); rn = random.Random(3)
+    for i in range(16): P.box(R, (W - rn.uniform(0, .006), .0065, H - .20), (rn.uniform(-.002, .002), .030 - i * .0068, (H - .20) / 2 + .10), pap, .001)
+    P.box(R, (W + .01, .135, .24), (0, -.028, H + .01), org, .02)
+    for x in (-.30, .30): P.line(R, [(x, -.110, H - .05), (x, -.135, H + .03), (x, -.120, H + .16), (x, .0, H + .215), (x, .075, H + .17)], .019, brass)
+    n, m = 46, 50; V = []                                                                                                       # the top page, its corner comes up
+    for j in range(m + 1):
+        for i in range(n + 1):
+            x, z = (i / n - .5) * W, (j / m) * (H - .20) + .10; d = max(0, (x - W / 2) + (.10 + .56 - z) * .9 + .0) / 1.345; a = min(d / .22, 2.4); k = .22; x2 = x - .74 * (d - k * math.sin(a) if d > 0 else 0); z2 = z + .67 * (d - k * math.sin(a) if d > 0 else 0); V.append((x2, -.082 - k * (1 - math.cos(a)) * (d > 0), z2))
+    o = R.grid('page', V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], mat=[pap]); q = o.modifiers.new('t', 'SOLIDIFY'); q.thickness = .003
+    R.text('?', (-.02, -.088, .30), 1.05, R.paint('#4A1716', .6), font='/usr/share/fonts/opentype/inter/InterDisplay-ExtraBold.otf', depth=.003); R.cam((-1.5, -7.6, 1.7), aim=(0, 0, .78), lens=112)
+
+
+def blocks(R):
+    """29 wooden houses, each of them a thousand: 19 old ones, 10 newer ones"""
+    studio(R, 1, (0, 0, .2)); old, new = P.vary(R.skin('oak_veneer_03', tile=.7, tint='#CC7C54', bump=1.1), .14), P.vary(R.skin('oak_veneer_03', tile=.7, tint='#F0D2A0', bump=1.1), .10); L = []
+    for k in range(19): c, r = k % 5, k // 5; L.append((-1.30 + c * .295 + (.147 if r == 3 else 0), .52 - r * .345, 0, .215, .215, .36, 0, 4, 3, 3, old))
+    for k in range(10): c, r = k % 3, k // 3; L.append((.56 + c * .295 + (.295 if r == 3 else 0), .52 - r * .345, 0, .215, .215, .36, 0, 4, 3, 3, new))
+    for x, y, z, w, d, h, t, *_, m in L: P.box(R, (w, d, h), (x, y, h / 2), P.upright(m) if 0 else m, .012, turn=t)
+    windows(R, [q[:-1] for q in L], 4, 0, '#5A2A1C'); R.cam((-.9, -7.4, 3.9), aim=(-.02, -.02, .13), lens=88); where(R, 'groups', [(-1.45, -.66, 0), (.02, -.66, 0), (.42, -.66, 0), (1.27, -.66, 0), (-.72, .64, .37), (.85, .64, .37)])
+
+
+def panel(R, at=(0, 0), size=1, turn=0, crack=False, fl=5, n=5):
+    """a block of flats put together from panels, size = its height"""
+    b4 = set(bpy.data.objects); pl, seam, white, fr = P.bumpy(R.paint('#EFDCC0', .85), 60, .3, .006, 4), R.paint('#A98F74', .9), R.paint('#FBF4EA', .5), R.paint('#33506B', .18, coat=.5); H, W, D = 1, .235 * n, .34; fh = (H - .05) / fl; bw = W / n
+    P.box(R, (W, D, H), (0, 0, H / 2), pl, .006); P.box(R, (W + .03, D + .03, .035), (0, 0, H + .012), R.paint('#8C5A40', .7), .006); P.box(R, (W + .02, D + .02, .035), (0, 0, .0175), R.paint('#9C7A62', .8), .006)
+    for i in range(1, n): P.box(R, (.005, .004, H - .05), (-W / 2 + i * bw, -D / 2 - .0005, H / 2), seam, .001)
+    for f in range(1, fl): P.box(R, (W, .004, .005), (0, -D / 2 - .0005, .035 + f * fh), seam, .001); P.box(R, (.004, D, .005), (-W / 2 - .0005, 0, .035 + f * fh), seam, .001)
+    lit = R.paint('#FFC98E', .5, Emission_Color=(1, .55, .22, 1), Emission_Strength=.9); rn = random.Random(7)
+    for f in range(fl):
+        for i in range(n):
+            x, z = -W / 2 + (i + .5) * bw, .035 + (f + .54) * fh
+            if f == 0 and i == n // 2: P.box(R, (bw * .62, .02, fh * .78), (x, -D / 2, .035 + fh * .40), R.paint('#5A3326', .6), .004); P.box(R, (bw * .95, .12, .016), (x, -D / 2 - .05, .035 + fh * .88), white, .004); continue
+            P.box(R, (bw * .64, .016, fh * .56), (x, -D / 2, z), white, .004); g = lit if rn.random() < .14 else fr
+            for s_ in (-1, 1): P.box(R, (bw * .26, .014, fh * .46), (x + s_ * bw * .15, -D / 2 - .004, z), g, .002)
+            if i in (0, n - 1) and f: P.box(R, (bw * .84, .085, fh * .36), (x, -D / 2 - .042, z - fh * .26), P.vary(R.paint('#E8A36C', .7), .1), .006)
+    if crack:
+        rn = random.Random(12); x0 = bw / 2; x, z = x0 - .012, .04; pts = [(x, -D / 2 - .003, z)]; ink = R.paint('#2A1210', .9)                       # the crack runs up the wall between two windows
+        for k in range(30): x += rn.uniform(-.020, .020) - (x - x0) * .30; z += rn.uniform(.012, .027); pts.append((x, -D / 2 - .003, z))
+        P.line(R, pts, .0056, ink)
+        for b, sd in ((7, 1), (12, -1), (17, 1), (22, -1)): x, _, z = pts[b]; P.line(R, [pts[b], (x + sd * .013, -D / 2 - .003, z + .008), (x + sd * .020, -D / 2 - .003, z + .026), (x + sd * .036, -D / 2 - .003, z + .034)], .0036, ink)
+    return P._hold(R, 'panel', [o for o in bpy.data.objects if o not in b4 and o.parent is None], at, size, turn, 1)
+
+
+def lens(R):
+    """a block of flats under the magnifying glass: a crack"""
+    studio(R, 1, (0, 0, .7)); panel(R, size=1.62, crack=True); wal, brass = R.skin('black_walnut_veneer_02', tile=.9, tint='#B98E74'), P.bumpy(R.paint('#B88A3E', .30, metal=1), 30, .1, .004, 3); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16; g = R._add('glass', None); r, C = .40, 1.25; sag = lambda q: math.sqrt(C * C - q * q) - math.sqrt(C * C - r * r)
+    q = R.lathe([(r * i / 24, -sag(r * i / 24), 0) for i in range(25)] + [(r * i / 24, sag(r * i / 24), 0) for i in range(24, -1, -1)], [P.clear(R, '#FFFFFF', 0, 1.46)], seg=160); q.rotation_euler.x = math.radians(90); q.parent = g
+    P.line(R, [((r + .016) * math.cos(a), 0, (r + .016) * math.sin(a)) for a in [2 * math.pi * i / 120 for i in range(120)]], .032, brass, closed=True).parent = g
+    h = R.lathe(P.crisp([(0, 0, 0), (.040, 0, 0), (.052, .03, 0), (.046, .12, 0), (.060, .42, 0), (.052, .58, 0), (.030, .62, 0), (0, .62, 0)]), [wal]); n = R.lathe(P.crisp([(0, 0, 0), (.032, 0, 0), (.032, .09, 0), (0, .09, 0)]), [brass])
+    for o, z in ((h, -.48), (n, -.40)): o.rotation_euler.x = math.pi; o.location = (0, 0, z); o.parent = g
+    g.location = (.06, -1.05, .60); g.rotation_euler = (0, math.radians(-38), math.radians(-6)); R.cam((-1.1, -8.4, 1.75), aim=(.03, 0, .76), lens=108)
+
+
+def plump(R, w, d, h, mat, e1=.8, e2=.4, n=120, m=60, name='plump'):
+    """a soft stuffed shape inside the box w x d x h (pillow, bag), its middle at 0"""
+    sg = lambda v, e: math.copysign(abs(v) ** e, v); V = []
+    for j in range(m + 1):
+        t = math.pi * (j / m - .5)
+        for i in range(n): a = 2 * math.pi * i / n; c = sg(math.cos(t), e1); V.append((w / 2 * c * sg(math.cos(a), e2), d / 2 * c * sg(math.sin(a), e2), h / 2 * sg(math.sin(t), e1)))
+    return R.grid(name, V, [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], mat=[mat])
+
+
+def turf(R, rad=1.35, H=.30, seed=1, n=7000, keep=None, hgt=(.025, .07), flat=.84):
+    """a round piece cut out of the steppe"""
+    so = P.bumpy(P.bumpy(R.paint('#6A432C', .95), 14, .9, .03, 8), 3, .5, .03, 4, (1, 1, 7)); top = R.skin('dry_ground_01', tile=1.5, tint='#DDB985', bump=1.4); N, m, K = 220, 46, 10; V, F, w = [], [], []
+    hill = lambda x, y: .016 * noise.fractal(Vector((x * 1.7, y * 1.7, seed)), .9, 2.1, 4)
+    edge = lambda a: rad * (1 + .018 * noise.fractal(Vector((math.cos(a) * 2, math.sin(a) * 2, seed + 5)), .9, 2.1, 4))
+    for j in range(m + 1):
+        for i in range(N): a = 2 * math.pi * i / N; r = edge(a) * (.002 + .998 * j / m); x, y = r * math.cos(a), r * math.sin(a) * flat; V.append((x, y, hill(x, y)))
+    for q in range(1, K + 1):
+        for i in range(N): a = 2 * math.pi * i / N; r = edge(a) * (1 + .020 * noise.fractal(Vector((math.cos(a) * 6, math.sin(a) * 6, q * .5 + seed)), .9, 2.1, 3) - .03 * (q / K) ** 2); x, y, z = V[m * N + i]; V.append((r * math.cos(a), r * math.sin(a) * flat, z * (1 - q / K) - H * q / K))
+    for j in range(m + K):
+        for i in range(N): F.append((j * N + i, (j + 1) * N + i, (j + 1) * N + (i + 1) % N, j * N + (i + 1) % N)); w.append(0 if j < m else 1)
+    R.grid('turf', V, F, uv=[(x * .6, y * .6) for x, y, _ in V], mat=[top, so], which=w)
+
+    def place(r):
+        a, q = r.uniform(0, 2 * math.pi), math.sqrt(r.random()) * rad * .97; x, y = q * math.cos(a), q * math.sin(a) * flat
+        return None if keep and not keep(x, y) else (x, y, hill(x, y))
+    P.grass(R, n, place, h=hgt, colors=('#C9AC6B', '#B7A263', '#9C8A4E'), seed=seed + 2); return hill
+
+
+def outdoor(R, k=1):
+    R.light('plains_sunset', power=.85 * k, turn=210, tint='#FFEBD2'); R.sun(turn=-55, height=29, power=3.4 * k, color='#FFD9A8', soft=3); R.soft((-2.5, -5, 4), size=3, power=90 * k, color='#FFF1E0', aim=(0, 0, 0), shine=False); R.contrast('Medium High Contrast', -.05)
+
+
+def planks(R, w, d, n=6):
+    """a piece of a wooden floor, its top at z = 0"""
+    oak = P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .16)
+    for i in range(n): P.box(R, (w, d / n - .004, .05), (0, -d / 2 + d / n * (i + .5), -.025), oak, .004)
+    P.box(R, (w + .08, d + .08, .08), (0, 0, -.09), R.paint('#EFDCC2', .6), .02)
+
+
+OTHERS = [dict(top='#33506B', pants='#8C5A40', hair='#20140F', shoes='#F0E4D2', long=True), dict(top='#E9B45A', pants='#4E6B4A', hair='#3A2418', shoes='#8C3B2A'), dict(top='#F0DCC4', pants='#A8452E', hair='#241611', shoes='#33506B', long=True), dict(top='#5B7A58', pants='#3A2E2A', hair='#6B625C', shoes='#2A1A14'), dict(top='#8C3B2A', pants='#D9B98A', hair='#20140F', shoes='#F0E4D2', long=True)]
+
+
+def stove(R):
+    """the little steel stove of a ger: on = it burns, off = the fire is out"""
+    on = KIND != 'off'; studio(R, .92, (0, 0, .6)); R.soft((0, -5.4, 2.4), size=2.4, power=60, color='#FFF6EA', aim=(0, 0, .6)); st = P.bumpy(R.paint('#5A5350', .40, metal=.85), 24, .14, .006, 4); dk = R.paint('#171112', .9); pl = P.bumpy(R.paint('#8E8782', .30, metal=1), 30, .10, .004, 3); W, D, H, z0 = .98, .64, .54, .17
+    P.box(R, (W, D, .05), (0, 0, z0 + .025), st, .015); P.box(R, (W, .03, H), (0, D / 2 - .015, z0 + H / 2), st, .01)
+    for x in (-1, 1): P.box(R, (.03, D, H), (x * (W / 2 - .015), 0, z0 + H / 2), st, .01)
+    dx, dw, dh, dz = -.13, .40, .32, z0 + .09                                                                                    # the front has an opening
+    for a, b, x, z in ((W / 2 + dx - dw / 2, H, (-W / 2 + dx - dw / 2) / 2, z0 + H / 2), (W / 2 - dx - dw / 2, H, (W / 2 + dx + dw / 2) / 2, z0 + H / 2), (dw, .09, dx, z0 + .045), (dw, H - .09 - dh, dx, z0 + H - (H - .09 - dh) / 2)): P.box(R, (a, .03, b), (x, -D / 2 + .015, z), st, .004)
+    P.box(R, (W + .07, D + .07, .035), (0, 0, z0 + H + .015), pl, .012); q = R.lathe(P.crisp([(0, .012, 0), (.03, .012, 0), (.10, .010, 0), (.105, .004, 0), (.115, .004, 0), (.12, .010, 0), (.195, .010, 0), (.205, 0, 0)]), [st]); q.location = (-.20, -.02, z0 + H + .034)
+    for x in (-1, 1):
+        for y in (-1, 1): P.line(R, [(x * (W / 2 - .09), y * (D / 2 - .09), z0), (x * (W / 2 - .03), y * (D / 2 - .03), 0)], .024, st)
+    c = R.lathe(P.crisp([(.078, 0, 0), (.078, .44, 0), (.090, .445, 0), (.090, .475, 0), (.078, .48, 0), (.078, .93, 0), (.090, .935, 0), (.090, .965, 0), (.078, .97, 0), (.078, 1.24, 0), (.066, 1.24, 0), (.066, .9, 0)]), [pl]); c.location = (.30, .08, z0 + H + .03)
+    L = R._add('leaf', None, (dx - dw / 2, -D / 2 - .012, dz + dh / 2)); g = [P.box(R, (dw + .03, .022, dh + .03), (dw / 2, 0, 0), pl, .01), P.line(R, [(dw - .05, -.03, -.06), (dw - .05, -.06, -.04), (dw - .05, -.06, .04), (dw - .05, -.03, .06)], .011, R.paint('#B88A3E', .3, metal=1))]
+    for q in g: q.parent = L
+    L.rotation_euler.z = math.radians(-118); rn = random.Random(4); P.box(R, (W - .08, D - .08, .01), (0, 0, z0 + .055), dk, .002)
+    hot = [R.paint(c, .8, Emission_Color=(*e, 1), Emission_Strength=q) for c, e, q in (('#FF7A2A', (1, .24, .03), 7), ('#FFB347', (1, .48, .10), 10), ('#C23A12', (1, .10, .01), 3))] if on else [P.bumpy(R.paint(c, .95), 30, .8, .01, 5) for c in ('#4A4341', '#6E6662', '#2C2625')]
+    for k in range(70): q = R.mesh('ico_sphere', rn.choice(hot), subdivisions=2, radius=rn.uniform(.024, .042)); q.location = (dx + rn.uniform(-.24, .24), rn.uniform(-D / 2 + .07, .12), z0 + .085 + rn.uniform(0, .05)); q.scale = (1, rn.uniform(.7, 1.1), rn.uniform(.6, .9))
+    bark = P.bumpy(R.paint('#3A2118' if on else '#2A2423', .9), 30, 1, .012, 6)
+    for a, x, y, z in ((8, 0, -.14, .17), (-14, .02, .0, .20), (22, -.02, -.07, .245)): r = math.radians(a); P.line(R, [(dx + x - .19 * math.cos(r), y - .19 * math.sin(r), z0 + z), (dx + x + .19 * math.cos(r), y + .19 * math.sin(r), z0 + z + .01)], .032, bark)
+    if on: R.soft((dx, -.06, z0 + .34), size=.24, power=9, color='#FF7A2A', aim=(dx, -2, z0), shine=False); R.soft((dx, -.62, .36), size=.3, power=7, color='#FF7A2A', aim=(dx, -.9, 0), shine=False)
+    R.cam((-1.7, -7.4, 1.9), aim=(0, 0, .80), lens=92)
+
+
+def bed(R):
+    """in bed: stay there, the pillow over the head"""
+    studio(R, 1, (0, 0, .4)); planks(R, 2.5, 1.5, 8); oak = P.vary(R.skin('oak_veneer_03', tile=.9, tint='#D9A066', bump=1.2), .1); z = .44
+    for y in (-.49, .49): P.box(R, (2.10, .05, .17), (0, y, .255), oak, .012)
+    P.box(R, (.06, 1.04, .84), (1.06, 0, .42), oak, .02); P.box(R, (.06, 1.04, .46), (-1.06, 0, .23), oak, .02); P.box(R, (2.04, .92, .19), (0, 0, z - .095), R.paint('#F6ECDD', .9), .05)
+    k = 1.42; x0 = -.02 - .30; J = P.POSE['lie']; P.figure(R, 'lie', at=(x0, -.02), size=k, turn=0, z=z, **ME); hx, hz = J['head']; q = plump(R, .50, .62, .17, P.bumpy(R.paint('#FFF8EC', .9), 7, .5, .02, 4), .85, .45); q.location = (x0 + k * hx + .03, -.02, z + k * (hz + .135)); q.rotation_euler = (.04, .10, .1)
+    n, m = 90, 60; V = []; X0, X1 = -1.02, .02                                                                                 # the blanket lies over the legs
+    for j in range(m + 1):
+        for i in range(n + 1):
+            u, v = i / n, j / m * 2 - 1; x = X0 + (X1 - X0) * u; y = v * .60; body = .17 * math.exp(-(y / .20) ** 4) * (1 if u > .05 else u / .05); fold = .018 * noise.fractal(Vector((x * 3.2, y * 3.2, 4)), .9, 2.1, 4); over = max(0, abs(y) - .47); V.append((x, math.copysign(.47 + .035 * min(1, over / .05), y) if over else y, z + .018 + body + fold - over * 1.5))
+    o = R.grid('blanket', V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], mat=[P.wool(R, '#E9B45A')]); t = o.modifiers.new('t', 'SOLIDIFY'); t.thickness = .03; t.offset = 1
+    R.gr.location.z = -.13; R.cam((-1.3, -7.4, 3.3), aim=(0, 0, .34), lens=82)
+
+
+def pole(R, x, y, h=1.15):
+    w = P.bumpy(R.paint('#7A5A42', .85), 20, .8, .01, 5, (1, 1, .1)); wh = R.paint('#F4EADB', .25, coat=.5); P.line(R, [(x, y, -.02), (x, y, h)], .024, w); P.box(R, (.44, .034, .034), (x, y - .02, h - .10), w, .004)
+    for d in (-.19, 0, .19): q = R.lathe(P.crisp([(0, 0, 0), (.016, 0, 0), (.020, .02, 0), (.012, .035, 0), (.018, .05, 0), (0, .06, 0)]), [wh], seg=32); q.location = (x + d, y - .02, h - .083)
+
+
+def far(R):
+    """outside: away from houses and poles, down on the ground"""
+    outdoor(R); hill = turf(R, 1.55, .26, 3, 9000, lambda x, y: math.hypot(x, y + .18) > .20 and not (abs(x + 1.0) < .36 and abs(y - .52) < .22)); panel(R, at=(-1.0, .52), size=.86, turn=14, fl=5, n=4); pole(R, 1.14, .46, 1.02); P.figure(R, 'sit', at=(0, -.20), size=.66, turn=-62, **ME); R.ground('#7A3018').location.z = -.26
+    R.cam((0, -7.4, 3.0), aim=(0, 0, .20), lens=84); where(R, 'far', [(0, -.18, .2), (-1.0, .52, .4), (1.14, .46, .5)])
+
+
+def boots(R):
+    """felt boots stand ready beside broken glass"""
+    studio(R, 1, (0, 0, .3)); R.soft((.5, 3.4, 2.4), size=2.4, power=120, color='#FFE9D2', aim=(0, 0, .1)); planks(R, 2.3, 1.45, 8)
+    for x, y, t in ((-.44, .16, -58), (-.06, .24, -66)): P.boot(R, at=(x, y), size=.66, turn=t, dense=5)
+    gl, rn = P.clear(R, '#E4F6F0', 0, 1.5), random.Random(9); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16
+    for k in range(26):
+        x, y = rn.uniform(.18, 1.02), rn.uniform(-.60, .34); r = rn.uniform(.045, .15) * (1 if k < 15 else .45); m = rn.choice((3, 4, 4, 5)); A = sorted(rn.uniform(0, 2 * math.pi) for _ in range(m)); pts = [(r * math.cos(a) * rn.uniform(.6, 1.2), r * math.sin(a) * rn.uniform(.6, 1.2)) for a in A]
+        if max(b - a for a, b in zip(A, A[1:] + [A[0] + 2 * math.pi])) > 2.9: continue
+        q = R.grid('shard', [(*p, .012) for p in pts] + [(*p, 0) for p in pts], [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)], mat=[gl], smooth=False); b = q.modifiers.new('b', 'BEVEL'); b.width = .002; b.segments = 2; q.location = (x, y, .003); q.rotation_euler = (rn.uniform(0, .35) * (k % 3 == 0), 0, rn.uniform(0, 6))
+    R.gr.location.z = -.13; R.cam((-.8, -7.4, 3.0), aim=(.04, 0, .20), lens=92)
+
+
+def plug(R):
+    """the plug is out of the socket"""
+    studio(R, 1, (0, 0, .6)); white, dark, steel, org = R.paint('#FBF6EC', .28, coat=.5), R.paint('#1A1214', .7), R.paint('#D8D5D0', .22, metal=1), R.paint('#F4512C', .34, coat=.4); P.box(R, (1.24, .09, 1.24), (0, .045, .62), plaster(R), .012); P.box(R, (1.28, .30, .05), (0, -.06, -.025), P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .1), .01); P.box(R, (1.24, .022, .11), (0, -.011, .055), white, .006)
+    P.box(R, (.40, .035, .40), (-.10, -.012, .72), white, .035); q = R.lathe(P.crisp([(.150, .050, 0), (.142, .050, 0), (.132, .012, 0), (0, .012, 0)]), [white]); q.rotation_euler.x = math.radians(90); q.location = (-.10, .012, .72); q = R.lathe([(.158, .0, 0), (.158, .046, 0), (.150, .050, 0)], [white]); q.rotation_euler.x = math.radians(90); q.location = (-.10, .012, .72)
+    for x in (-.048, .048): q = R.lathe([(0, 0, 0), (.013, 0, 0), (.013, .0015, 0), (0, .0015, 0)], [dark], seg=32); q.rotation_euler.x = math.radians(90); q.location = (-.10 + x, .0005, .72)
+    for z in (-1, 1): P.box(R, (.018, .03, .012), (-.10, -.012, .72 + z * .122), steel, .003)
+    g = R._add('plug', None, (.22, -.42, .60)); body = R.lathe(P.crisp([(0, 0, 0), (.108, 0, 0), (.114, .008, 0), (.114, .055, 0), (.092, .085, 0), (.052, .135, 0), (.030, .150, 0), (.026, .215, 0), (0, .215, 0)]), [org]); body.parent = g                 # +z of the plug = away from the wall
+    for x in (-.048, .048): q = R.lathe(P.crisp([(0, -.105, 0), (.009, -.10, 0), (.0115, -.09, 0), (.0115, 0, 0), (0, 0, 0)]), [steel], seg=40); q.location.x = x; q.parent = g
+    g.rotation_euler = (math.radians(78), 0, math.radians(20)); bpy.context.view_layer.update(); e = g.matrix_world @ Vector((0, 0, .21)); d = (g.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); p1, p2, p3 = e + d * .22, Vector((.56, -.62, .18)), Vector((.66, -.14, .018)); pts = [e * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3 for t in [i / 40 for i in range(41)]]; P.line(R, [tuple(v) for v in pts], .019, org)
+    R.gr.location.z = -.05; R.cam((-2.7, -7.2, 1.7), aim=(.02, 0, .60), lens=112)
+
+
+def stairs(R):
+    """down the stairs, not by lift"""
+    studio(R, 1, (0, 0, .6)); oak = P.vary(R.skin('oak_veneer_03', tile=.9, tint='#DDA66C', bump=1.2), .12); body, wal = plaster(R), R.skin('black_walnut_veneer_02', tile=.9, tint='#B98E74'); brass = P.bumpy(R.paint('#B88A3E', .32, metal=1), 30, .1, .004, 3); n, ru, ri, D = 8, .225, .135, .86; X = lambda i: -n * ru / 2 + i * ru
+    for i in range(n): z = (n - i) * ri; P.box(R, (ru + .002, D, z - .03), (X(i) + ru / 2, 0, (z - .03) / 2), body, .003); P.box(R, (ru + .022, D + .02, .032), (X(i) + ru / 2 + .010, 0, z - .016), oak, .008)
+    P.box(R, (.42, D, n * ri - .03), (X(0) - .21, 0, (n * ri - .03) / 2), body, .003); P.box(R, (.43, D + .02, .032), (X(0) - .21, 0, n * ri - .016), oak, .008); P.box(R, (n * ru + .96, .07, n * ri + .96), (.06, D / 2 + .035, (n * ri + .96) / 2), body, .01); P.box(R, (n * ru + .98, D + .16, .07), (.06, .02, -.035), R.paint('#EFDCC2', .6), .018)
+    y = D / 2 - .07; a, b = (X(0) - .30, n * ri + .56), (X(0), n * ri + .56); c = (X(n), .56); P.line(R, [(a[0], y, a[1]), (b[0], y, b[1]), (c[0], y, c[1]), (c[0] + .22, y, c[1])], .024, wal)
+    for t in (.03, .36, .69, .97): x = b[0] + (c[0] - b[0]) * t; z = b[1] + (c[1] - b[1]) * t; P.line(R, [(x, D / 2, z - .06), (x, y, z - .06), (x, y, z - .01)], .009, brass)
+    i = 2; P.figure(R, 'step', at=(X(i) + .10, -.10), size=1.16, turn=-12, z=(n - i) * ri, **ME); R.gr.location.z = -.07; R.cam((1.2, -8.0, 2.3), aim=(.02, 0, .92), lens=92)
+
+
+def square(R):
+    """an open place: everybody is out"""
+    outdoor(R); turf(R, 1.55, .26, 6, 8000, lambda x, y: not (abs(x + 1.02) < .36 and abs(y - .62) < .24)); panel(R, at=(-1.02, .62), size=.80, turn=14, fl=5, n=4)
+    for k, (p, x, y, t, z, c) in enumerate((('wave', .10, -.52, -74, .62, ME), ('stand', -.34, -.30, -52, .60, OTHERS[0]), ('sit', .58, -.48, -112, .60, OTHERS[3]), ('stand', .46, .10, -98, .60, OTHERS[4]), ('stand', .80, -.06, -120, .42, OTHERS[1]), ('sit', .06, .06, -70, .56, OTHERS[2]))): P.figure(R, p, at=(x, y), size=z, turn=t, **c)
+    R.ground('#7A3018').location.z = -.26; R.cam((0, -7.4, 2.9), aim=(0, 0, .20), lens=84)
+
+
+def rounded(w, h, r, n=14):
+    return [(sx * (w / 2 - r) + r * math.cos(a), sy * (h / 2 - r) + r * math.sin(a)) for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in [math.radians(a0 + 90 * i / n) for i in range(n + 1)]]
+
+
+def phone(R):
+    """a telephone with one short message: 0 = nothing yet, 1 = sent, 2 = the answer"""
+    studio(R, .9, (0, 0, .8)); g = R._add('phone', None, (0, 0, .78)); W, H = .76, 1.56; F1, F2 = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf', '/usr/share/fonts/opentype/inter/Inter-Medium.otf'; lay = lambda o, z, x=0, y=0: (setattr(o, 'parent', g), setattr(o, 'rotation_euler', (math.radians(90), 0, 0)), setattr(o, 'location', (x, -z, y)), o)[3]
+    body = P.piece(R, [[rounded(W, H, .125)]], 1, .070, R.paint('#3A3336', .28, metal=1), .022); lay(body, -.035); scr = P.piece(R, [[rounded(W - .045, H - .045, .105)]], 1, .004, R.paint('#2A0D10', .30, coat=.15, Emission_Color=(.10, .018, .016, 1), Emission_Strength=1.0), .002); lay(scr, .0355)
+    lay(P.piece(R, [[rounded(.17, .030, .0149)]], 1, .003, R.paint('#050304', .3), .001), .040, 0, H / 2 - .075); glow = lambda c, e, q: R.paint(c, .6, Emission_Color=(*e, 1), Emission_Strength=q)
+    wh = glow('#FFF6EC', (1, .93, .86), .85); dim = glow('#C9A79C', (.60, .42, .38), .5); org = glow('#F4512C', (1, .13, .035), .80); crm = glow('#F3E2D0', (1, .80, .64), .55); ink = glow('#3A1210', (.03, .006, .006), .3)
+
+    def words(t, x, y, k, m, f=F1): o = R.text(t, (0, 0, 0), k, m, font=f, depth=.0006, center=False); o.parent = g; o.location = (x, -.0455, y); return o
+    top = [words('Гэр бүл', -.10, H / 2 - .175, .058, wh), lay(P.piece(R, [[rounded(.105, .105, .0524)]], 1, .003, org, .001), .040, -.20, H / 2 - .157), lay(P.piece(R, [[[(-.33, -.0012), (.33, -.0012), (.33, .0012), (-.33, .0012)]]], 1, .001, dim, .0001), .040, 0, H / 2 - .245)]
+    one = [lay(P.piece(R, [[rounded(.50, .235, .060)]], 1, .004, org, .0015), .040, .075, .245), words('Би зүгээр.', -.130, .270, .058, wh), words('Талбай дээр байна.', -.130, .188, .0435, wh, F2)]
+    two = [lay(P.piece(R, [[rounded(.42, .150, .060)]], 1, .004, crm, .0015), .040, -.115, .005), words('За, очлоо.', -.280, -.012, .052, ink)]
+    lay(P.piece(R, [[rounded(.62, .105, .0520)]], 1, .003, glow('#4A2422', (.16, .05, .045), .6), .001), .040, 0, -H / 2 + .125); words('Мессеж бичих', -.255, -H / 2 + .110, .040, dim, F2)
+    g.rotation_euler = (math.radians(-7), 0, math.radians(-15)); R.cam((0, -8.4, 1.5), aim=(0, 0, .80), lens=124); return states([top, top + one, top + one + two]) if 0 else shown(one, two)
+
+
+def shown(*later):
+    """frame function: one more group appears in every frame"""
+    def go(f):
+        for i, g in enumerate(later):
+            for o in g: o.hide_render = i >= f
+    go(0); return go
+
+
+def bracket(R):
+    """a steel angle holds the cupboard to the wall"""
+    studio(R, 1, (0, 0, .8)); oak = P.upright(R.skin('oak_veneer_03', tile=.9, tint='#DDA66C', bump=1.2)); steel, brass = P.bumpy(R.paint('#CFCBC6', .28, metal=1), 40, .08, .003, 3), R.paint('#C89B4A', .28, metal=1); org, dark = R.paint('#F4512C', .34, coat=.4), R.paint('#2A2022', .5); W, D, H = 1.20, .62, .92
+    P.box(R, (1.72, .09, 1.66), (0, .045, .83), plaster(R), .012); P.box(R, (1.76, D + .36, .06), (0, -D / 2 - .08, -.03), P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .1), .012)
+    P.box(R, (W, D, H), (0, -D / 2 - .004, H / 2), oak, .010); P.box(R, (W + .05, D + .03, .045), (0, -D / 2 - .01, H + .022), R.skin('oak_veneer_03', tile=.9, tint='#D9A066', bump=1.2), .010)
+    for x in (-.5, .5): P.box(R, (W / 2 - .05, .025, H - .12), (x * (W / 2 - .01) * 1.0, -D - .012, H / 2), oak, .010); q = R.mesh('uv_sphere', brass, segments=32, ring_count=20, radius=.026); q.location = (-.07 if x < 0 else .07, -D - .045, H * .56)
+    T = H + .045; bx, w, t, L = -.10, .17, .016, .36; P.box(R, (w, L, t), (bx, -L / 2 - .002, T + t / 2), steel, .004); P.box(R, (w, t, L), (bx, -t / 2 - .002, T + L / 2), steel, .004)
+
+    def screw(at, up):
+        h = R._add('screw', None, at); q = R.lathe(P.crisp([(0, .012, 0), (.018, .012, 0), (.030, .008, 0), (.033, 0, 0)]), [brass], seg=64); q.parent = h
+        for a in (0, 90): c = P.box(R, (.040, .006, .006), (0, 0, .0118), dark, .001, turn=a); c.parent = h
+        if not up: h.rotation_euler.x = math.radians(90)
+        return h
+    for y in (-.13, -.27): screw((bx, y, T + t), 1)
+    screw((bx, -t - .002, T + .27), 0); screw((bx, -t - .016, T + .14), 0); g = R._add('driver', None, (bx, -t - .030, T + .14)); S_ = [(0, 0, 1), (.011, .004, 1), (.011, .36, 1), (.016, .37, 0), (.040, .40, 0), (.046, .46, 0), (.038, .50, 0), (.050, .56, 0), (.052, .68, 0), (.040, .74, 0), (0, .75, 0)]; q = R.lathe(P.crisp(S_), [org, steel], seg=96); q.parent = g
+    g.rotation_euler = (math.radians(90), 0, 0); R.gr.location.z = -.06; R.cam((-3.6, -6.2, 2.9), aim=(.0, -.16, .88), lens=100)
+
+
+def bag(R):
+    """what one takes along: water, food, torch, medicine, papers"""
+    studio(R, 1, (0, 0, .4)); planks(R, 2.5, 1.5, 8); fe, lt = P.wool(R, '#DB5C30'), R.skin('fabric_leather_02', .5, tint='#5A3326'); brass, steel = R.paint('#C89B4A', .28, metal=1), P.bumpy(R.paint('#D3CFCA', .24, metal=1), 40, .06, .003, 3); g = R._add('bag', None, (-.34, .22, 0)); b4 = set(bpy.data.objects); fz = R.paint('#E26A3C', .65, Sheen_Weight=.2)
+    for w, d, h, at, e in ((.74, .42, .86, (0, 0, .43), .45), (.50, .17, .36, (0, -.235, .24), .5), (.76, .46, .30, (0, -.015, .80), .7), (.17, .26, .34, (-.395, -.01, .24), .55), (.17, .26, .34, (.395, -.01, .24), .55)): o = plump(R, w, d, h, fe, e, .45, 160, 90); o.location = at; P.fuzz(R, o, fz, 15000, .012, .0007, (0, 0, -.1), .8)
+    for x in (-.17, .17): P.line(R, [(x, -.262, .72), (x, -.262, .60), (x, -.335, .40), (x, -.338, .22)], .016, lt); P.box(R, (.072, .018, .060), (x, -.300, .50), brass, .006); P.box(R, (.044, .024, .034), (x, -.302, .50), lt, .004)
+    P.line(R, [(-.10, .05, .93), (-.085, .05, 1.02), (.085, .05, 1.02), (.10, .05, .93)], .018, lt)
+    for o in list(bpy.data.objects):
+        if o not in b4 and o.parent is None: o.parent = g
+    g.rotation_euler.z = math.radians(-8); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 20
+    pr = [(0, .006, 0), (.085, 0, 0), (.108, .014, 0), (.110, .05, 0), (.104, .17, 0), (.110, .19, 0), (.110, .40, 0), (.098, .47, 0), (.046, .545, 0), (.040, .575, 0)]; o = R.lathe(P.crisp(pr + [(r - .005, z, 0) for r, z, _ in pr[:0:-1]] + [(0, .012, 0)]), [P.clear(R, '#F2FBFF', 0, 1.45)]); wa = R.lathe(P.crisp([(0, .014, 0)] + [(r - .0052, z, 0) for r, z, _ in pr[1:7]] + [(.1046, .43, 0), (0, .43, 0)]), [P.clear(R, '#CDE9F7', 0, 1.33)]); cap = R.lathe(P.crisp([(0, .625, 0), (.040, .625, 0), (.046, .618, 0), (.046, .575, 0), (.040, .572, 0)]), [R.paint('#33506B', .35, coat=.3)]); lb = R.lathe([(.1125, .215, 0), (.1125, .375, 0)], [R.paint('#F6ECDD', .6)])
+    for q in (o, wa, cap, lb): q.location = (.34, .30, 0)
+    for x, y, z, c in ((.64, .14, 0, '#E9B45A'), (.66, .12, .172, '#C9472B')):
+        prof = [(0, .004, 1), (.098, .004, 1), (.106, 0, 1), (.110, .006, 1), (.108, .016, 0)] + [(.1062 + .0016 * math.cos(i * 1.6), .016 + .136 * i / 40, 0) for i in range(41)] + [(.108, .154, 1), (.110, .164, 1), (.106, .170, 1), (.098, .164, 1), (.06, .164, 1), (.055, .162, 1), (0, .162, 1)]; R.lathe(prof, [R.paint(c, .55), steel]).location = (x, y, z)
+    k = R._add('kit', None, (.30, -.34, 0)); gr = R.paint('#3F7D5A', .45, coat=.2); wh = R.paint('#FBF6EC', .5)
+    for q in (P.box(R, (.44, .17, .29), (0, 0, .145), gr, .03), P.box(R, (.446, .176, .012), (0, 0, .195), R.paint('#2C5B41', .5), .002), P.box(R, (.13, .012, .042), (0, -.086, .115), wh, .004), P.box(R, (.042, .0135, .13), (0, -.086, .115), wh, .004), P.line(R, [(-.08, 0, .285), (-.07, 0, .335), (.07, 0, .335), (.08, 0, .285)], .013, wh)): q.parent = k
+    k.rotation_euler.z = math.radians(-14); R.obj('small_plastic_torch', size=.44, turn=24, at=(.86, -.34)); d = R._add('docs', None, (-.52, -.46, 0)); pp = R.paint('#FBF3E4', .85)
+    for i in range(5): q = P.box(R, (.40, .28, .004), (.004 * i, .003 * (i % 2), .005 + i * .0046), pp, .0006, turn=(i % 3 - 1) * 1.6); q.parent = d
+    for q in (P.box(R, (.25, .18, .016), (.02, -.01, .038), R.paint('#2E4A78', .6), .004, turn=-9), P.box(R, (.25, .18, .014), (.05, .03, .054), R.paint('#8C3B2A', .6), .004, turn=11)): q.parent = d
+    d.rotation_euler.z = math.radians(10); R.gr.location.z = -.13; R.cam((-.7, -7.4, 3.1), aim=(.06, 0, .36), lens=90)
+
+
+def mark(R, at, size=.5, c='#F4512C'):
+    """a map pin that stands in the air"""
+    pr = [(0, 0, 0)] + [(.5 * math.sin(a) * (.62 + .0 * a) * 1, 0, 0) for a in ()] ; r, z = .31, .69; t0 = math.asin(r / z); pts = [(0, 0, 0), (.012, .010, 0)] + [(r * math.cos(t), z + r * math.sin(t), 0) for t in [-t0 + (math.pi / 2 + t0) * i / 40 for i in range(41)]]; o = R.lathe([(max(0, a), b, 0) for a, b, _ in pts], [R.paint(c, .28, coat=.6)], seg=120); q = R.lathe(P.crisp([(0, .018, 0), (.125, .018, 0), (.135, .008, 0), (.135, 0, 0)]), [R.paint('#FFF4E8', .35, coat=.4)]); q.rotation_euler.x = math.radians(90); q.location = (0, -r + .020, z); h = R._add('mark', None, at); o.parent = q.parent = h; h.scale = (size,) * 3; return h
+
+
+def tree(R, at=(0, 0), size=1):
+    b4 = set(bpy.data.objects); br = P.bumpy(P.wool(R, '#7A4E34'), 20, .6, .01, 5); P.felted(R, [[(0, 0, -.02, .060), (.006, 0, .20, .042), (-.006, .004, .44, .036), (0, 0, .62, .030)], [(0, 0, .36, .026), (.12, -.02, .52, .020), (.17, -.02, .60, .016)], [(0, 0, .40, .024), (-.12, .03, .54, .020), (-.18, .03, .62, .016)]], br, .008, 3, 'trunk'); gr = P.wool(R, '#7E8F4A'); rn = random.Random(3); B = [(0, 0, .92, .24), (.20, -.04, .78, .18), (-.21, .03, .78, .185), (.03, -.13, .74, .17), (.02, .15, .78, .17), (.12, -.05, .99, .16), (-.13, -.04, 1.00, .17)]
+    o = P.felted(R, [[(x - .02, y, z, r), (x + .02, y, z, r)] for x, y, z, r in B], gr, .013, 4, 'crown')
+    for v in o.data.vertices: d = .026 * noise.fractal(v.co * 7, .9, 2.1, 3); v.co += v.co.normalized() * 0 + Vector((v.co.x, v.co.y, v.co.z - .85)).normalized() * d
+    P.fuzz(R, o, R.paint('#93A256', .7), 26000, .024, .0010, curl=.9); return P._hold(R, 'tree', [q for q in bpy.data.objects if q not in b4 and q.parent is None], at, size, 0, 1)
+
+
+def meet(R):
+    """the family has agreed on one place"""
+    outdoor(R); turf(R, 1.50, .26, 9, 8000); tree(R, (-.34, .24), 1.12)
+    for p, x, y, t, z, c in (('stand', -.02, -.34, -58, .62, ME), ('stand', .34, -.16, -112, .60, OTHERS[0]), ('wave', .66, -.36, -104, .44, OTHERS[1]), ('stand', -.56, -.44, -48, .38, OTHERS[2])): P.figure(R, p, at=(x, y), size=z, turn=t, **c)
+    mark(R, (.50, .30, .86), .62); R.ground('#7A3018').location.z = -.26; R.cam((0, -7.4, 2.5), aim=(0, 0, .46), lens=84)
+
+
+def family(R):
+    warm(R); rug = P.wool(R, '#EBD6B2'); q = R.lathe([(0, .022, 0), (1, .022, 0), (1.01, .010, 0), (1, 0, 0)], [rug], seg=120); q.scale = (1.35, .72, 1); g = P.felted(R, [[(1.36 * math.cos(a), .73 * math.sin(a), .014, .018, 1) for a in [2 * math.pi * i / 90 for i in range(91)]]], P.wool(R, '#D9683A'), .012, 2, 'rug'); P.fuzz(R, g, R.paint('#D9683A', .6), 9000, .02, .0008)
+    for p, x, y, t, z, c in (('stand', -.50, .06, -78, 1.22, ME), ('stand', .34, .08, -100, 1.16, OTHERS[0]), ('wave', .84, -.14, -106, .78, OTHERS[1]), ('stand', -.08, -.20, -84, .64, OTHERS[2])): P.figure(R, p, at=(x, y), size=z, turn=t, z=.02, **c)
+    R.ground('#7A3018'); R.cam((0, -8.4, 1.9), aim=(.10, 0, .58), lens=92)
+
+
 def scene(R):
-    return dict(poses=poses, room=room, door=door, window=window, lift=lift, sand=sand, mn=mn, ub=ub, fault=fault)[PART](R)
+    return dict(poses=poses, room=room, door=door, window=window, lift=lift, sand=sand, mn=mn, ub=ub, fault=fault, wave=wave, city=city, seismo=seismo, calendar=calendar, blocks=blocks, lens=lens, stove=stove, bed=bed, far=far, boots=boots, plug=plug, stairs=stairs, square=square, phone=phone, bracket=bracket, bag=bag, meet=meet, family=family)[PART](R)

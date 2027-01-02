@@ -1,0 +1,31 @@
+// 094 «Юу алга болсон бэ?»: a memory game on a table with nine things. No narrator. After a blink something is gone, two things have changed places, one looks the other way.
+{const IM=f=>'../episodes/094-yu-alga/img/'+f,ABS='class="a"',{PILL,COUNT,OKI}=QUIZ,W0=1000,H0=690,CX=540,CY=1164;
+// where the things stand in the picture (printed by real.py) and how wide a ring has to be
+const AT={ger:[.5,.24264],camel:[.7796,.2659],apple:[.5,.45343],duck:[.80855,.47064],snuff:[.5,.68263]};
+const RING=(n,k,R=112,dy=0)=>k<=0?'':`<div ${ABS} style="left:${f1(AT[n][0]*W0-R)}px;top:${f1(AT[n][1]*H0+dy-R)}px;width:${2*R}px;height:${2*R}px;border-radius:50%;border:10px solid #FF6A42;box-shadow:0 0 34px rgba(255,106,66,.8),inset 0 0 24px rgba(255,106,66,.45);opacity:${f3(clamp(k*2))};transform:scale(${f3(1.5-.5*spr(k*.6,.5,12))})"></div>`;
+// the eye closes and opens again: the picture changes behind the lids. u = seconds since it began
+const SHUT=.17,OPEN=.34,LID=u=>{const k=u<0||u>OPEN+.24?0:u<SHUT?eo(u/SHUT):u<OPEN?1:1-eio((u-OPEN)/.24);return k<=0?'':`<div ${ABS} style="left:0;top:0;width:${W0}px;height:${f1(H0*.52*k)}px;background:#1A0A10;border-radius:0 0 50% 50%/0 0 ${f1(60*(1-k))}px ${f1(60*(1-k))}px"></div><div ${ABS} style="left:0;top:${f1(H0-H0*.52*k)}px;width:${W0}px;height:${f1(H0*.52*k+2)}px;background:#1A0A10;border-radius:50% 50% 0 0/${f1(60*(1-k))}px ${f1(60*(1-k))}px 0 0"></div>`;};
+// the table: n = which of its changed states lies over the first one, a = how much of it is seen
+const TABLE=(n=0,a=0,o={})=>`<div ${ABS} style="left:${f1(CX-W0/2+(o.dx||0))}px;top:${f1(CY-H0/2+(o.dy||0))}px;width:${W0}px;height:${H0}px;border-radius:76px;overflow:hidden;box-shadow:0 40px 80px rgba(16,2,6,.5)"><img src="${IM('t0.webp')}" style="position:absolute;left:0;top:0;width:${W0}px;height:${H0}px;max-width:none">`
+  +(n&&a>0?`<img src="${IM('t'+n+'.webp')}" style="position:absolute;left:0;top:0;width:${W0}px;height:${H0}px;max-width:none;opacity:${f3(a)}">`:'')+(o.over||'')
+  +`<div ${ABS} style="left:0;top:0;width:${W0}px;height:${H0}px;border-radius:76px;box-shadow:inset 0 0 0 4px rgba(255,226,210,.22),inset 0 3px 0 4px rgba(255,236,224,.16)"></div></div>`;
+const BK=[0,1.5,1.3],CN=[3,4,5],ST=.8,RV=BK.map((b,i)=>b+.6+CN[i]*ST);                       // when the eye closes, how long there is to think, when the answer comes
+window.EP=()=>{const at0=k=>T.scenes.find(x=>x.k===k).start,CD=()=>T.end-at0('cta')+.05;
+const L=STORYREEL({ask:[['Ширээг сайн тогтоогоорой'],['Юу алга болох вэ?',1]],hs:190,pin:' ',bars:0,
+ hero:a=>(t,st)=>TABLE(0,0,{dy:st?0:18*(1-eio(clamp((t-CD()+.5)/.45)))})+(st?PILL('3 асуулт. Хэдийг таах вэ?',540,1588,54,1,'d'):''),
+ hook:{pop:[],hit:[]},
+ beats:a=>{const B=(k,o,f)=>a.B(k,{x:'none',nocap:true,...o},f),G=i=>({tick:[...Array(CN[i]).keys()].map(j=>BK[i]+.6+j*ST),pop:[BK[i]+.05],hit:[RV[i]+.05],good:[RV[i]+.25]}),
+   C=(t,i)=>{const u=t-BK[i]-.3;return u<0?'':COUNT(u,540,1592,92,CN[i],ST);},
+   NEW=(t,i)=>t-BK[i]>=(SHUT+OPEN)/2?1:0;                                                       // is the changed table seen?
+  return [
+  B('look',{tick:[.3,1.1,1.9]},t=>a.HD(t,[[-9,'Юу алга болох вэ?','Ширээг сайн тогтоогоорой'],[0,'Тогтоогоорой','Ширээн дээр есөн зүйл байна']],{max:190})+TABLE()+COUNT(t,540,1592,92,3,.8)),
+  B('r1',G(0),t=>{const u=t-RV[0];return a.HD(t,[[-9,'Тогтоогоорой','Ширээн дээр есөн зүйл байна'],[.3,'Юу алга болов?','Нэг зүйл дутуу байна'],[RV[0]+.1,'Алим','Гэрийн үүдэнд байсан']],{max:200})+TABLE(1,NEW(t,0)*(1-clamp((u-.15)/.35)),{over:RING('apple',clamp((u-.1)/.5),106)+LID(t-BK[0])})+C(t,0);}),
+  B('r2',G(1),t=>{const u=t-RV[1],w=clamp((u-1.05)/.35)*(1-clamp((u-1.75)/.3));return a.HD(t,[[-9,'Алим','Гэрийн үүдэнд байсан'],[0,'Дахиад хар','Одоо хоёр зүйл байраа солино'],[BK[1]+.3,'Аль хоёр нь?','Байраа сольсон'],[RV[1]+.1,'Нугас, хөөрөг','Байраа сольжээ']],{max:200})+TABLE(2,NEW(t,1)*(1-w),{over:RING('duck',clamp((u-.1)/.5),104)+RING('snuff',clamp((u-.25)/.5),104)+LID(t-BK[1])})+C(t,1);}),
+  B('r3',G(2),t=>{const u=t-RV[2],w=clamp((u-.95)/.3)*(1-clamp((u-1.65)/.3));return a.HD(t,[[-9,'Нугас, хөөрөг','Байраа сольжээ'],[0,'Сүүлийнх нь','Хамгийн хэцүү асуулт'],[BK[2]+.3,'Юу өөрчлөгдөв?','Бүх зүйл байрандаа байгаа'],[RV[2]+.1,'Тэмээ','Нөгөө тийшээ харчихжээ']],{max:200})+TABLE(t<.3?2:3,t<.3?1-clamp(t/.3):NEW(t,2)*(1-w),{over:RING('camel',clamp((u-.1)/.5),150,-24)+LID(t-BK[2])})+C(t,2);}),
+  B('score',{pop:[.1,.2,.3],hit:[]},t=>a.HD(t,[[-9,'Тэмээ','Нөгөө тийшээ харчихжээ'],[0,'Хэдийг таасан бэ?','Гурван асуултаас']],{max:205})
+   +[['apple',108,0],['duck',104,2],['camel',150,3]].map(([n,R,k0],i)=>{const k=spr(t-.06-i*.10,.62,9),x=540+(i-1)*330,D=300,m=D/2/R,w=W0*m,h=H0*m,dy=n==='camel'?-24:0;return k<=0?'':`<div ${ABS} style="left:${f1(x-D/2)}px;top:${f1(1010-D/2)}px;width:${D}px;height:${D}px;border-radius:50%;overflow:hidden;border:9px solid #FF6A42;box-sizing:border-box;box-shadow:0 24px 48px rgba(16,2,6,.5);opacity:${f3(clamp(k*2))};transform:translateY(${f1((1-k)*120)}px) scale(${f3(.5+.5*k)})"><img src="${IM('t'+k0+'.webp')}" style="position:absolute;max-width:none;width:${f1(w)}px;height:${f1(h)}px;left:${f1(D/2-9-AT[n==='duck'?'snuff':n][0]*w)}px;top:${f1(D/2-9-(AT[n==='duck'?'snuff':n][1]*H0+dy)*m)}px"></div>`;}).join('')
+   +[0,1,2,3].map(j=>{const k=spr(t-.45-j*.09,.55,9),h=bump(t,1.05+j*.14,.3);return k<=0?'':`<div class="tag ${h>.25||j===3&&t>1.6?'o':'d'}" style="left:${f1(540+(j-1.5)*196)}px;top:1290px;width:150px;height:150px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:86px;transform:translate(-50%,-50%) translateY(${f1((1-k)*90)}px) scale(${f3((.5+.5*k)*(1+.1*h))});opacity:${f3(clamp(k*2))}">${j}</div>`;}).join('')+PILL('Сэтгэгдэлд бичээрэй',540,1480,54,spr(t-1,.55,9),'d')),
+ ];}})();
+ window.OVER=t=>{const N=['r1','r2','r3'],t0=at0('r1'),e=at0('score');if(t<t0||t>e+.3)return '';let i=2;while(i>0&&t<at0(N[i]))i--;const u=t-at0(N[i]),an=u>=RV[i]+.1,s=an?u-RV[i]-.1:u,k=spr(s,.58,12),o=clamp((t-t0)/.12)*(1-clamp((t-e)/.25));
+  return `<div class="tag ${an?'o':'d'}" style="left:540px;top:418px;font-size:40px;padding:.44em .95em .48em;white-space:nowrap;opacity:${f3(o)};transform:translate(-50%,-50%) scale(${f3(.8+.2*k)})">${an?OKI+'Хариулт':(i+1)+'-р асуулт'}</div>`;};
+ return L;};}
