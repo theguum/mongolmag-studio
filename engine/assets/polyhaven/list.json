@@ -13,6 +13,16 @@
    1000
   ]
  },
+ "bronze_shark_statue": {
+  "name": "Bronze Shark Statue",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "Tina"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/bronze_shark_statue"
+ },
  "curly_teddy_natural": {
   "name": "Curly Teddy Natural",
   "kind": "textures",
@@ -129,6 +139,26 @@
    2000,
    2000
   ]
+ },
+ "tree_small_02": {
+  "name": "Tree Small 02",
+  "kind": "models",
+  "res": "1k",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/tree_small_02"
+ },
+ "vintage_lighter": {
+  "name": "Vintage Lighter",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "Slinc"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/vintage_lighter"
  },
  "wooden_bucket_02": {
   "name": "Wooden Bucket 02",
