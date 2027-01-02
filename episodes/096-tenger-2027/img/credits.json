@@ -1,0 +1,30 @@
+[
+ {
+  "file": "hook.webp, moons.webp, emoon.webp",
+  "subject": "Сар: бөмбөлөг, гэрлийг нь өөрсдөө хийсэн (real.py)",
+  "author": "Solar System Scope (сарны гадаргын зураг), МонголМааг",
+  "license": "CC BY 4.0",
+  "source": "https://www.solarsystemscope.com/textures/"
+ },
+ {
+  "file": "mars.webp, jup.webp",
+  "subject": "Ангараг, Бархасбадь (Сартай хамт): өөрсдөө хийсэн (real.py)",
+  "author": "Solar System Scope (гадаргын зураг), МонголМааг",
+  "license": "CC BY 4.0",
+  "source": "https://www.solarsystemscope.com/textures/"
+ },
+ {
+  "file": "eclipse.webp",
+  "subject": "Дэлхий дээр гүйх Сарны сүүдэр, 2027-08-02: өөрсдөө хийсэн (real.py)",
+  "author": "NASA (Blue Marble), МонголМааг",
+  "license": "Public domain",
+  "source": "https://visibleearth.nasa.gov/collection/1484/blue-marble"
+ },
+ {
+  "file": "night.webp",
+  "subject": "Шөнийн тал, гэр, адуу: өөрсдөө хийсэн (real.py); гэрэл, материал нь Poly Haven",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ }
+]
