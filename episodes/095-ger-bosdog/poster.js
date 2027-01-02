@@ -1,0 +1,20 @@
+// 095 «Ганц ч хадаасгүй байшин яаж босдог вэ?» No narrator: a felt ger rises in seven steps, picture by picture (real.py). The order is the one of the film L020:
+// door, walls, crown on two columns, poles, felt, white cover, ropes; no nails, everything is tied; an experienced family needs one or two hours.
+{const IM=f=>'../episodes/095-ger-bosdog/img/'+f,ABS='class="a"',{PILL}=QUIZ,WI=1110,HI=WI*.76,CX=540,CY=1172,at0=k=>T.scenes.find(x=>x.k===k).start,CD=()=>T.end-at0('cta')+.05;
+const PIC=(f,cols,rows,i,z=1,o=1)=>o<=.004?'':`<div ${ABS} style="left:${f1(CX-WI/2)}px;top:${f1(CY-HI/2)}px;width:${WI}px;height:${f1(HI)}px;opacity:${f3(o)};transform:scale(${z.toFixed(4)});transform-origin:50% 62%;background:url(${IM(f)}) ${f3(cols>1?i%cols/(cols-1)*100:0)}% ${f3(rows>1?Math.floor(i/cols)/(rows-1)*100:0)}%/${cols*100}% ${rows*100}% no-repeat"></div>`;
+// one step: its pictures run at ten a second like a puppet film, then the last one stays and comes a little closer
+const ST={s1:['door',7,2],s2:['wall',13,4],s3:['crown',8,2],s4:['pole',12,3],s5:['felt',12,3],s6:['cover',7,2],s7:['rope',9,3]},T0=.28,STEP=(k,t,z=1)=>{const [f,n,r]=ST[k];return PIC(f+'.webp',4,r,clamp(Math.floor((t-T0)*10),0,n-1),z);};
+const LAST=(z=1,o=1)=>PIC('rope.webp',4,3,8,z,o),PUSH=(t,d,a=.03)=>1+a*eio(clamp(t/d));
+// smoke from the chimney
+const SMOKE=(t,o=1)=>o<=.01?'':Array.from({length:7},(_,i)=>{const T1=3.2,u=(t/T1+i/7)%1,x=CX+(.523-.5)*WI+Math.sin(u*5+i)*16*u+u*54,y=CY-HI/2+.20*HI-u*190,r=12+u*50;return `<div ${ABS} style="left:${f1(x-r)}px;top:${f1(y-r)}px;width:${f1(2*r)}px;height:${f1(2*r)}px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,226,232,${f3(.34*o*(1-u)*clamp(u*6))}),transparent)"></div>`;}).join('');
+window.EP=()=>{const L=STORYREEL({ask:[['Ганц ч хадаасгүй'],['Байшин',1],['яаж босдог вэ?']],hs:230,pin:' ',bars:0,
+ hero:a=>(t,st)=>{const d=CD(),u=t-1.55;return (st?(u<0?LAST(PUSH(t,1.5,.02)):PIC('rev.webp',8,4,clamp(Math.floor(u*28),0,30))):LAST()+PIC('dusk.webp',1,1,0,1,1-eo(clamp(t/.7)))+SMOKE(t+3.1,1-eo(clamp(t/.7))))+(st?PILL('Ердөө 7 алхам',540,1592,58,1-clamp((t-2.9)/.2),'d'):'');},
+ hook:{pop:[],hit:[],tick:[1.6,1.75,1.9,2.05,2.2,2.35,2.5]},
+ beats:a=>{const B=(k,o,f)=>a.B(k,{x:'none',nocap:true,...o},f),W=[['Хаалга','Хамгийн түрүүнд хаалга босно'],['Хана','Модон тор хайч шиг дэлгэгдэнэ'],['Тооно','Хоёр баганан дээр өргөнө'],['Унь','Тооноо тал бүрээс нь тулж тогтооно'],['Эсгий','Хонины ноос. Өвөл 2–3 давхар'],['Бүрээс','Бороо, салхинаас хамгаална'],['Олс','Хадаасны оронд чангалж бүснэ']],
+   HEAD=(t,i)=>a.HD(t,[...(i?[[-9,...W[i-1]]]:[[-9,'Байшин','']]),[0,...W[i]]],{max:250}),N=(from,n,gap)=>Array.from({length:n},(_,i)=>+(T0+from+i*gap).toFixed(2)),G=(k,i,o)=>B(k,o,(t,d)=>STEP(k,t,PUSH(t-.8,d-.8))+HEAD(t,i));
+  return [G('s1',0,{pop:[T0+.6]}),G('s2',1,{tick:N(0,7,.18)}),G('s3',2,{pop:[T0+.7]}),G('s4',3,{tick:N(0,8,.14)}),G('s5',4,{pop:[T0+.5,T0+1.1]}),G('s6',5,{pop:[T0+.6]}),G('s7',6,{tick:N(0,5,.2)}),
+   B('fin',{good:[.35]},(t,d)=>LAST()+PIC('dusk.webp',1,1,0,1,eio(clamp((t-.15)/.9)))+SMOKE(t,eio(clamp((t-.4)/.9)))+a.HD(t,[[-9,...W[6]],[0,'1–2 цаг','Туршлагатай айл ингээд л барьчихна']],{max:240})+PILL('Таны гэр хэдэн ханатай вэ?',540,1592,52,spr(t-1,.58,9),'d'))];}})();
+ // under the logo: which step this is, and seven bars
+ window.OVER=t=>{const B=K.filter(b=>/^s\d/.test(b.k)),t0=B[0].t,e=at0('fin');if(t<t0||t>e+.3)return '';let i=6;while(i>0&&t<B[i].t)i--;const k=spr(t-B[i].t,.58,12),o=clamp((t-t0)/.12)*(1-clamp((t-e)/.25)),bw=50,g=9,x0=540-(7*bw+6*g)/2;
+  return `<div class="tag d" style="left:540px;top:412px;font-size:40px;padding:.44em .95em .48em;white-space:nowrap;opacity:${f3(o)};transform:translate(-50%,-50%) scale(${f3(.8+.2*k)})">${i+1}-р алхам</div>`+B.map((b,j)=>`<div ${ABS} style="left:${f1(x0+j*(bw+g))}px;top:466px;width:${bw}px;height:8px;border-radius:4px;background:rgba(255,226,210,.24);opacity:${f3(o)};overflow:hidden"><div style="width:${f1(clamp((t-b.t)/b.d)*100)}%;height:100%;border-radius:4px;background:#FFE2D2"></div></div>`).join('');};
+ return L;};}

@@ -1,0 +1,23 @@
+[
+ {
+  "file": "r1.webp, r1t.webp, r2.webp, r2t.webp, r3.webp, r3t.webp, r4.webp, r4t.webp",
+  "subject": "Дугуй газрын зураг бодит өндөртэй нь, өөрсдөө хийсэн (real.py); мод, гэрэл нь Poly Haven",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/black_walnut_veneer_02 https://polyhaven.com/a/wooden_studio_15"
+ },
+ {
+  "file": "r1.webp, r1t.webp, r2.webp, r2t.webp, r3.webp, r3t.webp, r4.webp, r4t.webp",
+  "subject": "Өндрийн өгөгдөл (Terrain Tiles)",
+  "author": "USGS, Mapzen Terrain Tiles",
+  "license": "Public domain",
+  "source": "https://registry.opendata.aws/terrain-tiles/"
+ },
+ {
+  "file": "r1.webp, r1t.webp, r2.webp, r2t.webp, r3.webp, r3t.webp, r4.webp, r4t.webp",
+  "subject": "Улсын хил, нуур",
+  "author": "Natural Earth",
+  "license": "Public domain",
+  "source": "https://www.naturalearthdata.com/"
+ }
+]
