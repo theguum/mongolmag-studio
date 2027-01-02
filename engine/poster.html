@@ -123,7 +123,7 @@ window.setup=(script,timing)=>{if(window.EPGL)window.EPGL();S=script;T=timing;T.
   K=window.EP().map(b=>{const sc=T.scenes.find(s=>s.k===b.k),t0=sc.start+(b.w?W(b.k,b.w,b.n||0):0)+(b.off||0);return {x:'up',xd:.3,...b,L:{x:0,y:0,k:1,...(b.L||{})},t:Math.max(0,t0)};}).sort((a,b)=>a.t-b.t);
   K.forEach((b,i)=>{b.d=(i+1<K.length?K[i+1].t:T.end)-b.t;});
   const all=q=>K.flatMap(b=>(typeof b[q]==='function'?b[q](b.d):b[q]||[]).map(x=>+(b.t+x).toFixed(3))).sort((a,b)=>a-b);
-  window.__mv=K.filter(b=>b.t>.05&&!b.still).map(b=>+b.t.toFixed(3));window.__hits=all('hit');window.__keys=all('keys');window.__clank=all('clank');window.__ding=all('ding');
+  window.__mv=K.filter(b=>b.t>.05&&!b.still).map(b=>+b.t.toFixed(3));window.__hits=all('hit');window.__keys=all('keys');window.__clank=all('clank');window.__ding=all('ding');window.__crunch=all('crunch');
   EV.length=0;all('pop').forEach(x=>EV.push(x));};
 // how many moments to draw inside one frame (motion blur): most around every change and every jolt, 0 = a still moment
 window.__fast=t=>{let n=0;K.forEach(b=>{if(b.t>.05&&t>b.t-.04&&t<b.t+(b.fd||.62))n=Math.max(n,t<b.t+.36?10:5);(b.fast||[]).forEach(([a,e])=>{if(t>b.t+a&&t<b.t+e)n=Math.max(n,7);});});(window.__hits||[]).forEach(h=>{if(t>h-.05&&t<h+.3)n=Math.max(n,t<h+.14?9:5);});return n;};

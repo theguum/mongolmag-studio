@@ -61,6 +61,15 @@ def clank():   # two steel arms hit each other
 def ding():   # the little bell at the end of the line
     n = int(1.6*SR); t = np.arange(n)/SR
     return sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*d) for f, a, d in [(2217,1,3.6),(4434,.32,6),(6100,.2,9),(1108,.12,4)])*0.26
+def crunch(i):   # a boot on cold snow: many tiny cracks close together, a dull press under them (played in the calm set too: only where the snow is the subject)
+    r = np.random.default_rng(11 + i); n = int(0.46*SR); t = np.arange(n)/SR; y = np.zeros(n)
+    for k in range(150):
+        a = int(min(.97, r.beta(1.5, 2.3))*n); m = min(n - a, int(r.uniform(.002, .011)*SR)); q = np.arange(m)/SR
+        y[a:a+m] += r.standard_normal(m)*np.exp(-q*r.uniform(300, 900))*r.uniform(.25, 1)
+    creak = np.sin(2*np.pi*(620 + 90*np.sin(2*np.pi*7*t + i))*t)*np.clip(r.standard_normal(n//64 + 2).repeat(64)[:n], 0, 2)*.05
+    press = bp(r.standard_normal(n), 90, 420)*.5
+    y = (bp(y, 1100, 6800)*1.5 + creak + press)*np.sin(np.pi*np.clip(t/.46, 0, 1))**.8
+    return y/np.abs(y).max()*.5
 W_up, W_dn = whoosh(0.55, True), whoosh(0.7, False)
 # hook impact
 place(impact(), 0.0, 0.55 if FULL else 0.3)
@@ -86,6 +95,7 @@ for t in E.get("hits") or []: place(impact()[:int(0.5 * SR)] * np.exp(-np.arange
 for j, t in enumerate(E.get("keys") or []): place(key(j), t, 0.38, ((j * 5) % 7 - 3) * 0.08)
 for t in E.get("clank") or []: place(clank(), t, 0.6)
 for t in E.get("ding") or []: place(ding(), t, 0.75)
+for j, t in enumerate(E.get("crunch") or []): place(crunch(j), t, 0.42, (-.2, .2)[j % 2])
 # CTA follow
 if E.get("cta") is not None: place(click(), E["cta"] + 0.02, 0.8 if FULL else 0); place(chime(), E["cta"] + 0.05, 0.9 if FULL else 0.4)
 # silent Like / Share / Subscribe reminder in the corner (engine/remind): three soft taps, a small chime on the last one

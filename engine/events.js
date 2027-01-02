@@ -16,7 +16,7 @@ const ti = args.indexOf('--tail'), tail = ti > 0 ? +args[ti + 1] : 0.8;
   const ev = await p.evaluate(([end, fps]) => { if (window.__fast) return window.__ev; for (let f = 0; f < end * fps; f++) render(f / fps); return window.__ev; }, [end, fps]);
   // brand-sting scene: the page knows which one is flagged (SC.<key>.sting); older pages/episodes use c0b1
   const stingKey = await p.evaluate(() => (window.__stingKey ? window.__stingKey() : 'c0b1'));
-  const mv = await p.evaluate(() => ({ moves: window.__mv || [], hits: window.__hits || [], keys: window.__keys || [], clank: window.__clank || [], ding: window.__ding || [] }));   // v7: every slide of the plate, every jolt
+  const mv = await p.evaluate(() => ({ moves: window.__mv || [], hits: window.__hits || [], keys: window.__keys || [], clank: window.__clank || [], ding: window.__ding || [], crunch: window.__crunch || [] }));   // v7: every slide of the plate, every jolt
   await b.close();
   const out = { ...mv,  pops: ev.map(x => +x.toFixed(3)), scenes: timing.scenes.map(s => s.start), duration: end,
     cta: ([...timing.words].reverse().find(w => /^биднийг/i.test(w.w)) || (long && [...timing.words].reverse().find(w => /^дараагийн/i.test(w.w) && w.s >= timing.scenes[timing.scenes.length - 1].start)) || {}).s ?? null, chapters: (timing.chapters || []).map(c => c.start), sting: (timing.scenes.find(s => s.k == stingKey) || {}).start ?? null };

@@ -1,7 +1,7 @@
 """Our own objects for engine/real3d.py, ready to reuse: import props3d as P; g = P.ger(R, at=(0,0), size=6).
 Every function returns a handle (an empty object) that can be moved, turned and scaled. Surfaces: Poly Haven (CC0)."""
 import math, random
-import bpy
+import bpy, bmesh
 from real3d import lin
 
 
@@ -519,32 +519,33 @@ def person(R, at=(0, 0), size=1, turn=0, deel='#2F5E8C', sash='#E4642F', fur='#3
 
 
 def sole(t):
-    """the outline of a boot sole, t 0…1 round it: (x, y), heel at x = -.27, toe at x = .55"""
-    a = 2 * math.pi * t; x = .14 + .41 * math.cos(a); w = .150 + .026 * math.cos(a) - .022 * math.exp(-((x - .08) / .12) ** 2)
-    return x, w * math.copysign(abs(math.sin(a)) ** .8, math.sin(a))
+    """the outline of a boot sole, t 0…1 round it: (x, y), heel at x = -.26, toe at x = .53"""
+    a = 2 * math.pi * t; x = .135 + .395 * math.cos(a); w = .161 - .013 * math.exp(-((x - .10) / .13) ** 2)
+    return x, w * math.copysign(abs(math.sin(a)) ** .72, math.sin(a))
 
 
 def boot(R, at=(0, 0), size=1, turn=0, felt='#7C4530', trim='#E6D3B4', hide='#2A1712'):
-    """a winter boot of felt with a leather sole and edging; size = its height, looks to +x"""
+    """a winter boot of felt with a leather rand, a sole and edging; size = its height, looks to +x"""
     F, T, H = wool(R, felt), wool(R, trim), R.skin('fabric_leather_02', .5, tint=hide); P = []
-    chain = [(-.085, 0, .92, .190, .94), (-.085, 0, .62, .168, .94), (-.080, 0, .38, .158, .95), (-.040, 0, .24, .170, .92), (.10, 0, .185, .160, .92), (.28, 0, .150, .142, 1.0), (.42, 0, .140, .112, 1.15)]
+    chain = [(-.085, 0, .92, .190, .94), (-.085, 0, .62, .168, .94), (-.080, 0, .38, .160, .95), (-.062, 0, .22, .172, .90), (.10, 0, .185, .160, .92), (.28, 0, .150, .142, 1.0), (.40, 0, .135, .112, 1.15)]
     o = felted(R, [chain], F, .0085, 4, 'boot')
     for v in o.data.vertices:
         v.co.z = min(max(v.co.z, .055), .985)
+    top = lambda x: .118 + .030 * math.exp(-((x + .26) / .10) ** 2) + .040 * math.exp(-((x - .50) / .13) ** 2)
+    m = bmesh.new(); m.from_mesh(o.data); bmesh.ops.delete(m, geom=[f for f in m.faces if all(v.co.z < top(v.co.x) - .012 for v in f.verts)], context='FACES'); m.to_mesh(o.data); m.free()
     P += [o, fuzz(R, o, R.paint(felt, .65, Sheen_Weight=.2), 26000, .013, .0006, (0, 0, -.1), .9, lock=.3)]
-    e = felted(R, [[(x, y, z, r + .006, w) for x, y, z, r, w in chain[2:]]], H, .0085, 4, 'edge')                  # leather round the foot
-    top = lambda x: .150 + .03 * math.exp(-((x + .24) / .10) ** 2) + .035 * math.exp(-((x - .50) / .12) ** 2)
-    for v in e.data.vertices:
-        v.co.z = min(max(v.co.z, .050), top(v.co.x))
-    P.append(e)
+    out = [sole(i / 120) for i in range(120)]; V, N = [], 120                                                     # the leather rand follows the sole
+    for k, up in ((1.030, lambda x: .030), (1.050, lambda x: .050), (1.045, lambda x: top(x) * .75), (1.022, lambda x: top(x) - .008), (1.000, lambda x: top(x)), (.965, lambda x: top(x) - .004), (.900, lambda x: top(x) - .030)):
+        V += [(.135 + (x - .135) * k, y * (k + (k - 1) * 1.2), up(x)) for x, y in out]
+    P.append(R.grid('rand', V, [(j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i) for j in range(6) for i in range(N)], mat=[H]))
     P.append(R.lathe([(0, .9875, 0), (.166, .9875, 0), (.166, .97, 0), (0, .97, 0)], [R.paint('#1A0E0B', 1)], seg=64)); P[-1].location = (-.085, 0, 0); P[-1].scale.y = .94
     for z, r, c in ((.978, .186, T), (.800, .188, T)):
         q = felted(R, [[(-.085 + r * .985 * math.cos(a), r * .94 * math.sin(a), z, .020) for a in [2 * math.pi * i / 36 for i in range(37)]]], c, .007, 2, 'band'); P += [q, fuzz(R, q, R.paint(trim, .6), 2500, .008, .0006)]
-    c = bpy.data.curves.new('sole', 'CURVE'); c.dimensions, c.fill_mode, c.extrude, c.bevel_depth, c.bevel_resolution = '2D', 'BOTH', .014, .012, 4
-    sp = c.splines.new('POLY'); sp.points.add(95); sp.use_cyclic_u = True
-    for i, p in enumerate(sp.points):
-        x, y = sole(i / 96); p.co = (x * 1.02, y * 1.04, 0, 1)
-    c.materials.append(H); q = R._add('sole', c, (0, 0, .028)); P.append(q)
+    c = bpy.data.curves.new('sole', 'CURVE'); c.dimensions, c.fill_mode, c.extrude, c.bevel_depth, c.bevel_resolution = '2D', 'BOTH', .009, .012, 4
+    sp = c.splines.new('POLY'); sp.points.add(N - 1); sp.use_cyclic_u = True
+    for (x, y), p in zip(out, sp.points):
+        p.co = (.135 + (x - .135) * 1.035, y * 1.07, 0, 1)
+    c.materials.append(R.paint('#15100F', .6)); q = R._add('sole', c, (0, 0, .021)); P.append(q)
     return _hold(R, 'boot', P, at, size, turn, 1)
 
 
