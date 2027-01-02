@@ -1,0 +1,39 @@
+[
+ {
+  "file": "img/potanin2.jpg",
+  "subject": "Потанины мөсөн гол, 2012 он",
+  "beat": "c3b2",
+  "author": "Altaihunters",
+  "license": "CC BY-SA 3.0",
+  "commons_title": "File:Pontuninii Glacier.JPG",
+  "source": "https://commons.wikimedia.org/?curid=25943979",
+  "credit_line": "Зураг: Altaihunters · CC BY-SA 3.0"
+ },
+ {
+  "file": "img/river.jpg",
+  "subject": "Өлгий хот, Ховд гол, 2022 он",
+  "beat": "c3b2",
+  "author": "BatboldDorjgurkhem",
+  "license": "CC BY 4.0",
+  "commons_title": "File:Olgii and Khovd River.jpg",
+  "source": "https://commons.wikimedia.org/?curid=147815973",
+  "credit_line": "Зураг: BatboldDorjgurkhem · CC BY 4.0"
+ },
+ {
+  "file": "img/land.webp, landmove.webp, ice0.webp, ice1.webp, ice2.webp",
+  "subject": "Монгол орны рельеф (өнгө = жилийн дундаж температурын ойролцоо зураг), Алтай Таван Богд",
+  "beat": "c2b1, c3b1",
+  "author": "МонголМааг (өндөр: USGS, Mapzen Terrain Tiles; улсын хил: Natural Earth)",
+  "license": "Public domain",
+  "source": "https://registry.opendata.aws/terrain-tiles/",
+  "credit_line": "Өндөр: USGS, Mapzen"
+ },
+ {
+  "file": "img/ask.webp, snow.webp, dry.webp, secret.webp, people.webp, peopleall.webp, see.webp, see2.webp, fork.webp, gobi.webp, medal.webp, permaa.webp, permab.webp, permac.webp, permad.webp, dry2.webp, cold.webp, coal.webp, gate.webp, power.webp, beads.webp, f0.webp, f1.webp, f2.webp, f3.webp, night.webp",
+  "subject": "Цасан бөмбөлөг, эсгий хүн, мал, байшин, газрын зүсэлт, нүүрс, салхин цахилгаан үүсгүүр (зурмал)",
+  "beat": "c0b0–c9b0, нүүр зураг",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ }
+]
