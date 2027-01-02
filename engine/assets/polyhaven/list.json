@@ -28,6 +28,20 @@
    330.90004324913025
   ]
  },
+ "dry_ground_01": {
+  "name": "Dry Ground 01",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/dry_ground_01",
+  "mm": [
+   4000,
+   4000
+  ]
+ },
  "fabric_leather_02": {
   "name": "Fabric Leather 02",
   "kind": "textures",
@@ -100,6 +114,16 @@
    2000,
    2000
   ]
+ },
+ "wooden_bucket_02": {
+  "name": "Wooden Bucket 02",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "James Ray Cock"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_bucket_02"
  },
  "wooden_studio_15": {
   "name": "Wooden Studio 15",

@@ -1,0 +1,30 @@
+[
+ {
+  "file": "img/lake-blue.jpg",
+  "subject": "Хөвсгөл нуур (багасгасан, тайрсан)",
+  "author": "Yaan",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:BlueHovsgol.jpg"
+ },
+ {
+  "file": "img/lake-water.jpg",
+  "subject": "Хөвсгөл нуурын усны гадарга (тайрсан)",
+  "author": "BáthoryPéter",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Water_surface_of_Lake_Khövsgöl.jpg"
+ },
+ {
+  "file": "img/lake.webp",
+  "subject": "Хөвсгөл нуурын загвар: өндөр нь бодит (6 дахин өргөсөн), гүн нь бүдүүвч, өөрсдөө зурсан (real.py); мод, гэрэл нь Poly Haven: black_walnut_veneer_02, plains_sunset",
+  "author": "МонголМааг · USGS SRTM · Mapzen terrain tiles",
+  "license": "CC0 · Public domain",
+  "source": "https://registry.opendata.aws/terrain-tiles/"
+ },
+ {
+  "file": "img/cups.webp, jar.webp, pails.webp",
+  "subject": "Аяга, хувинтай ус, өөрсдөө зурсан (real.py); хувин нь Poly Haven: wooden_bucket_02",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_bucket_02"
+ }
+]

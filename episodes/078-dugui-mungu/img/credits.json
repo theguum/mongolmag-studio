@@ -1,0 +1,23 @@
+[
+ {
+  "file": "img/real-front.webp, real-back.webp",
+  "subject": "Испанийн 8 реалын мөнгөн зоос, Мехико, 1796: хятад мөнгө шалгагчдын тамгатай (дэвсгэрийг нь авсан)",
+  "author": "Joe deSousa",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:1796_Spanish_Colonial_8_Reales_(25575356177).jpg"
+ },
+ {
+  "file": "img/moon.webp",
+  "subject": "Тэргэл сар, 2010 (тайрсан)",
+  "author": "Gregory H. Revera",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg"
+ },
+ {
+  "file": "img/coin-mnt.webp, coin-jpy.webp, coin-cny.webp, coin-krw.webp, coin-yuan.webp, ger.webp",
+  "subject": "Мөнгөн зоос, гэр, өөрсдөө зурсан (real.py, 071-akul/real.py); гэрэл нь Poly Haven: wooden_studio_15",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_studio_15"
+ }
+]

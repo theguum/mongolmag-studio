@@ -124,6 +124,18 @@ class R:
         o.rotation_euler = (Vector(aim) - o.location).to_track_quat('-Z', 'Y').to_euler()
         return o
 
+    def drop(s, o):
+        """takes an object away again (for frames that build something new)"""
+        d = o.data; bpy.data.objects.remove(o)
+        if d is not None and not d.users and isinstance(d, bpy.types.Mesh):
+            bpy.data.meshes.remove(d)
+
+    def text(s, words, at, size, mat, font='/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf', depth=.004, center=True):
+        """letters standing upright, they look at the camera (-y)"""
+        c = bpy.data.curves.new('text', 'FONT'); c.body, c.size, c.extrude, c.font = words, size, depth, bpy.data.fonts.load(font)
+        c.align_x = 'CENTER' if center else 'LEFT'; c.materials.append(mat); o = s._add('text', c, at); o.rotation_euler.x = math.pi / 2
+        return o
+
     def put(s, objs, at=(0, 0), size=1, turn=0, z=0):
         """gather objects under one handle, scale the biggest side to size, stand them on the floor"""
         bpy.context.view_layer.update()

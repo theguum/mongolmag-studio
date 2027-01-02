@@ -1,0 +1,30 @@
+[
+ {
+  "file": "img/watt.jpg",
+  "subject": "Жеймс Ваттын хөрөг, 1792",
+  "author": "Carl Frederik von Breda",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Watt_James_von_Breda.jpg"
+ },
+ {
+  "file": "img/engine.jpg",
+  "subject": "Боултон, Ватт хоёрын уурын машин, 1784 (өнгийг нь өөрчилсөн)",
+  "author": "Robert H. Thurston, 1878",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:SteamEngine_Boulton&Watt_1784.png"
+ },
+ {
+  "file": "img/gin.jpg",
+  "subject": "Морьт хөдөлгүүр (өнгийг нь өөрчилсөн, тайрсан)",
+  "author": "Roger Griffith · The Illustrated Exhibitor, 1851",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Horse_Gin_in_use.jpg"
+ },
+ {
+  "file": "img/horse.webp, horse-s.webp, dial.webp, needle.webp, steps.webp",
+  "subject": "Морины баримал, хэмжигч, шат, өөрсдөө зурсан (real.py); баримал, мод, гэрэл нь Poly Haven: horse_statue_01, oak_veneer_03, black_walnut_veneer_02, wooden_studio_15",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/horse_statue_01"
+ }
+]
