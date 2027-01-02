@@ -406,7 +406,7 @@ def gers(R):
         for j in range(7): u = j / 6 * 2 - 1; V.append((x, riv(x) + u * (.085 + .03 * math.sin(2.2 * x + 1)) * (1.15 if abs(x) < 2.3 else 1), .0))
     ok = lambda i: (V[i * 7 + 3][0] / 2.50) ** 2 + (V[i * 7 + 3][1] / (2.50 * .66)) ** 2 < 1
     F = [(i * 7 + j, (i + 1) * 7 + j, (i + 1) * 7 + j + 1, i * 7 + j + 1) for i in range(n) for j in range(6) if ok(i) and ok(i + 1)]; zt = max(hill(v[0], v[1]) for v in V); V = [(x, y, hill(x, y) + .010) for x, y, _ in V]; R.grid('river', V, F, mat=[P.bumpy(R.paint('#3F86A6', .08, coat=.6), 14, .12, .006, 3)])
-    R.ground('#7A3018').location.z = -.34; R.cam((0, -7.4, 4.0), aim=(0, -.05, -.06), lens=59); print('WHERE GERS', len(G))
+    R.ground('#7A3018').location.z = -.34; R.cam((0, -7.4, 4.0), aim=(0, -.05, -.06), lens=56); print('WHERE GERS', len(G))
 
 
 def clocks(R):
