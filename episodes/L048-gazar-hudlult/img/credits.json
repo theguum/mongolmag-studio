@@ -1,0 +1,85 @@
+[
+ {
+  "file": "img/ger-alone.jpg",
+  "subject": "Талын ганц гэр, Мандалговийн ойролцоо, 2010",
+  "beat": "c1b2",
+  "author": "Mark Fischer",
+  "license": "CC BY-SA 2.0",
+  "commons_title": "File:Mongolian Ger.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mongolian_Ger.jpg",
+  "credit_line": "Зураг: Mark Fischer · CC BY-SA 2.0"
+ },
+ {
+  "file": "img/mn.webp, mn-bare.webp, ub.webp, ub-on.webp",
+  "subject": "Монголын, Улаанбаатар орчмын рельеф",
+  "beat": "c1b0, c2b1",
+  "author": "МонголМааг (өндөр: USGS, Mapzen Terrain Tiles; улсын хил: Natural Earth)",
+  "license": "Public domain",
+  "source": "https://registry.opendata.aws/terrain-tiles/",
+  "credit_line": "Өндөр: USGS, Mapzen"
+ },
+ {
+  "file": "img/still.webp, stand.webp, drop.webp, cover.webp, hold.webp, fell.webp, shake.webp",
+  "subject": "Өрөө, ширээ, номын тавиур, эсгий хүн (зурмал)",
+  "beat": "c0b0, c4b0–c4b3",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/door.webp, window.webp, lift.webp",
+  "subject": "Хаалга, цонх, лифт (зурмал)",
+  "beat": "c0b1, c4b4",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/sand.webp, calendar.webp, seismo.webp",
+  "subject": "Элсэн цаг, хуанли, сейсмограф (зурмал)",
+  "beat": "c0b2, c2b2, c2b3",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/wave.webp, bed.webp, far.webp, stairs.webp, square.webp, meet.webp, family.webp",
+  "subject": "Эсгий хүмүүс (зурмал)",
+  "beat": "c0b3, c4b4, c5b1, c6b2, c7b0",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/fault.webp",
+  "subject": "Газрын хагарал (зурмал)",
+  "beat": "c1b1",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/city.webp, blocks.webp, lens.webp",
+  "subject": "Хот, 29 байшин (1 байшин = 1 000 барилга), томруулагч шил (зурмал)",
+  "beat": "c2b0, c3b0, c3b1",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/bare.webp, stove-on.webp, stove-off.webp, plug.webp",
+  "subject": "Гэр, зуух, залгуур (зурмал)",
+  "beat": "c3b2, c5b0",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ },
+ {
+  "file": "img/boots.webp, phone.webp, bracket.webp, bag.webp",
+  "subject": "Гутал ба шил, утас, шүүгээний бэхэлгээ, цүнх (зурмал)",
+  "beat": "c5b0, c5b2, c6b0, c6b1",
+  "author": "МонголМааг",
+  "license": "CC0",
+  "source": "https://polyhaven.com/license"
+ }
+]

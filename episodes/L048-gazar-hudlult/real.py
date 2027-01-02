@@ -58,7 +58,7 @@ def shelf_things(R, w, d, h, loose=None):
 
 
 def room(R):
-    W, D, H = 3.1, 2.0, 1.86; st = KIND; fell = st == 'fell'; rn = random.Random(2)
+    W, D, H = 3.1, 2.0, 1.86; st = KIND; fell = st in ('fell', 'thumb'); rn = random.Random(2)
     R.light('wooden_studio_15', power=.62, turn=60, tint='#FFF3E8'); R.soft((-4.6, -4.4, 3.4), size=3.2, power=330, color='#FFF0DE', aim=(.1, 0, .6)); R.soft((3.6, -3.4, 2.4), size=1.6, power=70, color='#FFB98A', aim=(0, 0, .5), shine=False)
     oak = P.vary(R.skin('oak_veneer_03', tile=.9, tint='#E3B27C', bump=1.2), .16); wal = R.skin('black_walnut_veneer_02', tile=.9, tint='#B98E74'); wall, rim, white = plaster(R), R.paint('#EFDCC2', .6), R.paint('#F3E6D4', .5)
     for i in range(13): P.box(R, (W, D / 13 - .004, .05), (0, -D / 2 + D / 13 * (i + .5), -.025), oak, .004)
@@ -93,12 +93,15 @@ def room(R):
     if fell: sh.rotation_euler.y = -math.radians(55); vase.hide_render = True; pic.rotation_euler.y = math.radians(-24); hang.rotation_euler.y = .16; cup.rotation_euler.x = math.radians(90); cup.location = (-.58, -.30, TZ + .075)
     if st == 'drop': P.figure(R, 'sit', at=(-1.10, -.52), turn=-62, **ME); hang.rotation_euler.y = -.20
     if st == 'cover': P.figure(R, 'cover', at=(-.42, -.14), turn=-118, **ME); hang.rotation_euler.y = .24
-    if st in ('hold', 'fell'):
-        a = math.radians(-96); hx, hy = .262, .088; lx, ly = -.30 + .53, -.06 - .32                                             # the right front leg of the table; the figure is mirrored, so that no leg stands before its face
-        me = P.figure(R, 'hold', at=(lx - .03 - (hx * math.cos(a) - hy * math.sin(a)), ly + .05 - (hx * math.sin(a) + hy * math.cos(a))), turn=-96, **ME); me.scale.y *= -1; hang.rotation_euler.y = -.14 if st == 'hold' else .10
+    if st in ('hold', 'fell', 'thumb'):
+        a = math.radians(-96); sz = .88 if st == 'thumb' else 1; hx, hy = .262 * sz, .088 * sz; lx, ly = -.30 + .53, -.06 - .32                                             # the right front leg of the table; the figure is mirrored, so that no leg stands before its face
+        me = P.figure(R, 'hold', at=(lx - .03 - (hx * math.cos(a) - hy * math.sin(a)), ly + .05 - (hx * math.sin(a) + hy * math.cos(a))), size=sz, turn=-96, **ME); me.scale.y *= -1; hang.rotation_euler.y = -.14 if st == 'hold' else .10
     if st == 'stand': P.figure(R, 'stand', at=(-1.10, -.50), turn=-80, **ME)
     R.ground('#7A3018').location.z = -.15; R.contrast('Medium High Contrast', -.05); R.cam((-4.9, -7.4, 1.62), aim=(.06, 0, .80), lens=78)
     if st in ('drop', 'cover', 'hold', 'fell', 'stand'): R.cam((-4.9, -7.4, 1.62), aim=(-.16 if not fell else .10, 0, .66 if not fell else .68), lens=92 if not fell else 86)
+    if st == 'thumb':
+        for o in kids(L): o.hide_render = True                                  # the lamp would hang behind the logo
+        R.cam((-4.9, -7.4, .62), aim=(.05, 0, .50), lens=176)
 
     def frame(f):                                                          # the whole house trembles: lamp, picture, shelf and books each in their own time
         a = 2 * math.pi * f / 8; hang.rotation_euler.y = .34 * math.sin(a); hang.rotation_euler.x = .08 * math.cos(a); pic.rotation_euler.y = .10 * math.sin(a + 1.1); sh.rotation_euler.y = -.028 * (1 + math.sin(a + .6)) / 2
@@ -176,7 +179,7 @@ def mn(R):
     def ll(lo, la):
         a, b, l0, b0 = math.radians(lo), math.radians(la), math.radians(m0[0]), math.radians(m0[1]); q = math.sqrt(2 / (1 + math.sin(b0) * math.sin(b) + math.cos(b0) * math.cos(b) * math.cos(a - l0))); return 6371.007 * q * math.cos(b) * math.sin(a - l0), 6371.007 * q * (math.cos(b0) * math.sin(b) - math.sin(b0) * math.cos(b) * math.cos(a - l0))
     tips = []
-    for i, (lo, la) in enumerate(((98.1, 49.55), (96.85, 49.29), (89.95, 46.9), (99.21, 45.15))): x, y = ll(lo, la); p = f(x, y) if i != 2 else (x * k, y * k, 0); tips.append(pin(R, p, h=.34 if i != 1 else .26, r=.040))
+    for i, (lo, la) in enumerate(((98.1, 49.55), (96.85, 49.29), (89.95, 46.9), (99.21, 45.15))): x, y = ll(lo, la); p = f(x, y) if i != 2 else (x * k, y * k, 0); tips.append(pin(R, p, h=.34 if i != 1 else .26, r=.040) if KIND != 'bare' else p)
     R.ground('#7A3018').location.z = -.07; R.contrast('Medium High Contrast', -.05); R.cam((0, -5.6, 6.4), aim=(0, -.02, .04), lens=80); where(R, 'mn', tips)
 
 
@@ -421,7 +424,7 @@ def stove(R):
     bark = P.bumpy(R.paint('#3A2118' if on else '#2A2423', .9), 30, 1, .012, 6)
     for a, x, y, z in ((8, 0, -.14, .17), (-14, .02, .0, .20), (22, -.02, -.07, .245)): r = math.radians(a); P.line(R, [(dx + x - .19 * math.cos(r), y - .19 * math.sin(r), z0 + z), (dx + x + .19 * math.cos(r), y + .19 * math.sin(r), z0 + z + .01)], .032, bark)
     if on: R.soft((dx, -.06, z0 + .34), size=.24, power=9, color='#FF7A2A', aim=(dx, -2, z0), shine=False); R.soft((dx, -.62, .36), size=.3, power=7, color='#FF7A2A', aim=(dx, -.9, 0), shine=False)
-    R.cam((-1.7, -7.4, 1.9), aim=(0, 0, .80), lens=92)
+    R.cam((-1.7, -7.4, 1.9), aim=(.02, 0, .88), lens=111)
 
 
 def bed(R):
@@ -432,10 +435,10 @@ def bed(R):
     k = 1.42; J = P.POSE['lie']; x0 = .66 - k * J['head'][0]; P.figure(R, 'lie', at=(x0, -.02), size=k, turn=0, z=z, **ME); hx, hz = J['head']; q = plump(R, .56, .74, .25, P.bumpy(R.paint('#FFF8EC', .9), 7, .5, .02, 4), .95, .55)
     for v in q.data.vertices: r = math.hypot(v.co.x / .28, v.co.y / .37); v.co.z += .075 * math.exp(-(r / .62) ** 2) - .085 * r ** 2                # it bends over the head
     q.location = (x0 + k * hx + .05, -.02, z + k * (hz + .085)); q.rotation_euler = (.03, .10, .08)
-    n, m = 90, 60; V = []; X0, X1 = -1.02, .02                                                                                 # the blanket lies over the legs
+    n, m = 90, 60; V = []; X0, X1 = -1.02, .27                                                                                 # the blanket lies over the legs
     for j in range(m + 1):
         for i in range(n + 1):
-            u, v = i / n, j / m * 2 - 1; x = X0 + (X1 - X0) * u; y = v * .60; body = .17 * math.exp(-(y / .20) ** 4) * (1 if u > .05 else u / .05); fold = .018 * noise.fractal(Vector((x * 3.2, y * 3.2, 4)), .9, 2.1, 4); over = max(0, abs(y) - .47); V.append((x, math.copysign(.47 + .035 * min(1, over / .05), y) if over else y, z + .018 + body + fold - over * 1.5))
+            u, v = i / n, j / m * 2 - 1; x = X0 + (X1 - X0) * u; y = v * .60; body = (.16 + .11 * min(1, max(0, (u - .45) / .3))) * math.exp(-(y / (.20 + .05 * u)) ** 4) * (1 if u > .05 else u / .05); fold = .018 * noise.fractal(Vector((x * 3.2, y * 3.2, 4)), .9, 2.1, 4); over = max(0, abs(y) - .47); V.append((x, math.copysign(.47 + .035 * min(1, over / .05), y) if over else y, z + .018 + body + fold - over * 1.5))
     o = R.grid('blanket', V, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], mat=[P.wool(R, '#E9B45A')]); t = o.modifiers.new('t', 'SOLIDIFY'); t.thickness = .03; t.offset = 1
     R.gr.location.z = -.13; R.cam((-1.3, -7.4, 3.3), aim=(0, 0, .34), lens=82)
 
@@ -453,14 +456,14 @@ def far(R):
 
 def boots(R):
     """felt boots stand ready beside broken glass"""
-    studio(R, 1, (0, 0, .3)); R.soft((.5, 3.4, 2.4), size=2.4, power=120, color='#FFE9D2', aim=(0, 0, .1)); planks(R, 2.3, 1.45, 8)
-    for x, y, t in ((-.44, .16, -58), (-.06, .24, -66)): P.boot(R, at=(x, y), size=.66, turn=t, dense=5)
-    gl, rn = P.clear(R, '#C8EBDD', 0, 1.52), random.Random(9); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16
+    studio(R, 1, (0, 0, .3)); R.soft((.5, 3.4, 2.4), size=2.4, power=120, color='#FFE9D2', aim=(0, 0, .1)); planks(R, 1.94, 1.16, 7)
+    for x, y, t in ((-.52, .08, -58), (-.10, .18, -66)): P.boot(R, at=(x, y), size=.80, turn=t, dense=5)
+    gl, rn = P.clear(R, '#D6F0E6', 0, 1.52), random.Random(9); R.sc.cycles.transmission_bounces = R.sc.cycles.max_bounces = 16
     for k in range(54):
-        x, y = rn.uniform(.16, 1.04), rn.uniform(-.62, .40); r = rn.uniform(.07, .19) * (1 if k < 26 else .40); m = rn.choice((3, 4, 4, 5)); A = sorted(rn.uniform(0, 2 * math.pi) for _ in range(m)); pts = [(r * math.cos(a) * rn.uniform(.6, 1.2), r * math.sin(a) * rn.uniform(.6, 1.2)) for a in A]
+        x, y = rn.uniform(.14, .86), rn.uniform(-.48, .42); r = rn.uniform(.07, .19) * (1 if k < 26 else .40); m = rn.choice((3, 4, 4, 5)); A = sorted(rn.uniform(0, 2 * math.pi) for _ in range(m)); pts = [(r * math.cos(a) * rn.uniform(.6, 1.2), r * math.sin(a) * rn.uniform(.6, 1.2)) for a in A]
         if max(b - a for a, b in zip(A, A[1:] + [A[0] + 2 * math.pi])) > 2.9: continue
         q = R.grid('shard', [(*p, .012) for p in pts] + [(*p, 0) for p in pts], [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)], mat=[gl], smooth=False); b = q.modifiers.new('b', 'BEVEL'); b.width = .002; b.segments = 2; q.location = (x, y, .003); q.rotation_euler = (rn.uniform(.25, .75) * (k % 4 == 0), rn.uniform(0, .12), rn.uniform(0, 6)); q.location.z += r * .5 * abs(math.sin(q.rotation_euler.x))
-    R.gr.location.z = -.13; R.cam((-.8, -7.4, 3.0), aim=(.04, 0, .20), lens=92)
+    R.gr.location.z = -.13; R.cam((-.8, -7.4, 3.0), aim=(.0, 0, .27), lens=112)
 
 
 def plug(R):
@@ -472,7 +475,7 @@ def plug(R):
     g = R._add('plug', None, (.20, -.40, .56)); body = R.lathe(P.crisp([(0, 0, 0), (.108, 0, 0), (.114, .008, 0), (.114, .055, 0), (.092, .085, 0), (.052, .135, 0), (.030, .150, 0), (.026, .215, 0), (0, .215, 0)]), [org]); body.parent = g                 # +z of the plug = away from the wall
     for x in (-.048, .048): q = R.lathe(P.crisp([(0, -.105, 0), (.009, -.10, 0), (.0115, -.09, 0), (.0115, 0, 0), (0, 0, 0)]), [steel], seg=40); q.location.x = x; q.parent = g
     g.rotation_euler = Vector((.80, -.56, -.10)).to_track_quat('Z', 'Y').to_euler(); bpy.context.view_layer.update(); e = g.matrix_world @ Vector((0, 0, .21)); d = (g.matrix_world.to_3x3() @ Vector((0, 0, 1))).normalized(); p1, p2, p3 = e + d * .26, Vector((.80, -.50, .06)), Vector((.58, -.16, .019)); pts = [e * (1 - t) ** 3 + p1 * 3 * t * (1 - t) ** 2 + p2 * 3 * t * t * (1 - t) + p3 * t ** 3 for t in [i / 40 for i in range(41)]]; P.line(R, [tuple(v) for v in pts], .019, org)
-    R.gr.location.z = -.05; R.cam((-2.7, -7.2, 1.7), aim=(.02, 0, .60), lens=112)
+    R.gr.location.z = -.05; R.cam((-2.7, -7.2, 1.7), aim=(.06, 0, .60), lens=152)
 
 
 def stairs(R):
@@ -534,7 +537,7 @@ def bracket(R):
         return h
     for y in (-.19, -.39): screw((bx, y, T + t), 1)
     screw((bx, -t - .002, T + .40), 0); screw((bx, -t - .020, T + .20), 0); g = R._add('driver', None, (bx, -t - .036, T + .20)); g.scale = (1.35,) * 3; S_ = [(0, 0, 1), (.011, .004, 1), (.011, .36, 1), (.016, .37, 0), (.040, .40, 0), (.046, .46, 0), (.038, .50, 0), (.050, .56, 0), (.052, .68, 0), (.040, .74, 0), (0, .75, 0)]; q = R.lathe(P.crisp(S_), [org, steel], seg=96); q.parent = g
-    g.rotation_euler = (math.radians(90), 0, 0); R.gr.location.z = -.06; R.cam((-3.6, -6.2, 2.9), aim=(.0, -.16, .84), lens=96)
+    g.rotation_euler = (math.radians(90), 0, 0); R.gr.location.z = -.06; R.cam((-3.6, -6.2, 2.9), aim=(.0, -.16, .68), lens=84)
 
 
 def bag(R):
