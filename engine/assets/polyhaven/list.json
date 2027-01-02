@@ -43,6 +43,22 @@
   "license": "CC0",
   "source": "https://polyhaven.com/a/chess_set"
  },
+ "cliff_side": {
+  "name": "Cliff Side",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Dario Barresi",
+   "James Ray Cock",
+   "Jenelle van Heerden"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/cliff_side",
+  "mm": [
+   1830.0000429153442,
+   1830.0000429153442
+  ]
+ },
  "curly_teddy_natural": {
   "name": "Curly Teddy Natural",
   "kind": "textures",
@@ -118,6 +134,36 @@
   "mm": [
    2509.999990463257,
    2509.999990463257
+  ]
+ },
+ "herringbone_parquet": {
+  "name": "Herringbone Parquet",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Jenelle van Heerden",
+   "Sergej Majboroda"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/herringbone_parquet",
+  "mm": [
+   3400.0000953674316,
+   3400.0000953674316
+  ]
+ },
+ "hessian_230": {
+  "name": "Hessian 230",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rico Cilliers",
+   "colormass"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/hessian_230",
+  "mm": [
+   268.7538661074732,
+   267.1999931335449
   ]
  },
  "horse_statue_01": {
@@ -230,6 +276,20 @@
   "license": "CC0",
   "source": "https://polyhaven.com/a/rubber_duck_toy"
  },
+ "sandstone_cracks": {
+  "name": "Sandstone Cracks",
+  "kind": "textures",
+  "res": "2k",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/sandstone_cracks",
+  "mm": [
+   2000,
+   2000
+  ]
+ },
  "small_plastic_torch": {
   "name": "Small Plastic Torch",
   "kind": "models",
@@ -307,6 +367,16 @@
   ],
   "license": "CC0",
   "source": "https://polyhaven.com/a/vintage_oil_lamp"
+ },
+ "wooden_broom": {
+  "name": "Wooden Broom",
+  "kind": "models",
+  "res": "2k",
+  "authors": [
+   "Balen"
+  ],
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/wooden_broom"
  },
  "wooden_bucket_02": {
   "name": "Wooden Bucket 02",
