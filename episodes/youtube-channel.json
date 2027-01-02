@@ -1,48 +1,55 @@
 {
- "takenAt": "2027-01-02T09:21+08:00",
+ "takenAt": "2027-01-02T20:25+08:00",
  "channel": "https://www.youtube.com/@mongolmag",
  "videos": [
   {
+   "id": "PRJNUh2hoAE",
+   "title": "Өмнөговь: Үлэг гүрвэлийн анхны өндөг яагаад яг энд олдсон бэ? | 21 аймаг №4",
+   "views": 205,
+   "views_text": "205",
+   "ago": "4h ago"
+  },
+  {
    "id": "jcRLINjnGP4",
    "title": "Монгол бичиг яагаад дээрээс доош бичигддэг вэ?",
-   "views": 1100,
-   "views_text": "1.1K",
-   "ago": "12h ago"
+   "views": 1900,
+   "views_text": "1.9K",
+   "ago": "23h ago"
   },
   {
    "id": "IZqvEediSh0",
    "title": "Египетийн пирамидуудыг хэрхэн барьсан бэ?",
-   "views": 1800,
-   "views_text": "1.8K",
-   "ago": "17h ago"
+   "views": 2900,
+   "views_text": "2.9K",
+   "ago": "1d ago"
   },
   {
    "id": "gG09TUYeyBo",
    "title": "Хөөмий: нэг хүн яаж хоёр дуугаар дуулдаг вэ?",
-   "views": 649,
-   "views_text": "649",
+   "views": 702,
+   "views_text": "702",
    "ago": "1d ago"
   },
   {
    "id": "Kc1rbNeSZ0M",
    "title": "Улаанбаатар яагаад 20 гаруй удаа нүүсэн бэ?",
-   "views": 605,
-   "views_text": "605",
-   "ago": "1d ago"
+   "views": 669,
+   "views_text": "669",
+   "ago": "2d ago"
   },
   {
    "id": "dxXrY6C418M",
    "title": "Ганг: Трэш метал хамтлагийн гитарчин яаж «Халамцуу салхи»-ыг бичсэн бэ? | Намтар №3",
-   "views": 264,
-   "views_text": "264",
+   "views": 270,
+   "views_text": "270",
    "ago": "2d ago"
   },
   {
    "id": "t8ygxDUM37w",
    "title": "Монголчууд шинэ жилийг хэзээнээс тэмдэглэх болсон бэ?",
-   "views": 804,
-   "views_text": "804",
-   "ago": "2d ago"
+   "views": 855,
+   "views_text": "855",
+   "ago": "3d ago"
   },
   {
    "id": "Me5egTUqw6A",
@@ -54,30 +61,30 @@
   {
    "id": "g4tOZkqODzI",
    "title": "Хөвсгөл: Монголын цэнгэг усны 70 хувь яагаад ганц нууранд байдаг вэ? | 21 аймаг №3",
-   "views": 876,
-   "views_text": "876",
-   "ago": "3d ago"
+   "views": 885,
+   "views_text": "885",
+   "ago": "4d ago"
   },
   {
    "id": "d-K-ZpMPgDw",
    "title": "1911: Монголчууд 220 жилийн дараа тусгаар тогтнолоо яаж сэргээсэн бэ?",
-   "views": 900,
-   "views_text": "900",
+   "views": 903,
+   "views_text": "903",
    "ago": "5d ago"
   },
   {
    "id": "xmHGjDp6Hy0",
    "title": "Монгол Улс 10 сая хүнтэй бол ямар байх вэ?",
-   "views": 27000,
-   "views_text": "27K",
+   "views": 28000,
+   "views_text": "28K",
    "ago": "5d ago"
   },
   {
    "id": "toMpYBbi6fw",
    "title": "Морин хуур яагаад морины толгойтой вэ? Хоёрхон утасны нууц",
-   "views": 855,
-   "views_text": "855",
-   "ago": "5d ago"
+   "views": 862,
+   "views_text": "862",
+   "ago": "6d ago"
   },
   {
    "id": "cOTejtcKEio",
@@ -96,8 +103,8 @@
   {
    "id": "7qjB9L_fiVM",
    "title": "Хүннү гүрэн: Аттила хаан Монголоос гаралтай юу?",
-   "views": 723,
-   "views_text": "723",
+   "views": 742,
+   "views_text": "742",
    "ago": "7d ago"
   },
   {
@@ -105,7 +112,7 @@
    "title": "Бямбын Ринчен: Сталины хөшөө байсан газарт яагаад түүний хөшөөг босгосон бэ? | Намтар №2",
    "views": 1100,
    "views_text": "1.1K",
-   "ago": "7d ago"
+   "ago": "8d ago"
   },
   {
    "id": "p3izXFKk55c",
@@ -117,8 +124,8 @@
   {
    "id": "XGOvu9KOho8",
    "title": "Монголын эзэнт гүрний «интернэт» — Өртөө",
-   "views": 702,
-   "views_text": "702",
+   "views": 705,
+   "views_text": "705",
    "ago": "8d ago"
   },
   {
@@ -126,13 +133,13 @@
    "title": "Монголчууд яагаад овгоо мартсан бэ? Бараг бүгд «Боржигон» болсон түүх",
    "views": 5200,
    "views_text": "5.2K",
-   "ago": "8d ago"
+   "ago": "9d ago"
   },
   {
    "id": "_qgH3AvASOo",
    "title": "Монгол бөхчүүд Японы сумог яаж эзэлсэн бэ? 8 их аваргын 6 нь монгол",
-   "views": 14000,
-   "views_text": "14K",
+   "views": 15000,
+   "views_text": "15K",
    "ago": "9d ago"
   },
   {
@@ -140,13 +147,13 @@
    "title": "Улаанбаатар яагаад дэлхийн хамгийн хүйтэн нийслэл вэ? 🥶",
    "views": 23000,
    "views_text": "23K",
-   "ago": "9d ago"
+   "ago": "10d ago"
   },
   {
    "id": "m__ftszTmm0",
    "title": "Зүүнгар яагаад Монголын баруун талд байсан бэ?",
-   "views": 7700,
-   "views_text": "7.7K",
+   "views": 7800,
+   "views_text": "7.8K",
    "ago": "10d ago"
   },
   {
@@ -154,34 +161,34 @@
    "title": "Есөн ес: Монголчууд хамгийн хүйтэн өдрүүдийг термометргүйгээр яаж мэддэг байсан бэ?",
    "views": 7900,
    "views_text": "7.9K",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "4B9uM-N55VA",
    "title": "Өвөрхангай: Эзэнт гүрний нийслэл яагаад яг энд байсан бэ? | 21 аймаг №1",
    "views": 1500,
    "views_text": "1.5K",
-   "ago": "10d ago"
+   "ago": "11d ago"
   },
   {
    "id": "EjkOW_v1p8k",
    "title": "Дилова хутагт: Монгол хутагт яаж Америкт очсон бэ? | Намтар №1",
    "views": 2600,
    "views_text": "2.6K",
-   "ago": "11d ago"
+   "ago": "12d ago"
   },
   {
    "id": "ihPVqgneubw",
    "title": "Монголчууд яагаад кирилл үсгээр бичдэг болсон бэ?",
    "views": 1400,
    "views_text": "1.4K",
-   "ago": "11d ago"
+   "ago": "12d ago"
   },
   {
    "id": "lRcyXeZ3ea8",
    "title": "Тахь хэрхэн устаад, эргэж ирсэн бэ? 🐴",
-   "views": 1100,
-   "views_text": "1.1K",
+   "views": 1200,
+   "views_text": "1.2K",
    "ago": "12d ago"
   },
   {
@@ -189,42 +196,35 @@
    "title": "Говь яагаад үлэг гүрвэлийн эрдэнэсийн сан бэ? 🦖",
    "views": 1400,
    "views_text": "1.4K",
-   "ago": "12d ago"
+   "ago": "13d ago"
   },
   {
    "id": "I61YFTnxZ_o",
    "title": "Чингис хааны булш яагаад олдохгүй байна вэ? 🤫",
    "views": 4700,
    "views_text": "4.7K",
-   "ago": "12d ago"
+   "ago": "13d ago"
   },
   {
    "id": "cbHpT-57ZRY",
    "title": "Монголын эзэнт гүрэн яагаад задарсан бэ? 🏹",
    "views": 8900,
    "views_text": "8.9K",
-   "ago": "13d ago"
-  },
-  {
-   "id": "I9O6AnMi7y0",
-   "title": "Монгол Улс 2050 онд ямар байх вэ? 🇲🇳",
-   "views": 29000,
-   "views_text": "29K",
-   "ago": "13d ago"
+   "ago": "2w ago"
   }
  ],
  "shorts": [
   {
    "id": "jrAelNf8Tko",
    "title": "Apple-ийн 10 хувийг 800 доллараар өгсөн хүн",
-   "views": 12,
-   "views_text": "12 views"
+   "views": 14,
+   "views_text": "14 views"
   },
   {
    "id": "-zzzGdMgtUc",
    "title": "Далай яагаад давстай вэ? 🌊",
-   "views": 103,
-   "views_text": "103 views"
+   "views": 107,
+   "views_text": "107 views"
   },
   {
    "id": "oHpd70lz6OY",
@@ -247,8 +247,8 @@
   {
    "id": "HnW6kABFvsw",
    "title": "Монгол далайд гарцтай байсан бол? 🌊",
-   "views": 107,
-   "views_text": "107 views"
+   "views": 109,
+   "views_text": "109 views"
   }
  ]
 }
