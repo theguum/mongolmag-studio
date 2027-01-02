@@ -397,6 +397,13 @@ BEASTS = dict(                                                             # len
         + [[(x, .070 * s, .46, .046), (x - .022 * (x < 0), .072 * s, .27, .030), (x, .072 * s, .115, .022), (x + .006, .072 * s, .050, .027)] for x in (-.205, .155) for s in (1, -1)],
         hoof=[(-.198, .072), (.162, .072)], ears=[(.315, .066, .895, .022), (.290, .140, .858, .040, .5), (.275, .190, .795, .012)], ear_dark=1, eye=(.415, .0640, .860), eye_r=.0160, coat='#F2E8D8', dark='#3A241A',
         hair=[], tuft=(.03, (0, 0, 0)), fur=(.030, (0, 0, -.10)), curly=1),
+    wolf=dict(                                                             # lean and long-legged, upright ears, a long muzzle, a bushy tail that hangs
+        body=[[(-.34, 0, .550, .108, .84), (-.14, 0, .548, .124, .84), (.09, 0, .552, .146, .84), (.23, 0, .590, .134, .80)], [(.25, 0, .635, .126, .82), (.37, 0, .725, .112, .88), (.435, 0, .785, .096, 1.0)],
+              [(.455, 0, .800, .094, 1.02), (.530, 0, .775, .068, .92), (.610, 0, .745, .047, .86), (.668, 0, .732, .038, .92)], [(-.415, 0, .565, .050), (-.480, 0, .490, .066), (-.520, 0, .380, .066), (-.535, 0, .270, .044), (-.540, 0, .185, .014)]],
+        legs=[[(-.30, .074, .48, .094, .66), (-.345, .080, .335, .050, .75), (-.395, .082, .250, .031), (-.376, .082, .105, .025), (-.366, .082, .038, .027), (-.335, .082, .026, .024)],
+              [(.195, .070, .48, .082, .66), (.206, .078, .325, .041), (.209, .080, .245, .032), (.205, .080, .105, .025), (.212, .080, .038, .027), (.240, .080, .026, .024)]],
+        ears=[(.438, .052, .850, .034, .6), (.430, .066, .918, .024, .5), (.425, .074, .975, .006)], eye=(.540, .0560, .815), coat='#8F8578', dark='#3B322E', nose_color='#1C1412', nose=[[(.690, 0, .742, .021, 1.15), (.700, 0, .738, .017, 1.1)]],
+        hair=[[(-.36, 0, .628, .026, 1.5), (-.12, 0, .645, .032, 1.6), (.12, 0, .670, .040, 1.6), (.28, 0, .742, .042, 1.5), (.38, 0, .835, .030, 1.4)]], tuft=(.030, (-.9, 0, -.35)), fur=(.034, (-.5, 0, -.35))),
     goat=dict(
         body=[[(-.33, 0, .565, .122, .86), (-.12, 0, .555, .146, .92), (.10, 0, .555, .146, .92), (.25, 0, .580, .124, .80)], [(.27, 0, .625, .098, .70), (.385, 0, .775, .070, .70), (.440, 0, .855, .060, .72)],
               [(.465, 0, .880, .062, .78), (.555, 0, .832, .047, .76), (.630, 0, .788, .034, .84)]],
@@ -407,13 +414,22 @@ BEASTS = dict(                                                             # len
         hair=[[(.575, 0, .770, .022, .6), (.582, 0, .705, .018, .6), (.580, 0, .650, .006, .6)], [(-.440, 0, .640, .034, .8), (-.490, 0, .705, .026, .8), (-.505, 0, .740, .010, .8)]], tuft=(.035, (0, 0, -.4)), fur=(.045, (-.15, 0, -.75))))
 
 
+def _disguised():
+    import copy
+    s, w = copy.deepcopy(BEASTS['sheep']), BEASTS['wolf']; dx, dz = -.045, .020; mv = lambda c: (c[0] + dx, c[1], c[2] + dz, *c[3:])
+    s['face'][0] = [mv(c) for c in w['body'][2]]; s['ears'] = [mv(c) for c in w['ears']]; s['eye'] = mv(w['eye']); s['nose'] = [[mv(c) for c in w['nose'][0]]]; s['nose_color'] = w['nose_color']; s['dark'] = w['coat']; return s
+
+
+BEASTS['wolfsheep'] = _disguised()
 RIG = dict(                                                                # shoulder and head joints (x, z), how far the neck goes down and the head turns when the animal eats, which chains belong to the neck and the head
     horse=dict(S=(.25, .68), H=(.515, .975), k=1.22, a=103, b=42, neck=[1], head=[2, 3], hn=[0], hh=[1]),
     cow=dict(S=(.30, .66), H=(.530, .735), k=1.62, a=72, b=32, neck=[1, 3], head=[2], hn=[], hh=[1]),
     bull=dict(S=(.30, .70), H=(.545, .735), k=1.3, a=50, b=36, neck=[1, 3], head=[2], hn=[], hh=[1]),
     camel=dict(S=(.25, .73), H=(.615, .965), k=1.55, a=82, b=48, neck=[3], head=[4], hn=[2], hh=[3]),
     sheep=dict(S=(.25, .56), H=(.400, .775), k=1.42, a=109, b=41, neck=[1], head=[], hn=[], hh=[]),
+    wolfsheep=dict(S=(.25, .56), H=(.400, .800), k=1.42, a=100, b=36, neck=[1], head=[], hn=[], hh=[]),
     lamb=dict(S=(.19, .62), H=(.310, .845), k=1.42, a=109, b=41, neck=[1], head=[], hn=[], hh=[]),
+    wolf=dict(S=(.24, .62), H=(.450, .790), k=1.25, a=88, b=34, neck=[1], head=[2], hn=[], hh=[]),
     goat=dict(S=(.25, .62), H=(.450, .860), k=1.45, a=110, b=40, neck=[1], head=[2], hn=[], hh=[0]))
 
 
@@ -455,7 +471,7 @@ def _again(parts):
 
 
 def beast(R, kind, at=(0, 0), size=1, turn=0, coat=None, dark=None, fine=1, graze=0, step=None, thin=1):
-    """a hand-felted horse, cow, bull, camel, sheep, lamb or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
+    """a hand-felted horse, cow, bull, camel, sheep, lamb, wolf or goat (see BEASTS), size = its length, looks to the right (+x). The second one of the same kind, colour and pose costs nothing.
     graze 0…1 = the head goes down to the grass, step 0…1 = one round of walking legs, thin < 1 = a hungry one, fine < 1 = fewer fibres for a crowd"""
     b = _posed(kind, graze, step); coat, dark = coat or b['coat'], dark or b['dark']; key = (kind, coat, dark, graze, step, thin); b['body'][0] = [(x, y, z, r * (.35 + .65 * thin), w * thin) for x, y, z, r, w in b['body'][0]]; made = R.__dict__.setdefault('_beasts', {})
     if key not in made:
